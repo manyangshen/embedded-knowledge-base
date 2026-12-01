@@ -1,0 +1,36 @@
+# 08-工具链与调试
+
+学习构建、下载、调试与测量工具。
+
+## 阅读顺序
+
+建议先按下列顺序了解各主题，再按需要查阅；故障场景可直接选择对应现象。
+
+## 文档
+
+- [GCC与Makefile](GCC%E4%B8%8EMakefile.md): GCC与Makefile的概念、实践或查阅入口。
+- [GDB](GDB.md): GDB的概念、实践或查阅入口。
+- [Git规范](Git%E8%A7%84%E8%8C%83.md): Git规范的概念、实践或查阅入口。
+- [Keil](Keil.md): Keil的概念、实践或查阅入口。
+- [OpenOCD](OpenOCD.md): OpenOCD的概念、实践或查阅入口。
+- [PlatformIO](PlatformIO.md): PlatformIO的概念、实践或查阅入口。
+- [STM32CubeMX](STM32CubeMX.md): STM32CubeMX的概念、实践或查阅入口。
+- [串口工具](%E4%B8%B2%E5%8F%A3%E5%B7%A5%E5%85%B7.md): 串口工具的概念、实践或查阅入口。
+- [示波器](%E7%A4%BA%E6%B3%A2%E5%99%A8.md): 示波器的概念、实践或查阅入口。
+- [逻辑分析仪](%E9%80%BB%E8%BE%91%E5%88%86%E6%9E%90%E4%BB%AA.md): 逻辑分析仪的概念、实践或查阅入口。
+- [HardFault定位实战](HardFault定位实战.md)：HardFault定位实战的原理、实践与排查。
+- [示波器与逻辑分析仪实战](示波器与逻辑分析仪实战.md)：示波器与逻辑分析仪实战的原理、实践与排查。
+## 当前文件清单
+
+- [GCC与Makefile](GCC与Makefile.md)
+- [GDB](GDB.md)
+- [Git规范](Git规范.md)
+- [HardFault定位实战](HardFault定位实战.md)
+- [Keil](Keil.md)
+- [OpenOCD](OpenOCD.md)
+- [PlatformIO](PlatformIO.md)
+- [STM32CubeMX](STM32CubeMX.md)
+- [串口工具](串口工具.md)
+- [示波器](示波器.md)
+- [示波器与逻辑分析仪实战](示波器与逻辑分析仪实战.md)
+- [逻辑分析仪](逻辑分析仪.md)
