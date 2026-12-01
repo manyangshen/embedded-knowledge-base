@@ -68,28 +68,28 @@ int main(void)
 
 ### 项目清单
 
-- [FreeRTOS-Kernel](https://github.com/FreeRTOS/FreeRTOS-Kernel)：轻量实时内核；研究任务调度和移植时查阅。
-- [RT-Thread](https://github.com/RT-Thread/rt-thread)：实时内核与组件；研究设备框架和 BSP 时查阅。
+- [FreeRTOS-Kernel](https://github.com/FreeRTOS/FreeRTOS-Kernel)：轻量实时内核；研究任务调度和移植时查阅。 最近更新年份：待核实；证据链接：待核实（[提交记录核查入口](https://github.com/FreeRTOS/FreeRTOS-Kernel/commits/)）。
+- [RT-Thread](https://github.com/RT-Thread/rt-thread)：实时内核与组件；研究设备框架和 BSP 时查阅。 最近更新年份：待核实；证据链接：待核实（[提交记录核查入口](https://github.com/RT-Thread/rt-thread/commits/)）。
 
 
 ## 扩充项目索引
 
-以仓库为计数单位；Star、维护状态和许可可能变化，均以各 GitHub 页面及所选版本的许可证文件为准。未核实的项目明确标为待核实，不能据此判断已停止维护。许可证为仓库概览，子模块、依赖、固件和素材可能另有条款；商用前需逐项核查。活跃度的“待核实”表示应查看最近提交、发布和 issue，而非判断项目不活跃。
+最近更新年份按默认分支最近提交的 UTC 年份统计；本轮未逐一核实，标记“待核实”。提交记录链接仅供核查，不作为已经核实的证据。年份不能单独证明维护质量。以仓库为计数单位；Star、维护状态和许可可能变化，均以各 GitHub 页面及所选版本的许可证文件为准。未核实的项目明确标为待核实，不能据此判断已停止维护。许可证为仓库概览，子模块、依赖、固件和素材可能另有条款；商用前需逐项核查。活跃度的“待核实”表示应查看最近提交、发布和 issue，而非判断项目不活跃。
 
-| 项目 | Star 量级 | 活跃度 | 许可证 | 适合谁 | 本库对应文档 |
-| --- | --- | --- | --- | --- | --- |
-| [FreeRTOS/FreeRTOS-Kernel](https://github.com/FreeRTOS/FreeRTOS-Kernel) | 万级 | 待核实（查看提交与发布） | MIT | 学习任务调度与内核移植 | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [RT-Thread/rt-thread](https://github.com/RT-Thread/rt-thread) | 万级 | 待核实（查看提交与发布） | Apache-2.0 | 学习设备框架与国产 RTOS | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [zephyrproject-rtos/zephyr](https://github.com/zephyrproject-rtos/zephyr) | 万级 | 待核实（查看提交与发布） | Apache-2.0 | 开发跨架构联网设备 | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [apache/nuttx](https://github.com/apache/nuttx) | 千级 | 待核实（查看提交与发布） | Apache-2.0 | 学习类 POSIX 嵌入式系统 | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [apache/mynewt-core](https://github.com/apache/mynewt-core) | 待核实 | 待核实（查看提交与发布） | Apache-2.0 | 开发资源受限联网设备 | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [contiki-ng/contiki-ng](https://github.com/contiki-ng/contiki-ng) | 千级 | 待核实（查看提交与发布） | BSD-3-Clause | 研究低功耗物联网 | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [ARMmbed/mbed-os](https://github.com/ARMmbed/mbed-os) | 待核实 | 待核实（查看提交与发布） | Apache-2.0 | 研究 Cortex-M 软件平台 | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [RIOT-OS/RIOT](https://github.com/RIOT-OS/RIOT) | 千级 | 待核实（查看提交与发布） | LGPL-2.1 | 研究物联网操作系统 | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [ChibiOS/ChibiOS](https://github.com/ChibiOS/ChibiOS) | 待核实 | 待核实（查看提交与发布） | GPL-3.0 或商业许可，组件可能不同 | 研究实时内核与硬件抽象 | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [eclipse-threadx/threadx](https://github.com/eclipse-threadx/threadx) | 待核实 | 待核实（查看提交与发布） | MIT | 研究实时内核及移植 | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [espressif/esp-idf](https://github.com/espressif/esp-idf) | 万级 | 待核实（查看提交与发布） | Apache-2.0 | 开发 ESP 芯片固件 | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [open-amp/open-amp](https://github.com/open-amp/open-amp) | 待核实 | 待核实（查看提交与发布） | BSD-3-Clause | 研究异构处理器通信 | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [micropython/micropython](https://github.com/micropython/micropython) | 万级 | 待核实（查看提交与发布） | MIT | 学习微控制器上的 Python | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [CircuitPython/circuitpython](https://github.com/CircuitPython/circuitpython) | 待核实 | 待核实（查看提交与发布） | MIT | 制作 Python 硬件原型 | [相关文档](../02-进阶知识/FreeRTOS.md) |
-| [littlekernel/lk](https://github.com/littlekernel/lk) | 待核实 | 待核实（查看提交与发布） | MIT | 研究小型内核与启动 | [相关文档](../02-进阶知识/FreeRTOS.md) |
+| 项目 | Star 量级 | 活跃度 | 许可证 | 适合谁 | 本库对应文档 | 最近更新年份 | 证据链接 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [FreeRTOS/FreeRTOS-Kernel](https://github.com/FreeRTOS/FreeRTOS-Kernel) | 万级 | 待核实（查看提交与发布） | MIT | 学习任务调度与内核移植 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/FreeRTOS/FreeRTOS-Kernel/commits/)） |
+| [RT-Thread/rt-thread](https://github.com/RT-Thread/rt-thread) | 万级 | 待核实（查看提交与发布） | Apache-2.0 | 学习设备框架与国产 RTOS | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/RT-Thread/rt-thread/commits/)） |
+| [zephyrproject-rtos/zephyr](https://github.com/zephyrproject-rtos/zephyr) | 万级 | 待核实（查看提交与发布） | Apache-2.0 | 开发跨架构联网设备 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/zephyrproject-rtos/zephyr/commits/)） |
+| [apache/nuttx](https://github.com/apache/nuttx) | 千级 | 待核实（查看提交与发布） | Apache-2.0 | 学习类 POSIX 嵌入式系统 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/apache/nuttx/commits/)） |
+| [apache/mynewt-core](https://github.com/apache/mynewt-core) | 待核实 | 待核实（查看提交与发布） | Apache-2.0 | 开发资源受限联网设备 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/apache/mynewt-core/commits/)） |
+| [contiki-ng/contiki-ng](https://github.com/contiki-ng/contiki-ng) | 千级 | 待核实（查看提交与发布） | BSD-3-Clause | 研究低功耗物联网 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/contiki-ng/contiki-ng/commits/)） |
+| [ARMmbed/mbed-os](https://github.com/ARMmbed/mbed-os) | 待核实 | 待核实（查看提交与发布） | Apache-2.0 | 研究 Cortex-M 软件平台 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/ARMmbed/mbed-os/commits/)） |
+| [RIOT-OS/RIOT](https://github.com/RIOT-OS/RIOT) | 千级 | 待核实（查看提交与发布） | LGPL-2.1 | 研究物联网操作系统 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/RIOT-OS/RIOT/commits/)） |
+| [ChibiOS/ChibiOS](https://github.com/ChibiOS/ChibiOS) | 待核实 | 待核实（查看提交与发布） | GPL-3.0 或商业许可，组件可能不同 | 研究实时内核与硬件抽象 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/ChibiOS/ChibiOS/commits/)） |
+| [eclipse-threadx/threadx](https://github.com/eclipse-threadx/threadx) | 待核实 | 待核实（查看提交与发布） | MIT | 研究实时内核及移植 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/eclipse-threadx/threadx/commits/)） |
+| [espressif/esp-idf](https://github.com/espressif/esp-idf) | 万级 | 待核实（查看提交与发布） | Apache-2.0 | 开发 ESP 芯片固件 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/espressif/esp-idf/commits/)） |
+| [open-amp/open-amp](https://github.com/open-amp/open-amp) | 待核实 | 待核实（查看提交与发布） | BSD-3-Clause | 研究异构处理器通信 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/open-amp/open-amp/commits/)） |
+| [micropython/micropython](https://github.com/micropython/micropython) | 万级 | 待核实（查看提交与发布） | MIT | 学习微控制器上的 Python | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/micropython/micropython/commits/)） |
+| [CircuitPython/circuitpython](https://github.com/CircuitPython/circuitpython) | 待核实 | 待核实（查看提交与发布） | MIT | 制作 Python 硬件原型 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/CircuitPython/circuitpython/commits/)） |
+| [littlekernel/lk](https://github.com/littlekernel/lk) | 待核实 | 待核实（查看提交与发布） | MIT | 研究小型内核与启动 | [相关文档](../02-进阶知识/FreeRTOS.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/littlekernel/lk/commits/)） |
