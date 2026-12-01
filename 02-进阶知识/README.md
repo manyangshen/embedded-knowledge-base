@@ -1,5 +1,7 @@
 # 02-进阶知识
 
+场景实践：[FreeRTOS 串口队列](FreeRTOS.md)、[Linux I2C 身份检查](Linux驱动.md)、[串口帧解析](通信协议.md)、[双槽试运行](Bootloader与OTA.md)；平台片段与主机模型的验证边界见各文。
+
 新增 [STM32实验包](STM32实验包.md)：固定硬件环境的六个递进实验。
 
 
