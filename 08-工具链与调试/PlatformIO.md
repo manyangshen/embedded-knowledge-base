@@ -3,7 +3,7 @@ id: "ekb-doc-000110"
 title: "PlatformIO"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["PlatformIO开发平台"]
 keywords: ["PlatformIO", "工具链与调试", "协议", "HardFault", "时钟", "调试"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

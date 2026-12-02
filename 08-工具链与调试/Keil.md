@@ -3,7 +3,7 @@ id: "ekb-doc-000108"
 title: "Keil"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["Keil MDK"]
 keywords: ["Keil", "工具链与调试", "调试", "编译", "HardFault", "协议"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

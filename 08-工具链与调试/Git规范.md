@@ -3,7 +3,7 @@ id: "ekb-doc-000106"
 title: "Git规范"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["Git使用规范"]
 keywords: ["Git规范", "工具链与调试", "HardFault", "协议", "时钟", "调试"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

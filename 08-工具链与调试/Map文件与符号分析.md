@@ -3,7 +3,7 @@ id: "ekb-doc-000134"
 title: "Map文件与符号分析"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["Map文件及符号分析"]
 keywords: ["map", "ELF", "符号", "段", "D03"]
 domain: ["嵌入式开发", "编译链接与工具链"]
 lifecycle: ["学习", "设计", "验证"]
@@ -15,7 +15,7 @@ sources: [{"location": "https://sourceware.org/binutils/docs/ld/Options.html", "
 verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析；外部资料未在线复核，未独立评审、未进行目标编译、仿真或硬件实测"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "used_by", "target": "ekb-skill-000006", "evidence": "skills/analyze-resources/SKILL.md#先读什么：引用本知识文档作为任务前阅读"}]
 ---
 
 # Map文件与符号分析

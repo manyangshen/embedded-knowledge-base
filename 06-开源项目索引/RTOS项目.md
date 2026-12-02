@@ -3,7 +3,7 @@ id: "ekb-doc-000088"
 title: "RTOS项目"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["RTOS开源项目"]
 keywords: ["RTOS项目", "开源项目索引", "RTOS", "FreeRTOS", "RT-Thread", "通信"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

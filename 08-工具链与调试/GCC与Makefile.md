@@ -3,7 +3,7 @@ id: "ekb-doc-000104"
 title: "GCC与Makefile"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["GCC和Makefile"]
 keywords: ["GCC与Makefile", "工具链与调试", "GCC", "编译", "HardFault", "协议"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

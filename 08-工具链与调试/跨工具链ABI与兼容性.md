@@ -3,7 +3,7 @@ id: "ekb-doc-000132"
 title: "跨工具链ABI与兼容性"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["跨工具链ABI兼容性"]
 keywords: ["ABI", "AAPCS", "ELF", "跨工具链", "D03"]
 domain: ["嵌入式开发", "编译链接与工具链"]
 lifecycle: ["学习", "设计", "验证"]

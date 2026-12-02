@@ -3,7 +3,7 @@ id: "ekb-doc-000027"
 title: "USB协议与枚举"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["USB协议及枚举"]
 keywords: ["USB协议与枚举", "进阶知识", "USB", "协议", "测试", "编译"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]
@@ -12,10 +12,10 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "02-进阶知识/USB协议与枚举.md", "note": "原文定位；不代表独立验证证据"}]
-verification_level: pending
-verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+verification_level: host-compiled
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核；本页主机示例的 GCC 编译和运行记录见 docs/stage19-host-verification.md（仅覆盖示例）"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000147", "evidence": "本页“核心概念”与 02-进阶知识/USB枚举流程与跨层故障定位.md#原理与边界 均讨论USB 枚举；适用边界见各自正文"}]
 ---
 # USB协议与枚举
 

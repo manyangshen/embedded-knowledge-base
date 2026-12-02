@@ -3,7 +3,7 @@ id: "ekb-doc-000060"
 title: "STM32"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["STM32面试题"]
 keywords: ["STM32", "面试题库", "时钟", "中断", "DMA", "测试"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

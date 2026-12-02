@@ -3,7 +3,7 @@ id: "ekb-doc-000163"
 title: "FOC电机控制实验路径"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["FOC电机控制实验路线"]
 keywords: ["FOC电机控制实验路径", "D10", "嵌入式"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "设计", "验证"]

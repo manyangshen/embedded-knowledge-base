@@ -3,7 +3,7 @@ id: "ekb-doc-000138"
 title: "MMU与MPU内存保护设计"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["MMU与MPU内存保护"]
 keywords: ["MMU", "MPU", "页表", "内存权限"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "设计", "调试", "验证"]

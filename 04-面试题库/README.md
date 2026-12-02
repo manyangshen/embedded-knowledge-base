@@ -3,7 +3,7 @@ id: "ekb-doc-000058"
 title: "04-面试题库"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["面试题库目录"]
 keywords: ["04-面试题库", "面试题库", "Linux", "RTOS", "STM32", "协议"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

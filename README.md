@@ -3,7 +3,7 @@ id: "ekb-doc-000117"
 title: "嵌入式学习与求职知识库"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["嵌入式学习求职知识库"]
 keywords: ["嵌入式学习与求职知识库", "嵌入式知识库", "故障", "STM32", "LED", "测试"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]
@@ -12,8 +12,8 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "README.md", "note": "原文定位；不代表独立验证证据"}]
-verification_level: pending
-verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+verification_level: simulated
+verification: {"status": "待复核", "basis": "主机运行 README 排障模拟，证据见 docs/stage19-host-verification.md；仅覆盖模拟输入"}
 updated: "2026-12-02"
 relations: []
 ---

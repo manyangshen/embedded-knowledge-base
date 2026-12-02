@@ -3,7 +3,7 @@ id: "ekb-doc-000075"
 title: "05-问题速查"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["问题速查目录"]
 keywords: ["05-问题速查", "问题速查", "ADC", "CAN", "DMA", "Flash"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

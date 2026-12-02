@@ -3,7 +3,7 @@ id: "ekb-doc-000137"
 title: "定点DSP运算与溢出处理"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["定点DSP运算及溢出处理"]
 keywords: ["DSP", "Q15", "饱和", "量化"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "设计", "调试", "验证"]

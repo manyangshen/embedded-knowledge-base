@@ -3,7 +3,7 @@ id: "ekb-doc-000118"
 title: "索引"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["知识库索引目录"]
 keywords: ["索引", "故障"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

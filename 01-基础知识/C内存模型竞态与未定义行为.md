@@ -3,7 +3,7 @@ id: "ekb-doc-000130"
 title: "C内存模型竞态与未定义行为"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["C内存模型、竞态与未定义行为"]
 keywords: ["C11", "内存模型", "数据竞争", "未定义行为", "D02"]
 domain: ["嵌入式开发", "编程语言与软件基础"]
 lifecycle: ["学习", "设计", "验证"]

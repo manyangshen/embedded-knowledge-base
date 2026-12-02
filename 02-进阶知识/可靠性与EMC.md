@@ -12,10 +12,10 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "02-进阶知识/可靠性与EMC.md", "note": "原文定位；不代表独立验证证据"}]
-verification_level: pending
-verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+verification_level: host-compiled
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核；本页主机示例的 GCC 编译和运行记录见 docs/stage19-host-verification.md（仅覆盖示例）"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000141", "evidence": "本页“扩展：故障路径与电磁耦合”与 02-进阶知识/EMC与ESD设计整改及验证.md#原理与边界 均讨论电磁耦合与 EMC；适用边界见各自正文"}]
 ---
 # 可靠性与EMC
 

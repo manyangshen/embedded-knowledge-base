@@ -3,7 +3,7 @@ id: "ekb-doc-000147"
 title: "USB枚举流程与跨层故障定位"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["USB枚举流程及跨层故障定位"]
 keywords: ["USB", "枚举", "描述符", "控制传输"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "设计", "调试", "验证"]

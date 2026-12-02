@@ -3,7 +3,7 @@ id: "ekb-doc-000145"
 title: "Modbus工业协议端到端实践"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["Modbus工业协议端到端应用"]
 keywords: ["Modbus", "RS485", "RTU", "TCP", "CRC"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "设计", "调试", "验证"]
@@ -15,7 +15,7 @@ sources: [{"location": "https://www.modbus.org/modbus-specifications", "note": "
 verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析及待执行验证方案；未进行编译、仿真或目标硬件测试"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "used_by", "target": "ekb-skill-000007", "evidence": "skills/review-protocol-boundaries/SKILL.md#先读什么：引用本知识文档作为任务前阅读"}]
 ---
 # Modbus工业协议端到端实践
 

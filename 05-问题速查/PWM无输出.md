@@ -3,7 +3,7 @@ id: "ekb-doc-000074"
 title: "PWM无输出"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["PWM没有输出"]
 keywords: ["PWM无输出", "问题速查", "STM32", "故障", "PWM", "时钟"]
 domain: ["嵌入式开发"]
 lifecycle: ["调试", "维护"]

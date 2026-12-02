@@ -3,7 +3,7 @@ id: "ekb-doc-000057"
 title: "Linux"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["Linux面试题"]
 keywords: ["Linux", "面试题库", "内存", "驱动", "中断", "测试"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

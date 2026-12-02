@@ -3,7 +3,7 @@ id: "ekb-doc-000109"
 title: "OpenOCD"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["Open On-Chip Debugger"]
 keywords: ["OpenOCD", "工具链与调试", "协议", "调试", "GDB", "HardFault"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

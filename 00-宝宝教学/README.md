@@ -3,7 +3,7 @@ id: "ekb-doc-000002"
 title: "00-宝宝教学"
 entity_type: "doc"
 content_form: "教程"
-aliases: []
+aliases: ["宝宝教学目录"]
 keywords: ["00-宝宝教学", "宝宝教学", "LED", "STM32", "故障"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "开发"]

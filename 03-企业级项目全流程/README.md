@@ -3,7 +3,7 @@ id: "ekb-doc-000041"
 title: "03-企业级项目全流程"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["企业级项目全流程目录"]
 keywords: ["03-企业级项目全流程", "企业级项目全流程", "PCB", "测试", "烧录", "调试"]
 domain: ["嵌入式开发"]
 lifecycle: ["设计", "开发"]

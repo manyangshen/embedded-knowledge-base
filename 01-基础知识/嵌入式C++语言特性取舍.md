@@ -3,7 +3,7 @@ id: "ekb-doc-000128"
 title: "嵌入式C++语言特性取舍"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["嵌入式C++特性取舍"]
 keywords: ["C++", "异常", "RTTI", "RAII", "D02"]
 domain: ["嵌入式开发", "编程语言与软件基础"]
 lifecycle: ["学习", "设计", "验证"]

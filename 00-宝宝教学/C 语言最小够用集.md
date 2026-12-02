@@ -3,7 +3,7 @@ id: "ekb-doc-000001"
 title: "C 语言最小够用集"
 entity_type: "doc"
 content_form: "教程"
-aliases: []
+aliases: ["C语言最小够用集"]
 keywords: ["C 语言最小够用集", "宝宝教学", "编译", "HardFault", "Linux", "协议"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "开发"]
@@ -12,8 +12,8 @@ depth: "入门"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "00-宝宝教学/C 语言最小够用集.md", "note": "原文定位；不代表独立验证证据"}]
-verification_level: pending
-verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+verification_level: host-compiled
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核；本页主机示例的 GCC 编译和运行记录见 docs/stage19-host-verification.md（仅覆盖示例）"}
 updated: "2026-12-02"
 relations: []
 ---

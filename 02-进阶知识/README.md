@@ -3,7 +3,7 @@ id: "ekb-doc-000022"
 title: "02-进阶知识"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["进阶知识目录"]
 keywords: ["02-进阶知识", "进阶知识", "协议", "STM32", "低功耗", "电机"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

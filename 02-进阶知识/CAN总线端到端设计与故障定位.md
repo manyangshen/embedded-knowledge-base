@@ -3,7 +3,7 @@ id: "ekb-doc-000144"
 title: "CAN总线端到端设计与故障定位"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["CAN总线端到端设计及故障定位"]
 keywords: ["CAN", "位时序", "终端电阻", "总线关闭"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "设计", "调试", "验证"]

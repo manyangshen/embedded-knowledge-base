@@ -3,7 +3,7 @@ id: "ekb-doc-000059"
 title: "RTOS"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["RTOS面试题"]
 keywords: ["RTOS", "面试题库", "中断", "测试", "通信", "协议"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

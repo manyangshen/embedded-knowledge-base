@@ -3,7 +3,7 @@ id: "ekb-doc-000133"
 title: "可重现构建与CMake工程化"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["可重现构建及CMake工程化"]
 keywords: ["可重现构建", "CMake", "交叉编译", "SOURCE_DATE_EPOCH", "D03"]
 domain: ["嵌入式开发", "编译链接与工具链"]
 lifecycle: ["学习", "设计", "验证"]

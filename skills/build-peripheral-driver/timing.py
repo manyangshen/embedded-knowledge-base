@@ -38,8 +38,15 @@ def main(path):
                 measured = x[field + '_ns']
                 if isinstance(measured, bool) or not isinstance(measured, (float, int)) or not math.isfinite(measured) or measured < 0:
                     raise ValueError('测量的建立/保持时间必须为非负有限数')
-                limit = pos(x['min_' + field + '_ns'])
+                limit = x['min_' + field + '_ns']
+                if bus == 'i2c' and field == 'hold':
+                    if isinstance(limit, bool) or not isinstance(limit, (float, int)) or not math.isfinite(limit) or limit < 0:
+                        raise ValueError('I2C 保持时间下限必须为非负有限数')
+                else:
+                    limit = pos(limit)
                 print(f"  {field}: {measured:g} ns，最低 {limit:g} ns，{'合格' if measured >= limit else '不合格'}")
+                if bus == 'i2c' and field == 'hold' and limit == 0:
+                    print('  注意：零下限须结合 UM10204 表注、具体器件要求及实际波形核验；此处仅比较数值。')
 
 
 if __name__ == '__main__':

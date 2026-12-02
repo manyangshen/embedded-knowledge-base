@@ -158,3 +158,19 @@ Linux 设备节点问题的口语检索已修复：负责人问法「板子能�
 ## 阶段 18 批次 1 补充（2026-12-02）
 
 新增 [传感器节点故障注入基准](../projects/sensor-node-benchmark/README.md)，按项目目录含 Makefile 的既有口径，项目现为 4 个；三类注入及恢复的主机证据见[运行记录](../projects/sensor-node-benchmark/build-record.md)，不代表目标硬件验证。新增[无板 Buildroot + QEMU Linux 路线](routes/buildroot-qemu-linux.md)，已实际检查主机前置条件，构建与启动尚未执行。项目与路线不计入知识实体数量；上文各阶段为历史快照，未据此提升成熟度。
+
+## 阶段 19 批次 1 更新（2026-12-02 UTC）
+
+按 [ID 登记表](id-registry.md)中 198 篇 `ekb-doc` 与 6 条 `ekb-fault` 统计，共 204 个实体。运行 `python3 eval/count_verification_levels.py`，退出码 0：
+
+| verification_level | 之前 | 本次 |
+| --- | ---: | ---: |
+| `host-compiled` | 12 | 46 |
+| `simulated` | 11 | 12 |
+| `source-listed` | 55 | 55 |
+| `pending` | 126 | 91 |
+| 合计 | 204 | 204 |
+
+34 篇原 `pending` 文档各有一个 C 示例在 GCC 主机编译、运行并核对输出；README 的模拟排障演示实际运行后提升为 `simulated`。[完整运行输出与 91 个保留 pending 的原因](stage19-host-verification.md)按实体列出。层级只说明局部示例证据，不改变 `verification.status`，也不表示设备、目标硬件、所有正文或工程流程已验证。
+
+元数据统计同样以 204 个登记实体为范围：空 `aliases` 从 130 降至 0，空 `relations` 从 185 降至 158。别名采用同义名称或标题写法；新增关系的目标均为已登记实体，证据指向已有小节。其余 158 个空关系尚未完成逐项领域论证；导航或普通延伸阅读不自动等同于前置条件、共同机制或因果，故保留空值，等待逐篇领域核查。未触及 `eval/holdout/` 中的文件。

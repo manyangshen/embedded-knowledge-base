@@ -3,7 +3,7 @@ id: "ekb-doc-000068"
 title: "CAN通信失败"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["CAN通信异常"]
 keywords: ["CAN通信失败", "问题速查", "CAN", "通信", "故障", "协议"]
 domain: ["嵌入式开发"]
 lifecycle: ["调试", "维护"]

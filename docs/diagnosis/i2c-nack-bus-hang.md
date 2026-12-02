@@ -17,7 +17,7 @@ sources:
 verification_level: simulated
 verification: {status: 待复核, basis: "虚构场景的 I2C 纸面走查见 eval/troubleshoot-skill-eval-2026-12-02.md；未进行实际故障或目标板修复回归，独立评审待完成"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "used_by", "target": "ekb-workflow-000001", "evidence": "workflows/new-board-bringup.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000003", "evidence": "workflows/field-intermittent-fault.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000005", "evidence": "workflows/design-review.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000006", "evidence": "workflows/production-test-traceability.md#条件分支：该流程或任务明确引用本实体"}]
 ---
 # I2C 偶发 NACK/总线挂死诊断路径
 

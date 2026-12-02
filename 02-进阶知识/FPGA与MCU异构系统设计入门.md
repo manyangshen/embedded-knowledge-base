@@ -3,7 +3,7 @@ id: "ekb-doc-000136"
 title: "FPGA与MCU异构系统设计入门"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["FPGA与MCU异构系统设计"]
 keywords: ["FPGA", "MCU", "跨时钟域", "时序约束"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "设计", "调试", "验证"]

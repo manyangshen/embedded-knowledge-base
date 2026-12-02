@@ -3,7 +3,7 @@ id: "ekb-doc-000009"
 title: "01-基础知识"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["基础知识目录"]
 keywords: ["01-基础知识", "基础知识", "编译", "LED", "故障"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

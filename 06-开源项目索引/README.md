@@ -3,7 +3,7 @@ id: "ekb-doc-000087"
 title: "06-开源项目索引"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["开源项目目录"]
 keywords: ["06-开源项目索引", "开源项目索引", "RTOS", "驱动", "故障", "测试"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

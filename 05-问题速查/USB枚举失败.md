@@ -3,7 +3,7 @@ id: "ekb-doc-000076"
 title: "USB枚举失败"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["USB枚举异常"]
 keywords: ["USB枚举失败", "问题速查", "协议", "USB", "故障", "通信"]
 domain: ["嵌入式开发"]
 lifecycle: ["调试", "维护"]

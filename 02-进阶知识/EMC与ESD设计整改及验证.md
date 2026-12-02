@@ -3,7 +3,7 @@ id: "ekb-doc-000141"
 title: "EMC与ESD设计整改及验证"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["EMC与ESD设计整改与验证"]
 keywords: ["EMC", "ESD", "TVS", "回流"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "设计", "调试", "验证"]

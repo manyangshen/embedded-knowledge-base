@@ -3,7 +3,7 @@ id: "ekb-doc-000067"
 title: "ADC读数跳变"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["ADC读数波动"]
 keywords: ["ADC读数跳变", "问题速查", "ADC", "STM32", "故障", "HardFault"]
 domain: ["嵌入式开发"]
 lifecycle: ["调试", "维护"]

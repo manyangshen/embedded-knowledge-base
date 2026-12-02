@@ -3,7 +3,7 @@ id: "ekb-doc-000146"
 title: "BLE与WiFi无线选型及共存"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["BLE与Wi-Fi无线选型及共存"]
 keywords: ["BLE", "WiFi", "共存", "射频", "端到端"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "设计", "调试", "验证"]

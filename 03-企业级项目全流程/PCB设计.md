@@ -3,7 +3,7 @@ id: "ekb-doc-000039"
 title: "PCB设计"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["PCB设计流程"]
 keywords: ["PCB设计", "企业级项目全流程", "PCB", "调试", "HardFault", "协议"]
 domain: ["嵌入式开发"]
 lifecycle: ["设计", "开发"]

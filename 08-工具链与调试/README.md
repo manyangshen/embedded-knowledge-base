@@ -3,7 +3,7 @@ id: "ekb-doc-000111"
 title: "08-工具链与调试"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["工具链与调试目录"]
 keywords: ["08-工具链与调试", "工具链与调试", "STM32", "GCC", "GDB", "HardFault"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

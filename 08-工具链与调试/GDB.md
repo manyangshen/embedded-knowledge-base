@@ -3,7 +3,7 @@ id: "ekb-doc-000105"
 title: "GDB"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["GNU调试器GDB"]
 keywords: ["GDB", "工具链与调试", "调试", "HardFault", "中断", "协议"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

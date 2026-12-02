@@ -3,7 +3,7 @@ id: "ekb-doc-000100"
 title: "玄铁T-Head"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["玄铁T-Head系列"]
 keywords: ["玄铁T-Head", "国产芯片", "时钟", "调试", "电源", "内存"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

@@ -3,7 +3,7 @@ id: "ekb-doc-000129"
 title: "Cortex-M汇编阅读与调用约定"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["Cortex-M汇编阅读及调用约定"]
 keywords: ["Cortex-M", "Thumb", "汇编", "AAPCS", "D02"]
 domain: ["嵌入式开发", "编程语言与软件基础"]
 lifecycle: ["学习", "设计", "验证"]

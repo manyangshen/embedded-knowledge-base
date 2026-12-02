@@ -17,7 +17,7 @@ sources:
 verification_level: simulated
 verification: {status: 待复核, basis: "合成输入的串口演示及核对见 eval/troubleshoot-skill-eval-2026-12-02.md；未进行实际故障或目标板修复回归，独立评审待完成"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "used_by", "target": "ekb-workflow-000003", "evidence": "workflows/field-intermittent-fault.md#条件分支：该流程或任务明确引用本实体"}]
 ---
 # 串口偶尔丢字节诊断路径
 

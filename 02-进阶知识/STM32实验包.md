@@ -3,7 +3,7 @@ id: "ekb-doc-000025"
 title: "STM32实验包"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["STM32实验合集"]
 keywords: ["STM32实验包", "进阶知识", "GPIO", "ADC", "UART", "STM32"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

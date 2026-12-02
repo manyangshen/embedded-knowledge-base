@@ -3,7 +3,7 @@ id: "ekb-doc-000126"
 title: "PID整定与稳定性判据"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["PID调参与稳定性判据"]
 keywords: ["PID", "闭环稳定性", "相位裕度", "抗积分饱和", "D01"]
 domain: ["嵌入式开发", "数学物理与电路基础"]
 lifecycle: ["学习", "设计", "验证"]

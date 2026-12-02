@@ -12,8 +12,8 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "02-进阶知识/中断与DMA详解.md", "note": "原文定位；不代表独立验证证据"}]
-verification_level: pending
-verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+verification_level: host-compiled
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核；本页主机示例的 GCC 编译和运行记录见 docs/stage19-host-verification.md（仅覆盖示例）"}
 updated: "2026-12-02"
 relations: [{"type": "may_fail_with", "target": "ekb-fault-000001", "condition": "接收中断延迟或 DMA 缓冲所有权异常时", "evidence": "正文中断和 DMA 缓冲区说明"}, {"type": "may_fail_with", "target": "ekb-fault-000002", "condition": "DMA 与 CPU 缓存或缓冲区所有权不一致时", "evidence": "正文缓存维护和缓冲区所有权说明"}]
 ---

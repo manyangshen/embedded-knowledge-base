@@ -15,7 +15,7 @@ sources: [{"location": "00-宝宝教学/点亮第一个LED.md", "note": "原文�
 verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "used_by", "target": "ekb-skill-000012", "evidence": "skills/teach-experiment/SKILL.md#先读什么：引用本知识文档作为任务前阅读"}]
 ---
 # 点亮第一个 LED：STM32F103C8T6 + ST-LINK
 

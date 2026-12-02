@@ -3,7 +3,7 @@ id: "ekb-doc-000093"
 title: "07-国产芯片"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["国产芯片目录"]
 keywords: ["07-国产芯片", "国产芯片", "STM32", "故障", "驱动"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

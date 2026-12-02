@@ -17,7 +17,7 @@ sources:
 verification_level: pending
 verification: {status: 待复核, basis: "文档分析与实验方案，未在具体目标硬件实测或独立评审"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "used_by", "target": "ekb-workflow-000002", "evidence": "workflows/firmware-release.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000003", "evidence": "workflows/field-intermittent-fault.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000006", "evidence": "workflows/production-test-traceability.md#条件分支：该流程或任务明确引用本实体"}]
 ---
 # 设备跑几小时自己重启诊断路径
 

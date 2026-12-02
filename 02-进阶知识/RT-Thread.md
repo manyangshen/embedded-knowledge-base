@@ -3,7 +3,7 @@ id: "ekb-doc-000023"
 title: "RT-Thread"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["RT-Thread RTOS"]
 keywords: ["RT-Thread", "进阶知识", "中断", "驱动", "GCC", "内存"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

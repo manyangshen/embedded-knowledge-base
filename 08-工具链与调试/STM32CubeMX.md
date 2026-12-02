@@ -3,7 +3,7 @@ id: "ekb-doc-000112"
 title: "STM32CubeMX"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["STM32 CubeMX"]
 keywords: ["STM32CubeMX", "工具链与调试", "STM32", "时钟", "HardFault", "协议"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]
