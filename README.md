@@ -103,3 +103,12 @@ python3 assistant/assistant.py tool stack-analysis --input assistant/examples/03
 
 - [评测结果](eval/results-2026-12-02.md)：检索、排障、Skill 及回归的结果与证据边界。
 - [覆盖报告](docs/coverage-report.md)：统计口径、领域成熟度、剩余缺口与保留集隔离说明。
+
+## v2 第 8 阶段入口
+
+- [三条先修路线](docs/routes/README.md)：从电路与信号、程序与硬件、时间与数据流选择学习顺序，并按现象反查原理。
+- [I2C 提速后偶发读错](docs/problems/i2c-speedup-read-errors.md)：从波形、上升时间和事务证据选择下一步检查。
+- [全局变量在 main() 前如何初始化](docs/problems/global-init-before-main.md)：理解启动初始化、段和加载与运行地址。
+- [串口连续接收时数据丢在哪一层](docs/problems/uart-layer-loss.md)：按外设、搬运、缓冲和应用等层的计数定位丢失。
+- [路线独立验收](eval/route-acceptance-2026-12-03.md)：查看六个案例的验收方法、判据和结果。
+- [阶段 8 批次日志](docs/batch-log-2026-12-03.md)：追溯各批次改动、测试及证据边界。

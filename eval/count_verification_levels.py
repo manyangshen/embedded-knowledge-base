@@ -11,10 +11,8 @@ registry = (ROOT / "docs/id-registry.md").read_text(encoding="utf-8")
 entries = re.findall(
     r"^\| (ekb-(?:doc|fault)-\d+) \| ([^|]+?) \|", registry, re.M
 )
-if len(entries) != 195 or len({ident for ident, _ in entries}) != 195:
-    raise ValueError("登记表必须包含 195 个不重复的文档和诊断路径 ID")
-if sum(ident.startswith("ekb-doc-") for ident, _ in entries) != 189:
-    raise ValueError("文档数量不是 189")
+if not entries or len({ident for ident, _ in entries}) != len(entries):
+    raise ValueError("登记表必须包含不重复的文档和诊断路径 ID")
 
 counts = Counter()
 for ident, name in entries:

@@ -1,6 +1,6 @@
 # v2 第 4 阶段覆盖报告
 
-统计日期：2026-12-02。仓库根目录运行 `python3 eval/count_coverage.py`（退出码 0）可复现下表和数量；脚本只读取文件开头的 front matter，检查 ID 唯一性，不把正文里的元数据示例当作实体。仅计 `ekb-doc` 和 `ekb-fault` 知识文档，包含带 ID 的导航、题库，因而“有效”指有有效 ID 的文档，不等于技术正文、已验证内容或独立知识点；排除无 ID 文档、Skill、工作流、评测、项目和设计文件。189 篇 doc 加 6 条 fault，共 **195** 篇。项目按 `projects/` 下具有 Makefile 的项目目录计；Skill、工作流按各自 ID 计；脚本以 `tools/*.py` 和 `skills/*/*.py` 分别计数，不含评测及助理脚本。
+统计日期：2026-12-02。下表为当时在仓库根目录运行 `python3 eval/count_coverage.py`（退出码 0）所得的阶段 4 快照；脚本只读取文件开头的 front matter，检查 ID 唯一性，不把正文里的元数据示例当作实体。仅计 `ekb-doc` 和 `ekb-fault` 知识文档，包含带 ID 的导航、题库，因而“有效”指有有效 ID 的文档，不等于技术正文、已验证内容或独立知识点；排除无 ID 文档、Skill、工作流、评测、项目和设计文件。当时为 189 篇 doc 加 6 条 fault，共 **195** 篇。项目按 `projects/` 下具有 Makefile 的项目目录计；Skill、工作流按各自 ID 计；脚本以 `tools/*.py` 和 `skills/*/*.py` 分别计数，不含评测及助理脚本。阶段 8 的实体层级分布见下文更新。
 
 14 域按一篇一个主属计，不把关联域重复累加。前 179 篇使用[覆盖矩阵](coverage-matrix.md)已有主属；矩阵将 10 篇深度文档和 6 条诊断单列，脚本为全量统计按主题补指定单一主属（ID 到领域的具体映射直接列在脚本 `extra` 字典中）。这些归属仅为计数，不改变矩阵判断；跨域内容不会因主属唯一而失去关联。
 
@@ -69,7 +69,7 @@
 
 [环形缓冲与静态内存池设计](../01-基础知识/环形缓冲与静态内存池设计.md)记有 `cc` 主机编译及运行结果，但记录未明确标识其为 GCC，因此按其带日期的来源列表计入 `source-listed`。这不否定该文已有的局部主机检查记录，也不推断编译器身份。
 
-在仓库根目录运行 `python3 eval/count_verification_levels.py`，脚本只读取 ID 登记表列出的 195 个实体文件，检查 ID、层级枚举及重复项；统计结果如下（退出码 0）：
+当时在仓库根目录运行 `python3 eval/count_verification_levels.py`，脚本读取 ID 登记表列出的 195 个实体文件，检查 ID、层级枚举及重复项；统计结果如下（退出码 0）：
 
 ```text
 host-compiled: 11
@@ -80,3 +80,23 @@ pending: 126
 ```
 
 链接检查在排除 `eval/holdout/` 与 `eval/holdout-v2/` 的临时仓库副本中运行 `python3 tools/check_links.py`：退出码 0，失效链接 0。副本中有一处指向保留集内文件的链接；只核对原路径是否存在，并在副本中建立空占位文件，没有读取保留集文件内容。因此该结果不覆盖两个目录内部的链接。
+
+## 第 8 阶段更新（2026-12-03）
+
+[三条先修路线](routes/README.md)连接正向学习、现象反查、已有页面和概念桥接：[电路与信号](routes/circuit-and-signal.md)、[程序与硬件](routes/program-and-hardware.md)、[时间与数据流](routes/time-and-dataflow.md)分别对应波形测量、启动初始化和数据的时间及流转。三个问题条目把相关原理、证据和下一步检查接起来：[I2C 提速后偶发读错](problems/i2c-speedup-read-errors.md)、[全局变量在 main() 前如何初始化](problems/global-init-before-main.md)、[串口连续接收时数据丢在哪一层](problems/uart-layer-loss.md)。
+
+[独立验收](../eval/route-acceptance-2026-12-03.md)使用 6 个新案例，每个问题 2 个；正确小节、原因及下一步三项均通过，结果 **6/6**。案例材料是构造的日志、波形数据和代码片段，作答是主机检索与阅读证据，不能代表目标硬件验证。
+
+按原有口径重新统计[ID 登记表](id-registry.md)中的全部 `ekb-doc` 和 `ekb-fault` 实体，包含新增的 3 个问题：192 篇文档、6 条诊断路径，共 198 个实体。路线页没有独立实体 ID，不计入；Skill、工作流、项目等也不在此统计口径内。仓库根目录运行 `python3 eval/count_verification_levels.py`，脚本读取登记实体的 front matter 并检查 ID、层级及重复项，退出码 0：
+
+| verification_level | 数量 |
+| --- | ---: |
+| `host-compiled` | 12 |
+| `simulated` | 5 |
+| `source-listed` | 55 |
+| `pending` | 126 |
+| 合计 | 198 |
+
+相较阶段 6，新增全局变量问题为 `host-compiled`，I2C 和串口问题为 `simulated`。这些层级只描述相应的主机或合成证据；**当前无硬件验证证据**，不能据此宣称目标板或整篇内容已验证。
+
+[重复示例登记](duplicate-examples-registry.md)记录触及页面已处置 8 处，未触及页面登记 78 处（61 个页面）；机械扫描不能保证识别所有语义相似示例。各批次改动和证据边界见[批次日志](batch-log-2026-12-03.md)。
