@@ -61,6 +61,7 @@
 | `platforms` | 字符串数组 | 是 | 非空，登记实体 ID、明确型号，或单独使用 `通用`、`未知`；`通用` 需有充分依据，不与其他值混用。 |
 | `versions` | 映射数组 | 是 | 非空；每项含 `component`、`scope`。`scope` 为确切版本或明确的比较范围文本，或单独填 `不限`、`未知`；例如 `{component: "STM32CubeIDE", scope: "1.15.1"}`。`不限` 须有依据，`latest` 不得作为已验证版本。 |
 | `sources` | 映射数组 | 是 | 非空；每项 `location` 为仓库根相对路径、完整 URL 或带章节/修订版的手册定位，`note` 描述用途与限制。自身路径是原文定位，不等于外部证据。 |
+| `verification_level` | 字符串 | 是 | 证据层级，取 `host-compiled`、`simulated`、`source-listed`、`pending`；按下述规则选择，证据位置及限制须在实体文档中可追溯。 |
 | `verification` | 映射 | 是 | 含 `status`、`basis`；`status` 取下列四值，`basis` 写证据位置或未验证原因、覆盖范围；已验证必须可追溯到结果及环境。 |
 | `updated` | 字符串 | 是 | 最后一次实质性检查或内容更新日期 `YYYY-MM-DD`，如 `"2026-12-02"`；不是硬件实验日期。 |
 | `relations` | 映射数组 | 是 | 可为空；每项 `type`、`target` 必填，`condition`、`evidence` 按上表填写。例如 `{type: prerequisite, target: ekb-concept-000001, evidence: "正文前提"}`；目标必须存在于登记表。 |
@@ -71,6 +72,15 @@
 - **待复核**：内容已整理但关键证据、适用版本或实测缺失，或上游变更使原证据需重新确认。仅查阅资料、主机模拟通过而涉及的目标硬件未测时，标明范围，不能宣称硬件已验证。
 - **已验证**：在声明的具体范围内完成独立评审，留有可复现的方法、环境、版本、日期、实际结果和证据位置，且成功与必要失败/边界检查达到预先判据；该状态不向未测试平台或版本外推。
 - **已失效**：明确证据表明内容在所声明范围内不再适用或有误；注明触发条件、依据、替代或处置。历史材料保留身份和警示，修正后应重新评审再改变状态。
+
+### 验证证据层级判定
+
+`verification_level` 细化已有证据的种类，独立于验证状态；这里的 `verification_status` 指现有 front matter 中的 `verification.status`，不新增或替换状态字段。层级不构成状态升级，当前 195 个知识文档与诊断路径仍为待复核。按以下顺序取适用的第一项；实际证据和限制应在正文或 `verification.basis` 中指向已有记录，不能把拟议步骤、代码、预期输出或自身路径当作已执行结果。
+
+- `host-compiled`：文档有明确的主机 GCC 编译与运行记录，如命令、环境与结果；仅说明所记录的主机示例。
+- `simulated`：有与该实体直接对应的模拟演示或纸面走查记录；仅说明模拟输入及所走查的范围。
+- `source-listed`：无上述执行或走查证据，文档列出来源链接及核查日期。记录如果注明未在线复核，应保留这一限制；列有来源不代表链接内容、版本或事实已验证。
+- `pending`：没有上述可追溯证据；自行列出的执行方案或无核查日期的链接不能替代记录。
 
 ## 三、可执行任务字段
 
@@ -147,6 +157,7 @@ sources:
     note: "现有教程及所列厂商资料；原文称未在读者板卡实测"
   - location: "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"
     note: "器件数据手册；使用时核对修订版"
+verification_level: pending
 verification:
   status: 待复核
   basis: "教程列出构建和观察方案；未提供可追溯的目标板实测结果"
@@ -178,6 +189,7 @@ versions:
 sources:
   - location: "05-问题速查/I2C无应答.md"
     note: "现有症状、可能原因和初步排查建议；未给出具体目标版本"
+verification_level: pending
 verification:
   status: 待复核
   basis: "现有示例仅为主机范围检查，未提供实际 I2C 波形或目标板实验记录"

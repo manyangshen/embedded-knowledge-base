@@ -12,6 +12,7 @@ depth: "实践"
 platforms: ["未知"]
 versions: [{"component": "ISO C", "scope": "C11"}]
 sources: [{"location": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf", "note": "C11 委员会公开草案，非最终标准文本；2026-12-02 未在线复核"}, {"location": "https://gcc.gnu.org/onlinedocs/gcc/_005f_005fatomic-Builtins.html", "note": "GCC 原子内建操作；2026-12-02 未在线复核"}]
+verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析；外部资料未在线复核，未独立评审、未进行目标编译、仿真或硬件实测"}
 updated: "2026-12-02"
 relations: []

@@ -14,6 +14,7 @@ versions: [{component: "目标硬件和软件", scope: "未知"}]
 sources:
   - {location: "02-进阶知识/时钟树与低功耗模式.md", note: "时钟和唤醒恢复背景"}
   - {location: "02-进阶知识/电源与低功耗.md", note: "电源域及引脚功耗背景"}
+verification_level: pending
 verification: {status: 待复核, basis: "文档分析与实验方案，未在具体目标硬件实测或独立评审"}
 updated: "2026-12-02"
 relations: []

@@ -12,6 +12,7 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "05-问题速查/DMA传输错误.md", "note": "原文定位；不代表独立验证证据"}]
+verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
 relations: [{"type": "may_fail_with", "target": "ekb-fault-000001", "condition": "串口 DMA 接收配置或缓冲区错误时", "evidence": "正文 DMA 地址、宽度和缓冲区说明"}, {"type": "may_fail_with", "target": "ekb-fault-000002", "condition": "DMA 缓冲区与 CPU 缓存不一致时", "evidence": "正文缓存和缓冲区说明"}]

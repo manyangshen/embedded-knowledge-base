@@ -12,6 +12,7 @@ depth: "实践"
 platforms: ["未知"]
 versions: [{"component": "C++ 语言及目标编译器", "scope": "未知"}]
 sources: [{"location": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines", "note": "C++ 核心指南；2026-12-02 未在线复核"}, {"location": "https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html", "note": "GCC C++ 方言选项；2026-12-02 未在线复核"}]
+verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析；外部资料未在线复核，未独立评审、未进行目标编译、仿真或硬件实测"}
 updated: "2026-12-02"
 relations: []

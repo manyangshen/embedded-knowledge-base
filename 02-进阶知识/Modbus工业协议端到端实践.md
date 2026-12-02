@@ -12,6 +12,7 @@ depth: "实践"
 platforms: ["未知"]
 versions: [{"component": "Modbus 应用协议", "scope": "1.1b3"}, {"component": "Modbus 串行指南", "scope": "1.02"}]
 sources: [{"location": "https://www.modbus.org/modbus-specifications", "note": "官方资料，在线核查入口及相关内容；目标器件仍需查手册"}, {"location": "https://www.modbus.org/file/secure/modbusoverserial.pdf", "note": "串行帧、物理层及 CRC，版本 1.02"}]
+verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析及待执行验证方案；未进行编译、仿真或目标硬件测试"}
 updated: "2026-12-02"
 relations: []

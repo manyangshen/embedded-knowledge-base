@@ -16,6 +16,7 @@ versions:
 sources:
   - location: "https://developer.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/04-Task-scheduling"
     note: "官方资料或开源工程；2026-12-02 在线核查，目标版本待确定"
+verification_level: source-listed
 verification:
   status: 待复核
   basis: "文档分析和待执行实验方案；未进行编译、仿真或目标硬件验证"

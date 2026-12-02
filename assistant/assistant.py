@@ -9,15 +9,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ALIASES = (
-    ('uart', '串口', '串行口'),
-    ('dma', '直接存储器访问'),
-    ('hardfault', '硬故障'),
-    ('nack', '无应答', '无确认'),
-    ('cache', '缓存', '高速缓存'),
-    ('丢字节', '丢数据', '漏字节'),
-    ('o0', 'o1', 'o2', 'o3', '优化等级', '编译优化'),
-)
 WORD = re.compile(r'[a-z0-9_]+|[\u3400-\u9fff]+', re.I)
 HEADING = re.compile(r'^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$')
 
@@ -49,7 +40,7 @@ def metadata(text):
                     data[active] = [scalar(x) for x in next(csv.reader([value[1:-1]], skipinitialspace=True)) if x.strip()]
                 else:
                     data[active] = []
-            elif active in ('id', 'title'):
+            elif active in ('id', 'title', 'content_form', 'depth'):
                 data[active] = scalar(value)
             elif active == 'verification':
                 status = re.search(r'["\']?status["\']?\s*:\s*(["\']?)([^,}\"\']+)\1', value)
@@ -109,20 +100,53 @@ def contains(text, term):
     return term in text.lower()
 
 
-def query_terms(query):
+def vocabulary(documents):
+    """只从文档元数据提取词汇及有明确对应关系的别名。"""
+    phrases, synonyms = set(), {}
+    for _, meta, title, _ in documents:
+        aliases = [a.lower().strip() for a in meta.get('aliases', []) if len(a.strip()) >= 2]
+        names = [title.lower().strip(), *aliases]
+        # 深度是内容类型后缀，去掉后可对齐“缓存一致性 / Cache 一致性”形式。
+        comparable_names = [re.sub(r'深度$', '', name).strip() for name in names]
+        phrases.update(x.lower().strip() for x in [title, *meta.get('aliases', []),
+                                                     *meta.get('keywords', [])] if len(x.strip()) >= 2)
+        for name in names:
+            synonyms.setdefault(name, set()).update(other for other in names if other != name)
+        # 只有共享相同后缀的中英文名称才拆出缩写关系，避免把同文档的关键词误作同义词。
+        for name in comparable_names:
+            for other in comparable_names:
+                a = re.fullmatch(r'([a-z][a-z0-9-]+)\s+([\u3400-\u9fff]{2,})', name)
+                if a and other.endswith(a.group(2)):
+                    prefix = other[:-len(a.group(2))].strip()
+                    if re.fullmatch(r'[\u3400-\u9fff]{2,}', prefix):
+                        synonyms.setdefault(a.group(1), set()).add(prefix)
+                        synonyms.setdefault(prefix, set()).add(a.group(1))
+        for term in [*meta.get('aliases', []), *meta.get('keywords', [])]:
+            pair = re.fullmatch(r'\s*([^()（）]+)\s*[（(]([^()（）]+)[）)]\s*', term.lower())
+            if pair:
+                left, right = (part.strip() for part in pair.groups())
+                if left and right:
+                    synonyms.setdefault(left, set()).add(right)
+                    synonyms.setdefault(right, set()).add(left)
+    return phrases, synonyms
+
+
+def query_terms(query, documents):
     original = list(dict.fromkeys(WORD.findall(query.lower())))
     if len(original) > 1:
         meaningful = [t for t in original if not re.fullmatch(r'[\u3400-\u9fff]', t)]
         original = meaningful or original
     terms = list(original)
     expanded = set()
-    for group in ALIASES:
-        if any(contains(query.lower(), item) for item in group):
-            for item in group:
-                if item not in terms:
+    phrases, synonyms = vocabulary(documents)
+    core = [p for p in phrases if len(p) >= 2 and contains(query.lower(), p)]
+    for term in sorted(synonyms):
+        if contains(query.lower(), term):
+            for item in sorted(synonyms[term]):
+                if item not in terms and item not in core:
                     terms.append(item)
                     expanded.add(item)
-    return original, terms, expanded
+    return original, terms, expanded, core
 
 
 def term_hits(text, terms):
@@ -147,7 +171,7 @@ def category(path):
 
 
 def search(query, top, documents):
-    original, terms, expanded = query_terms(query)
+    original, terms, expanded, core = query_terms(query, documents)
     if not original:
         print('没有可检索的词。建议换关键词，或查看覆盖矩阵 docs/coverage-matrix.md 中的缺口。')
         return
@@ -165,11 +189,15 @@ def search(query, top, documents):
         # 同时识别嵌在中文长句中的元数据术语，不把整句当成唯一词。
         keyword_hits = [k for k in keywords if term_hits(k, terms) or
                         (len(k) >= 2 and contains(query.lower(), k.lower()))]
+        exact_keywords = [k for k in keywords if len(k) >= 2 and contains(query.lower(), k.lower())]
         ranked_sections = []
         for heading, text in parts:
             hits = term_hits(heading + '\n' + text, terms)
             grams = [b for b in bigrams if b in (heading + '\n' + text)]
-            score = 3 * len(hits) + min(len(grams), 8) + 2 * len(term_hits(heading, terms))
+            heading_core = [p for p in core if contains(heading.lower(), p)]
+            body_core = [p for p in core if contains(text.lower(), p)]
+            score = (3 * len(hits) + min(len(grams), 8) + 3 * len(term_hits(heading, terms))
+                     + min(4 * len(heading_core), 8) + min(len(body_core), 3))
             if score:
                 ranked_sections.append((score, heading, hits, grams))
         ranked_sections.sort(key=lambda item: -item[0])
@@ -178,25 +206,45 @@ def search(query, top, documents):
         # 单个二元组不构成命中，降低中文偶然重合。
         if not (title_hits or alias_hits or keyword_hits or body_hits or len(all_grams) >= 2):
             continue
-        score = (18 * len(title_hits) + 16 * len(alias_hits) + 8 * len(keyword_hits)
-                 + 3 * len(body_hits) + min(len(all_grams), 10))
+        score = (18 * len(title_hits) + 22 * min(len(alias_hits), 2)
+                 + 8 * len(keyword_hits) + 3 * min(len(exact_keywords), 3))
         if query.lower() in title.lower():
             score += 20
         if ranked_sections:
-            score += min(ranked_sections[0][0], 12)
+            score += min(ranked_sections[0][0], 20)
+            score += min(sum(min(section[0], 4) for section in ranked_sections[1:]), 4)
         # 标题中的连续中文片段比正文中分散的二元组更能体现主题。
         title_grams = {b for b in bigrams if b in title}
         score += 4 * min(len(title_grams), 5)
+        if len(title) >= 2 and contains(query.lower(), title.lower()):
+            score += 15
         # 具体现象优先故障速查；只有相关候选才应用内容类型权重。
-        fault_query = bool(re.search(r'错误|异常|失败|不[了足起]|没有|偶尔|偶发|卡住|振荡|噪声|电流.*高|变砖|丢|出错|无应答', query))
+        fault_query = bool(re.search(r'错误|报错|异常|失败|不[了足起]|不工作|没有|偶尔|偶发|卡住|挂死|振荡|噪声|电流.*高|变砖|丢|出错|无应答|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
+        principle_query = bool(re.search(r'为什么|为啥|原理|区别|机制|基础|作用', query))
+        operation_query = bool(re.search(r'怎么|怎样|如何|步骤|配置|实现', query))
         strong_match = bool(title_hits or alias_hits or keyword_hits or body_hits or
                             any(gram in text for _, text in parts for gram in trigrams))
         if strong_match and fault_query and path.as_posix().startswith('05-问题速查/'):
             score += 12
         if strong_match and fault_query and category(path) == '诊断路径':
-            score += 6
-        if strong_match and re.search(r'基础|作用|原理', query) and path.as_posix().startswith('01-基础知识/'):
             score += 10
+            if len(title_grams) >= 2 or len(exact_keywords) >= 2:
+                score += 14
+        if strong_match and principle_query:
+            if path.as_posix().startswith('01-基础知识/'):
+                score += 10
+            elif category(path) == '深度文档':
+                score += 3
+        if strong_match and operation_query and not fault_query and category(path) in ('Skill', '工作流'):
+            score += 3
+        if strong_match and operation_query and not fault_query and meta.get('content_form') == '操作指南':
+            score += 2
+        if strong_match and fault_query and category(path) == '深度文档' and ranked_sections and re.search(r'故障|异常|排查|诊断|问题|排障', ranked_sections[0][1]):
+            score += 4
+        # 索引承担导航职责，除非用户直接点名其完整标题。
+        broad = path.name.lower() == 'readme.md' or bool(re.search(r'索引|目录', title))
+        if broad and not (len(title) >= 2 and contains(query.lower(), title.lower())):
+            score *= 0.7
 
         results.append((score, path.as_posix(), meta, title, title_hits, alias_hits,
                         keyword_hits, body_hits, all_grams, ranked_sections))
@@ -219,7 +267,7 @@ def search(query, top, documents):
             reason.append('中文二元组：' + '、'.join(sorted(grams)))
         used_expansions = [x for x in terms if x in expanded and x in set(th + bh)]
         if used_expansions:
-            reason.append('内置别名扩展：' + '、'.join(used_expansions))
+            reason.append('元数据别名扩展：' + '、'.join(used_expansions))
         reason.append('匹配小节：' + heading)
         print(f'{number}. {title}\n   命中原因：{"；".join(reason)}')
         print(f'   适用平台：{"、".join(meta.get("platforms", [])) or "未知（无元数据）"}')

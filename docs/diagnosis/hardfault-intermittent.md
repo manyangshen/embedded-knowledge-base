@@ -14,6 +14,7 @@ versions: [{component: "目标硬件和软件", scope: "未知"}]
 sources:
   - {location: "08-工具链与调试/HardFault定位实战.md", note: "异常现场和定位方法"}
   - {location: "02-进阶知识/中断与DMA详解.md", note: "中断与 DMA 背景"}
+verification_level: simulated
 verification: {status: 待复核, basis: "虚构场景的 HardFault 纸面走查见 eval/troubleshoot-skill-eval-2026-12-02.md；未进行实际故障或目标板修复回归，独立评审待完成"}
 updated: "2026-12-02"
 relations: []

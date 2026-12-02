@@ -18,6 +18,7 @@ sources:
     note: "TensorFlow Lite Micro 官方工程；适用范围见正文"
   - location: "https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/g3doc/microcontrollers/build_convert.md"
     note: "模型转换官方资料；适用范围见正文"
+verification_level: source-listed
 verification:
   status: 待复核
   basis: "文档分析和待执行验证方案；未进行编译、仿真或硬件验证"

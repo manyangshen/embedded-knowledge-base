@@ -12,6 +12,7 @@ depth: "实践"
 platforms: ["未知"]
 versions: [{"component": "CMake 与交叉工具链", "scope": "未知"}]
 sources: [{"location": "https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html", "note": "CMake 工具链文件官方手册；2026-12-02 未在线复核"}, {"location": "https://reproducible-builds.org/docs/source-date-epoch/", "note": "可重现构建时间戳约定；2026-12-02 未在线复核"}, {"location": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html", "note": "GCC 路径映射选项；2026-12-02 未在线复核"}]
+verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析；外部资料未在线复核，未独立评审、未进行目标编译、仿真或硬件实测"}
 updated: "2026-12-02"
 relations: []

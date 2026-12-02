@@ -18,6 +18,7 @@ sources:
     note: "微控制器端到端示例；适用范围见正文"
   - location: "https://github.com/tensorflow/tflite-micro"
     note: "TensorFlow Lite Micro 官方工程；适用范围见正文"
+verification_level: source-listed
 verification:
   status: 待复核
   basis: "文档分析和待执行验证方案；未进行编译、仿真或硬件验证"

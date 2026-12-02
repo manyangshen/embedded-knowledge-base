@@ -12,6 +12,7 @@ depth: "实践"
 platforms: ["Arm Cortex-M"]
 versions: [{"component": "Arm AAPCS32 与 ELF 工具链", "scope": "未知"}]
 sources: [{"location": "https://github.com/ARM-software/abi-aa/tree/main", "note": "Arm ABI 官方规范；2026-12-02 未在线复核"}, {"location": "https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html", "note": "GCC Arm 目标选项；2026-12-02 未在线复核"}]
+verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析；外部资料未在线复核，未独立评审、未进行目标编译、仿真或硬件实测"}
 updated: "2026-12-02"
 relations: []

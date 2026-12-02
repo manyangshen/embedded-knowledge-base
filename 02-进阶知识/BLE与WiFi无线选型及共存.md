@@ -12,6 +12,7 @@ depth: "实践"
 platforms: ["ESP32"]
 versions: [{"component": "ESP-IDF（ESP32 示例）", "scope": "5.2.6"}, {"component": "其他平台", "scope": "未知"}]
 sources: [{"location": "https://docs.espressif.com/projects/esp-idf/en/v5.2.6/esp32/api-guides/coexist.html", "note": "官方资料，在线核查入口及相关内容；目标器件仍需查手册"}]
+verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析及待执行验证方案；未进行编译、仿真或目标硬件测试"}
 updated: "2026-12-02"
 relations: []

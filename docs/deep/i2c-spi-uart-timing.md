@@ -20,6 +20,7 @@ sources:
     note: "NXP UM10204 I²C 规范与用户手册第 7 版；适用边界见正文来源"
   - location: "docs/deep/i2c-spi-uart-timing.md"
     note: "本文主机示例、实验方案和记录"
+verification_level: host-compiled
 verification:
   status: 待复核
   basis: "主机 GCC 14.2.0 示例编译运行记录见 docs/deep/i2c-spi-uart-timing.md 的验证实验及 eval/results-2026-12-02.md；仅覆盖主机固定示例，目标硬件、目标工具链和独立评审仍待验证"

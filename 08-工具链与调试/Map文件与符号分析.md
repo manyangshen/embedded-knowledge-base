@@ -12,6 +12,7 @@ depth: "实践"
 platforms: ["未知"]
 versions: [{"component": "GNU binutils 与链接器", "scope": "未知"}]
 sources: [{"location": "https://sourceware.org/binutils/docs/ld/Options.html", "note": "GNU ld 链接选项；2026-12-02 未在线复核"}, {"location": "https://sourceware.org/binutils/docs/binutils/", "note": "GNU binutils 工具手册；2026-12-02 未在线复核"}]
+verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析；外部资料未在线复核，未独立评审、未进行目标编译、仿真或硬件实测"}
 updated: "2026-12-02"
 relations: []

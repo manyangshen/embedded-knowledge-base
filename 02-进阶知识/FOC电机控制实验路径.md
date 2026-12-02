@@ -12,6 +12,7 @@ depth: "实践"
 platforms: ["未知"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "https://www.st.com/resource/en/application_note/an4076-two-or-three-shunt-resistor-based-current-sensing-circuit-design-in-3phase-inverters-stmicroelectronics.pdf", "note": "ST 三相逆变器电流采样应用说明；适用版本需按具体项目核对"}]
+verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析和待执行的验证方案；未进行编译、仿真或硬件实验，具体平台与版本待确认"}
 updated: "2026-12-02"
 relations: []

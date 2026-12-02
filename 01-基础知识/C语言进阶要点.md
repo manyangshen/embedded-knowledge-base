@@ -12,6 +12,7 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "01-基础知识/C语言进阶要点.md", "note": "原文定位；不代表独立验证证据"}]
+verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
 relations: [{"type": "may_fail_with", "target": "ekb-fault-000002", "condition": "共享对象误用 volatile 替代同步时", "evidence": "正文 volatile 与线程同步说明"}]

@@ -12,6 +12,7 @@ depth: "实践"
 platforms: ["未知"]
 versions: [{"component": "USB 基础规范", "scope": "2.0 及其勘误"}, {"component": "目标硬件及主机", "scope": "未知"}]
 sources: [{"location": "https://www.usb.org/document-library/usb-20-specification", "note": "官方资料，在线核查入口及相关内容；目标器件仍需查手册"}]
+verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析及待执行验证方案；未进行编译、仿真或目标硬件测试"}
 updated: "2026-12-02"
 relations: []

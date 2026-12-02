@@ -14,6 +14,7 @@ versions: [{component: "目标硬件和软件", scope: "未知"}]
 sources:
   - {location: "01-基础知识/C语言进阶要点.md", note: "volatile 和并发边界"}
   - {location: "02-进阶知识/中断与DMA详解.md", note: "DMA 所有权与缓存背景"}
+verification_level: pending
 verification: {status: 待复核, basis: "实验方案未在具体目标硬件实测或独立评审"}
 updated: "2026-12-02"
 relations: []

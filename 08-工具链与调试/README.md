@@ -12,6 +12,7 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "08-工具链与调试/README.md", "note": "原文定位；不代表独立验证证据"}]
+verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
 relations: []

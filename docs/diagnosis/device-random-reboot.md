@@ -14,6 +14,7 @@ versions: [{component: "目标硬件和软件", scope: "未知"}]
 sources:
   - {location: "02-进阶知识/可靠性与EMC.md", note: "复位、供电和干扰排查背景"}
   - {location: "05-问题速查/堆栈溢出.md", note: "栈溢出排查背景"}
+verification_level: pending
 verification: {status: 待复核, basis: "文档分析与实验方案，未在具体目标硬件实测或独立评审"}
 updated: "2026-12-02"
 relations: []
