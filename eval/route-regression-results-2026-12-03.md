@@ -1,6 +1,6 @@
 # 路线检索回归结果（指定文件日期 2026-12-03）
 
-实际运行时间：2026-12-02 19:26:21 UTC。
+实际运行时间：2026-12-02 19:36:39 UTC。
 
 方法：每条原句单独作为 `search` 的查询参数，取前 5 条；答案配置与题集分离，检索参数不含答案配置。按前五条中最佳匹配判定：文档 ID 和该配置的全部小节关键词匹配为正确小节；只有可接受文档 ID 为命中文章但错小节；否则未命中。结果反映检索输出，不代表人工已经验证答案或故障原因。
 
@@ -117,29 +117,29 @@
 
 实际查询原句：串口接收老是丢字节，怎么区分是硬件还是软件丢的？
 
-判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000192，小节包含配置关键词：分层观测。
+判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000192，小节包含配置关键词：分支判据。
 
 返回小节（按检索顺序）：
 
-1. `ekb-doc-000192` / 分层观测 / `docs/problems/uart-layer-loss.md`
+1. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
 2. `ekb-fault-000001` / 分支决策表 / `docs/diagnosis/serial-byte-loss.md`
-3. `ekb-doc-000078` / 现场排查卡 / `05-问题速查/串口乱码.md`
-4. `ekb-doc-000017` / 常见坑与排查 / `02-进阶知识/CAN总线详解.md`
-5. `ekb-doc-000018` / 常见坑与排查 / `02-进阶知识/FOC电机控制入门.md`
+3. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
+4. `ekb-doc-000078` / 现场排查卡 / `05-问题速查/串口乱码.md`
+5. `ekb-doc-000017` / 常见坑与排查 / `02-进阶知识/CAN总线详解.md`
 
 ## 第 9 题：串口丢数分层
 
 实际查询原句：UART 接收出现 ORE，队列也可能满了，怎么分层定位丢字节？
 
-判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000192，小节包含配置关键词：分层观测。
+判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000192，小节包含配置关键词：分支判据。
 
 返回小节（按检索顺序）：
 
-1. `ekb-doc-000192` / 分层观测 / `docs/problems/uart-layer-loss.md`
+1. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
 2. `ekb-fault-000001` / 分支决策表 / `docs/diagnosis/serial-byte-loss.md`
 3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
-4. `ekb-doc-000078` / 现场排查卡 / `05-问题速查/串口乱码.md`
-5. `ekb-doc-000107` / 常见坑与排查 / `08-工具链与调试/HardFault定位实战.md`
+4. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
+5. `ekb-doc-000078` / 现场排查卡 / `05-问题速查/串口乱码.md`
 
 ## 第 10 题：串口丢数分层
 
@@ -150,10 +150,10 @@
 返回小节（按检索顺序）：
 
 1. `ekb-doc-000192` / 分层观测 / `docs/problems/uart-layer-loss.md`
-2. `ekb-doc-000071` / 常见坑与排查 / `05-问题速查/HardFault.md`
-3. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
-4. `ekb-doc-000077` / 常见坑与排查 / `05-问题速查/下载失败.md`
-5. `ekb-doc-000078` / 常见坑与排查 / `05-问题速查/串口乱码.md`
+2. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
+3. `ekb-doc-000071` / 常见坑与排查 / `05-问题速查/HardFault.md`
+4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+5. `ekb-doc-000077` / 常见坑与排查 / `05-问题速查/下载失败.md`
 
 ## 第 11 题：DMA 缓存旧数据
 
@@ -164,8 +164,8 @@
 返回小节（按检索顺序）：
 
 1. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
-2. `ekb-fault-000002` / 分支决策表 / `docs/diagnosis/stale-data-after-optimization.md`
-3. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
+2. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
+3. `ekb-fault-000002` / 分支决策表 / `docs/diagnosis/stale-data-after-optimization.md`
 4. `ekb-doc-000069` / 排查步骤 / `05-问题速查/DMA传输错误.md`
 5. `ekb-doc-000028` / 常见坑与排查 / `02-进阶知识/中断与DMA详解.md`
 
@@ -181,7 +181,7 @@
 2. `ekb-fault-000002` / 分支决策表 / `docs/diagnosis/stale-data-after-optimization.md`
 3. `ekb-doc-000069` / 排查步骤 / `05-问题速查/DMA传输错误.md`
 4. `ekb-doc-000181` / 验证实验 / `docs/deep/cache-coherency.md`
-5. `ekb-doc-000028` / 常见坑与排查 / `02-进阶知识/中断与DMA详解.md`
+5. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
 
 ## 第 13 题：DMA 缓存旧数据
 
@@ -192,10 +192,10 @@
 返回小节（按检索顺序）：
 
 1. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
-2. `ekb-doc-000069` / 排查步骤 / `05-问题速查/DMA传输错误.md`
-3. `ekb-doc-000028` / 常见坑与排查 / `02-进阶知识/中断与DMA详解.md`
-4. `ekb-doc-000180` / 常见故障案例与定位 / `docs/deep/interrupt-and-dma.md`
-5. `ekb-fault-000004` / 分支决策表 / `docs/diagnosis/hardfault-intermittent.md`
+2. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
+3. `ekb-doc-000069` / 排查步骤 / `05-问题速查/DMA传输错误.md`
+4. `ekb-doc-000028` / 常见坑与排查 / `02-进阶知识/中断与DMA详解.md`
+5. `ekb-doc-000180` / 常见故障案例与定位 / `docs/deep/interrupt-and-dma.md`
 
 ## 第 14 题：RTOS 优先级反转
 
@@ -215,11 +215,11 @@
 
 实际查询原句：RTOS 里低优先级任务拿着互斥锁，高优先级任务为什么被拖慢？
 
-判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000194，小节包含配置关键词：三任务时序与下一步。
+判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000194，小节包含配置关键词：分支判据。
 
 返回小节（按检索顺序）：
 
-1. `ekb-doc-000194` / 三任务时序与下一步 / `docs/problems/rtos-priority-inversion.md`
+1. `ekb-doc-000194` / 分支判据 / `docs/problems/rtos-priority-inversion.md`
 2. `ekb-doc-000148` / 验证方法：具体实验方案 / `02-进阶知识/RTOS任务设计与优先级分配.md`
 3. `ekb-doc-000182` / 验证实验 / `docs/deep/rtos-scheduling-priority-inversion.md`
 4. `ekb-doc-000059` / 深挖 30：如何验证 RTOS 系统实时性 / `04-面试题库/RTOS.md`
@@ -229,11 +229,11 @@
 
 实际查询原句：二值信号量保护资源时任务偶尔卡住，优先级继承为什么没生效？
 
-判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000194，小节包含配置关键词：三任务时序与下一步。
+判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000194，小节包含配置关键词：分支判据。
 
 返回小节（按检索顺序）：
 
-1. `ekb-doc-000194` / 三任务时序与下一步 / `docs/problems/rtos-priority-inversion.md`
+1. `ekb-doc-000194` / 分支判据 / `docs/problems/rtos-priority-inversion.md`
 2. `ekb-doc-000182` / 常见故障案例与定位 / `docs/deep/rtos-scheduling-priority-inversion.md`
 3. `ekb-doc-000148` / 验证方法：具体实验方案 / `02-进阶知识/RTOS任务设计与优先级分配.md`
 4. `ekb-doc-000059` / 深挖 30：如何验证 RTOS 系统实时性 / `04-面试题库/RTOS.md`
@@ -243,11 +243,11 @@
 
 实际查询原句：高优先级任务总被一个低优先级任务拖住，中间还有个任务在跑，怎么判断
 
-判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000194，小节包含配置关键词：三任务时序与下一步。
+判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000194，小节包含配置关键词：分支判据。
 
 返回小节（按检索顺序）：
 
-1. `ekb-doc-000194` / 三任务时序与下一步 / `docs/problems/rtos-priority-inversion.md`
+1. `ekb-doc-000194` / 分支判据：关中断与临界区时长 / `docs/problems/rtos-priority-inversion.md`
 2. `ekb-doc-000148` / 验证方法：具体实验方案 / `02-进阶知识/RTOS任务设计与优先级分配.md`
 3. `ekb-doc-000088` / 常见坑与排查 / `06-开源项目索引/RTOS项目.md`
 4. `ekb-doc-000182` / 验证实验 / `docs/deep/rtos-scheduling-priority-inversion.md`
@@ -313,12 +313,12 @@
 
 实际查询原句：DHCP 续租失败后连接断了，应该先看什么？
 
-判定：**正确小节**。第 2 条的文档 ID 为 ekb-doc-000196，小节包含配置关键词：分支判据。
+判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000196，小节包含配置关键词：分支判据。
 
 返回小节（按检索顺序）：
 
-1. `ekb-doc-000076` / 排查步骤 / `05-问题速查/USB枚举失败.md`
-2. `ekb-doc-000196` / 分支判据 / `docs/problems/network-disconnect-send-fail.md`
+1. `ekb-doc-000196` / 分支判据 / `docs/problems/network-disconnect-send-fail.md`
+2. `ekb-doc-000076` / 排查步骤 / `05-问题速查/USB枚举失败.md`
 3. `ekb-doc-000146` / 常见故障与排查 / `02-进阶知识/BLE与WiFi无线选型及共存.md`
 4. `ekb-doc-000017` / 常见坑与排查 / `02-进阶知识/CAN总线详解.md`
 5. `ekb-doc-000018` / 常见坑与排查 / `02-进阶知识/FOC电机控制入门.md`
@@ -332,7 +332,7 @@
 返回小节（按检索顺序）：
 
 1. `ekb-doc-000196` / 分支判据 / `docs/problems/network-disconnect-send-fail.md`
-2. `ekb-fault-000006` / 分支决策表 / `docs/diagnosis/low-power-wake-peripheral.md`
-3. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
-4. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
-5. `ekb-doc-000192` / 分层观测 / `docs/problems/uart-layer-loss.md`
+2. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+3. `ekb-fault-000006` / 分支决策表 / `docs/diagnosis/low-power-wake-peripheral.md`
+4. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
+5. `ekb-doc-000194` / 分支判据 / `docs/problems/rtos-priority-inversion.md`

@@ -119,3 +119,10 @@ python3 assistant/assistant.py tool stack-analysis --input assistant/examples/03
 - [RTOS 高优先级任务偶尔被低优先级拖住](docs/problems/rtos-priority-inversion.md)：区分优先级反转与关中断等延迟，并选择下一步测量。
 - [阶段 10 独立验收复测](eval/stage10-retest-2026-12-03.md)：查看修复后的四个案例及小节、原因和下一步的判定。
 - [阶段 10 批次日志](docs/batch-log-2026-12-03.md)：追溯本阶段提交、测试、验收及证据边界。
+
+## v2 第 12 阶段入口
+
+- [Linux 板子启动后驱动没加载、/dev 下没有设备节点](docs/problems/linux-driver-no-dev-node.md)：从设备匹配、驱动绑定到设备节点分层排查，并用合成日志练习。
+- [设备联网后偶尔断连或数据发不出去](docs/problems/network-disconnect-send-fail.md)：按链路、地址、连接、应用和休眠时间线定位，并用主机模拟练习。
+- [阶段 12 独立验收复测](eval/stage12-retest-2026-12-03.md)：查看修复后的四个案例及小节、原因和下一步的判定。
+- [阶段 12 批次日志](docs/batch-log-2026-12-03.md)：追溯本阶段提交、测试、验收及证据边界。

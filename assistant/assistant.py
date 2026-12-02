@@ -204,7 +204,7 @@ def search(query, top, documents):
     bigrams = list(dict.fromkeys(t[i:i+2] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-1)))
     trigrams = {t[i:i+3] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-2)}
     learning_query = bool(re.search(r'零基础|入门|怎么学|如何学|学习路径|从零开始', query))
-    fault_query = bool(re.search(r'错误|报错|异常|失败|不对|不[了足起]|不工作|没有|找不到|没(?:有)?绑定|掉线|断连|发不出去|偶尔|偶发|卡住|拖住|拖慢|总被|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|先查|怎么判断|如何判断|迟到|抖动|旧数据|旧值|上一包|上一次.{0,6}(?:数据|序号|内容)|唤醒推迟|中间.{0,8}任务.{0,6}(?:在跑|运行)|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
+    fault_query = not learning_query and bool(re.search(r'错误|报错|异常|失败|不对|不[了足起]|不出来|不工作|没有|找不到|没(?:有)?绑定|掉线|断连|发不出去|偶尔|偶发|卡住|拖住|拖慢|总被|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|先查|怎么判断|如何判断|迟到|抖动|旧数据|旧值|上一包|上一次.{0,6}(?:数据|序号|内容)|唤醒推迟|probe\s*(?:推迟|延迟|deferred)|中间.{0,8}任务.{0,6}(?:在跑|运行)|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
     # 症状与判据的主题须同时匹配，避免把无关的热门标题普遍抬高。
     symptom_topics = [
         (r'关中断|临界区|迟到|抖动|唤醒推迟', r'关中断|临界区'),
@@ -229,12 +229,18 @@ def search(query, top, documents):
             grams = [b for b in bigrams if b in (heading + '\n' + text)]
             heading_core = [p for p in core if contains(heading.lower(), p)]
             body_core = [p for p in core if contains(text.lower(), p)]
+            # 问题页判据须同时有查询元数据和小节正文证据，才获得额外优先级。
+            problem_evidence = (path.as_posix().startswith('docs/problems/') and
+                                any(contains(text.lower(), term.lower())
+                                    for term in alias_hits + exact_keywords))
             score = (3 * len(hits) + min(len(grams), 8) + 3 * len(term_hits(heading, terms))
                      + min(4 * len(heading_core), 8) + min(len(body_core), 3))
             if score:
                 if fault_query:
                     if re.search(r'分支|判据|下一步|检查|定位|验证|排查|排障|分层观测', heading):
                         score += 24
+                    if problem_evidence and re.search(r'分支判据|分层判据', heading):
+                        score += 18
                     if re.search(r'零基础|正向路径|项目检查要点', heading):
                         score -= 30
                     score += 18 * sum(bool(re.search(symptom, query, re.I) and re.search(topic, heading))
@@ -273,6 +279,12 @@ def search(query, top, documents):
             score += 10
             if len(title_grams) >= 2 or len(exact_keywords) >= 2:
                 score += 14
+            if (path.as_posix().startswith('docs/problems/') and (alias_hits or exact_keywords)
+                    and ranked_sections and re.search(r'分支判据|分层判据', ranked_sections[0][1])
+                    and any(contains(text.lower(), term.lower())
+                            for heading, text in parts if heading == ranked_sections[0][1]
+                            for term in alias_hits + exact_keywords)):
+                score += 18
         if strong_match and principle_query:
             if path.as_posix().startswith('01-基础知识/'):
                 score += 10
