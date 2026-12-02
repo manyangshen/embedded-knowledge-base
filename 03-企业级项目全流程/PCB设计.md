@@ -44,29 +44,9 @@ relations: []
 
 ## 实战示例
 
-产出 Gerber、钻孔、装配图和 DFM 检查结果；审查封装与层叠。 下面是可独立运行的主机端 C 语言检查框架，展示把输入校验、处理和结果分开；它不访问硬件，也不代表目标芯片初始化代码。环境：Linux 或其他支持 C11 的主机，保存为 `example.c`，运行 `cc -std=c11 -Wall -Wextra -o example example.c && ./example`。
+产出 Gerber、钻孔、装配图和 DFM 检查结果；审查封装与层叠。
 
-```c
-#include <stdio.h>
-
-static int check_range(int value, int min, int max)
-{
-    return value >= min && value <= max;
-}
-
-int main(void)
-{
-    int value = 42;
-    if (!check_range(value, 0, 100)) {
-        puts("input out of range");
-        return 1;
-    }
-    printf("input=%d, check=ok\n", value);
-    return 0;
-}
-```
-
-移植到实际项目时，将示例输入替换成经过验证的采集数据，并按平台 API 实现初始化、超时和错误报告。先记录预期，再改变一个条件复测，保留工具版本和实验结果；不要把主机示例当成可直接烧录的固件。
+纸面交付核对：以同一版号导出的铜层、阻焊层和钻孔文件叠加查看，检查定位孔中心与板框是否一致；再对照封装图核对连接器方向。记录导出版本、查看工具及发现的问题，文件可打开本身不足以证明可制造。
 
 ## 常见坑与排查
 

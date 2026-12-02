@@ -44,29 +44,9 @@ relations: []
 
 ## 实战示例
 
-从接口和电源入口识别风险，并按产品适用标准制定测试计划。 下面是可独立运行的主机端 C 语言检查框架，展示把输入校验、处理和结果分开；它不访问硬件，也不代表目标芯片初始化代码。环境：Linux 或其他支持 C11 的主机，保存为 `example.c`，运行 `cc -std=c11 -Wall -Wextra -o example example.c && ./example`。
+从接口和电源入口识别风险，并按产品适用标准制定测试计划。
 
-```c
-#include <stdio.h>
-
-static int check_range(int value, int min, int max)
-{
-    return value >= min && value <= max;
-}
-
-int main(void)
-{
-    int value = 42;
-    if (!check_range(value, 0, 100)) {
-        puts("input out of range");
-        return 1;
-    }
-    printf("input=%d, check=ok\n", value);
-    return 0;
-}
-```
-
-移植到实际项目时，将示例输入替换成经过验证的采集数据，并按平台 API 实现初始化、超时和错误报告。先记录预期，再改变一个条件复测，保留工具版本和实验结果；不要把主机示例当成可直接烧录的固件。
+纸面抗扰记录：假设测试要求干扰期间通信不得丢帧，记录注入开始和结束时间、帧发送数及接收数；若发送 1000 帧而有效接收 998 帧，则按此假设判据失败，需保存错误计数和复现条件。测试等级、布置和可接受性能须以产品适用标准为准。
 
 ## 常见坑与排查
 

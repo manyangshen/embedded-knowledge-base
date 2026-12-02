@@ -44,29 +44,9 @@ relations: [{"type": "may_fail_with", "target": "ekb-fault-000002", "condition":
 
 ## 实战示例
 
-使用固定宽度整数表示协议字段，对长度和边界进行检查。 下面是可独立运行的主机端 C 语言检查框架，展示把输入校验、处理和结果分开；它不访问硬件，也不代表目标芯片初始化代码。环境：Linux 或其他支持 C11 的主机，保存为 `example.c`，运行 `cc -std=c11 -Wall -Wextra -o example example.c && ./example`。
+使用固定宽度整数表示协议字段，对长度和边界进行检查。
 
-```c
-#include <stdio.h>
-
-static int check_range(int value, int min, int max)
-{
-    return value >= min && value <= max;
-}
-
-int main(void)
-{
-    int value = 42;
-    if (!check_range(value, 0, 100)) {
-        puts("input out of range");
-        return 1;
-    }
-    printf("input=%d, check=ok\n", value);
-    return 0;
-}
-```
-
-移植到实际项目时，将示例输入替换成经过验证的采集数据，并按平台 API 实现初始化、超时和错误报告。先记录预期，再改变一个条件复测，保留工具版本和实验结果；不要把主机示例当成可直接烧录的固件。
+例如协议的两个字节为 `0x12 0x34`，按大端解释得到 `(0x12 << 8) | 0x34 = 0x1234`；只有确认缓冲区至少有两字节后才能读取。可用本页[安全读取大端字段](#可运行示例安全读取大端字段)的短缓冲输入验证失败路径。
 
 ## 常见坑与排查
 
