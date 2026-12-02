@@ -44,29 +44,9 @@ Keil MDK 集成编辑、编译、下载和调试功能。 换句话说，先明�
 
 ## 实战示例
 
-导入对应开发板例程，核对目标型号、设备包、优化级别和下载设置。 下面是可独立运行的主机端 C 语言检查框架，展示把输入校验、处理和结果分开；它不访问硬件，也不代表目标芯片初始化代码。环境：Linux 或其他支持 C11 的主机，保存为 `example.c`，运行 `cc -std=c11 -Wall -Wextra -o example example.c && ./example`。
+导入对应开发板例程，核对目标型号、设备包、优化级别和下载设置。
 
-```c
-#include <stdio.h>
-
-static int check_range(int value, int min, int max)
-{
-    return value >= min && value <= max;
-}
-
-int main(void)
-{
-    int value = 42;
-    if (!check_range(value, 0, 100)) {
-        puts("input out of range");
-        return 1;
-    }
-    printf("input=%d, check=ok\n", value);
-    return 0;
-}
-```
-
-移植到实际项目时，将示例输入替换成经过验证的采集数据，并按平台 API 实现初始化、超时和错误报告。先记录预期，再改变一个条件复测，保留工具版本和实验结果；不要把主机示例当成可直接烧录的固件。
+纸面案例：假设构建成功但下载后行为异常，先保存目标配置、编译日志和 map 文件，确认选择的器件、Flash 算法及内存区与板卡一致；再对照下载日志与读取校验结果。编译成功本身不证明烧录成功。
 
 ## 常见坑与排查
 

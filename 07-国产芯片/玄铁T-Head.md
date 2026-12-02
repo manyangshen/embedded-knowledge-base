@@ -44,29 +44,9 @@ relations: []
 
 ## 实战示例
 
-先确定具体 SoC 与开发板，再查对应工具链、BSP、内核手册及例程。 下面是可独立运行的主机端 C 语言检查框架，展示把输入校验、处理和结果分开；它不访问硬件，也不代表目标芯片初始化代码。环境：Linux 或其他支持 C11 的主机，保存为 `example.c`，运行 `cc -std=c11 -Wall -Wextra -o example example.c && ./example`。
+先确定具体 SoC 与开发板，再查对应工具链、BSP、内核手册及例程。
 
-```c
-#include <stdio.h>
-
-static int check_range(int value, int min, int max)
-{
-    return value >= min && value <= max;
-}
-
-int main(void)
-{
-    int value = 42;
-    if (!check_range(value, 0, 100)) {
-        puts("input out of range");
-        return 1;
-    }
-    printf("input=%d, check=ok\n", value);
-    return 0;
-}
-```
-
-移植到实际项目时，将示例输入替换成经过验证的采集数据，并按平台 API 实现初始化、超时和错误报告。先记录预期，再改变一个条件复测，保留工具版本和实验结果；不要把主机示例当成可直接烧录的固件。
+纸面案例：假设目标为某玄铁 RISC-V 核：记录具体核型号、ISA 扩展与 ABI，并与编译选项 `-march`、`-mabi` 对照；用 `readelf -A` 检查 ELF 属性。若指令集要求超出目标支持范围，不能直接部署。
 
 ## 常见坑与排查
 

@@ -70,7 +70,7 @@ int main(void)
 
 ### 可编译示例：更新状态转换
 
-下面是独立的标准语言示例，用于验证本节核心计算或状态处理，不依赖特定芯片或外设。环境：普通电脑上的 GCC，支持 C11；不指定芯片。保存为 `example.c`，执行 `gcc -std=c11 -Wall -Wextra -Werror example.c -o example && ./example`。示例参数仅用于演示，移植到实际系统时须按照目标平台补充并发保护、错误处理和硬件接口。
+环境：支持 C11 的 GCC；保存为 `example.c`，运行 `gcc -std=c11 -Wall -Wextra -Werror example.c -o example && ./example`。
 
 ```c
 #include <stdio.h>
@@ -84,7 +84,7 @@ int main(void) {
 }
 ```
 
-这个例子刻意保持单线程、有限输入和明确初始状态，便于先核对处理顺序。它不是完整设备驱动或生产级实现：实际项目需结合平台的数据表示、资源限制和故障策略扩展。计算结果应使用已知输入手工核对，再通过边界输入检查溢出、容量耗尽或非法参数。
+从 OLD 连续四次成功依次到 DOWNLOADED、VERIFIED、TRIAL、CONFIRMED，预期输出 `4`；任一步 `ok=0` 返回 OLD，示例未实现掉电恢复和镜像认证。
 
 ### 调试方法与常见坑
 

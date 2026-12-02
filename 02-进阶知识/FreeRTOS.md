@@ -78,24 +78,9 @@ void rx_task(void *arg)
 
 生产者取得数据后发送队列，消费者阻塞等待并在收到后处理；有界队列满时必须明确丢弃、等待还是覆盖策略。互斥锁适合任务间资源互斥，二值信号量适合事件通知；中断不能等待锁，只能使用允许在中断中调用的接口，并按移植层要求请求切换。
 
-### 可编译示例：有界队列
+### 队列交接
 
-下面是独立的标准语言示例，用于验证本节核心计算或状态处理，不依赖特定芯片或外设。环境：普通电脑上的 GCC，支持 C11；不指定芯片。保存为 `example.c`，执行 `gcc -std=c11 -Wall -Wextra -Werror example.c -o example && ./example`。示例参数仅用于演示，移植到实际系统时须按照目标平台补充并发保护、错误处理和硬件接口。
-
-```c
-#include <stdio.h>
-
-typedef struct { int a[4]; unsigned head, count; } Queue;
-int push(Queue *q, int x) { if (q->count == 4) return 0; q->a[(q->head + q->count) % 4] = x; q->count++; return 1; }
-int pop(Queue *q, int *x) { if (!q->count) return 0; *x=q->a[q->head]; q->head=(q->head+1)%4; q->count--; return 1; }
-
-int main(void) {
-    Queue q = {0}; int x; push(&q, 42); if (pop(&q, &x)) printf("%d\n", x);
-    return 0;
-}
-```
-
-这个例子刻意保持单线程、有限输入和明确初始状态，便于先核对处理顺序。它不是完整设备驱动或生产级实现：实际项目需结合平台的数据表示、资源限制和故障策略扩展。计算结果应使用已知输入手工核对，再通过边界输入检查溢出、容量耗尽或非法参数。
+已删除与另一内核页面重复的单线程队列示例。参见[本页队列场景](#场景中断接收串口字节任务解析)；中断发送与任务接收应使用各自上下文允许的接口，队列满时记录丢失。
 
 ### 调试方法与常见坑
 

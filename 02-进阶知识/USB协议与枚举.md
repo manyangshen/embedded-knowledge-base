@@ -42,7 +42,7 @@ USB 主机通过控制传输发现设备并读取描述符，分配地址、选�
 
 以下程序检查一个示意设备描述符的长度与类型，不构造可商用的 USB 产品描述符。
 
-环境：Linux，GCC 或兼容 C11 的编译器；将下列完整代码保存为 `demo.c`，执行 `gcc -std=c11 -Wall -Wextra -Werror demo.c -lm -o demo && ./demo`。示例使用标准主机环境；网络示例另外需要 POSIX socket 接口。它用于说明概念，硬件集成需要按目标平台移植和验证。
+环境：Linux 与支持 C11 的 GCC；保存为 `demo.c`，运行 `gcc -std=c11 -Wall -Wextra -Werror demo.c -lm -o demo && ./demo`。
 
 ```c
 #include <stdio.h>
@@ -55,7 +55,7 @@ int main(void) {
 }
 ```
 
-运行后比较输出与手算结果，再改变输入观察边界。示例没有配置真实外设或模拟完整系统，因此不能以示例输出证明产品符合规格。调试时保留编译选项和源文件，便于重复观察；在嵌入式目标上运行前，确认数据类型、运行库及工具链支持情况。
+数组长度为 18、首两字节为 18 和 1，预期输出 `device descriptor header: length=18 type=1`；其余字段为零，不能据此断言枚举可成功。
 
 ## 常见坑与排查
 

@@ -35,24 +35,9 @@ RT-Thread 将线程、IPC 和设备框架用于嵌入式系统。先核实所选
 
 设备使用通常经历查找、打开、读写、关闭，具体设备类的参数与控制命令以所用版本和板级支持包为准。中断产生事件后应尽快通知线程，由线程完成耗时计算；消息队列适合传输小型记录，传递指针时必须明确缓冲区所有权和释放时机。
 
-### 可编译示例：有界队列
+### 队列交接
 
-下面是独立的标准语言示例，用于验证本节核心计算或状态处理，不依赖特定芯片或外设。环境：普通电脑上的 GCC，支持 C11；不指定芯片。保存为 `example.c`，执行 `gcc -std=c11 -Wall -Wextra -Werror example.c -o example && ./example`。示例参数仅用于演示，移植到实际系统时须按照目标平台补充并发保护、错误处理和硬件接口。
-
-```c
-#include <stdio.h>
-
-typedef struct { int a[4]; unsigned head, count; } Queue;
-int push(Queue *q, int x) { if (q->count == 4) return 0; q->a[(q->head + q->count) % 4] = x; q->count++; return 1; }
-int pop(Queue *q, int *x) { if (!q->count) return 0; *x=q->a[q->head]; q->head=(q->head+1)%4; q->count--; return 1; }
-
-int main(void) {
-    Queue q = {0}; int x; push(&q, 42); if (pop(&q, &x)) printf("%d\n", x);
-    return 0;
-}
-```
-
-这个例子刻意保持单线程、有限输入和明确初始状态，便于先核对处理顺序。它不是完整设备驱动或生产级实现：实际项目需结合平台的数据表示、资源限制和故障策略扩展。计算结果应使用已知输入手工核对，再通过边界输入检查溢出、容量耗尽或非法参数。
+已删除与另一内核页面重复的单线程队列示例。参见[本页队列场景](#场景采集线程与通信线程交接)；核对消息队列容量、发送失败处理和数据生命周期。
 
 ### 调试方法与常见坑
 

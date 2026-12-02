@@ -42,7 +42,7 @@ HardFault 是部分 Arm Cortex-M 系列中的故障异常，可能由其他故�
 
 以下主机程序演示如何保存和打印一个模拟故障地址；实际 Cortex-M 异常入口和栈帧提取需针对内核、编译器及 ABI 编写。
 
-环境：Linux，GCC 或兼容 C11 的编译器；将下列完整代码保存为 `demo.c`，执行 `gcc -std=c11 -Wall -Wextra -Werror demo.c -lm -o demo && ./demo`。示例使用标准主机环境；网络示例另外需要 POSIX socket 接口。它用于说明概念，硬件集成需要按目标平台移植和验证。
+环境：Linux 与支持 C11 的 GCC；保存为 `demo.c`，运行 `gcc -std=c11 -Wall -Wextra -Werror demo.c -lm -o demo && ./demo`。
 
 ```c
 #include <stdio.h>
@@ -55,7 +55,7 @@ int main(void) {
 }
 ```
 
-运行后比较输出与手算结果，再改变输入观察边界。示例没有配置真实外设或模拟完整系统，因此不能以示例输出证明产品符合规格。调试时保留编译选项和源文件，便于重复观察；在嵌入式目标上运行前，确认数据类型、运行库及工具链支持情况。
+示例地址 `0x1234` 是人工设置，预期输出 `simulated PC: 0x1234`；真实定位须保存异常栈帧，并使用匹配固件的 ELF 符号。
 
 ## 常见坑与排查
 

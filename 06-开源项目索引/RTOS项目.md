@@ -44,29 +44,9 @@ relations: []
 
 ## 实战示例
 
-FreeRTOS 内核与 RT-Thread 分别适合研究轻量内核和设备组件生态。 下面是可独立运行的主机端 C 语言检查框架，展示把输入校验、处理和结果分开；它不访问硬件，也不代表目标芯片初始化代码。环境：Linux 或其他支持 C11 的主机，保存为 `example.c`，运行 `cc -std=c11 -Wall -Wextra -o example example.c && ./example`。
+FreeRTOS 内核与 RT-Thread 分别适合研究轻量内核和设备组件生态。
 
-```c
-#include <stdio.h>
-
-static int check_range(int value, int min, int max)
-{
-    return value >= min && value <= max;
-}
-
-int main(void)
-{
-    int value = 42;
-    if (!check_range(value, 0, 100)) {
-        puts("input out of range");
-        return 1;
-    }
-    printf("input=%d, check=ok\n", value);
-    return 0;
-}
-```
-
-移植到实际项目时，将示例输入替换成经过验证的采集数据，并按平台 API 实现初始化、超时和错误报告。先记录预期，再改变一个条件复测，保留工具版本和实验结果；不要把主机示例当成可直接烧录的固件。
+纸面案例：纸面筛选：对于需要消息队列和 Cortex-M 支持的项目，先在候选仓库核对许可证、目标架构、队列 API 和最近维护状态，记录版本及证据链接；缺少目标移植层的候选不能仅凭提供队列功能通过选型。
 
 ## 常见坑与排查
 

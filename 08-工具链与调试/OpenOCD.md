@@ -44,29 +44,9 @@ OpenOCD 连接调试适配器和目标芯片，为 GDB 提供调试服务。 换
 
 ## 实战示例
 
-先核对目标电压、接线及配置文件，再启动服务并连接 GDB。 下面是可独立运行的主机端 C 语言检查框架，展示把输入校验、处理和结果分开；它不访问硬件，也不代表目标芯片初始化代码。环境：Linux 或其他支持 C11 的主机，保存为 `example.c`，运行 `cc -std=c11 -Wall -Wextra -o example example.c && ./example`。
+先核对目标电压、接线及配置文件，再启动服务并连接 GDB。
 
-```c
-#include <stdio.h>
-
-static int check_range(int value, int min, int max)
-{
-    return value >= min && value <= max;
-}
-
-int main(void)
-{
-    int value = 42;
-    if (!check_range(value, 0, 100)) {
-        puts("input out of range");
-        return 1;
-    }
-    printf("input=%d, check=ok\n", value);
-    return 0;
-}
-```
-
-移植到实际项目时，将示例输入替换成经过验证的采集数据，并按平台 API 实现初始化、超时和错误报告。先记录预期，再改变一个条件复测，保留工具版本和实验结果；不要把主机示例当成可直接烧录的固件。
+纸面案例：假设 OpenOCD 启动后能连接目标但无法暂停，保存配置文件、探针接口速度和完整日志；依次核对目标型号配置、复位接线及供电。连接成功只说明调试链路已有响应，不能证明 Flash 编程成功。
 
 ## 常见坑与排查
 

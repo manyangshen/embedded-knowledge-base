@@ -44,29 +44,9 @@ APM32 是极海半导体的 MCU 产品系列。 换句话说，先明确它要�
 
 ## 实战示例
 
-从官方选型表及目标器件 SDK 开始，核对引脚、时钟和调试器支持。 下面是可独立运行的主机端 C 语言检查框架，展示把输入校验、处理和结果分开；它不访问硬件，也不代表目标芯片初始化代码。环境：Linux 或其他支持 C11 的主机，保存为 `example.c`，运行 `cc -std=c11 -Wall -Wextra -o example example.c && ./example`。
+从官方选型表及目标器件 SDK 开始，核对引脚、时钟和调试器支持。
 
-```c
-#include <stdio.h>
-
-static int check_range(int value, int min, int max)
-{
-    return value >= min && value <= max;
-}
-
-int main(void)
-{
-    int value = 42;
-    if (!check_range(value, 0, 100)) {
-        puts("input out of range");
-        return 1;
-    }
-    printf("input=%d, check=ok\n", value);
-    return 0;
-}
-```
-
-移植到实际项目时，将示例输入替换成经过验证的采集数据，并按平台 API 实现初始化、超时和错误报告。先记录预期，再改变一个条件复测，保留工具版本和实验结果；不要把主机示例当成可直接烧录的固件。
+纸面案例：假设将 Cortex-M 工程迁移至某 APM32 具体型号：对照该型号手册核对 Flash/RAM 容量、向量表、时钟及下载算法；构建后比较 map 文件的存储区占用与该型号限值，记录型号和工具版本。
 
 ## 常见坑与排查
 

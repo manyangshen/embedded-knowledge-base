@@ -44,29 +44,9 @@ GDB 通过断点、单步和变量检查帮助分析运行状态。 换句话说
 
 ## 实战示例
 
-保留与固件匹配的 ELF，通过调试服务器连接目标并检查调用栈。 下面是可独立运行的主机端 C 语言检查框架，展示把输入校验、处理和结果分开；它不访问硬件，也不代表目标芯片初始化代码。环境：Linux 或其他支持 C11 的主机，保存为 `example.c`，运行 `cc -std=c11 -Wall -Wextra -o example example.c && ./example`。
+保留与固件匹配的 ELF，通过调试服务器连接目标并检查调用栈。
 
-```c
-#include <stdio.h>
-
-static int check_range(int value, int min, int max)
-{
-    return value >= min && value <= max;
-}
-
-int main(void)
-{
-    int value = 42;
-    if (!check_range(value, 0, 100)) {
-        puts("input out of range");
-        return 1;
-    }
-    printf("input=%d, check=ok\n", value);
-    return 0;
-}
-```
-
-移植到实际项目时，将示例输入替换成经过验证的采集数据，并按平台 API 实现初始化、超时和错误报告。先记录预期，再改变一个条件复测，保留工具版本和实验结果；不要把主机示例当成可直接烧录的固件。
+纸面案例：假设目标已暂停且有匹配构建的符号文件：执行 `bt` 查看调用栈、`info registers` 查看寄存器，记录 PC 并用 `info line *$pc` 查源码位置。优化、损坏的栈或符号不匹配可能使结果不完整。
 
 ## 常见坑与排查
 
