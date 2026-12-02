@@ -1,28 +1,6 @@
 ---
 name: review-protocol-boundaries
 description: "当需要检查协议帧长度、CRC、边界值和异常处理时使用。"
-id: ekb-skill-000007
-title: "检查协议实现边界"
-entity_type: skill
-content_form: 操作指南
-aliases: []
-keywords: ["检查协议实现边界", "嵌入式"]
-domain: ["嵌入式开发"]
-lifecycle: ["设计", "调试", "验证"]
-user_tasks: ["检查协议实现边界"]
-depth: 实践
-platforms: ["未知"]
-versions:
-  - component: "Python"
-    scope: "3"
-sources:
-  - location: "02-进阶知识/Modbus工业协议端到端实践.md"
-    note: "本库相关背景，使用时须核对目标资料和版本"
-verification:
-  status: 待复核
-  basis: "本目录 run-record.md 仅记录主机样例；未完成独立评审或目标硬件验证"
-updated: "2026-12-02"
-relations: []
 ---
 
 # 检查协议实现边界

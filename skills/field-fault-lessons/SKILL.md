@@ -1,28 +1,6 @@
 ---
 name: field-fault-lessons
 description: "当需要将现场故障记录整理为可复盘材料并统计类别时使用。"
-id: ekb-skill-000011
-title: "整理现场故障沉淀经验"
-entity_type: skill
-content_form: 操作指南
-aliases: []
-keywords: ["整理现场故障沉淀经验", "嵌入式"]
-domain: ["嵌入式开发"]
-lifecycle: ["设计", "调试", "验证"]
-user_tasks: ["整理现场故障沉淀经验"]
-depth: 实践
-platforms: ["未知"]
-versions:
-  - component: "Python"
-    scope: "3"
-sources:
-  - location: "05-问题速查/故障排查模板.md"
-    note: "本库相关背景，使用时须核对目标资料和版本"
-verification:
-  status: 待复核
-  basis: "本目录 run-record.md 仅记录主机样例；未完成独立评审或目标硬件验证"
-updated: "2026-12-02"
-relations: []
 ---
 
 # 整理现场故障沉淀经验

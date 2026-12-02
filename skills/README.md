@@ -18,3 +18,5 @@
 ## 使用说明
 
 根据触发场景选择 Skill，阅读其“先读什么”、输入模型和适用限制；按样例准备材料，在仓库根目录运行所列命令。对照验收依据审阅输出，保存输入、版本、命令与结果，按异常分支补充证据或修复并复验。每个目录的 example.md 给出任务输入和判据，run-record.md 记录主机样例；主机脚本的成功退出不等于目标硬件或完整工程通过。
+
+每个 Skill 的 `SKILL.md` front matter 只保存 Agent Skills 标准字段；知识库身份、来源、验证状态和关系等保存在同目录的 `kb-manifest.json`。在仓库根目录运行 `python3 tools/validate_skills.py` 检查：参考校验器使用标准库，只接受脚本说明中列出的 YAML 子集，并不替代完整的 Agent Skills 规范校验。

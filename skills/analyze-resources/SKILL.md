@@ -1,28 +1,6 @@
 ---
 name: analyze-resources
 description: "当需要分析嵌入式资源预算并从 GCC 栈占用文件发现超限函数时使用。"
-id: ekb-skill-000006
-title: "分析 RAM、Flash、栈与执行时间"
-entity_type: skill
-content_form: 操作指南
-aliases: []
-keywords: ["分析 RAM、Flash、栈与执行时间", "嵌入式"]
-domain: ["嵌入式开发"]
-lifecycle: ["设计", "调试", "验证"]
-user_tasks: ["分析 RAM、Flash、栈与执行时间"]
-depth: 实践
-platforms: ["未知"]
-versions:
-  - component: "Python"
-    scope: "3"
-sources:
-  - location: "08-工具链与调试/Map文件与符号分析.md"
-    note: "本库相关背景，使用时须核对目标手册和版本"
-verification:
-  status: 待复核
-  basis: "本目录 run-record.md 仅记录主机样例；未完成独立评审或目标硬件验证"
-updated: "2026-12-02"
-relations: []
 ---
 
 # 分析 RAM、Flash、栈与执行时间

@@ -1,6 +1,6 @@
 # 路线检索回归结果（指定文件日期 2026-12-03）
 
-实际运行时间：2026-12-02 20:24:37 UTC。
+实际运行时间：2026-12-02 20:50:54 UTC。
 
 方法：每条原句单独作为 `search` 的查询参数，取前 5 条；答案配置与题集分离，检索参数不含答案配置。按前五条中最佳匹配判定：文档 ID 和该配置的全部小节关键词匹配为正确小节；只有可接受文档 ID 为命中文章但错小节；否则未命中。结果反映检索输出，不代表人工已经验证答案或故障原因。
 
@@ -111,10 +111,10 @@
 返回小节（按检索顺序）：
 
 1. `ekb-doc-000191` / 分支判据与修复后验证 / `docs/problems/global-init-before-main.md`
-2. `ekb-skill-000006` / 输入 / `skills/analyze-resources/SKILL.md`
-3. `ekb-doc-000070` / 从故障到原理与面试 / `05-问题速查/Flash写入失败.md`
-4. `ekb-fault-000004` / 分支决策表 / `docs/diagnosis/hardfault-intermittent.md`
-5. `ekb-doc-000071` / 现场排查卡 / `05-问题速查/HardFault.md`
+2. `ekb-doc-000070` / 从故障到原理与面试 / `05-问题速查/Flash写入失败.md`
+3. `ekb-fault-000004` / 分支决策表 / `docs/diagnosis/hardfault-intermittent.md`
+4. `ekb-doc-000071` / 现场排查卡 / `05-问题速查/HardFault.md`
+5. `ekb-doc-000072` / 现场排查卡 / `05-问题速查/I2C无应答.md`
 
 ## 第 8 题：串口丢数分层
 

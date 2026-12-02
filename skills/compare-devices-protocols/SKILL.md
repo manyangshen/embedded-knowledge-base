@@ -1,28 +1,6 @@
 ---
 name: compare-devices-protocols
 description: "当需要在明确约束下比较器件或通信方案并检查权重敏感性时使用。"
-id: ekb-skill-000002
-title: "器件与通信方案比较"
-entity_type: skill
-content_form: 操作指南
-aliases: []
-keywords: ["器件与通信方案比较", "嵌入式"]
-domain: ["嵌入式开发"]
-lifecycle: ["设计", "调试", "验证"]
-user_tasks: ["器件与通信方案比较"]
-depth: 实践
-platforms: ["未知"]
-versions:
-  - component: "Python"
-    scope: "3"
-sources:
-  - location: "03-企业级项目全流程/方案选型.md"
-    note: "本库相关背景，使用时须核对目标手册和版本"
-verification:
-  status: 待复核
-  basis: "本目录 run-record.md 仅记录主机样例；未完成独立评审或目标硬件验证"
-updated: "2026-12-02"
-relations: []
 ---
 
 # 器件与通信方案比较
