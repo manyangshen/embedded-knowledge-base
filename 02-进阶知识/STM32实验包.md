@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000025"
+title: "STM32实验包"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["STM32实验包", "进阶知识", "GPIO", "ADC", "UART", "STM32"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅STM32实验包"]
+depth: "实践"
+platforms: ["STM32"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "02-进阶知识/STM32实验包.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # STM32实验包
 
 六个实验固定使用 **STM32F103C8T6、ST-Link SWD、STM32CubeF1 HAL**。每次单独烧录一个完整的 `main.c`，从点灯逐步过渡到读取传感器原始数据。引脚复用、电气条件和芯片勘误参见 [STM32F103 文档入口](https://www.st.com/en/microcontrollers-microprocessors/stm32f103/documentation.html)、[RM0008](https://www.st.com/resource/en/reference_manual/rm0008-.pdf) 和 [ES096](https://www.st.com/resource/en/errata_sheet/es096-stm32f101x8b-stm32f102x8b-and-stm32f103x8b-mediumdensity-device-limitations-stmicroelectronics.pdf)。

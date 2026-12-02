@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000117"
+title: "嵌入式学习与求职知识库"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["嵌入式学习与求职知识库", "嵌入式知识库", "故障", "STM32", "LED", "测试"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅嵌入式学习与求职知识库"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "README.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # 嵌入式学习与求职知识库
 
 第六轮任务路径、闭环判断和已知缺口见[验收审计](索引/验收审计.md)。
@@ -44,3 +62,13 @@
 ## 目录导航
 
 [入门](00-宝宝教学/README.md) · [基础](01-基础知识/README.md) · [进阶](02-进阶知识/README.md) · [项目](03-企业级项目全流程/README.md) · [面试](04-面试题库/README.md) · [故障](05-问题速查/README.md) · [开源](06-开源项目索引/README.md) · [国产芯片](07-国产芯片/README.md) · [工具](08-工具链与调试/README.md) · [索引](索引/README.md)
+
+## v2 第 1 阶段入口
+
+- [研究资料](research/README.md)：查看调研范围、来源和设计决策。
+- [知识模型](docs/knowledge-model.md)：了解实体、元数据及关系的组织规则。
+- [覆盖矩阵](docs/coverage-matrix.md)：查看各领域现状、证据与待补缺口。
+- [诊断路径](docs/diagnosis/README.md)：按症状进入分支排查与验证方案。
+- [评测框架](eval/README.md)：了解题集、执行方式和评分口径。
+- [ID 登记表](docs/id-registry.md)：查询文档及诊断实体的稳定 ID 和路径。
+- [阶段交付核查表](docs/stage1-checklist.md)：查看交付要求、核查方法和结果。

@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000092"
+title: "APM32"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["APM32", "国产芯片", "时钟", "调试", "电源", "内存"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅APM32"]
+depth: "实践"
+platforms: ["APM32"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "07-国产芯片/APM32.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # APM32
 
 本文帮助你理解并实践APM32，并建立从原理到排查的思路。

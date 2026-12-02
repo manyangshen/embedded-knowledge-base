@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000112"
+title: "STM32CubeMX"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["STM32CubeMX", "工具链与调试", "STM32", "时钟", "HardFault", "协议"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅STM32CubeMX"]
+depth: "实践"
+platforms: ["STM32CubeMX"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "08-工具链与调试/STM32CubeMX.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # STM32CubeMX
 
 本文帮助你理解并实践STM32CubeMX，并建立从原理到排查的思路。

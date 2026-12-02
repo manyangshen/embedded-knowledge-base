@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000069"
+title: "DMA传输错误"
+entity_type: "doc"
+content_form: "操作指南"
+aliases: []
+keywords: ["DMA传输错误", "问题速查", "DMA", "中断", "故障", "HardFault"]
+domain: ["嵌入式开发"]
+lifecycle: ["调试", "维护"]
+user_tasks: ["排查DMA传输错误"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "05-问题速查/DMA传输错误.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: [{"type": "may_fail_with", "target": "ekb-fault-000001", "condition": "串口 DMA 接收配置或缓冲区错误时", "evidence": "正文 DMA 地址、宽度和缓冲区说明"}, {"type": "may_fail_with", "target": "ekb-fault-000002", "condition": "DMA 缓冲区与 CPU 缓存不一致时", "evidence": "正文缓存和缓冲区说明"}]
+---
 # DMA传输错误
 
 ## 现象
@@ -25,3 +43,7 @@ DMA 中断报错、数据不更新或缓冲区内容错位。记录硬件版本�
 - 原理：从 DMA 请求、缓冲区和中断理解传输，阅读[中断与DMA详解](../02-进阶知识/中断与DMA详解.md)。
 - 面试：练习DMA 的作用与配置，阅读[STM32](../04-面试题库/STM32.md)，结合实测结果说明定位过程。
 - 用[故障排查模板](故障排查模板.md)保存复现、测量、修复与回归证据。
+
+## 相关诊断路径
+
+[串口偶尔丢字节诊断路径](../docs/diagnosis/serial-byte-loss.md)、[开编译优化后偶尔读到旧数据诊断路径](../docs/diagnosis/stale-data-after-optimization.md)。根据实际证据选择分支，适用范围及实验状态见路径正文。

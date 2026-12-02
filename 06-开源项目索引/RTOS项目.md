@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000088"
+title: "RTOS项目"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["RTOS项目", "开源项目索引", "RTOS", "FreeRTOS", "RT-Thread", "通信"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅RTOS项目"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "06-开源项目索引/RTOS项目.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # RTOS项目
 
 本文帮助你理解并实践RTOS项目，并建立从原理到排查的思路。

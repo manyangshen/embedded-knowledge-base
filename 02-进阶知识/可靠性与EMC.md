@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000031"
+title: "可靠性与EMC"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["可靠性与EMC", "进阶知识", "故障", "通信", "中断", "时钟"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅可靠性与EMC"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "02-进阶知识/可靠性与EMC.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # 可靠性与EMC
 
 本文帮助你理解并实践可靠性与EMC，并建立从原理到排查的思路。

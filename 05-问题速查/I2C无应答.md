@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000072"
+title: "I2C无应答"
+entity_type: "doc"
+content_form: "操作指南"
+aliases: []
+keywords: ["I2C无应答", "问题速查", "协议", "通信", "I2C", "故障"]
+domain: ["嵌入式开发"]
+lifecycle: ["调试", "维护"]
+user_tasks: ["排查I2C无应答"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "05-问题速查/I2C无应答.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # I2C无应答
 
 本文帮助你理解并实践I2C无应答，并建立从原理到排查的思路。

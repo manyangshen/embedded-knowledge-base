@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000056"
+title: "C语言"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["C语言", "面试题库", "内存", "编译", "中断", "测试"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅C语言"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "04-面试题库/C语言.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # C语言
 
 重点考察类型与指针、对象生命周期、未定义行为以及并发访问。准备时用小程序验证边界，解释编译器、语言标准和目标平台各自负责的部分。

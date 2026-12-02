@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000040"
+title: "PCB设计规范清单"
+entity_type: "doc"
+content_form: "操作指南"
+aliases: []
+keywords: ["PCB设计规范清单", "企业级项目全流程", "测试", "PCB", "编译", "GCC"]
+domain: ["嵌入式开发"]
+lifecycle: ["设计", "开发"]
+user_tasks: ["完成PCB设计规范清单相关工作"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "03-企业级项目全流程/PCB设计规范清单.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # PCB设计规范清单
 
 ## 核心概念

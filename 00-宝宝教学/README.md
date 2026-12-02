@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000002"
+title: "00-宝宝教学"
+entity_type: "doc"
+content_form: "教程"
+aliases: []
+keywords: ["00-宝宝教学", "宝宝教学", "LED", "STM32", "故障"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习", "开发"]
+user_tasks: ["学习00-宝宝教学"]
+depth: "入门"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "00-宝宝教学/README.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # 00-宝宝教学
 
 点灯验收入口：[完整接线与构建步骤](点亮第一个LED.md)；已知未实测项见[验收审计](../索引/验收审计.md)。

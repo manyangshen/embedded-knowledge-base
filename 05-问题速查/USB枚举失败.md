@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000076"
+title: "USB枚举失败"
+entity_type: "doc"
+content_form: "操作指南"
+aliases: []
+keywords: ["USB枚举失败", "问题速查", "协议", "USB", "故障", "通信"]
+domain: ["嵌入式开发"]
+lifecycle: ["调试", "维护"]
+user_tasks: ["排查USB枚举失败"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "05-问题速查/USB枚举失败.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # USB枚举失败
 
 ## 现象

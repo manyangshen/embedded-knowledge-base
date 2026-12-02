@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000019"
+title: "FreeRTOS"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["FreeRTOS", "进阶知识", "中断", "RTOS", "UART", "GCC"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅FreeRTOS"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "02-进阶知识/FreeRTOS.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # FreeRTOS
 
 FreeRTOS 内核提供任务调度、队列、信号量和定时器；中断和任务之间交接数据时，必须使用允许在对应上下文调用的 API。调度配置、端口与中断优先级限制应以实际内核版本和移植层为准。

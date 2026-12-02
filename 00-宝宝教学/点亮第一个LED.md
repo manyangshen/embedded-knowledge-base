@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000006"
+title: "点亮第一个 LED：STM32F103C8T6 + ST-LINK"
+entity_type: "doc"
+content_form: "教程"
+aliases: []
+keywords: ["点亮第一个 LED：STM32F103C8T6 + ST-LINK", "宝宝教学", "GPIO", "STM32", "LED", "调试"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习", "开发"]
+user_tasks: ["学习点亮第一个 LED：STM32F103C8T6 + ST-LINK"]
+depth: "入门"
+platforms: ["STM32F103C8T6"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "00-宝宝教学/点亮第一个LED.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # 点亮第一个 LED：STM32F103C8T6 + ST-LINK
 
 目标：外接红色 LED 每约 0.5 秒切换亮灭，约 1 秒一个周期。高电平亮。无需寻找例程；下面给出应用的完整 `main.c`，其余启动文件、HAL 和中断文件由 CubeMX 生成。本教程为设计步骤，尚未在你的板卡上实测。

@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000016"
+title: "Bootloader 与 OTA"
+entity_type: "doc"
+content_form: "参考"
+aliases: ["Bootloader与OTA"]
+keywords: ["Bootloader 与 OTA", "进阶知识", "OTA", "Bootloader", "Flash", "GCC"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅Bootloader 与 OTA"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "02-进阶知识/Bootloader与OTA.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # Bootloader 与 OTA
 
 Bootloader 选择可启动映像；OTA 负责传送更新包。签名验证、兼容性、断电恢复与试运行确认必须贯通，单靠传输校验无法证明固件来源。

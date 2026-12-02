@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000075"
+title: "05-问题速查"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["05-问题速查", "问题速查", "ADC", "CAN", "DMA", "Flash"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅05-问题速查"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "05-问题速查/README.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # 05-问题速查
 
 从[症状索引](症状索引.md)选择故障并用[排查模板](故障排查模板.md)记录回归，覆盖边界见[验收审计](../索引/验收审计.md)。

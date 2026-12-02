@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000059"
+title: "RTOS"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["RTOS", "面试题库", "中断", "测试", "通信", "协议"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅RTOS"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "04-面试题库/RTOS.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # RTOS
 
 重点考察调度、任务间通信、中断与时间约束。准备时画出任务和中断的时序，说明优先级、共享资源与超时处理。

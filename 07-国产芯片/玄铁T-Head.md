@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000100"
+title: "玄铁T-Head"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["玄铁T-Head", "国产芯片", "时钟", "调试", "电源", "内存"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅玄铁T-Head"]
+depth: "实践"
+platforms: ["玄铁T-Head"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "07-国产芯片/玄铁T-Head.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # 玄铁T-Head
 
 本文帮助你理解并实践玄铁T-Head，并建立从原理到排查的思路。

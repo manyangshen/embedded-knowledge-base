@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000071"
+title: "HardFault"
+entity_type: "doc"
+content_form: "操作指南"
+aliases: []
+keywords: ["HardFault", "问题速查", "故障", "内存", "协议", "时钟"]
+domain: ["嵌入式开发"]
+lifecycle: ["调试", "维护"]
+user_tasks: ["排查HardFault"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "05-问题速查/HardFault.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # HardFault
 
 本文帮助你理解并实践HardFault，并建立从原理到排查的思路。

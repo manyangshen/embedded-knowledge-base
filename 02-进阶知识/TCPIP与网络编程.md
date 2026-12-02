@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000026"
+title: "TCPIP与网络编程"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["TCPIP与网络编程", "进阶知识", "测试", "协议", "编译", "GCC"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅TCPIP与网络编程"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "02-进阶知识/TCPIP与网络编程.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # TCPIP与网络编程
 
 ## 核心概念

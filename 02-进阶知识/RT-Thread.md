@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000023"
+title: "RT-Thread"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["RT-Thread", "进阶知识", "中断", "驱动", "GCC", "内存"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅RT-Thread"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "02-进阶知识/RT-Thread.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # RT-Thread
 
 RT-Thread 将线程、IPC 和设备框架用于嵌入式系统。先核实所选版本的调度、设备驱动和内存配置，再决定线程优先级与资源预算。

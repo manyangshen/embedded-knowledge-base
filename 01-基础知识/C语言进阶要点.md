@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000008"
+title: "C语言进阶要点"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["C语言进阶要点", "基础知识", "编译", "协议", "内存", "HardFault"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅C语言进阶要点"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "01-基础知识/C语言进阶要点.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: [{"type": "may_fail_with", "target": "ekb-fault-000002", "condition": "共享对象误用 volatile 替代同步时", "evidence": "正文 volatile 与线程同步说明"}]
+---
 # C语言进阶要点
 
 本文帮助你理解并实践C语言进阶要点，并建立从原理到排查的思路。
@@ -145,3 +163,7 @@ int main(void) {
 **练习题**：若字节为 0x12、0x34，结果是多少？若先用有符号窄类型移位有何风险？
 
 **参考答案**：结果是 0x1234。先转换为足够宽的无符号类型，避免有符号溢出或错误符号扩展。
+
+## 相关诊断路径
+
+[开编译优化后偶尔读到旧数据诊断路径](../docs/diagnosis/stale-data-after-optimization.md)。根据实际证据选择分支，适用范围及实验状态见路径正文。

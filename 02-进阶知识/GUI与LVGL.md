@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000020"
+title: "GUI与LVGL"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["GUI与LVGL", "进阶知识", "内存", "驱动", "故障", "时钟"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅GUI与LVGL"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "02-进阶知识/GUI与LVGL.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # GUI与LVGL
 
 本文帮助你理解并实践GUI与LVGL，并建立从原理到排查的思路。

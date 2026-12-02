@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000021"
+title: "Linux 驱动"
+entity_type: "doc"
+content_form: "参考"
+aliases: ["Linux驱动"]
+keywords: ["Linux 驱动", "进阶知识", "驱动", "I2C", "Linux", "中断"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅Linux 驱动"]
+depth: "实践"
+platforms: ["嵌入式 Linux"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "02-进阶知识/Linux驱动.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # Linux 驱动
 
 Linux 驱动把总线、设备生命周期和用户接口分开处理。设备树或总线枚举描述硬件，匹配成功后 probe 申请资源并初始化；设备移除、失败退出和并发访问都需要清理与同步。

@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000001"
+title: "C 语言最小够用集"
+entity_type: "doc"
+content_form: "教程"
+aliases: []
+keywords: ["C 语言最小够用集", "宝宝教学", "编译", "HardFault", "Linux", "协议"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习", "开发"]
+user_tasks: ["学习C 语言最小够用集"]
+depth: "入门"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "00-宝宝教学/C 语言最小够用集.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # C 语言最小够用集
 
 本文帮助你理解并实践C 语言最小够用集，并建立从原理到排查的思路。

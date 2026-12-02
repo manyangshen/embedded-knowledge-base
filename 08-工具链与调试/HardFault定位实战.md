@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000107"
+title: "HardFault定位实战"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["HardFault定位实战", "工具链与调试", "故障", "HardFault", "测试", "寄存器"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅HardFault定位实战"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "08-工具链与调试/HardFault定位实战.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # HardFault定位实战
 
 ## 核心概念

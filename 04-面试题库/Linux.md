@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000057"
+title: "Linux"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["Linux", "面试题库", "内存", "驱动", "中断", "测试"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅Linux"]
+depth: "实践"
+platforms: ["嵌入式 Linux"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "04-面试题库/Linux.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # Linux
 
 重点考察进程线程、文件与设备接口、同步和调试。准备时结合系统调用的返回值、阻塞条件和资源释放过程讲清完整链路。

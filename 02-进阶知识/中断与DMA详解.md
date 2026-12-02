@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000028"
+title: "中断与DMA详解"
+entity_type: "doc"
+content_form: "参考"
+aliases: []
+keywords: ["中断与DMA详解", "进阶知识", "DMA", "中断", "测试", "编译"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习"]
+user_tasks: ["查阅中断与DMA详解"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "02-进阶知识/中断与DMA详解.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: [{"type": "may_fail_with", "target": "ekb-fault-000001", "condition": "接收中断延迟或 DMA 缓冲所有权异常时", "evidence": "正文中断和 DMA 缓冲区说明"}, {"type": "may_fail_with", "target": "ekb-fault-000002", "condition": "DMA 与 CPU 缓存或缓冲区所有权不一致时", "evidence": "正文缓存维护和缓冲区所有权说明"}]
+---
 # 中断与DMA详解
 
 ## 核心概念
@@ -71,3 +89,7 @@ int main(void) {
 ## 总结
 
 中断与DMA需要把原理、约束和可观察证据连接起来。先界定目标与边界，建立最小实例，核对实现与实测，再将失败处理、版本和验证结果纳入交付。具体平台存在差异，不能将演示数据直接推广为硬件参数。
+
+## 相关诊断路径
+
+[串口偶尔丢字节诊断路径](../docs/diagnosis/serial-byte-loss.md)、[开编译优化后偶尔读到旧数据诊断路径](../docs/diagnosis/stale-data-after-optimization.md)。根据实际证据选择分支，适用范围及实验状态见路径正文。

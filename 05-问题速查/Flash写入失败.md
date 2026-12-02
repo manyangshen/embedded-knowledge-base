@@ -1,3 +1,21 @@
+---
+id: "ekb-doc-000070"
+title: "Flash写入失败"
+entity_type: "doc"
+content_form: "操作指南"
+aliases: []
+keywords: ["Flash写入失败", "问题速查", "故障", "Flash", "HardFault", "STM32"]
+domain: ["嵌入式开发"]
+lifecycle: ["调试", "维护"]
+user_tasks: ["排查Flash写入失败"]
+depth: "实践"
+platforms: ["通用"]
+versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+sources: [{"location": "05-问题速查/Flash写入失败.md", "note": "原文定位；不代表独立验证证据"}]
+verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+updated: "2026-12-02"
+relations: []
+---
 # Flash写入失败
 
 ## 现象
