@@ -1,9 +1,30 @@
 ---
 id: ekb-doc-000191
 title: 全局变量在 main() 前如何初始化
-verification_status: 待复核
+entity_type: doc
+content_form: 解释
+aliases: ["main 前全局变量初始化", "全局变量启动初始化"]
+keywords: ["全局变量", "初始化", "main", "复位", "启动代码", "链接脚本", "Flash", "RAM", "data", "bss", "拷贝", "清零", "C++", "构造函数"]
+domain: ["嵌入式开发"]
+lifecycle: ["学习", "开发", "调试"]
+user_tasks: ["检查复位到 main 的静态存储初始化及 C++ 启动边界"]
+depth: 实践
+platforms: ["C 静态存储期对象及 C++ 静态对象；裸机 Cortex-M 启动示例"]
+versions:
+  - component: "主机 GCC"
+    scope: "Debian 14.2.0-19，版本 14.2.0；目标工具链未知"
+sources:
+  - location: "docs/problems/global-init-demo.c"
+    note: "正文记录 GCC 主机编译与运行；不是目标板启动证据"
 verification_level: host-compiled
-updated: 2026-12-03
+verification:
+  status: 待复核
+  basis: "主机演示与段证据记录 GCC 编译运行、map 和符号；目标启动未实测"
+updated: "2026-12-03"
+relations:
+  - type: prerequisite
+    target: ekb-doc-000184
+    evidence: "原理深入及 GNU ld 脚本片段；理解运行地址和加载地址"
 ---
 
 # 全局变量在 main() 前如何初始化

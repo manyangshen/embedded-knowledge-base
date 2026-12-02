@@ -29,10 +29,11 @@ def read_queries(path):
             if group is None:
                 raise ValueError("题目缺少问题归属")
             groups[group].append(line[2:])
-    if len(groups) != 3 or any(len(qs) != 3 for qs in groups.values()):
-        raise ValueError("题集须包含三个归属，每个归属三条原句")
-    if len({q for qs in groups.values() for q in qs}) != 9:
-        raise ValueError("九条问题必须互不相同")
+    if not groups or any(not qs for qs in groups.values()):
+        raise ValueError("每个问题归属至少包含一条原句")
+    questions = [q for qs in groups.values() for q in qs]
+    if len(set(questions)) != len(questions):
+        raise ValueError("问题必须互不相同")
     return groups
 
 
@@ -63,11 +64,13 @@ def main():
             raise ValueError(f"答案配置无效：{group}")
     lines = ["# 路线检索回归结果（指定文件日期 2026-12-03）", "",
              f"实际运行时间：{datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S UTC}。", "",
-             "方法：每条原句单独作为 `search` 的查询参数，取前 5 条；答案配置与题集分离，检索参数不含答案配置。按前五条中最佳匹配判定：文档 ID 和该配置的全部小节关键词匹配为正确小节；只有可接受文档 ID 为命中文章但错小节；否则未命中。结果反映检索输出，不代表人工已经验证答案或故障原因。", "", "限制：三个问题专题页当前没有登记文档 ID；它们即使出现在返回结果中，也不能满足此 ID 加小节的自动判据。未命中表示未命中配置中的答案，并不表示知识库没有相关内容。", ""]
+             "方法：每条原句单独作为 `search` 的查询参数，取前 5 条；答案配置与题集分离，检索参数不含答案配置。按前五条中最佳匹配判定：文档 ID 和该配置的全部小节关键词匹配为正确小节；只有可接受文档 ID 为命中文章但错小节；否则未命中。结果反映检索输出，不代表人工已经验证答案或故障原因。", "", "未命中表示未命中配置中的答案，并不表示知识库没有相关内容。原九题按每组原有前三条统计，新增题另列。", ""]
     counts = Counter()
+    original_counts = Counter()
+    added_counts = Counter()
     number = 0
     for group, questions in groups.items():
-        for query in questions:
+        for index, query in enumerate(questions):
             number += 1
             # 查询只有题集原文；答案配置只在子进程返回后用于判定。
             proc = subprocess.run([sys.executable, str(ROOT / "assistant/assistant.py"),
@@ -78,6 +81,7 @@ def main():
                 raise ValueError(f"无法解析检索输出：{proc.stdout!r}")
             category, reason = judge(results, config[group])
             counts[category] += 1
+            (original_counts if index < 3 else added_counts)[category] += 1
             lines += [f"## 第 {number} 题：{group}", "", f"实际查询原句：{query}", "",
                       f"判定：**{category}**。{reason}", "", "返回小节（按检索顺序）：", ""]
             if results:
@@ -86,9 +90,12 @@ def main():
             else:
                 lines.append("无返回小节。")
             lines.append("")
-    lines[8:8] = [f"判定分布：正确小节 {counts['正确小节']} 题；命中文章但错小节 {counts['命中文章但错小节']} 题；未命中 {counts['未命中']} 题。", ""]
+    def distribution(label, counter):
+        return f"{label}：正确小节 {counter['正确小节']} 题；命中文章但错小节 {counter['命中文章但错小节']} 题；未命中 {counter['未命中']} 题。"
+    summaries = [distribution('全部题目', counts), distribution('原九题', original_counts), distribution('新增题', added_counts)]
+    lines[8:8] = [*summaries, ""]
     args.output.write_text("\n".join(lines), encoding="utf-8")
-    print(f"正确小节 {counts['正确小节']}；命中文章但错小节 {counts['命中文章但错小节']}；未命中 {counts['未命中']}")
+    print('\n'.join(summaries))
     print(f"结果已写入 {args.output}")
 
 

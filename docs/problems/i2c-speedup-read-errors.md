@@ -1,9 +1,35 @@
 ---
 id: ekb-doc-000190
 title: I2C 提速后偶发读错
-verification_status: 待复核
+entity_type: doc
+content_form: 操作指南
+aliases: ["I2C 提速后读回错误", "I2C 高速读数异常"]
+keywords: ["I2C", "总线", "传感器", "100kHz", "400kHz", "标准模式", "快速模式", "提速", "读错", "读回错误", "数据错误", "ACK", "第九位", "地址应答", "时序裕量"]
+domain: ["通信协议"]
+lifecycle: ["调试", "验证"]
+user_tasks: ["区分提速后地址应答、数据错误与时序裕量不足"]
+depth: 实践
+platforms: ["单主机七位地址普通 I2C 总线"]
+versions:
+  - component: "I2C 规范"
+    scope: "NXP UM10204 Rev. 7.0；器件版本未知"
+sources:
+  - location: "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+    note: "Rev. 7.0 的应答、时序和上拉计算；具体器件另查手册"
+  - location: "docs/problems/i2c-waveform-synthetic.csv"
+    note: "合成波形，非硬件实测"
 verification_level: simulated
-updated: 2026-12-03
+verification:
+  status: 待复核
+  basis: "正文记录合成波形和上升时间脚本计算，未在目标板验证"
+updated: "2026-12-03"
+relations:
+  - type: prerequisite
+    target: ekb-doc-000183
+    evidence: "从两根线读到应答及原理深入；理解事务与电气机制"
+  - type: similar_problem
+    target: ekb-fault-000005
+    evidence: "地址无应答分支，需区分数据错误和时序裕量"
 ---
 
 # I2C 提速后偶发读错

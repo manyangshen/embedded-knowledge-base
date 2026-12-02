@@ -40,7 +40,7 @@ def metadata(text):
                     data[active] = [scalar(x) for x in next(csv.reader([value[1:-1]], skipinitialspace=True)) if x.strip()]
                 else:
                     data[active] = []
-            elif active in ('id', 'title', 'content_form', 'depth'):
+            elif active in ('id', 'title', 'content_form', 'depth', 'verification_status'):
                 data[active] = scalar(value)
             elif active == 'verification':
                 status = re.search(r'["\']?status["\']?\s*:\s*(["\']?)([^,}\"\']+)\1', value)
@@ -54,6 +54,8 @@ def metadata(text):
             status = re.match(r'^\s+status:\s*(.+?)\s*$', line)
             if status:
                 data['status'] = scalar(status.group(1))
+    if not data.get('status') and data.get('verification_status'):
+        data['status'] = data['verification_status']
     return data, text[match.end():]
 
 
@@ -80,8 +82,11 @@ def sections(body):
 
 def index():
     for path in sorted(ROOT.rglob('*.md')):
-        # 评测题和运行记录不是知识文档，也不能作为检索答案。
-        if path.relative_to(ROOT).parts[0] == 'eval' or any(part in {'.git', '.venv', 'node_modules', '__pycache__'} for part in path.parts):
+        # 评测题、批次日志及运行记录不是知识文档，也不能作为检索答案。
+        relative = path.relative_to(ROOT)
+        if (relative.parts[0] == 'eval' or
+                (relative.parts[0] == 'docs' and path.name.startswith('batch-log-')) or
+                any(part in {'.git', '.venv', 'node_modules', '__pycache__'} for part in path.parts)):
             continue
         try:
             text = path.read_text(encoding='utf-8')
@@ -146,6 +151,26 @@ def query_terms(query, documents):
                 if item not in terms and item not in core:
                     terms.append(item)
                     expanded.add(item)
+    # 口语表达扩展为可检索概念；推断总线类型须同时具备速率、读取和总线/传感器线索。
+    lower = query.lower()
+    patterns = [
+        (r'(?<![a-z0-9])100\s*k(?:hz)?(?![a-z0-9])|标准模式|低速', ['100khz', '标准模式']),
+        (r'(?<![a-z0-9])400\s*k(?:hz)?(?![a-z0-9])|提速|加快|高速|快速模式', ['400khz', '快速模式', '提速']),
+        (r'读错|错数|读回(?:值|数据)?(?:错|不对|异常)|数据(?:读回|读取|内容|值)?(?:有|出现|发生|是)?(?:错误|错|不对|异常)|读数异常', ['读错', '读回错误', '数据错误']),
+        (r'哪一拍|应答位|第九位|地址应答|\back\b', ['应答位', 'ACK', '第九位', '地址应答']),
+    ]
+    for pattern, additions in patterns:
+        if re.search(pattern, lower, re.I):
+            for item in additions:
+                item = item.lower()
+                if item not in terms:
+                    terms.append(item)
+                    expanded.add(item)
+    if (re.search(r'100\s*k|400\s*k|提速|加快|高速|低速|快速模式|标准模式', lower)
+            and re.search(r'读|数据', lower) and re.search(r'总线|传感器', lower)):
+        if 'i2c' not in terms:
+            terms.append('i2c')
+            expanded.add('i2c')
     return original, terms, expanded, core
 
 
@@ -155,7 +180,7 @@ def term_hits(text, terms):
 
 def category(path):
     p = path.as_posix()
-    if p.startswith('docs/diagnosis/'):
+    if p.startswith(('docs/diagnosis/', 'docs/problems/')):
         return '诊断路径'
     if p.startswith('skills/'):
         return 'Skill'
@@ -178,6 +203,7 @@ def search(query, top, documents):
     # 中文长句先精确匹配，再用二元组匹配口语变体。
     bigrams = list(dict.fromkeys(t[i:i+2] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-1)))
     trigrams = {t[i:i+3] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-2)}
+    fault_query = bool(re.search(r'错误|报错|异常|失败|不对|不[了足起]|不工作|没有|偶尔|偶发|卡住|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
     results = []
     for path, meta, title, parts in documents:
         aliases = meta.get('aliases', [])
@@ -199,6 +225,11 @@ def search(query, top, documents):
             score = (3 * len(hits) + min(len(grams), 8) + 3 * len(term_hits(heading, terms))
                      + min(4 * len(heading_core), 8) + min(len(body_core), 3))
             if score:
+                if fault_query:
+                    if re.search(r'分支|判据|下一步|检查|定位|验证|排查|排障|分层观测', heading):
+                        score += 24
+                    if heading == title or re.search(r'现象与影响|背景|概述|简介|路径走查|导航', heading):
+                        score -= 10
                 ranked_sections.append((score, heading, hits, grams))
         ranked_sections.sort(key=lambda item: -item[0])
         body_hits = list(dict.fromkeys(hit for _, _, hits, _ in ranked_sections for hit in hits))
@@ -219,7 +250,6 @@ def search(query, top, documents):
         if len(title) >= 2 and contains(query.lower(), title.lower()):
             score += 15
         # 具体现象优先故障速查；只有相关候选才应用内容类型权重。
-        fault_query = bool(re.search(r'错误|报错|异常|失败|不[了足起]|不工作|没有|偶尔|偶发|卡住|挂死|振荡|噪声|电流.*高|变砖|丢|出错|无应答|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
         principle_query = bool(re.search(r'为什么|为啥|原理|区别|机制|基础|作用', query))
         operation_query = bool(re.search(r'怎么|怎样|如何|步骤|配置|实现', query))
         strong_match = bool(title_hits or alias_hits or keyword_hits or body_hits or
@@ -267,7 +297,7 @@ def search(query, top, documents):
             reason.append('中文二元组：' + '、'.join(sorted(grams)))
         used_expansions = [x for x in terms if x in expanded and x in set(th + bh)]
         if used_expansions:
-            reason.append('元数据别名扩展：' + '、'.join(used_expansions))
+            reason.append('同义词或模式扩展：' + '、'.join(used_expansions))
         reason.append('匹配小节：' + heading)
         print(f'{number}. {title}\n   命中原因：{"；".join(reason)}')
         print(f'   适用平台：{"、".join(meta.get("platforms", [])) or "未知（无元数据）"}')

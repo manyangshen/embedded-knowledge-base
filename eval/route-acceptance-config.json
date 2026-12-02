@@ -1,19 +1,117 @@
 {
   "I2C 提速读错": [
-    {"id": "ekb-doc-000183", "section_keywords": ["原理深入"]},
-    {"id": "ekb-doc-000183", "section_keywords": ["常见故障案例与定位"]},
-    {"id": "ekb-doc-000037", "section_keywords": ["原理细节"]},
-    {"id": "ekb-fault-000005", "section_keywords": ["分支决策表"]}
+    {
+      "id": "ekb-doc-000183",
+      "section_keywords": [
+        "原理深入"
+      ]
+    },
+    {
+      "id": "ekb-doc-000183",
+      "section_keywords": [
+        "常见故障案例与定位"
+      ]
+    },
+    {
+      "id": "ekb-doc-000037",
+      "section_keywords": [
+        "原理细节"
+      ]
+    },
+    {
+      "id": "ekb-fault-000005",
+      "section_keywords": [
+        "分支决策表"
+      ]
+    },
+    {
+      "id": "ekb-doc-000183",
+      "section_keywords": [
+        "从两根线读到应答"
+      ]
+    },
+    {
+      "id": "ekb-doc-000190",
+      "section_keywords": [
+        "分支判据"
+      ]
+    },
+    {
+      "id": "ekb-doc-000190",
+      "section_keywords": [
+        "日志计数"
+      ]
+    }
   ],
   "全局变量初始化": [
-    {"id": "ekb-doc-000184", "section_keywords": ["零基础概念"]},
-    {"id": "ekb-doc-000184", "section_keywords": ["原理深入"]},
-    {"id": "ekb-doc-000184", "section_keywords": ["常见故障案例与定位"]},
-    {"id": "ekb-doc-000014", "section_keywords": ["段", "复位"]}
+    {
+      "id": "ekb-doc-000184",
+      "section_keywords": [
+        "零基础概念"
+      ]
+    },
+    {
+      "id": "ekb-doc-000184",
+      "section_keywords": [
+        "原理深入"
+      ]
+    },
+    {
+      "id": "ekb-doc-000184",
+      "section_keywords": [
+        "常见故障案例与定位"
+      ]
+    },
+    {
+      "id": "ekb-doc-000014",
+      "section_keywords": [
+        "段",
+        "复位"
+      ]
+    },
+    {
+      "id": "ekb-doc-000191",
+      "section_keywords": [
+        "复位到 main"
+      ]
+    },
+    {
+      "id": "ekb-doc-000191",
+      "section_keywords": [
+        "分支判据"
+      ]
+    }
   ],
   "串口丢数分层": [
-    {"id": "ekb-fault-000001", "section_keywords": ["分支决策表"]},
-    {"id": "ekb-fault-000001", "section_keywords": ["可执行实验"]},
-    {"id": "ekb-doc-000131", "section_keywords": ["常见故障与排查"]}
+    {
+      "id": "ekb-fault-000001",
+      "section_keywords": [
+        "分支决策表"
+      ]
+    },
+    {
+      "id": "ekb-fault-000001",
+      "section_keywords": [
+        "可执行实验"
+      ]
+    },
+    {
+      "id": "ekb-doc-000131",
+      "section_keywords": [
+        "常见故障与排查"
+      ]
+    },
+    {
+      "id": "ekb-doc-000192",
+      "section_keywords": [
+        "分层观测"
+      ]
+    },
+    {
+      "id": "ekb-doc-000192",
+      "section_keywords": [
+        "分支判据"
+      ]
+    }
   ]
 }

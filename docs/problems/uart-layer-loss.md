@@ -1,9 +1,30 @@
 ---
 id: ekb-doc-000192
 title: 串口连续接收时数据丢在哪一层
-verification_status: 待复核
+entity_type: doc
+content_form: 操作指南
+aliases: ["UART 接收丢字节分层定位", "串口接收丢数分层定位"]
+keywords: ["UART", "串口", "接收", "丢字节", "丢数据", "序号缺口", "ORE", "FIFO", "ISR", "DMA", "环形缓冲", "解析", "队列满", "分层定位"]
+domain: ["通信协议"]
+lifecycle: ["调试", "验证"]
+user_tasks: ["按同一窗口的计数和序号定位接收链路丢失层"]
+depth: 实践
+platforms: ["UART 接收链路；具体芯片和驱动未知"]
+versions:
+  - component: "目标硬件与驱动"
+    scope: "未知"
+sources:
+  - location: "docs/problems/uart_layer_diag.py"
+    note: "合成计数输入的分支脚本；不是硬件日志"
 verification_level: simulated
-updated: 2026-12-03
+verification:
+  status: 待复核
+  basis: "正文记录构造计数输入的脚本运行；未在目标板验证"
+updated: "2026-12-03"
+relations:
+  - type: prerequisite
+    target: ekb-fault-000001
+    evidence: "分支决策表提供串口丢字节取证前提"
 ---
 
 # 串口连续接收时数据丢在哪一层
