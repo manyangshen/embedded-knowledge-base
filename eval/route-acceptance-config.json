@@ -221,5 +221,20 @@
         "故障反向路径"
       ]
     }
-  ]
+  ],
+  "CLI 答案摘录": {
+    "cli_assertion": "excerpts"
+  },
+  "CLI 否定约束": {
+    "cli_assertion": "negation",
+    "id": "ekb-doc-000190",
+    "section_keywords": [
+      "分支判据",
+      "日志计数"
+    ]
+  },
+  "CLI 文件后缀": {
+    "cli_assertion": "suffix",
+    "id": "ekb-skill-000006"
+  }
 }

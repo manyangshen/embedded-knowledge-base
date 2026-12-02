@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import os
 import re
 import subprocess
 import sys
@@ -81,7 +82,13 @@ def sections(body):
 
 
 def index():
-    for path in sorted(ROOT.rglob('*.md')):
+    paths = []
+    for directory, dirs, files in os.walk(ROOT):
+        relative_dir = Path(directory).relative_to(ROOT)
+        dirs[:] = [d for d in dirs if d not in {'.git', '.venv', 'node_modules', '__pycache__'}
+                   and not (relative_dir == Path('.') and d == 'eval')]
+        paths.extend(Path(directory) / name for name in files if name.endswith('.md'))
+    for path in sorted(paths):
         # 评测题、批次日志及运行记录不是知识文档，也不能作为检索答案。
         relative = path.relative_to(ROOT)
         if (relative.parts[0] == 'eval' or
@@ -94,6 +101,15 @@ def index():
             print(f'无法读取 {path.relative_to(ROOT)}：{exc}', file=sys.stderr)
             continue
         meta, body = metadata(text)
+        if len(relative.parts) == 3 and relative.parts[0] == 'skills' and path.name == 'SKILL.md':
+            manifest = path.with_name('kb-manifest.json')
+            if manifest.is_file():
+                data = json.loads(manifest.read_text(encoding='utf-8'))
+                for key in ('id', 'title', 'aliases', 'keywords', 'platforms', 'content_form', 'depth'):
+                    if key in data:
+                        meta[key] = data[key]
+                if isinstance(data.get('verification'), dict) and data['verification'].get('status'):
+                    meta['status'] = data['verification']['status']
         parts = sections(body)
         title = meta.get('title') or next((h for h, _ in parts if h != '文首'), path.stem)
         yield path.relative_to(ROOT), meta, title, parts
@@ -199,8 +215,73 @@ def category(path):
     return '领域文档'
 
 
+# 后缀对应概念而非目标路径；仍需正文或元数据提供关联证据。
+SUFFIX_TOPICS = {
+    '.su': ('栈', 'stack', 'fstack-usage'),
+    '.map': ('map', '链接', '内存', '符号'),
+    '.elf': ('elf', '符号', '调试', '链接'),
+    '.log': ('日志', 'log', '故障'),
+    '.dts': ('设备树', 'dts', '驱动'),
+    '.dtb': ('设备树', 'dtb', '驱动'),
+}
+TOOL_PATTERN = r'逻辑分析仪|示波器|万用表|仪器|电流表|电压表|频谱仪|调试器|仿真器'
+
+
+def constraints(query):
+    """只把与否定词同一短语中的工具视为不可用。"""
+    found = set()
+    pattern = rf'(?:没有|无|不用|不能用|无法使用|不能使用|没(?:有)?)(?:任何|可用的?|一台|一个|使用|用)?\s*({TOOL_PATTERN})(?:\s*[、和及与]\s*({TOOL_PATTERN}))*'
+    for match in re.finditer(pattern, query, re.I):
+        found.update(re.findall(TOOL_PATTERN, match.group(0), re.I))
+    return found
+
+
+def has_suffix(text, suffix):
+    return bool(re.search(re.escape(suffix) + r'(?![a-z0-9_])', text, re.I))
+
+
+def excerpt(text, terms, bigrams, forbidden):
+    """从小节中选信息量较高的正文或表格行，保留相邻语境。"""
+    text = re.sub(r'(?ms)^\s*(`{3,}|~{3,}).*?^\s*\1[^\n]*(?:\n|$)', '', text)
+    candidates = []
+    for block in re.split(r'\n\s*\n', text):
+        for line in (block.splitlines() if re.match(r'\s*(?:\||[-+]\s|\d+\.\s)', block) else [block]):
+            line = re.sub(r'!?\[([^]]+)\]\([^)]+\)', r'\1', line)
+            line = re.sub(r'<[^>]+>', '', line)
+            line = re.sub(r'[`*]', '', line)
+            line = re.sub(r'^\s*(?:[-+]|\d+\.)\s+', '', line)
+            line = re.sub(r'\s*\|\s*', '；', line).strip('； \n')
+            line = re.sub(r'\s+', ' ', line)
+            if len(line) < 12 or re.fullmatch(r'[-:； ]+', line):
+                continue
+            sentences = re.split(r'(?<=[。！？；])', line)
+            for i, sentence in enumerate(sentences):
+                if len(sentence.strip()) < 8:
+                    continue
+                hits = len(term_hits(sentence, terms)) + min(3, sum(g in sentence for g in bigrams))
+                penalty = sum(tool in sentence for tool in forbidden)
+                alternative = bool(forbidden and re.search(r'日志|计数|统计|NACK|ACK|超时|比较|计算|脚本|万用表|LED', sentence, re.I))
+                named_check = bool(forbidden and i == 0 and re.search(r'数\s*[：:]|计数\s*[：:]', sentence))
+                candidates.append((hits * 5 - penalty * 5 + 7 * alternative + 10 * named_check + min(len(sentence), 100) / 100,
+                                   sentence.strip(), i, sentences))
+    if not candidates:
+        return '该小节没有可提取的正文。'
+    _, sentence, i, sentences = max(candidates, key=lambda item: item[0])
+    # 多留一句上下文，有助于保留条件与限制。
+    if i > 0 and len(sentences[i - 1].strip()) + len(sentence) <= 180:
+        sentence = sentences[i - 1].strip() + sentence
+    if len(sentence) < 130 and i + 1 < len(sentences):
+        sentence += sentences[i + 1].strip()
+    return sentence if len(sentence) <= 220 else sentence[:219] + '…'
+
+
 def search(query, top, documents):
-    original, terms, expanded, core = query_terms(query, documents)
+    forbidden = constraints(query)
+    positive_query = re.sub(r'(?:没有|无|不用|不能用|无法使用|不能使用|没(?:有)?)(?:任何|可用的?|一台|一个|使用|用)?\s*(?=' + TOOL_PATTERN + ')', '', query)
+    for tool in forbidden:
+        positive_query = positive_query.replace(tool, ' ')
+    original, terms, expanded, core = query_terms(positive_query, documents)
+    suffixes = set(re.findall(r'(?<!\.)\.[a-z][a-z0-9]{0,9}(?![a-z0-9_])', query.lower()))
     if not original:
         print('没有可检索的词。建议换关键词，或查看覆盖矩阵 docs/coverage-matrix.md 中的缺口。')
         return
@@ -239,6 +320,20 @@ def search(query, top, documents):
                                     for term in alias_hits + exact_keywords))
             score = (3 * len(hits) + min(len(grams), 8) + 3 * len(term_hits(heading, terms))
                      + min(4 * len(heading_core), 8) + min(len(body_core), 3))
+            if forbidden and score:
+                if any(tool in heading for tool in forbidden) or ('仪器' in forbidden and re.search(TOOL_PATTERN, heading)):
+                    score -= 35
+                if re.search(r'日志|计数|统计|脚本|计算|替代|无仪器', heading):
+                    score += 75
+                elif re.search(r'分支判据|分层判据', heading):
+                    score += 22
+                if re.search(r'万用表|LED', heading, re.I) and not any(t in heading for t in forbidden) and '仪器' not in forbidden:
+                    score += 10
+            if suffixes and any(has_suffix(text + heading, suffix) for suffix in suffixes):
+                score += 15
+            if suffixes and re.search(r'判断|结果|执行步骤|运行什么', heading) and any(
+                    topic in (heading + text).lower() for suffix in suffixes for topic in SUFFIX_TOPICS.get(suffix, (suffix[1:],))):
+                score += 12
             if score:
                 if fault_query:
                     if re.search(r'分支|判据|下一步|检查|定位|验证|排查|排障|分层观测', heading):
@@ -260,6 +355,16 @@ def search(query, top, documents):
         # 单个二元组不构成命中，降低中文偶然重合。
         if not (title_hits or alias_hits or keyword_hits or body_hits or len(all_grams) >= 2):
             continue
+        # 避免返回只有标题或代码块的小节，保证每条结果有正文可摘录。
+        ranked_sections = [item for item in ranked_sections if any(
+            excerpt(text, terms, bigrams, forbidden) != '该小节没有可提取的正文。'
+            for heading, text in parts if heading == item[1])]
+        if not ranked_sections:
+            fallback = next((heading for heading, text in parts
+                             if excerpt(text, terms, bigrams, forbidden) != '该小节没有可提取的正文。'), None)
+            if fallback is None:
+                continue
+            ranked_sections = [(0, fallback, [], [])]
         score = (18 * len(title_hits) + 22 * min(len(alias_hits), 2)
                  + 8 * len(keyword_hits) + 3 * min(len(exact_keywords), 3))
         if query.lower() in title.lower():
@@ -298,6 +403,16 @@ def search(query, top, documents):
             score += 3
         if strong_match and operation_query and not fault_query and meta.get('content_form') == '操作指南':
             score += 2
+        if forbidden:
+            if any(tool in title for tool in forbidden) or ('仪器' in forbidden and re.search(TOOL_PATTERN, title)):
+                score -= 65
+            if ranked_sections and re.search(r'日志|计数|统计|脚本|计算|分支判据|分层判据|替代|无仪器', ranked_sections[0][1]):
+                score += 20
+        if suffixes:
+            body = '\n'.join(text for _, text in parts).lower()
+            for suffix in suffixes:
+                if has_suffix(body, suffix) and any(term in (title.lower() + body) for term in SUFFIX_TOPICS.get(suffix, (suffix[1:],))):
+                    score += 25 + (35 if category(path) == 'Skill' and path.name == 'SKILL.md' else 0)
         if strong_match and fault_query and category(path) == '深度文档' and ranked_sections and re.search(r'故障|异常|排查|诊断|问题|排障', ranked_sections[0][1]):
             score += 4
         # 索引承担导航职责，除非用户直接点名其完整标题。
@@ -327,8 +442,14 @@ def search(query, top, documents):
         used_expansions = [x for x in terms if x in expanded and x in set(th + bh)]
         if used_expansions:
             reason.append('同义词或模式扩展：' + '、'.join(used_expansions))
+        if forbidden:
+            reason.append('不可用工具：' + '、'.join(sorted(forbidden)))
+        if suffixes:
+            reason.append('文件后缀：' + '、'.join(sorted(suffixes)))
         reason.append('匹配小节：' + heading)
         print(f'{number}. {title}\n   命中原因：{"；".join(reason)}')
+        section_text = next((text for h, text in next(p for pth, _, _, p in documents if pth.as_posix() == path) if h == heading), '')
+        print(f'   答案摘录：{excerpt(section_text, terms, bigrams, forbidden)}')
         print(f'   适用平台：{"、".join(meta.get("platforms", [])) or "未知（无元数据）"}')
         print(f'   内容类型：{category(Path(path))}；验证状态：{meta.get("status", "未知（无元数据）")}')
         print(f'   引用：{meta.get("id", "未登记 ID")} / {heading} / {path}')
