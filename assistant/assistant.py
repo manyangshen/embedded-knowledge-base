@@ -203,12 +203,13 @@ def search(query, top, documents):
     # 中文长句先精确匹配，再用二元组匹配口语变体。
     bigrams = list(dict.fromkeys(t[i:i+2] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-1)))
     trigrams = {t[i:i+3] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-2)}
-    fault_query = bool(re.search(r'错误|报错|异常|失败|不对|不[了足起]|不工作|没有|偶尔|偶发|卡住|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|迟到|抖动|旧数据|旧值|上一包|上一次.{0,6}(?:数据|序号|内容)|唤醒推迟|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
+    learning_query = bool(re.search(r'零基础|入门|怎么学|如何学|学习路径|从零开始', query))
+    fault_query = bool(re.search(r'错误|报错|异常|失败|不对|不[了足起]|不工作|没有|偶尔|偶发|卡住|拖住|拖慢|总被|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|先查|怎么判断|如何判断|迟到|抖动|旧数据|旧值|上一包|上一次.{0,6}(?:数据|序号|内容)|唤醒推迟|中间.{0,8}任务.{0,6}(?:在跑|运行)|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
     # 症状与判据的主题须同时匹配，避免把无关的热门标题普遍抬高。
     symptom_topics = [
         (r'关中断|临界区|迟到|抖动|唤醒推迟', r'关中断|临界区'),
         (r'上一包|上一次.{0,6}(?:数据|序号|内容)|旧数据|旧值|完成中断|完成计数', r'缓存维护方向|缓冲(?:区)?所有权|分支判据'),
-        (r'优先级继承|优先级反转|持锁|中优先级', r'三任务时序|分支判据'),
+        (r'优先级继承|优先级反转|持锁|中优先级|中间.{0,8}任务.{0,6}(?:在跑|运行)', r'三任务时序|分支判据'),
     ]
     results = []
     for path, meta, title, parts in documents:
@@ -240,6 +241,8 @@ def search(query, top, documents):
                                       for symptom, topic in symptom_topics)
                     if heading == title or re.search(r'现象与影响|背景|概述|简介|路径走查|导航', heading):
                         score -= 10
+                elif learning_query and re.search(r'零基础|正向路径|学习地图|入门', heading):
+                    score += 24
                 ranked_sections.append((score, heading, hits, grams))
         ranked_sections.sort(key=lambda item: -item[0])
         body_hits = list(dict.fromkeys(hit for _, _, hits, _ in ranked_sections for hit in hits))
