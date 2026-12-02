@@ -113,5 +113,57 @@
         "分支判据"
       ]
     }
+  ],
+  "DMA 缓存旧数据": [
+    {
+      "id": "ekb-doc-000193",
+      "section_keywords": [
+        "分支判据"
+      ]
+    },
+    {
+      "id": "ekb-doc-000193",
+      "section_keywords": [
+        "缓冲所有权与交接"
+      ]
+    },
+    {
+      "id": "ekb-doc-000193",
+      "section_keywords": [
+        "故障反向路径"
+      ]
+    },
+    {
+      "id": "ekb-doc-000181",
+      "section_keywords": [
+        "原理深入"
+      ]
+    }
+  ],
+  "RTOS 优先级反转": [
+    {
+      "id": "ekb-doc-000194",
+      "section_keywords": [
+        "分支判据"
+      ]
+    },
+    {
+      "id": "ekb-doc-000194",
+      "section_keywords": [
+        "三任务时序与下一步"
+      ]
+    },
+    {
+      "id": "ekb-doc-000194",
+      "section_keywords": [
+        "故障反向路径"
+      ]
+    },
+    {
+      "id": "ekb-doc-000182",
+      "section_keywords": [
+        "原理深入"
+      ]
+    }
   ]
 }

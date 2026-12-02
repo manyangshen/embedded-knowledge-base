@@ -220,3 +220,5 @@ ID 一经分配不复用；保留已不在当前路径的记录，迁移时以�
 | ekb-doc-000190 | docs/problems/i2c-speedup-read-errors.md | I2C 提速后偶发读错 |
 | ekb-doc-000191 | docs/problems/global-init-before-main.md | 全局变量在 main() 前如何初始化 |
 | ekb-doc-000192 | docs/problems/uart-layer-loss.md | 串口连续接收时数据丢在哪一层 |
+| ekb-doc-000193 | docs/problems/dma-cache-stale-data.md | DMA 传输完成后读到旧数据 |
+| ekb-doc-000194 | docs/problems/rtos-priority-inversion.md | RTOS 高优先级任务被低优先级任务拖慢 |

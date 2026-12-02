@@ -64,10 +64,12 @@ def main():
             raise ValueError(f"答案配置无效：{group}")
     lines = ["# 路线检索回归结果（指定文件日期 2026-12-03）", "",
              f"实际运行时间：{datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S UTC}。", "",
-             "方法：每条原句单独作为 `search` 的查询参数，取前 5 条；答案配置与题集分离，检索参数不含答案配置。按前五条中最佳匹配判定：文档 ID 和该配置的全部小节关键词匹配为正确小节；只有可接受文档 ID 为命中文章但错小节；否则未命中。结果反映检索输出，不代表人工已经验证答案或故障原因。", "", "未命中表示未命中配置中的答案，并不表示知识库没有相关内容。原九题按每组原有前三条统计，新增题另列。", ""]
+             "方法：每条原句单独作为 `search` 的查询参数，取前 5 条；答案配置与题集分离，检索参数不含答案配置。按前五条中最佳匹配判定：文档 ID 和该配置的全部小节关键词匹配为正确小节；只有可接受文档 ID 为命中文章但错小节；否则未命中。结果反映检索输出，不代表人工已经验证答案或故障原因。", "", "未命中表示未命中配置中的答案，并不表示知识库没有相关内容。原九题按原有三个问题组的前三条统计；阶段9新增题和阶段10新增六题分别统计。", ""]
     counts = Counter()
     original_counts = Counter()
     added_counts = Counter()
+    stage10_counts = Counter()
+    stage10_groups = {"DMA 缓存旧数据", "RTOS 优先级反转"}
     number = 0
     for group, questions in groups.items():
         for index, query in enumerate(questions):
@@ -81,7 +83,10 @@ def main():
                 raise ValueError(f"无法解析检索输出：{proc.stdout!r}")
             category, reason = judge(results, config[group])
             counts[category] += 1
-            (original_counts if index < 3 else added_counts)[category] += 1
+            if group in stage10_groups:
+                stage10_counts[category] += 1
+            else:
+                (original_counts if index < 3 else added_counts)[category] += 1
             lines += [f"## 第 {number} 题：{group}", "", f"实际查询原句：{query}", "",
                       f"判定：**{category}**。{reason}", "", "返回小节（按检索顺序）：", ""]
             if results:
@@ -92,7 +97,7 @@ def main():
             lines.append("")
     def distribution(label, counter):
         return f"{label}：正确小节 {counter['正确小节']} 题；命中文章但错小节 {counter['命中文章但错小节']} 题；未命中 {counter['未命中']} 题。"
-    summaries = [distribution('全部题目', counts), distribution('原九题', original_counts), distribution('新增题', added_counts)]
+    summaries = [distribution('全部题目', counts), distribution('原九题', original_counts), distribution('阶段9新增题', added_counts), distribution('阶段10新增六题', stage10_counts)]
     lines[8:8] = [*summaries, ""]
     args.output.write_text("\n".join(lines), encoding="utf-8")
     print('\n'.join(summaries))
