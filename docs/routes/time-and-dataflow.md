@@ -14,10 +14,13 @@
 7. **DMA 和 CPU 轮流使用缓冲，完成事件需要正确交接** → 学[DMA 旧数据正向路径](../problems/dma-cache-stale-data.md#零基础正向路径) → 运行主机缓存模型并画发送、接收的所有权 → 说清维护方向与完成事件对应区域 → 卡点：事件不自动使缓存一致。
 8. **就绪不等于立即运行，持锁会影响响应时间** → 学[RTOS 反转正向路径](../problems/rtos-priority-inversion.md#零基础正向路径) → 画 H、M、L 的时间线并对比继承开关 → 能解释谁先运行及 H 等待的来源 → 卡点：继承不能消除锁内工作。
 
+9. **联网发送跨越链路、地址、连接与应用协议** → 学[联网正向路径](../problems/network-disconnect-send-fail.md#零基础正向路径) → 画发送、确认、业务响应和休眠恢复时间线 → 能区分 TCP 确认与应用处理 → 卡点：重连和地址恢复需要分别观察。
+
 ## 故障反向追踪入口
 
 | 现象与最有区分力的观测 | 分支 → 原理 → 下一步 |
 | --- | --- |
+| 设备联网断连或发送失败：对齐链路、地址、ACK 和休眠时间 | [联网分支判据](../problems/network-disconnect-send-fail.md#分支判据) → 查重连、租约、队列及应用错误。 |
 | 串口偶尔丢字节：保存外设溢出标志和软件队列满计数，观测与丢失的时间关系 | 硬件溢出增加 → [串口与服务间隔](../deep/i2c-spi-uart-timing.md#原理深入) → 测最坏服务延迟及 FIFO 余量；软件满计数增加 → [队列故障](../../01-基础知识/环形缓冲与静态内存池设计.md#常见故障与排查) → 测生产、消费和突发；均未增加 → [丢字节分支](../diagnosis/serial-byte-loss.md#分支决策表) → 检查线路、帧错误及计数覆盖范围。 |
 | 数据完整但响应迟：记录同一条数据的产生、入队、出队和完成时间 | 入队到出队占主要时间 → [端到端预算](../../03-企业级项目全流程/实时性预算与WCET估算.md#端到端预算拆分示例) → 查排队和服务间隔；出队到完成占主要时间 → [中断与 DMA](../deep/interrupt-and-dma.md#原理深入) → 查处理时间和干扰，再做同条件回归。 |
 | DMA 完成后读到旧序号，或半满与下标不一致 | [DMA 分支判据](../problems/dma-cache-stale-data.md#分支判据) → 对照事件、所有权与缓存维护方向。 |
@@ -30,6 +33,7 @@
 
 | 文档 ID | 路径与标题 | 小节 | 在本路线中的角色 | 前置概念 |
 | --- | --- | --- | --- | --- |
+| ekb-doc-000196 | [设备联网断连与发送失败分层定位](../problems/network-disconnect-send-fail.md#分支判据) | 零基础正向路径、分支判据 | 联网分层及时间对齐 | 时间线、队列 |
 | ekb-doc-000193 | [docs/problems/dma-cache-stale-data.md：DMA 传输完成后读到旧数据](../problems/dma-cache-stale-data.md#分支判据) | 零基础正向路径、分支判据 | DMA 缓冲所有权与缓存交接 | DMA、缓冲 |
 | ekb-doc-000194 | [docs/problems/rtos-priority-inversion.md：RTOS 高优先级任务被低优先级任务拖慢](../problems/rtos-priority-inversion.md#分支判据) | 零基础正向路径、分支判据 | 任务阻塞与响应时间 | 时间线、任务 |
 | ekb-doc-000183 | [docs/deep/i2c-spi-uart-timing.md：I2C/SPI/UART 时序深度](../deep/i2c-spi-uart-timing.md#零基础概念) | 零基础概念、原理深入 | 周期、协议开销、字节时间 | 时间、比特 |

@@ -204,7 +204,7 @@ def search(query, top, documents):
     bigrams = list(dict.fromkeys(t[i:i+2] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-1)))
     trigrams = {t[i:i+3] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-2)}
     learning_query = bool(re.search(r'零基础|入门|怎么学|如何学|学习路径|从零开始', query))
-    fault_query = bool(re.search(r'错误|报错|异常|失败|不对|不[了足起]|不工作|没有|偶尔|偶发|卡住|拖住|拖慢|总被|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|先查|怎么判断|如何判断|迟到|抖动|旧数据|旧值|上一包|上一次.{0,6}(?:数据|序号|内容)|唤醒推迟|中间.{0,8}任务.{0,6}(?:在跑|运行)|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
+    fault_query = bool(re.search(r'错误|报错|异常|失败|不对|不[了足起]|不工作|没有|找不到|没(?:有)?绑定|掉线|断连|发不出去|偶尔|偶发|卡住|拖住|拖慢|总被|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|先查|怎么判断|如何判断|迟到|抖动|旧数据|旧值|上一包|上一次.{0,6}(?:数据|序号|内容)|唤醒推迟|中间.{0,8}任务.{0,6}(?:在跑|运行)|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
     # 症状与判据的主题须同时匹配，避免把无关的热门标题普遍抬高。
     symptom_topics = [
         (r'关中断|临界区|迟到|抖动|唤醒推迟', r'关中断|临界区'),

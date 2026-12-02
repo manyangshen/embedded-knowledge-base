@@ -222,3 +222,5 @@ ID 一经分配不复用；保留已不在当前路径的记录，迁移时以�
 | ekb-doc-000192 | docs/problems/uart-layer-loss.md | 串口连续接收时数据丢在哪一层 |
 | ekb-doc-000193 | docs/problems/dma-cache-stale-data.md | DMA 传输完成后读到旧数据 |
 | ekb-doc-000194 | docs/problems/rtos-priority-inversion.md | RTOS 高优先级任务被低优先级任务拖慢 |
+| ekb-doc-000195 | docs/problems/linux-driver-no-dev-node.md | Linux 驱动启动后没有设备节点 |
+| ekb-doc-000196 | docs/problems/network-disconnect-send-fail.md | 设备联网断连与发送失败分层定位 |

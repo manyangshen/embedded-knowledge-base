@@ -165,5 +165,33 @@
         "原理深入"
       ]
     }
+  ],
+  "Linux 驱动无设备节点": [
+    {
+      "id": "ekb-doc-000195",
+      "section_keywords": [
+        "分支判据"
+      ]
+    },
+    {
+      "id": "ekb-doc-000195",
+      "section_keywords": [
+        "故障反向路径"
+      ]
+    }
+  ],
+  "联网断连发送失败": [
+    {
+      "id": "ekb-doc-000196",
+      "section_keywords": [
+        "分支判据"
+      ]
+    },
+    {
+      "id": "ekb-doc-000196",
+      "section_keywords": [
+        "故障反向路径"
+      ]
+    }
   ]
 }
