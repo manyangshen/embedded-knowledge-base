@@ -1,0 +1,2 @@
+已生成栈占用分析报告：assistant/examples/03-tool-stack/stack-report.txt
+单函数告警阈值：100 B；请检查报告中的限制与告警。

@@ -1,0 +1,2 @@
+任务：分析同目录 input.su，单函数告警阈值 100 字节，输出 stack-report.txt。
+输入来自仓库 skills/analyze-resources/input.su，属于主机示例而非实际目标测量。

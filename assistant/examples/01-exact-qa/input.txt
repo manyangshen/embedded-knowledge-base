@@ -1,0 +1,2 @@
+问题：HardFault 如何定位？请给出精确来源。
+附加检索：串口偶尔丢字节；DMA cache；HardFault 报错文本。

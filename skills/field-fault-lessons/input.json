@@ -1,0 +1,25 @@
+{
+  "faults": [
+    {
+      "id": "F01",
+      "category": "通信",
+      "root_cause": "接线",
+      "symptom": "偶发无应答",
+      "evidence": "现场波形与端子检查记录 F01"
+    },
+    {
+      "id": "F02",
+      "category": "通信",
+      "root_cause": "未知",
+      "symptom": "周期性超时",
+      "evidence": "日志 F02，根因待复核"
+    },
+    {
+      "id": "F03",
+      "category": "供电",
+      "root_cause": "接线",
+      "symptom": "上电复位",
+      "evidence": "端子压降记录 F03"
+    }
+  ]
+}

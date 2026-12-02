@@ -1,0 +1,4 @@
+parameter,unit,direction,limit,actual,source
+建立时间,ns,min,100,120,手册表7
+电源电压,V,max,3.6,3.3,手册表4
+保持时间,ns,min,50,40,手册表7

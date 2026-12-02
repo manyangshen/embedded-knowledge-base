@@ -81,3 +81,19 @@ relations: []
 - [来源索引](sources/README.md)：按 14 域查阅 71 条原始资料入口。
 - 新诊断路径：[设备运行数小时后重启](docs/diagnosis/device-random-reboot.md)、[偶发 HardFault](docs/diagnosis/hardfault-intermittent.md)、[I2C 偶发 NACK 或总线挂死](docs/diagnosis/i2c-nack-bus-hang.md)、[低功耗唤醒后外设异常](docs/diagnosis/low-power-wake-peripheral.md)。
 - [更新后的覆盖矩阵](docs/coverage-matrix.md)与[阶段 2 交付核查表](docs/stage2-checklist.md)：查看评级依据、剩余缺口及检查结果。
+
+
+## v2 第 3 阶段成果
+
+- [Skills 索引](skills/README.md)：12 个任务技能，提供输入、脚本、示例及运行记录。
+- [工作流索引](workflows/README.md)：6 条跨阶段协作流程，连接技能、检查点和交付证据。
+- [项目索引](projects/README.md)：3 个教学项目，涵盖传感器节点、电机控制与联网网关，提供主机构建与测试记录。
+- [助理使用说明](assistant/README.md)：提供关键词检索、串口排障模拟和栈分析工具入口。仓库根目录执行：
+
+```sh
+python3 assistant/assistant.py search '串口偶尔丢字节' --top 3
+python3 assistant/assistant.py demo-troubleshoot
+python3 assistant/assistant.py tool stack-analysis --input assistant/examples/03-tool-stack/input.su --out /tmp/stack-report.txt
+```
+
+主机样例和模拟不代表目标硬件验证；详见[阶段 3 交付核查表](docs/stage3-checklist.md)及[覆盖矩阵](docs/coverage-matrix.md)。

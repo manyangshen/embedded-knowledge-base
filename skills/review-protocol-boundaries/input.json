@@ -1,0 +1,39 @@
+{
+  "frames": [
+    {
+      "name": "值下界",
+      "hex": "01 00 00 20",
+      "observed": "接受"
+    },
+    {
+      "name": "值上界",
+      "hex": "f7 64 46 6b",
+      "observed": "接受"
+    },
+    {
+      "name": "值越界",
+      "hex": "01 65 c0 0b",
+      "observed": "拒绝"
+    },
+    {
+      "name": "地址越界",
+      "hex": "00 14 01 bf",
+      "observed": "拒绝"
+    },
+    {
+      "name": "CRC 损坏",
+      "hex": "01 00 00 00",
+      "observed": "拒绝"
+    },
+    {
+      "name": "截断",
+      "hex": "01",
+      "observed": "拒绝"
+    },
+    {
+      "name": "错误处理示例",
+      "hex": "01 65 40 2b",
+      "observed": "接受"
+    }
+  ]
+}

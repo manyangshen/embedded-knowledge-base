@@ -1,0 +1,1 @@
+{"tasks":[{"name":"采样","priority":1,"period":5,"execution":1,"deadline":5,"blocking":0.5},{"name":"处理","priority":2,"period":10,"execution":2,"deadline":10,"blocking":1}]}

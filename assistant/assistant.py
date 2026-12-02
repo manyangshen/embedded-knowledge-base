@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""嵌入式知识库的标准库检索、演示和工具入口。"""
+import argparse
+import csv
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ALIASES = (
+    ('uart', '串口', '串行口'),
+    ('dma', '直接存储器访问'),
+    ('hardfault', '硬故障'),
+    ('nack', '无应答', '无确认'),
+    ('cache', '缓存', '高速缓存'),
+    ('丢字节', '丢数据', '漏字节'),
+)
+WORD = re.compile(r'[a-z0-9_]+|[\u3400-\u9fff]+', re.I)
+HEADING = re.compile(r'^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$')
+
+
+def scalar(value):
+    value = value.strip()
+    if len(value) >= 2 and value[0] in "\"'" and value[-1] == value[0]:
+        if value[0] == '"':
+            try:
+                return json.loads(value)
+            except ValueError:
+                pass
+        return value[1:-1].replace("''", "'")
+    return value
+
+
+def metadata(text):
+    """读取仓库元数据中使用的简单标量、字符串数组和 verification.status。"""
+    match = re.match(r'\A---\s*\n(.*?)\n---\s*(?:\n|\Z)', text, re.S)
+    if not match:
+        return {}, text
+    data, active = {}, None
+    for line in match.group(1).splitlines():
+        top = re.match(r'^([\w-]+):\s*(.*)$', line)
+        if top:
+            active, value = top.groups()
+            if active in ('aliases', 'keywords', 'platforms'):
+                if value.startswith('[') and value.endswith(']'):
+                    data[active] = [scalar(x) for x in next(csv.reader([value[1:-1]], skipinitialspace=True)) if x.strip()]
+                else:
+                    data[active] = []
+            elif active in ('id', 'title'):
+                data[active] = scalar(value)
+            elif active == 'verification':
+                status = re.search(r'["\']?status["\']?\s*:\s*(["\']?)([^,}\"\']+)\1', value)
+                if status:
+                    data['status'] = status.group(2).strip()
+        elif active in ('aliases', 'keywords', 'platforms'):
+            item = re.match(r'^\s+-\s+(.+?)\s*$', line)
+            if item:
+                data[active].append(scalar(item.group(1)))
+        elif active == 'verification':
+            status = re.match(r'^\s+status:\s*(.+?)\s*$', line)
+            if status:
+                data['status'] = scalar(status.group(1))
+    return data, text[match.end():]
+
+
+def sections(body):
+    result, title, lines, fence = [], '文首', [], None
+    for line in body.splitlines():
+        marker = re.match(r'^\s{0,3}(`{3,}|~{3,})', line)
+        if marker:
+            char, size = marker.group(1)[0], len(marker.group(1))
+            if fence is None:
+                fence = (char, size)
+            elif char == fence[0] and size >= fence[1]:
+                fence = None
+        heading = HEADING.match(line) if fence is None and not marker else None
+        if heading:
+            if any(line.strip() for line in lines):
+                result.append((title, '\n'.join(lines)))
+            title, lines = heading.group(1), []
+        else:
+            lines.append(line)
+    result.append((title, '\n'.join(lines)))
+    return result
+
+
+def index():
+    for path in sorted(ROOT.rglob('*.md')):
+        if any(part in {'.git', '.venv', 'node_modules', '__pycache__'} for part in path.parts):
+            continue
+        try:
+            text = path.read_text(encoding='utf-8')
+        except (OSError, UnicodeError) as exc:
+            print(f'无法读取 {path.relative_to(ROOT)}：{exc}', file=sys.stderr)
+            continue
+        meta, body = metadata(text)
+        parts = sections(body)
+        title = meta.get('title') or next((h for h, _ in parts if h != '文首'), path.stem)
+        yield path.relative_to(ROOT), meta, title, parts
+
+
+def contains(text, term):
+    if re.fullmatch(r'[a-z0-9_]+', term):
+        return bool(re.search(r'(?<![a-z0-9_])' + re.escape(term) + r'(?![a-z0-9_])', text, re.I))
+    return term in text.lower()
+
+
+def query_terms(query):
+    original = list(dict.fromkeys(WORD.findall(query.lower())))
+    terms = list(original)
+    expanded = set()
+    for group in ALIASES:
+        if any(contains(query.lower(), item) for item in group):
+            for item in group:
+                if item not in terms:
+                    terms.append(item)
+                    expanded.add(item)
+    return original, terms, expanded
+
+
+def term_hits(text, terms):
+    return [term for term in terms if contains(text, term)]
+
+
+def category(path):
+    p = path.as_posix()
+    if p.startswith('docs/diagnosis/'):
+        return '诊断路径'
+    if p.startswith('skills/'):
+        return 'Skill'
+    if p.startswith('workflows/'):
+        return '工作流'
+    if p.startswith('projects/'):
+        return '项目'
+    if p.startswith('sources/'):
+        return '来源索引'
+    if p.startswith(('docs/deep/', '02-进阶知识/', '08-工具链与调试/')):
+        return '深度文档'
+    return '领域文档'
+
+
+def search(query, top, documents):
+    original, terms, expanded = query_terms(query)
+    if not original:
+        print('没有可检索的词。建议换关键词，或查看覆盖矩阵 docs/coverage-matrix.md 中的缺口。')
+        return
+    # 中文长句先精确匹配，再用二元组匹配口语变体。
+    bigrams = list(dict.fromkeys(t[i:i+2] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-1)))
+    results = []
+    for path, meta, title, parts in documents:
+        aliases = meta.get('aliases', [])
+        keywords = meta.get('keywords', [])
+        title_hits = term_hits(title, terms)
+        alias_hits = [a for a in aliases if term_hits(a, terms) or (len(a) >= 2 and contains(query.lower(), a.lower()))]
+        keyword_hits = [k for k in keywords if term_hits(k, terms)]
+        ranked_sections = []
+        for heading, text in parts:
+            hits = term_hits(heading + '\n' + text, terms)
+            grams = [b for b in bigrams if b in (heading + '\n' + text)]
+            score = 3 * len(hits) + min(len(grams), 8) + 2 * len(term_hits(heading, terms))
+            if score:
+                ranked_sections.append((score, heading, hits, grams))
+        ranked_sections.sort(key=lambda item: -item[0])
+        body_hits = list(dict.fromkeys(hit for _, _, hits, _ in ranked_sections for hit in hits))
+        all_grams = {g for _, _, _, grams in ranked_sections for g in grams}
+        # 单个二元组不构成命中，降低中文偶然重合。
+        if not (title_hits or alias_hits or keyword_hits or body_hits or len(all_grams) >= 2):
+            continue
+        score = (18 * len(title_hits) + 16 * len(alias_hits) + 8 * len(keyword_hits)
+                 + 3 * len(body_hits) + min(len(all_grams), 10))
+        if query.lower() in title.lower():
+            score += 20
+        if ranked_sections:
+            score += min(ranked_sections[0][0], 12)
+        results.append((score, path.as_posix(), meta, title, title_hits, alias_hits,
+                        keyword_hits, body_hits, all_grams, ranked_sections))
+    results.sort(key=lambda row: (-row[0], row[1]))
+    if not results:
+        print('没有找到匹配结果。建议换关键词、缩写或报错原文，或查看覆盖矩阵 docs/coverage-matrix.md 中的缺口。')
+        return
+    for number, (_, path, meta, title, th, ah, kh, bh, grams, secs) in enumerate(results[:top], 1):
+        heading = secs[0][1] if secs else '文首'
+        reason = []
+        if th:
+            reason.append('标题命中：' + '、'.join(th))
+        if ah:
+            reason.append('元数据别名：' + '、'.join(ah))
+        if kh:
+            reason.append('关键词：' + '、'.join(kh))
+        if bh:
+            reason.append('正文词：' + '、'.join(bh))
+        if grams:
+            reason.append('中文二元组：' + '、'.join(sorted(grams)))
+        used_expansions = [x for x in terms if x in expanded and x in set(th + bh)]
+        if used_expansions:
+            reason.append('内置别名扩展：' + '、'.join(used_expansions))
+        reason.append('匹配小节：' + heading)
+        print(f'{number}. {title}\n   命中原因：{"；".join(reason)}')
+        print(f'   适用平台：{"、".join(meta.get("platforms", [])) or "未知（无元数据）"}')
+        print(f'   内容类型：{category(Path(path))}；验证状态：{meta.get("status", "未知（无元数据）")}')
+        print(f'   引用：{meta.get("id", "未登记 ID")} / {heading} / {path}')
+        print('   下一步：打开引用小节核对适用平台、版本和验证依据，再结合现场证据执行。')
+
+
+def demo():
+    source = ROOT / 'assistant/examples/02-troubleshoot-serial/input.txt'
+    data = json.loads(source.read_text(encoding='utf-8'))
+    ref = 'ekb-fault-000001 / {} / docs/diagnosis/serial-byte-loss.md'
+    print('串口丢字节多轮排障演示（以下用户输入均为模拟数据，未在目标硬件验证）')
+    rounds = [
+        ('第 1 轮：缺什么信息', '请提供两端型号与配置、波特率、突发和负载、UART 错误标志、各层序号及中断/DMA 配置。', '缺什么信息', '日志'),
+        ('第 2 轮：选择检查项', '突发时 ORE 上升，优先比较最长中断服务延迟、FIFO 剩余容量和字节到达周期；同时记录分层计数。', '分支决策表', '检查结果'),
+        ('第 3 轮：缩小范围', '模拟结果支持接收溢出与服务延迟有关，但尚非已确认根因。一次只调整一个因素，保留前后证据并检查其他层。', '可执行实验', '对照结果'),
+    ]
+    for label, prompt, section, key in rounds:
+        print(f'\n{label}\n助理：{prompt}\n引用：{ref.format(section)}\n用户（模拟{key}）：{data[key]}')
+    print(f'\n第 4 轮：验证办法\n助理：按项目预设数据量和时长回归原始突发、最大负载及其他边界，记录发送和各接收层序号、错误/溢出数与持续时间；核对电气时序。达到预设判据才可在所测范围内判通过。\n引用：{ref.format("修复后验证")}；{ref.format("可执行实验")}')
+
+
+def stack_analysis(input_path, output_path, limit):
+    source, output = Path(input_path), Path(output_path)
+    if source.resolve() == output.resolve():
+        print('输入错误：报告路径不能与输入文件相同。', file=sys.stderr)
+        return 2
+    command = [sys.executable, str(ROOT / 'skills/analyze-resources/stack.py'), '--limit', str(limit), str(source)]
+    result = subprocess.run(command, capture_output=True, text=True, encoding='utf-8')
+    if result.returncode:
+        print(result.stderr.rstrip() or '栈分析失败。', file=sys.stderr)
+        return result.returncode
+    report = (f'栈占用分析报告\n输入：{source}\n单函数告警阈值：{limit} B（仅大于阈值告警）\n'
+              '分析脚本：skills/analyze-resources/stack.py\n\n' + result.stdout
+              + '\n范围：仅分析输入中的单函数栈帧；动态栈上界、调用链、目标环境及硬件需另行核实。退出码 0 不代表工程合格。\n')
+    try:
+        output.write_text(report, encoding='utf-8')
+    except (OSError, UnicodeError) as exc:
+        print(f'无法写入报告：{exc}', file=sys.stderr)
+        return 2
+    print(f'已生成栈占用分析报告：{output}\n单函数告警阈值：{limit} B；请检查报告中的限制与告警。')
+    return 0
+
+
+def positive(value):
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError('必须为正整数')
+    return number
+
+
+def main():
+    parser = argparse.ArgumentParser(description='嵌入式知识库最小助理')
+    sub = parser.add_subparsers(dest='action', required=True)
+    find = sub.add_parser('search', help='关键词检索')
+    find.add_argument('query', help='查询文本')
+    find.add_argument('--top', type=positive, default=5, help='最多返回条数，默认 5')
+    sub.add_parser('demo-troubleshoot', help='串口丢字节多轮排障演示')
+    tool = sub.add_parser('tool', help='执行工具')
+    tool_sub = tool.add_subparsers(dest='tool', required=True)
+    stack = tool_sub.add_parser('stack-analysis', help='GCC .su 单函数栈分析')
+    stack.add_argument('--input', required=True, help='GCC .su 输入文件')
+    stack.add_argument('--out', required=True, help='报告输出文件')
+    stack.add_argument('--limit', type=int, default=100, help='单函数告警阈值（字节），默认 100')
+    args = parser.parse_args()
+    try:
+        documents = list(index())
+        if args.action == 'search':
+            search(args.query, args.top, documents)
+        elif args.action == 'demo-troubleshoot':
+            demo()
+        else:
+            return stack_analysis(args.input, args.out, args.limit)
+    except (OSError, UnicodeError, ValueError) as exc:
+        print(f'执行错误：{exc}', file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

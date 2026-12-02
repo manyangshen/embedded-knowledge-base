@@ -1,0 +1,31 @@
+# 嵌入式知识库最小助理
+
+本入口以 Python 3 标准库扫描仓库 Markdown，提供带定位的关键词检索、串口排障模拟和 GCC 单函数栈占用工具入口。不安装第三方依赖；在仓库根目录执行以下命令。检索到的文档仍须根据其平台、版本、验证状态和证据判断适用性。
+
+## 索引与评分
+
+每次启动子命令时扫描 Markdown 文件，读取顶部 front matter 中的 `id`、`title`、`aliases`、`keywords`、`platforms` 和 `verification.status`，并按 Markdown 标题切分正文小节（跳过代码块中的标题）。未迁移的文档使用标题或文件名，缺失 ID、平台和状态时明确显示未知。解析器支持仓库现用的标量、行内及分行字符串数组和行内或分行的验证状态，不是通用 YAML 解析器。`.git`、`.venv`、`node_modules`、`__pycache__` 目录不扫描。
+
+英文和数字按词边界匹配，中文按连续子串及二元组匹配；加入 UART/串口、DMA、HardFault、NACK、cache 及丢字节等内置别名，并匹配各文档的元数据别名。标题和别名的命中权重高于关键词及正文；中文二元组只提供有限加分，单独一个二元组不足以构成命中。同分按路径排序。每个结果给出匹配原因、平台、按路径归类的内容类型、验证状态、ID、小节、路径和下一步。缺少 ID 时不会编造；零结果退出码为 0，并提示更换关键词及查看[覆盖矩阵](../docs/coverage-matrix.md)。
+
+## 用法
+
+```sh
+python3 assistant/assistant.py search '串口偶尔丢字节' --top 5
+python3 assistant/assistant.py demo-troubleshoot
+python3 assistant/assistant.py tool stack-analysis --input assistant/examples/03-tool-stack/input.su --out /tmp/stack-report.txt
+```
+
+演示从 [模拟输入](examples/02-troubleshoot-serial/input.txt) 读取用户各轮反馈，所有结论均为模拟而非实际硬件测量。栈分析调用 [现有脚本](../skills/analyze-resources/stack.py)，可用 `--limit` 指定单函数告警阈值（单位字节，默认 100）。输出文件的父目录需已存在；脚本失败时返回非零且不写入报告。单帧排序不等于调用链总栈，仍需核实动态栈、递归、中断和目标环境。退出码 0 仅表示脚本处理成功。
+
+## 限制与回归
+
+这是关键词检索，非语义理解，也不能从词语共现推断根因；短词、别名歧义和口语表达可能导致误报或漏报。小节定位依据文本匹配，不保证是问题的最佳答案；按路径分类也只是导航，不是质量或验证等级。前端不自动读取手册、联网或执行目标硬件实验。无匹配不代表知识库一定缺失。元数据解析只覆盖上述常见格式，不支持复杂 YAML，索引每次重建，规模增大时会变慢。
+
+回归样例：
+
+- [精确来源问答与三种检索](examples/01-exact-qa/run-record.md)。
+- [串口排障模拟](examples/02-troubleshoot-serial/run-record.md)。
+- [栈分析工具](examples/03-tool-stack/run-record.md)。
+
+按各记录中的命令从仓库根目录重新运行，对照真实输出与退出码；文档、元数据或索引变化会使排序和文本发生变化，应人工复核引用。最后执行 `python3 tools/check_links.py`。这些样例是功能回归，并非 [eval 评测框架](../eval/README.md) 中的完整独立评测，也不能据此宣称通过其门槛。

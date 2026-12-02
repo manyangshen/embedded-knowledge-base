@@ -199,3 +199,21 @@ ID 一经分配不复用；保留已不在当前路径的记录，迁移时以�
 | ekb-fault-000004 | docs/diagnosis/hardfault-intermittent.md | HardFault 偶发诊断路径 |
 | ekb-fault-000005 | docs/diagnosis/i2c-nack-bus-hang.md | I2C 偶发 NACK/总线挂死诊断路径 |
 | ekb-fault-000006 | docs/diagnosis/low-power-wake-peripheral.md | 低功耗唤醒后外设异常诊断路径 |
+| ekb-skill-000001 | skills/read-datasheet-constraints/SKILL.md | 读数据手册提取约束 |
+| ekb-skill-000002 | skills/compare-devices-protocols/SKILL.md | 器件与通信方案比较 |
+| ekb-skill-000003 | skills/build-peripheral-driver/SKILL.md | 建外设驱动并验证时序 |
+| ekb-skill-000004 | skills/analyze-boot-crash-log/SKILL.md | 分析启动失败与崩溃日志 |
+| ekb-skill-000005 | skills/debug-concurrency/SKILL.md | 排查并发和实时性问题 |
+| ekb-skill-000006 | skills/analyze-resources/SKILL.md | 分析 RAM、Flash、栈与执行时间 |
+| ekb-skill-000007 | skills/review-protocol-boundaries/SKILL.md | 检查协议实现边界 |
+| ekb-skill-000008 | skills/plan-tests/SKILL.md | 制定测试计划生成可执行测试 |
+| ekb-skill-000009 | skills/version-diff-migration/SKILL.md | 整理版本差异与迁移风险 |
+| ekb-skill-000010 | skills/review-ota-rollback/SKILL.md | 审查升级回滚掉电恢复 |
+| ekb-skill-000011 | skills/field-fault-lessons/SKILL.md | 整理现场故障沉淀经验 |
+| ekb-skill-000012 | skills/teach-experiment/SKILL.md | 带领新手实验检查理解 |
+| ekb-workflow-000001 | workflows/new-board-bringup.md | 新板首次启动 |
+| ekb-workflow-000002 | workflows/firmware-release.md | 固件发布 |
+| ekb-workflow-000003 | workflows/field-intermittent-fault.md | 现场偶发故障 |
+| ekb-workflow-000004 | workflows/learn-new-topic.md | 学习新主题 |
+| ekb-workflow-000005 | workflows/design-review.md | 方案设计评审 |
+| ekb-workflow-000006 | workflows/production-test-traceability.md | 量产测试与追溯 |
