@@ -1,15 +1,15 @@
 # 路线检索回归结果（指定文件日期 2026-12-03）
 
-实际运行时间：2026-12-02 18:34:24 UTC。
+实际运行时间：2026-12-02 18:44:48 UTC。
 
 方法：每条原句单独作为 `search` 的查询参数，取前 5 条；答案配置与题集分离，检索参数不含答案配置。按前五条中最佳匹配判定：文档 ID 和该配置的全部小节关键词匹配为正确小节；只有可接受文档 ID 为命中文章但错小节；否则未命中。结果反映检索输出，不代表人工已经验证答案或故障原因。
 
 未命中表示未命中配置中的答案，并不表示知识库没有相关内容。原九题按原有三个问题组的前三条统计；阶段9新增题和阶段10新增六题分别统计。
 
-全部题目：正确小节 15 题；命中文章但错小节 1 题；未命中 0 题。
+全部题目：正确小节 16 题；命中文章但错小节 0 题；未命中 0 题。
 原九题：正确小节 9 题；命中文章但错小节 0 题；未命中 0 题。
 阶段9新增题：正确小节 1 题；命中文章但错小节 0 题；未命中 0 题。
-阶段10新增六题：正确小节 5 题；命中文章但错小节 1 题；未命中 0 题。
+阶段10新增六题：正确小节 6 题；命中文章但错小节 0 题；未命中 0 题。
 
 ## 第 1 题：I2C 提速读错
 
@@ -119,9 +119,9 @@
 
 1. `ekb-doc-000192` / 分层观测 / `docs/problems/uart-layer-loss.md`
 2. `ekb-fault-000001` / 分支决策表 / `docs/diagnosis/serial-byte-loss.md`
-3. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
-4. `ekb-doc-000078` / 现场排查卡 / `05-问题速查/串口乱码.md`
-5. `ekb-doc-000017` / 常见坑与排查 / `02-进阶知识/CAN总线详解.md`
+3. `ekb-doc-000078` / 现场排查卡 / `05-问题速查/串口乱码.md`
+4. `ekb-doc-000017` / 常见坑与排查 / `02-进阶知识/CAN总线详解.md`
+5. `ekb-doc-000018` / 常见坑与排查 / `02-进阶知识/FOC电机控制入门.md`
 
 ## 第 9 题：串口丢数分层
 
@@ -134,8 +134,8 @@
 1. `ekb-doc-000192` / 分层观测 / `docs/problems/uart-layer-loss.md`
 2. `ekb-fault-000001` / 分支决策表 / `docs/diagnosis/serial-byte-loss.md`
 3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
-4. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
-5. `ekb-doc-000078` / 现场排查卡 / `05-问题速查/串口乱码.md`
+4. `ekb-doc-000078` / 现场排查卡 / `05-问题速查/串口乱码.md`
+5. `ekb-doc-000107` / 常见坑与排查 / `08-工具链与调试/HardFault定位实战.md`
 
 ## 第 10 题：串口丢数分层
 
@@ -146,24 +146,24 @@
 返回小节（按检索顺序）：
 
 1. `ekb-doc-000192` / 分层观测 / `docs/problems/uart-layer-loss.md`
-2. `ekb-doc-000193` / 修复后验证 / `docs/problems/dma-cache-stale-data.md`
-3. `ekb-doc-000071` / 常见坑与排查 / `05-问题速查/HardFault.md`
-4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
-5. `ekb-doc-000077` / 常见坑与排查 / `05-问题速查/下载失败.md`
+2. `ekb-doc-000071` / 常见坑与排查 / `05-问题速查/HardFault.md`
+3. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+4. `ekb-doc-000077` / 常见坑与排查 / `05-问题速查/下载失败.md`
+5. `ekb-doc-000078` / 常见坑与排查 / `05-问题速查/串口乱码.md`
 
 ## 第 11 题：DMA 缓存旧数据
 
 实际查询原句：DMA 接收完成了，为什么 CPU 读到的还是上一次的数据？
 
-判定：**命中文章但错小节**。第 1 条命中文档 ekb-doc-000193，返回小节“零基础正向路径”不符合其配置的小节关键词；其他返回条目也无完整匹配。
+判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000193，小节包含配置关键词：分支判据。
 
 返回小节（按检索顺序）：
 
-1. `ekb-doc-000193` / 零基础正向路径 / `docs/problems/dma-cache-stale-data.md`
-2. `ekb-doc-000028` / 核心概念 / `02-进阶知识/中断与DMA详解.md`
-3. `ekb-doc-000069` / 解决办法 / `05-问题速查/DMA传输错误.md`
-4. `ekb-doc-000180` / 原理深入 / `docs/deep/interrupt-and-dma.md`
-5. `ekb-fault-000002` / 分支决策表 / `docs/diagnosis/stale-data-after-optimization.md`
+1. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
+2. `ekb-fault-000002` / 分支决策表 / `docs/diagnosis/stale-data-after-optimization.md`
+3. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
+4. `ekb-doc-000069` / 排查步骤 / `05-问题速查/DMA传输错误.md`
+5. `ekb-doc-000028` / 常见坑与排查 / `02-进阶知识/中断与DMA详解.md`
 
 ## 第 12 题：DMA 缓存旧数据
 
@@ -231,6 +231,6 @@
 
 1. `ekb-doc-000194` / 三任务时序与下一步 / `docs/problems/rtos-priority-inversion.md`
 2. `ekb-doc-000182` / 常见故障案例与定位 / `docs/deep/rtos-scheduling-priority-inversion.md`
-3. `ekb-doc-000148` / 项目检查要点 / `02-进阶知识/RTOS任务设计与优先级分配.md`
+3. `ekb-doc-000148` / 验证方法：具体实验方案 / `02-进阶知识/RTOS任务设计与优先级分配.md`
 4. `ekb-doc-000059` / 深挖 30：如何验证 RTOS 系统实时性 / `04-面试题库/RTOS.md`
 5. `ekb-doc-000088` / 扩充项目索引 / `06-开源项目索引/RTOS项目.md`

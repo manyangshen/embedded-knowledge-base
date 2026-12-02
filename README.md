@@ -112,3 +112,10 @@ python3 assistant/assistant.py tool stack-analysis --input assistant/examples/03
 - [串口连续接收时数据丢在哪一层](docs/problems/uart-layer-loss.md)：按外设、搬运、缓冲和应用等层的计数定位丢失。
 - [路线独立验收](eval/route-acceptance-2026-12-03.md)：查看六个案例的验收方法、判据和结果。
 - [阶段 8 批次日志](docs/batch-log-2026-12-03.md)：追溯各批次改动、测试及证据边界。
+
+## v2 第 10 阶段入口
+
+- [DMA 完成后 CPU 偶尔读到旧数据](docs/problems/dma-cache-stale-data.md)：按数据方向、缓存维护和缓冲交接排查旧数据。
+- [RTOS 高优先级任务偶尔被低优先级拖住](docs/problems/rtos-priority-inversion.md)：区分优先级反转与关中断等延迟，并选择下一步测量。
+- [阶段 10 独立验收复测](eval/stage10-retest-2026-12-03.md)：查看修复后的四个案例及小节、原因和下一步的判定。
+- [阶段 10 批次日志](docs/batch-log-2026-12-03.md)：追溯本阶段提交、测试、验收及证据边界。
