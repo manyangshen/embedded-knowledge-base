@@ -27,7 +27,10 @@ def main(path):
         raw = item['hex']
         if not isinstance(raw, str):
             raise ValueError('hex 必须为字符串')
-        frame = bytes.fromhex(raw)
+        try:
+            frame = bytes.fromhex(raw)
+        except ValueError as exc:
+            raise ValueError(f'帧 {name} 的 hex 不是有效的十六进制字节串') from exc
         observed = item['observed']
         if observed not in ('接受', '拒绝', '未记录'):
             raise ValueError('observed 须为接受、拒绝或未记录')

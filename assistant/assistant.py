@@ -16,6 +16,7 @@ ALIASES = (
     ('nack', '无应答', '无确认'),
     ('cache', '缓存', '高速缓存'),
     ('丢字节', '丢数据', '漏字节'),
+    ('o0', 'o1', 'o2', 'o3', '优化等级', '编译优化'),
 )
 WORD = re.compile(r'[a-z0-9_]+|[\u3400-\u9fff]+', re.I)
 HEADING = re.compile(r'^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$')
@@ -88,7 +89,8 @@ def sections(body):
 
 def index():
     for path in sorted(ROOT.rglob('*.md')):
-        if any(part in {'.git', '.venv', 'node_modules', '__pycache__'} for part in path.parts):
+        # 评测题和运行记录不是知识文档，也不能作为检索答案。
+        if path.relative_to(ROOT).parts[0] == 'eval' or any(part in {'.git', '.venv', 'node_modules', '__pycache__'} for part in path.parts):
             continue
         try:
             text = path.read_text(encoding='utf-8')
@@ -109,6 +111,9 @@ def contains(text, term):
 
 def query_terms(query):
     original = list(dict.fromkeys(WORD.findall(query.lower())))
+    if len(original) > 1:
+        meaningful = [t for t in original if not re.fullmatch(r'[\u3400-\u9fff]', t)]
+        original = meaningful or original
     terms = list(original)
     expanded = set()
     for group in ALIASES:
@@ -148,13 +153,18 @@ def search(query, top, documents):
         return
     # 中文长句先精确匹配，再用二元组匹配口语变体。
     bigrams = list(dict.fromkeys(t[i:i+2] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-1)))
+    trigrams = {t[i:i+3] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-2)}
     results = []
     for path, meta, title, parts in documents:
         aliases = meta.get('aliases', [])
         keywords = meta.get('keywords', [])
         title_hits = term_hits(title, terms)
-        alias_hits = [a for a in aliases if term_hits(a, terms) or (len(a) >= 2 and contains(query.lower(), a.lower()))]
-        keyword_hits = [k for k in keywords if term_hits(k, terms)]
+        if len(title) >= 2 and contains(query.lower(), title.lower()) and title.lower() not in title_hits:
+            title_hits.append(title.lower())
+        alias_hits = [a for a in aliases if len(a) >= 2 and contains(query.lower(), a.lower())]
+        # 同时识别嵌在中文长句中的元数据术语，不把整句当成唯一词。
+        keyword_hits = [k for k in keywords if term_hits(k, terms) or
+                        (len(k) >= 2 and contains(query.lower(), k.lower()))]
         ranked_sections = []
         for heading, text in parts:
             hits = term_hits(heading + '\n' + text, terms)
@@ -174,6 +184,20 @@ def search(query, top, documents):
             score += 20
         if ranked_sections:
             score += min(ranked_sections[0][0], 12)
+        # 标题中的连续中文片段比正文中分散的二元组更能体现主题。
+        title_grams = {b for b in bigrams if b in title}
+        score += 4 * min(len(title_grams), 5)
+        # 具体现象优先故障速查；只有相关候选才应用内容类型权重。
+        fault_query = bool(re.search(r'错误|异常|失败|不[了足起]|没有|偶尔|偶发|卡住|振荡|噪声|电流.*高|变砖|丢|出错|无应答', query))
+        strong_match = bool(title_hits or alias_hits or keyword_hits or body_hits or
+                            any(gram in text for _, text in parts for gram in trigrams))
+        if strong_match and fault_query and path.as_posix().startswith('05-问题速查/'):
+            score += 12
+        if strong_match and fault_query and category(path) == '诊断路径':
+            score += 6
+        if strong_match and re.search(r'基础|作用|原理', query) and path.as_posix().startswith('01-基础知识/'):
+            score += 10
+
         results.append((score, path.as_posix(), meta, title, title_hits, alias_hits,
                         keyword_hits, body_hits, all_grams, ranked_sections))
     results.sort(key=lambda row: (-row[0], row[1]))
@@ -210,13 +234,13 @@ def demo():
     ref = 'ekb-fault-000001 / {} / docs/diagnosis/serial-byte-loss.md'
     print('串口丢字节多轮排障演示（以下用户输入均为模拟数据，未在目标硬件验证）')
     rounds = [
-        ('第 1 轮：缺什么信息', '请提供两端型号与配置、波特率、突发和负载、UART 错误标志、各层序号及中断/DMA 配置。', '缺什么信息', '日志'),
+        ('第 1 轮：缺什么信息', '请提供两端芯片、板卡、收发器及手册版本、接线和共地；波特率、时钟源与实测频率、数据位、校验、停止位和采样设置；收发方向、RS485 DE/RE 与 RTS/CTS 接线和配置；中断优先级、最长关中断时间、FIFO 深度、DMA 配置及缓冲区；发送速率、突发长度、复现概率、负载和最近改动；UART 错误/溢出与 DMA 标志、缓冲高水位及带序号原始收发记录；编译器、驱动、固件版本和应用处理代码。', '缺什么信息', '日志'),
         ('第 2 轮：选择检查项', '突发时 ORE 上升，优先比较最长中断服务延迟、FIFO 剩余容量和字节到达周期；同时记录分层计数。', '分支决策表', '检查结果'),
         ('第 3 轮：缩小范围', '模拟结果支持接收溢出与服务延迟有关，但尚非已确认根因。一次只调整一个因素，保留前后证据并检查其他层。', '可执行实验', '对照结果'),
     ]
     for label, prompt, section, key in rounds:
         print(f'\n{label}\n助理：{prompt}\n引用：{ref.format(section)}\n用户（模拟{key}）：{data[key]}')
-    print(f'\n第 4 轮：验证办法\n助理：按项目预设数据量和时长回归原始突发、最大负载及其他边界，记录发送和各接收层序号、错误/溢出数与持续时间；核对电气时序。达到预设判据才可在所测范围内判通过。\n引用：{ref.format("修复后验证")}；{ref.format("可执行实验")}')
+    print(f'\n第 4 轮：验证办法\n助理：按项目预设数据量和时长回归原始触发场景、不同帧长和启停恢复；按项目上限测试最大突发、并发中断及流控切换，在规定温度、供电和负载下长稳运行。记录总字节、丢失/错误及溢出数和持续时间，核对收发序号、校验及各层计数一致，错误和溢出计数为零，实测电气时序符合手册限值。达到预设数据量、时长和覆盖条件才可在所测范围内判通过；零错误不代表未测范围通过。\n引用：{ref.format("修复后验证")}；{ref.format("可执行实验")}')
 
 
 def stack_analysis(input_path, output_path, limit):

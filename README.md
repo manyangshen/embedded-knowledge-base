@@ -97,3 +97,8 @@ python3 assistant/assistant.py tool stack-analysis --input assistant/examples/03
 ```
 
 主机样例和模拟不代表目标硬件验证；详见[阶段 3 交付核查表](docs/stage3-checklist.md)及[覆盖矩阵](docs/coverage-matrix.md)。
+
+## v2 第 4 阶段入口
+
+- [评测结果](eval/results-2026-12-02.md)：检索、排障、Skill 及回归的结果与证据边界。
+- [覆盖报告](docs/coverage-report.md)：统计口径、领域成熟度、剩余缺口与保留集隔离说明。

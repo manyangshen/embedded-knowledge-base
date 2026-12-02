@@ -4,7 +4,7 @@ title: 开编译优化后偶尔读到旧数据诊断路径
 entity_type: fault
 content_form: 操作指南
 aliases: ["优化后数据不更新"]
-keywords: ["volatile", "编译优化", "内存屏障", "DMA", "Cache", "竞态"]
+keywords: ["volatile", "编译优化", "内存屏障", "DMA", "Cache", "竞态", "CPU", "优化等级"]
 domain: ["嵌入式开发"]
 lifecycle: ["调试", "验证", "维护"]
 user_tasks: ["定位优化后读旧数据并验证同步修复"]

@@ -4,7 +4,7 @@ title: "OTA升级变砖"
 entity_type: "doc"
 content_form: "操作指南"
 aliases: []
-keywords: ["OTA升级变砖", "问题速查", "故障", "OTA", "调试", "Bootloader"]
+keywords: ["OTA升级变砖", "问题速查", "故障", "OTA", "调试", "Bootloader", "升级", "断电", "变砖"]
 domain: ["嵌入式开发"]
 lifecycle: ["调试", "维护"]
 user_tasks: ["排查OTA升级变砖"]

@@ -57,7 +57,7 @@ Python 3 标准库；在仓库根目录运行。涉及目标设备时还需对�
 ## 运行什么
 
 ```sh
-python3 skills/lessons.py skills/field-fault-lessons/input.json
+python3 skills/field-fault-lessons/lessons.py skills/field-fault-lessons/input.json
 ```
 
 这是[样例](example.md)的命令，实际任务需替换输入。退出码 0 表示输入已处理，不代表目标或方案合格；退出码 2 表示输入或调用错误。
