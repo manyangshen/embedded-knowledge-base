@@ -88,7 +88,7 @@ relations: []
 
 - [Skills 索引](skills/README.md)：12 个任务技能，提供输入、脚本、示例及运行记录。
 - [工作流索引](workflows/README.md)：6 条跨阶段协作流程，连接技能、检查点和交付证据。
-- [项目索引](projects/README.md)：3 个教学项目，涵盖传感器节点、电机控制与联网网关，提供主机构建与测试记录。
+- [项目索引](projects/README.md)：4 个教学项目，涵盖传感器节点、故障注入、电机控制与联网网关，提供主机构建与测试记录。
 - [助理使用说明](assistant/README.md)：提供关键词检索、串口排障模拟和栈分析工具入口。仓库根目录执行：
 
 ```sh
@@ -133,3 +133,8 @@ python3 assistant/assistant.py tool stack-analysis --input assistant/examples/03
 - [量产设备现场偶发故障分层追溯](docs/problems/production-intermittent-fault.md)：使用日志回收与复现矩阵追溯现场故障。
 - [阶段 13 独立验收](eval/stage13-acceptance-2026-12-03.md)：查看四个案例的小节、原因和下一步判定。
 - [阶段 13 批次日志](docs/batch-log-2026-12-03.md)：追溯本阶段提交、测试及证据边界。
+
+### 阶段 18：主机基准与无板 Linux
+
+- [传感器节点故障注入基准](projects/sensor-node-benchmark/README.md)：主机运行串口丢字节、I2C 读错和队列满的注入及恢复。
+- [Buildroot + QEMU Linux 路线](docs/routes/buildroot-qemu-linux.md)：含主机前置条件实测；构建与启动步骤尚未实测。

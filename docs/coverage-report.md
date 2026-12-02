@@ -154,3 +154,7 @@ Linux 设备节点问题的口语检索已修复：负责人问法「板子能�
 | 合计 | 204 |
 
 两个新增问题均为 `simulated`；预算使用合成输入在主机计算，现场追溯为虚构案例纸面走查，验收使用构造材料。**当前无硬件验证证据**，这些结果不证明实际续航或现场故障根因，问题页仍待复核。
+
+## 阶段 18 批次 1 补充（2026-12-02）
+
+新增 [传感器节点故障注入基准](../projects/sensor-node-benchmark/README.md)，按项目目录含 Makefile 的既有口径，项目现为 4 个；三类注入及恢复的主机证据见[运行记录](../projects/sensor-node-benchmark/build-record.md)，不代表目标硬件验证。新增[无板 Buildroot + QEMU Linux 路线](routes/buildroot-qemu-linux.md)，已实际检查主机前置条件，构建与启动尚未执行。项目与路线不计入知识实体数量；上文各阶段为历史快照，未据此提升成熟度。
