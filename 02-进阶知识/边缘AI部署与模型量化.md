@@ -23,7 +23,7 @@ verification:
   status: 待复核
   basis: "文档分析和待执行验证方案；未进行编译、仿真或硬件验证"
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000173", "evidence": "02-进阶知识/边缘AI部署与模型量化.md#原理与量化边界 与 02-进阶知识/TinyML开发工作流.md#操作步骤与决策：部署中量化模型并比较量化前后的指标；目标算子、设备和数据集需分别确定。"}]
 ---
 # 边缘AI部署与模型量化
 

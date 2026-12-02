@@ -15,7 +15,7 @@ sources: [{"location": "https://docs.kernel.org/6.14/networking/can.html", "note
 verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析及待执行验证方案；未进行编译、仿真或目标硬件测试"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000188", "evidence": "02-进阶知识/CAN总线端到端设计与故障定位.md#原理与边界 与 docs/deep/can-bus-deep.md#零基础概念：经典 CAN 显隐性位仲裁、终端和 ACK；CAN FD 须另查数据阶段规则。"}]
 ---
 # CAN总线端到端设计与故障定位
 

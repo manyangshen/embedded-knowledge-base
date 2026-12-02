@@ -15,7 +15,7 @@ sources: [{"location": "03-企业级项目全流程/PCB设计.md", "note": "原�
 verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000040", "evidence": "03-企业级项目全流程/PCB设计.md#原理详解 与 03-企业级项目全流程/PCB设计规范清单.md#原理详解：PCB 布局中的回流路径和去耦回路；具体层叠及制造约束按项目确定。"}]
 ---
 # PCB设计
 

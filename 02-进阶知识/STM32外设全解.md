@@ -15,7 +15,7 @@ sources: [{"location": "02-进阶知识/STM32外设全解.md", "note": "原文�
 verification_level: host-compiled
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核；本页主机示例的 GCC 编译和运行记录见 docs/stage19-host-verification.md（仅覆盖示例）"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000180", "evidence": "02-进阶知识/STM32外设全解.md#核心概念 与 docs/deep/interrupt-and-dma.md#零基础概念：外设事件由中断处理或 DMA 搬运；具体外设及处理器配置需核对。"}]
 ---
 # STM32外设全解
 

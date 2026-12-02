@@ -15,7 +15,7 @@ sources: [{"location": "04-面试题库/C语言.md", "note": "原文定位；不
 verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000132", "evidence": "04-面试题库/C语言.md#基础 与 08-工具链与调试/跨工具链ABI与兼容性.md#原理与比较：结构体对齐和填充受 ABI 与编译选项影响；实际布局须按目标工具链确认。"}]
 ---
 # C语言
 

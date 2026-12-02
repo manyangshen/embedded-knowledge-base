@@ -15,7 +15,7 @@ sources: [{"location": "05-问题速查/CAN通信失败.md", "note": "原文定�
 verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000144", "evidence": "05-问题速查/CAN通信失败.md#可能原因 与 02-进阶知识/CAN总线端到端设计与故障定位.md#原理与边界：位时序、终端和收发器状态可影响 CAN 通信及错误状态；具体故障须逐项验证。"}]
 ---
 # CAN通信失败
 

@@ -15,7 +15,7 @@ sources: [{"location": "02-进阶知识/Bootloader与OTA.md", "note": "原文定
 verification_level: host-compiled
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核；本页主机示例的 GCC 编译和运行记录见 docs/stage19-host-verification.md（仅覆盖示例）"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000176", "evidence": "02-进阶知识/Bootloader与OTA.md#扩展可信启动和可恢复更新 与 02-进阶知识/安全启动链设计.md#原理与信任边界：以签名验证镜像来源与完整性，更新恢复和启动信任链的覆盖范围各自不同。"}]
 ---
 # Bootloader 与 OTA
 

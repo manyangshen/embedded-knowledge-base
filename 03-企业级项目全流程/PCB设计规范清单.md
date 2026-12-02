@@ -15,7 +15,7 @@ sources: [{"location": "03-企业级项目全流程/PCB设计规范清单.md", "
 verification_level: host-compiled
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核；本页主机示例的 GCC 编译和运行记录见 docs/stage19-host-verification.md（仅覆盖示例）"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000142", "evidence": "03-企业级项目全流程/PCB设计规范清单.md#原理详解 与 02-进阶知识/电源完整性与去耦验证.md#原理与边界：去耦布局及回流路径影响芯片供电；具体容值和动态预算须按负载确定。"}]
 ---
 # PCB设计规范清单
 

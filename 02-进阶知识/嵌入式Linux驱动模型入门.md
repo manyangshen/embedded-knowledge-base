@@ -21,7 +21,7 @@ verification:
   status: 待复核
   basis: "文档分析和待执行实验方案；未进行编译、仿真或目标硬件验证"
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000189", "evidence": "02-进阶知识/嵌入式Linux驱动模型入门.md#原理与边界 与 docs/deep/linux-driver-model.md#零基础概念：设备、总线及驱动匹配和 probe 的设备模型；实际内核接口依版本。"}]
 ---
 # 嵌入式Linux驱动模型入门
 ## 目标与前置知识

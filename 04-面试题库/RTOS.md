@@ -15,7 +15,7 @@ sources: [{"location": "04-面试题库/RTOS.md", "note": "原文定位；不代
 verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000148", "evidence": "04-面试题库/RTOS.md#进阶 与 02-进阶知识/RTOS任务设计与优先级分配.md#原理与边界：优先级继承减轻任务的优先级反转但不能消除所有阻塞；依内核及锁实现。"}]
 ---
 # RTOS
 

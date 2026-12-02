@@ -21,7 +21,7 @@ verification:
   status: 待复核
   basis: "文档分析和待执行实验方案；未进行编译、仿真或目标硬件验证"
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000156", "evidence": "02-进阶知识/RTOS任务设计与优先级分配.md#原理与边界 与 03-企业级项目全流程/实时性预算与WCET估算.md#原理与边界：固定优先级任务的截止期与阻塞分析；响应时间公式仅适用于文中所列模型假设。"}]
 ---
 # RTOS任务设计与优先级分配
 ## 目标与前置知识

@@ -15,7 +15,7 @@ sources: [{"location": "05-问题速查/HardFault.md", "note": "原文定位；�
 verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000107", "evidence": "05-问题速查/HardFault.md#实战示例 与 08-工具链与调试/HardFault定位实战.md#原理详解：从有效异常栈帧中的 PC 和匹配固件的符号文件定位 HardFault；异常现场和内核能力不同。"}]
 ---
 # HardFault
 

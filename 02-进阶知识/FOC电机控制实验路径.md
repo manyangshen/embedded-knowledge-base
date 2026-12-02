@@ -15,7 +15,7 @@ sources: [{"location": "https://www.st.com/resource/en/application_note/an4076-t
 verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析和待执行的验证方案；未进行编译、仿真或硬件实验，具体平台与版本待确认"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "prerequisite", "target": "ekb-doc-000018", "evidence": "02-进阶知识/FOC电机控制实验路径.md#目标与前置知识；02-进阶知识/FOC电机控制入门.md#原理详解：实验前需要理解电流采样、坐标变换和闭环控制；入门页解释 FOC 链路。"}]
 ---
 # FOC电机控制实验路径
 

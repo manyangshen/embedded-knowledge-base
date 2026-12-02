@@ -15,7 +15,7 @@ sources: [{"location": "https://ctms.engin.umich.edu/CTMS/index.php?example=Intr
 verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析；外部资料未在线复核，未独立评审、未进行目标编译、仿真或硬件实测"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "prerequisite", "target": "ekb-doc-000125", "evidence": "02-进阶知识/PID整定与稳定性判据.md#目标与前置知识；01-基础知识/传递函数与频响测量.md#原理与推导：PID 稳定性分析明确需要传递函数；基础页推导输入输出关系与频率响应。"}]
 ---
 
 # PID整定与稳定性判据

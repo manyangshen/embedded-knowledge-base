@@ -15,7 +15,7 @@ sources: [{"location": "https://arm-software.github.io/CMSIS-DSP/v1.14.3/group__
 verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析及待执行验证方案；未进行编译、仿真或目标硬件测试"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000172", "evidence": "02-进阶知识/定点DSP运算与溢出处理.md#原理与边界 与 02-进阶知识/边缘AI部署与模型量化.md#原理与量化边界：整数表示需要量化、舍入及累加溢出预算；Q15 与模型仿射量化的表示范围不同。"}]
 ---
 # 定点DSP运算与溢出处理
 

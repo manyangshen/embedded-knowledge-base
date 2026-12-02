@@ -15,7 +15,7 @@ sources: [{"location": "05-问题速查/USB枚举失败.md", "note": "原文定�
 verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000147", "evidence": "05-问题速查/USB枚举失败.md#可能原因 与 02-进阶知识/USB枚举流程与跨层故障定位.md#原理与边界：USB 枚举涉及连接、时钟和描述符；目标页聚焦 USB 2.0 设备侧。"}]
 ---
 # USB枚举失败
 

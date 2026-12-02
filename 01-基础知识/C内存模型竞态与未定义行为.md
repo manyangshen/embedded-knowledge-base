@@ -15,7 +15,7 @@ sources: [{"location": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.p
 verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析；外部资料未在线复核，未独立评审、未进行目标编译、仿真或硬件实测"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000151", "evidence": "01-基础知识/C内存模型竞态与未定义行为.md#原理与推导 与 02-进阶知识/IPC与同步原语选型.md#原理与边界：线程共享数据需同步，volatile 不提供线程同步；IPC 还涉及具体系统和调用上下文。"}]
 ---
 
 # C内存模型竞态与未定义行为

@@ -15,7 +15,7 @@ sources: [{"location": "https://github.com/ARM-software/abi-aa/blob/main/aapcs32
 verification_level: source-listed
 verification: {"status": "待复核", "basis": "文档分析；外部资料未在线复核，未独立评审、未进行目标编译、仿真或硬件实测"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000132", "evidence": "01-基础知识/Cortex-M汇编阅读与调用约定.md#原理与阅读 与 08-工具链与调试/跨工具链ABI与兼容性.md#原理与比较：调用约定规定参数、返回值和寄存器保存；前者限 Cortex-M AAPCS32，后者比较跨工具链兼容。"}]
 ---
 
 # Cortex-M汇编阅读与调用约定

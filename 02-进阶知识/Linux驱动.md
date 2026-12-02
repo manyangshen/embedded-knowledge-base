@@ -15,7 +15,7 @@ sources: [{"location": "02-进阶知识/Linux驱动.md", "note": "原文定位�
 verification_level: host-compiled
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核；本页主机示例的 GCC 编译和运行记录见 docs/stage19-host-verification.md（仅覆盖示例）"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000149", "evidence": "02-进阶知识/Linux驱动.md#扩展设备模型与并发 与 02-进阶知识/嵌入式Linux驱动模型入门.md#原理与边界：设备、总线和驱动匹配后进入 probe；接口与资源生命周期依内核版本。"}]
 ---
 # Linux 驱动
 

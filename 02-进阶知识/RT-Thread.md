@@ -15,7 +15,7 @@ sources: [{"location": "02-进阶知识/RT-Thread.md", "note": "原文定位；�
 verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000151", "evidence": "02-进阶知识/RT-Thread.md#场景采集线程与通信线程交接 与 02-进阶知识/IPC与同步原语选型.md#原理与边界：消息队列交接需要容量和队满策略；前者为 RT-Thread 场景，后者讨论 FreeRTOS 与 Linux。"}]
 ---
 # RT-Thread
 

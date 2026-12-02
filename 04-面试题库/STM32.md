@@ -15,7 +15,7 @@ sources: [{"location": "04-面试题库/STM32.md", "note": "原文定位；不�
 verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "same_mechanism", "target": "ekb-doc-000180", "evidence": "04-面试题库/STM32.md#基础 与 docs/deep/interrupt-and-dma.md#零基础概念：DMA 在外设与内存间搬运数据并涉及缓冲交接；访问能力依芯片。"}]
 ---
 # STM32
 
