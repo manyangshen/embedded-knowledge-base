@@ -3,7 +3,7 @@ id: "ekb-doc-000071"
 title: "HardFault"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["硬故障异常"]
 keywords: ["HardFault", "问题速查", "故障", "内存", "协议", "时钟"]
 domain: ["嵌入式开发"]
 lifecycle: ["调试", "维护"]

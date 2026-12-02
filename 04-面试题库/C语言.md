@@ -3,7 +3,7 @@ id: "ekb-doc-000056"
 title: "C语言"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["C语言面试题"]
 keywords: ["C语言", "面试题库", "内存", "编译", "中断", "测试"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

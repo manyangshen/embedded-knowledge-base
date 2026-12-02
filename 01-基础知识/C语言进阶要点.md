@@ -3,7 +3,7 @@ id: "ekb-doc-000008"
 title: "C语言进阶要点"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["嵌入式C语言进阶"]
 keywords: ["C语言进阶要点", "基础知识", "编译", "协议", "内存", "HardFault"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

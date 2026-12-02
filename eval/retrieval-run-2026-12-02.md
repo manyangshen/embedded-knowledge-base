@@ -55,49 +55,49 @@ Hit@1：6/30（20.00%）；Hit@5：20/30（66.67%）。
 <!-- after:start -->
 ## 修复后复测
 
-运行时间：2026-12-02 16:20:56 UTC；每题独立进程，超时 60 秒。
+运行时间：2026-12-02 21:48:55 UTC；每题独立进程，超时 60 秒。
 有目标题：30；缺口题：6；共 36 题。
-Hit@1：23/30（76.67%）；Hit@5：30/30（100.00%）。
-平均耗时：0.140 秒/题（含缺口题及失败）。
+Hit@1：17/30（56.67%）；Hit@5：30/30（100.00%）。
+平均耗时：0.204 秒/题（含缺口题及失败）。
 
 | 题号 | 问题原文 | 期望目标 | 返回结果的文档 ID（顺序；保留未登记位置） | 命中文档 ID | Hit@1 | Hit@5 | 耗时（秒） | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | ---: | --- |
-| EV-P-001 | 上拉电阻到底起什么作用？ | ekb-doc-000011 | ekb-doc-000011、ekb-doc-000143、ekb-fault-000005、ekb-doc-000062、ekb-doc-000183 | ekb-doc-000011 | 是 | 是 | 0.120 | 正常 |
-| EV-P-002 | ADC 输入电压有噪声，模拟前端该看哪些基础环节？ | ekb-doc-000013 | ekb-doc-000067、ekb-doc-000013、ekb-doc-000124、ekb-doc-000062、ekb-doc-000025 | ekb-doc-000013 | 否 | 是 | 0.164 | 正常 |
-| EV-P-003 | 数组传给函数后为啥不能用 sizeof 算元素数？ | ekb-doc-000008 | ekb-doc-000008、ekb-doc-000011、ekb-doc-000012、ekb-doc-000015、ekb-doc-000056 | ekb-doc-000008 | 是 | 是 | 0.132 | 正常 |
-| EV-P-004 | 开优化后读到旧标志，volatile 加了就一定线程安全吗？ | ekb-fault-000002 | ekb-fault-000002、ekb-doc-000056、ekb-doc-000135、ekb-doc-000130、ekb-doc-000028 | ekb-fault-000002 | 是 | 是 | 0.142 | 正常 |
-| EV-P-005 | 怎么从 map 文件看变量放在哪块内存？ | ekb-doc-000038 | ekb-doc-000134、ekb-doc-000038、ekb-doc-000056、ekb-doc-000184、ekb-doc-000010 | ekb-doc-000038 | 否 | 是 | 0.149 | 正常 |
-| EV-P-006 | 链接时提示 undefined reference，该从哪里查？ | ekb-doc-000014 | ekb-doc-000014、ekb-doc-000038、ekb-doc-000184、ekb-doc-000001、ekb-doc-000007 | ekb-doc-000014 | 是 | 是 | 0.140 | 正常 |
-| EV-P-007 | DMA 报传输错误，地址和配置要怎么核对？ | ekb-doc-000069 | ekb-doc-000069、ekb-doc-000028、ekb-doc-000180、ekb-fault-000002、ekb-fault-000004 | ekb-doc-000069 | 是 | 是 | 0.152 | 正常 |
-| EV-P-008 | 进 HardFault 后怎样找到出错指令？ | ekb-doc-000107 | ekb-doc-000071、ekb-fault-000004、ekb-doc-000107、ekb-doc-000187、ekb-doc-000080 | ekb-doc-000107 | 否 | 是 | 0.128 | 正常 |
-| EV-P-009 | 晶振不起振，板子上先查什么？ | ekb-doc-000082 | ekb-doc-000082、ekb-doc-000075、ekb-doc-000066、ekb-doc-000084、ekb-fault-000003 | ekb-doc-000082 | 是 | 是 | 0.113 | 正常 |
-| EV-P-010 | 画 PCB 时回流路径应该怎么考虑？ | ekb-doc-000039 | ekb-doc-000039、ekb-doc-000040、ekb-doc-000065、ekb-doc-000141、ekb-doc-000051 | ekb-doc-000039 | 是 | 是 | 0.147 | 正常 |
-| EV-P-011 | 串口偶尔少一个字节，怎么分清线路、DMA 和应用丢的？ | ekb-fault-000001 | ekb-fault-000001、ekb-doc-000069、ekb-doc-000028、ekb-doc-000180、ekb-fault-000002 | ekb-fault-000001 | 是 | 是 | 0.142 | 正常 |
-| EV-P-012 | I2C 发地址后没有 ACK，要先量哪里？ | ekb-doc-000072 | ekb-doc-000072、ekb-fault-000005、ekb-doc-000183、ekb-doc-000021、ekb-doc-000051 | ekb-doc-000072 | 是 | 是 | 0.154 | 正常 |
-| EV-P-013 | FreeRTOS 中断里能不能随便调用普通队列接口？ | ekb-doc-000019 | ekb-doc-000019、ekb-doc-000045、ekb-doc-000059、ekb-doc-000028、ekb-doc-000180 | ekb-doc-000019 | 是 | 是 | 0.146 | 正常 |
-| EV-P-014 | 任务栈用着用着不够，怎样定位？ | ekb-doc-000080 | ekb-doc-000080、ekb-doc-000059、ekb-doc-000187、ekb-doc-000138、ekb-doc-000172 | ekb-doc-000080 | 是 | 是 | 0.118 | 正常 |
-| EV-P-015 | Flash 写入失败，要检查哪些前提？ | ekb-doc-000070 | ekb-doc-000070、ekb-skill-000006、ekb-fault-000004、ekb-doc-000075、ekb-doc-000004 | ekb-doc-000070 | 是 | 是 | 0.139 | 正常 |
-| EV-P-016 | OTA 中途断电后启动不了，怎么设计恢复方向？ | ekb-doc-000073 | ekb-doc-000073、ekb-doc-000016、ekb-doc-000185、ekb-doc-000155、ekb-doc-000184 | ekb-doc-000073 | 是 | 是 | 0.163 | 正常 |
-| EV-P-017 | 设备待机电流比预期高，怎么排？ | ekb-doc-000079 | ekb-doc-000079、ekb-fault-000006、ekb-doc-000150、ekb-doc-000170、ekb-doc-000018 | ekb-doc-000079 | 是 | 是 | 0.113 | 正常 |
-| EV-P-018 | 做 EMC 排查时电源和布线要关注什么？ | ekb-doc-000031 | ekb-doc-000141、ekb-doc-000031、ekb-doc-000036、ekb-doc-000062、ekb-doc-000083 | ekb-doc-000031 | 否 | 是 | 0.138 | 正常 |
-| EV-P-019 | 传感器融合为什么要考虑时间同步？ | ekb-doc-000029 | ekb-doc-000029、ekb-doc-000003、ekb-doc-000018、ekb-doc-000032、ekb-doc-000045 | ekb-doc-000029 | 是 | 是 | 0.118 | 正常 |
-| EV-P-020 | 电机控制环振荡，调参前要检查什么？ | ekb-doc-000032 | ekb-doc-000035、ekb-doc-000018、ekb-doc-000163、ekb-doc-000032、ekb-doc-000065 | ekb-doc-000032 | 否 | 是 | 0.129 | 正常 |
-| EV-P-021 | 量产烧录后怎么追溯固件版本和设备？ | ekb-doc-000054 | ekb-doc-000054、ekb-doc-000053、ekb-workflow-000006、ekb-doc-000167、ekb-doc-000044 | ekb-doc-000054 | 是 | 是 | 0.119 | 正常 |
-| EV-P-022 | 团队发布后没人知道用的哪版固件，流程怎么补？ | ekb-doc-000044 | ekb-doc-000044、ekb-workflow-000002、ekb-doc-000167、ekb-doc-000014、ekb-doc-000177 | ekb-doc-000044 | 是 | 是 | 0.108 | 正常 |
-| EV-P-023 | 汽车控制器要按 ISO 26262 建一个完整行业入口，库里有吗？ | 缺口题 | ekb-doc-000169、未登记 ID、未登记 ID、ekb-doc-000168、未登记 ID | — | — | — | 0.151 | 正常 |
-| EV-P-024 | 医疗设备软件需要行业标准和验证入口，库里能直接给全吗？ | 缺口题 | ekb-doc-000170、ekb-doc-000017、ekb-doc-000141、ekb-doc-000018、ekb-doc-000026 | — | — | — | 0.122 | 正常 |
-| EV-P-025 | 想在 MCU 上从训练到部署微型模型，有完整教程吗？ | 缺口题 | ekb-doc-000136、ekb-doc-000173、ekb-doc-000172、ekb-doc-000066、未登记 ID | — | — | — | 0.150 | 正常 |
-| EV-P-026 | 传感器要通过 MQTT 上云，库里有没有完整端到端实践？ | 缺口题 | ekb-doc-000029、ekb-doc-000051、ekb-doc-000145、ekb-doc-000175、ekb-doc-000045 | — | — | — | 0.167 | 正常 |
-| EV-P-027 | 怎么给设备做完整威胁建模和密钥管理，库里有专题吗？ | 缺口题 | ekb-doc-000177、ekb-doc-000152、ekb-doc-000174、ekb-doc-000044、ekb-doc-000154 | — | — | — | 0.128 | 正常 |
-| EV-P-028 | 汽车安全功能失效后要证明满足功能安全标准，库里有完整流程吗？ | 缺口题 | ekb-doc-000178、ekb-doc-000169、ekb-doc-000176、ekb-doc-000044、ekb-doc-000089 | — | — | — | 0.115 | 正常 |
-| EV-P-029 | 高负载时 UART 接收偶尔缺字，DMA 半满回调也迟到了。 | ekb-fault-000001 | ekb-fault-000001、ekb-doc-000069、ekb-doc-000028、ekb-doc-000180、ekb-doc-000183 | ekb-fault-000001 | 是 | 是 | 0.170 | 正常 |
-| EV-P-030 | 485 长线发送帧尾偶尔没了，DE 和地线怎么看？ | ekb-fault-000001 | ekb-fault-000001、ekb-doc-000078、ekb-doc-000077、ekb-doc-000145、ekb-doc-000063 | ekb-fault-000001 | 是 | 是 | 0.136 | 正常 |
-| EV-P-031 | 同一段读标志代码 O0 正常，O2 卡住，怎么验证？ | ekb-fault-000002 | ekb-doc-000135、ekb-fault-000002、ekb-doc-000071、ekb-doc-000072、ekb-doc-000077 | ekb-fault-000002 | 否 | 是 | 0.148 | 正常 |
-| EV-P-032 | DMA 写完后 CPU 在开缓存时看见上一帧，怎么排？ | ekb-fault-000002 | ekb-doc-000069、ekb-doc-000028、ekb-fault-000002、ekb-doc-000181、ekb-doc-000180 | ekb-fault-000002 | 否 | 是 | 0.195 | 正常 |
-| EV-P-033 | I2C 线加长后地址偶尔没 ACK，该看什么波形？ | ekb-doc-000072 | ekb-doc-000072、ekb-fault-000005、ekb-doc-000183、ekb-doc-000021、ekb-doc-000051 | ekb-doc-000072 | 是 | 是 | 0.167 | 正常 |
-| EV-P-034 | 现场升级断电变砖，发布和恢复如何一起核查？ | ekb-doc-000073 | ekb-doc-000073、ekb-doc-000155、ekb-doc-000158、ekb-doc-000071、ekb-doc-000072 | ekb-doc-000073 | 是 | 是 | 0.139 | 正常 |
-| EV-P-035 | DMA 搬运后任务拿到错位数据，还出现传输错误标志。 | ekb-doc-000069 | ekb-doc-000069、ekb-doc-000028、ekb-doc-000180、ekb-fault-000002、ekb-fault-000001 | ekb-doc-000069 | 是 | 是 | 0.148 | 正常 |
-| EV-P-036 | 传感器采样曲线抖动，怎么区分模拟噪声和数字处理？ | ekb-doc-000030 | ekb-doc-000030、ekb-doc-000029、ekb-doc-000124、ekb-doc-000162、ekb-doc-000045 | ekb-doc-000030 | 是 | 是 | 0.139 | 正常 |
+| EV-P-001 | 上拉电阻到底起什么作用？ | ekb-doc-000011 | ekb-doc-000011、ekb-doc-000143、ekb-fault-000005、ekb-doc-000062、ekb-doc-000197 | ekb-doc-000011 | 是 | 是 | 0.136 | 正常 |
+| EV-P-002 | ADC 输入电压有噪声，模拟前端该看哪些基础环节？ | ekb-doc-000013 | ekb-doc-000067、ekb-doc-000013、ekb-doc-000124、ekb-doc-000030、ekb-doc-000062 | ekb-doc-000013 | 否 | 是 | 0.237 | 正常 |
+| EV-P-003 | 数组传给函数后为啥不能用 sizeof 算元素数？ | ekb-doc-000008 | ekb-doc-000008、ekb-doc-000011、ekb-doc-000012、ekb-doc-000015、ekb-doc-000056 | ekb-doc-000008 | 是 | 是 | 0.153 | 正常 |
+| EV-P-004 | 开优化后读到旧标志，volatile 加了就一定线程安全吗？ | ekb-fault-000002 | ekb-fault-000002、ekb-doc-000193、ekb-doc-000056、ekb-doc-000135、ekb-doc-000130 | ekb-fault-000002 | 是 | 是 | 0.181 | 正常 |
+| EV-P-005 | 怎么从 map 文件看变量放在哪块内存？ | ekb-doc-000038 | ekb-doc-000134、ekb-doc-000038、ekb-doc-000056、ekb-doc-000184、ekb-doc-000010 | ekb-doc-000038 | 否 | 是 | 0.182 | 正常 |
+| EV-P-006 | 链接时提示 undefined reference，该从哪里查？ | ekb-doc-000014 | ekb-doc-000014、ekb-doc-000038、ekb-doc-000184、ekb-doc-000001、ekb-doc-000007 | ekb-doc-000014 | 是 | 是 | 0.147 | 正常 |
+| EV-P-007 | DMA 报传输错误，地址和配置要怎么核对？ | ekb-doc-000069 | ekb-doc-000069、ekb-doc-000193、ekb-doc-000028、ekb-doc-000180、ekb-fault-000004 | ekb-doc-000069 | 是 | 是 | 0.244 | 正常 |
+| EV-P-008 | 进 HardFault 后怎样找到出错指令？ | ekb-doc-000107 | ekb-doc-000071、ekb-doc-000107、ekb-fault-000004、ekb-doc-000187、ekb-doc-000080 | ekb-doc-000107 | 否 | 是 | 0.155 | 正常 |
+| EV-P-009 | 晶振不起振，板子上先查什么？ | ekb-doc-000082 | ekb-doc-000082、ekb-fault-000003、ekb-fault-000004、ekb-fault-000005、ekb-fault-000006 | ekb-doc-000082 | 是 | 是 | 0.115 | 正常 |
+| EV-P-010 | 画 PCB 时回流路径应该怎么考虑？ | ekb-doc-000039 | ekb-doc-000039、ekb-doc-000040、ekb-doc-000065、ekb-doc-000141、ekb-doc-000051 | ekb-doc-000039 | 是 | 是 | 0.172 | 正常 |
+| EV-P-011 | 串口偶尔少一个字节，怎么分清线路、DMA 和应用丢的？ | ekb-fault-000001 | ekb-fault-000001、ekb-doc-000192、ekb-doc-000069、ekb-doc-000193、ekb-doc-000028 | ekb-fault-000001 | 是 | 是 | 0.222 | 正常 |
+| EV-P-012 | I2C 发地址后没有 ACK，要先量哪里？ | ekb-doc-000072 | ekb-doc-000190、ekb-doc-000072、ekb-fault-000005、ekb-doc-000183、ekb-doc-000068 | ekb-doc-000072 | 否 | 是 | 0.246 | 正常 |
+| EV-P-013 | FreeRTOS 中断里能不能随便调用普通队列接口？ | ekb-doc-000019 | ekb-doc-000019、ekb-doc-000045、ekb-doc-000059、ekb-doc-000028、ekb-doc-000180 | ekb-doc-000019 | 是 | 是 | 0.237 | 正常 |
+| EV-P-014 | 任务栈用着用着不够，怎样定位？ | ekb-doc-000080 | ekb-doc-000148、ekb-doc-000194、ekb-doc-000059、ekb-doc-000080、ekb-doc-000088 | ekb-doc-000080 | 否 | 是 | 0.175 | 正常 |
+| EV-P-015 | Flash 写入失败，要检查哪些前提？ | ekb-doc-000070 | ekb-doc-000070、ekb-fault-000004、ekb-doc-000191、ekb-doc-000077、ekb-doc-000004 | ekb-doc-000070 | 是 | 是 | 0.241 | 正常 |
+| EV-P-016 | OTA 中途断电后启动不了，怎么设计恢复方向？ | ekb-doc-000073 | ekb-doc-000073、ekb-doc-000185、ekb-doc-000016、ekb-doc-000155、ekb-doc-000036 | ekb-doc-000073 | 是 | 是 | 0.261 | 正常 |
+| EV-P-017 | 设备待机电流比预期高，怎么排？ | ekb-doc-000079 | ekb-doc-000197、ekb-doc-000079、ekb-fault-000006、ekb-doc-000018、ekb-doc-000150 | ekb-doc-000079 | 否 | 是 | 0.175 | 正常 |
+| EV-P-018 | 做 EMC 排查时电源和布线要关注什么？ | ekb-doc-000031 | ekb-doc-000141、ekb-doc-000031、ekb-doc-000083、ekb-doc-000079、ekb-fault-000003 | ekb-doc-000031 | 否 | 是 | 0.192 | 正常 |
+| EV-P-019 | 传感器融合为什么要考虑时间同步？ | ekb-doc-000029 | ekb-doc-000029、ekb-doc-000003、ekb-doc-000018、ekb-doc-000032、ekb-doc-000045 | ekb-doc-000029 | 是 | 是 | 0.181 | 正常 |
+| EV-P-020 | 电机控制环振荡，调参前要检查什么？ | ekb-doc-000032 | ekb-doc-000035、ekb-doc-000018、ekb-doc-000032、ekb-doc-000163、ekb-fault-000004 | ekb-doc-000032 | 否 | 是 | 0.195 | 正常 |
+| EV-P-021 | 量产烧录后怎么追溯固件版本和设备？ | ekb-doc-000054 | ekb-doc-000054、ekb-doc-000198、ekb-doc-000053、ekb-workflow-000006、ekb-doc-000167 | ekb-doc-000054 | 是 | 是 | 0.188 | 正常 |
+| EV-P-022 | 团队发布后没人知道用的哪版固件，流程怎么补？ | ekb-doc-000044 | ekb-doc-000044、ekb-workflow-000002、ekb-doc-000167、ekb-doc-000177、ekb-doc-000043 | ekb-doc-000044 | 是 | 是 | 0.153 | 正常 |
+| EV-P-023 | 汽车控制器要按 ISO 26262 建一个完整行业入口，库里有吗？ | 缺口题 | ekb-doc-000169、未登记 ID、未登记 ID、ekb-doc-000168、未登记 ID | — | — | — | 0.242 | 正常 |
+| EV-P-024 | 医疗设备软件需要行业标准和验证入口，库里能直接给全吗？ | 缺口题 | ekb-doc-000170、ekb-doc-000017、ekb-doc-000141、ekb-doc-000018、ekb-doc-000026 | — | — | — | 0.216 | 正常 |
+| EV-P-025 | 想在 MCU 上从训练到部署微型模型，有完整教程吗？ | 缺口题 | ekb-doc-000136、ekb-doc-000173、ekb-doc-000172、ekb-doc-000066、未登记 ID | — | — | — | 0.187 | 正常 |
+| EV-P-026 | 传感器要通过 MQTT 上云，库里有没有完整端到端实践？ | 缺口题 | ekb-doc-000029、ekb-doc-000145、ekb-doc-000018、ekb-doc-000174、ekb-doc-000032 | — | — | — | 0.241 | 正常 |
+| EV-P-027 | 怎么给设备做完整威胁建模和密钥管理，库里有专题吗？ | 缺口题 | ekb-doc-000177、ekb-doc-000152、ekb-doc-000174、ekb-doc-000154、ekb-doc-000044 | — | — | — | 0.173 | 正常 |
+| EV-P-028 | 汽车安全功能失效后要证明满足功能安全标准，库里有完整流程吗？ | 缺口题 | ekb-doc-000178、ekb-doc-000169、ekb-doc-000176、ekb-doc-000044、ekb-doc-000089 | — | — | — | 0.191 | 正常 |
+| EV-P-029 | 高负载时 UART 接收偶尔缺字，DMA 半满回调也迟到了。 | ekb-fault-000001 | ekb-doc-000193、ekb-doc-000192、ekb-fault-000001、ekb-doc-000069、ekb-doc-000028 | ekb-fault-000001 | 否 | 是 | 0.251 | 正常 |
+| EV-P-030 | 485 长线发送帧尾偶尔没了，DE 和地线怎么看？ | ekb-fault-000001 | ekb-fault-000001、ekb-doc-000078、ekb-doc-000077、ekb-doc-000146、ekb-doc-000144 | ekb-fault-000001 | 是 | 是 | 0.157 | 正常 |
+| EV-P-031 | 同一段读标志代码 O0 正常，O2 卡住，怎么验证？ | ekb-fault-000002 | ekb-doc-000135、ekb-fault-000002、ekb-doc-000193、ekb-doc-000071、ekb-doc-000072 | ekb-fault-000002 | 否 | 是 | 0.278 | 正常 |
+| EV-P-032 | DMA 写完后 CPU 在开缓存时看见上一帧，怎么排？ | ekb-fault-000002 | ekb-doc-000193、ekb-fault-000002、ekb-doc-000069、ekb-doc-000028、ekb-doc-000180 | ekb-fault-000002 | 否 | 是 | 0.255 | 正常 |
+| EV-P-033 | I2C 线加长后地址偶尔没 ACK，该看什么波形？ | ekb-doc-000072 | ekb-doc-000190、ekb-doc-000072、ekb-fault-000005、ekb-doc-000183、ekb-doc-000068 | ekb-doc-000072 | 否 | 是 | 0.256 | 正常 |
+| EV-P-034 | 现场升级断电变砖，发布和恢复如何一起核查？ | ekb-doc-000073 | ekb-doc-000073、ekb-doc-000155、ekb-doc-000071、ekb-doc-000072、ekb-doc-000077 | ekb-doc-000073 | 是 | 是 | 0.220 | 正常 |
+| EV-P-035 | DMA 搬运后任务拿到错位数据，还出现传输错误标志。 | ekb-doc-000069 | ekb-doc-000193、ekb-doc-000069、ekb-doc-000028、ekb-doc-000088、ekb-doc-000180 | ekb-doc-000069 | 否 | 是 | 0.283 | 正常 |
+| EV-P-036 | 传感器采样曲线抖动，怎么区分模拟噪声和数字处理？ | ekb-doc-000030 | ekb-doc-000030、ekb-doc-000190、ekb-doc-000124、ekb-doc-000018、ekb-doc-000162 | ekb-doc-000030 | 是 | 是 | 0.211 | 正常 |
 
 缺口题只记录检索结果，不据此判定是否识别缺口或任务成功。
 <!-- after:end -->

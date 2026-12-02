@@ -3,7 +3,7 @@ id: "ekb-doc-000031"
 title: "可靠性与EMC"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["嵌入式可靠性与电磁兼容"]
 keywords: ["可靠性与EMC", "进阶知识", "故障", "通信", "中断", "时钟"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]

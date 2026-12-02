@@ -3,7 +3,7 @@ id: "ekb-doc-000018"
 title: "FOC电机控制入门"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["磁场定向控制入门"]
 keywords: ["FOC电机控制入门", "进阶知识", "电机", "测试", "调试", "传感器"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]
@@ -15,7 +15,7 @@ sources: [{"location": "02-进阶知识/FOC电机控制入门.md", "note": "原�
 verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "prerequisite", "target": "ekb-doc-000035", "evidence": "延伸阅读：先阅读电机控制建立背景"}]
 ---
 # FOC电机控制入门
 

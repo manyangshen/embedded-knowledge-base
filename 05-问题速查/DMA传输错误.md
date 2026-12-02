@@ -3,7 +3,7 @@ id: "ekb-doc-000069"
 title: "DMA传输错误"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["DMA传输故障"]
 keywords: ["DMA传输错误", "问题速查", "DMA", "中断", "故障", "HardFault"]
 domain: ["嵌入式开发"]
 lifecycle: ["调试", "维护"]

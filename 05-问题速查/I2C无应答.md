@@ -3,7 +3,7 @@ id: "ekb-doc-000072"
 title: "I2C无应答"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["I2C地址无应答"]
 keywords: ["I2C无应答", "问题速查", "协议", "通信", "I2C", "故障"]
 domain: ["嵌入式开发"]
 lifecycle: ["调试", "维护"]

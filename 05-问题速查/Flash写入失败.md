@@ -3,7 +3,7 @@ id: "ekb-doc-000070"
 title: "Flash写入失败"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["闪存写入失败"]
 keywords: ["Flash写入失败", "问题速查", "故障", "Flash", "HardFault", "STM32"]
 domain: ["嵌入式开发"]
 lifecycle: ["调试", "维护"]

@@ -3,7 +3,7 @@ id: "ekb-doc-000006"
 title: "点亮第一个 LED：STM32F103C8T6 + ST-LINK"
 entity_type: "doc"
 content_form: "教程"
-aliases: []
+aliases: ["STM32点亮第一个LED"]
 keywords: ["点亮第一个 LED：STM32F103C8T6 + ST-LINK", "宝宝教学", "GPIO", "STM32", "LED", "调试"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "开发"]

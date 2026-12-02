@@ -3,7 +3,7 @@ id: "ekb-doc-000073"
 title: "OTA升级变砖"
 entity_type: "doc"
 content_form: "操作指南"
-aliases: []
+aliases: ["OTA升级后无法启动"]
 keywords: ["OTA升级变砖", "问题速查", "故障", "OTA", "调试", "Bootloader", "升级", "断电", "变砖"]
 domain: ["嵌入式开发"]
 lifecycle: ["调试", "维护"]

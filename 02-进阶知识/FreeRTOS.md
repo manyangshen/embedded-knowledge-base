@@ -3,7 +3,7 @@ id: "ekb-doc-000019"
 title: "FreeRTOS"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["FreeRTOS实时操作系统"]
 keywords: ["FreeRTOS", "进阶知识", "中断", "RTOS", "UART", "GCC"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]
@@ -15,7 +15,7 @@ sources: [{"location": "02-进阶知识/FreeRTOS.md", "note": "原文定位；�
 verification_level: pending
 verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
 updated: "2026-12-02"
-relations: []
+relations: [{"type": "may_fail_with", "target": "ekb-fault-000001", "condition": "串口接收队列满或中断处理延迟时", "evidence": "场景：中断接收串口字节，任务解析；调试方法与常见坑"}]
 ---
 # FreeRTOS
 

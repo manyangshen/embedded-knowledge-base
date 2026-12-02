@@ -25,7 +25,7 @@ verification:
   status: 待复核
   basis: "正文记录合成计数的主机脚本实际输出；无实板证据"
 updated: "2026-12-03"
-relations: []
+relations: [{"type": "prerequisite", "target": "ekb-doc-000026", "evidence": "零基础正向路径：链路、地址、传输和应用分层"}]
 ---
 
 # 设备联网断连与发送失败分层定位

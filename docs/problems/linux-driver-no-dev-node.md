@@ -25,7 +25,7 @@ verification:
   status: 待复核
   basis: "正文记录合成日志输入及主机脚本实际输出；无实板证据"
 updated: "2026-12-03"
-relations: []
+relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
 
 # Linux 驱动启动后没有设备节点

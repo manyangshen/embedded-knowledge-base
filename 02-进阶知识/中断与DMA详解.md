@@ -3,7 +3,7 @@ id: "ekb-doc-000028"
 title: "中断与DMA详解"
 entity_type: "doc"
 content_form: "参考"
-aliases: []
+aliases: ["中断和直接存储器访问"]
 keywords: ["中断与DMA详解", "进阶知识", "DMA", "中断", "测试", "编译"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习"]
