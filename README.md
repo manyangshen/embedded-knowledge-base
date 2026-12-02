@@ -126,3 +126,10 @@ python3 assistant/assistant.py tool stack-analysis --input assistant/examples/03
 - [设备联网后偶尔断连或数据发不出去](docs/problems/network-disconnect-send-fail.md)：按链路、地址、连接、应用和休眠时间线定位，并用主机模拟练习。
 - [阶段 12 独立验收复测](eval/stage12-retest-2026-12-03.md)：查看修复后的四个案例及小节、原因和下一步的判定。
 - [阶段 12 批次日志](docs/batch-log-2026-12-03.md)：追溯本阶段提交、测试、验收及证据边界。
+
+## v2 第 13 阶段入口
+
+- [电池设备待机电流过高与续航不足](docs/problems/battery-standby-current.md)：按周期电流预算与测点分层排查续航问题。
+- [量产设备现场偶发故障分层追溯](docs/problems/production-intermittent-fault.md)：使用日志回收与复现矩阵追溯现场故障。
+- [阶段 13 独立验收](eval/stage13-acceptance-2026-12-03.md)：查看四个案例的小节、原因和下一步判定。
+- [阶段 13 批次日志](docs/batch-log-2026-12-03.md)：追溯本阶段提交、测试及证据边界。
