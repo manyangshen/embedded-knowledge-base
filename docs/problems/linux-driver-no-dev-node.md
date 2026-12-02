@@ -3,8 +3,8 @@ id: ekb-doc-000195
 title: Linux 驱动启动后没有设备节点
 entity_type: doc
 content_form: 操作指南
-aliases: ["Linux 驱动未创建设备节点", "Linux 驱动没有设备节点", "设备节点不出来", "driver链接缺失"]
-keywords: ["Linux", "驱动", "设备节点", "/dev", "设备树", "compatible", "probe", "probe推迟", "probe deferred", "-517", "EPROBE_DEFER", "regulator未就绪", "依赖未就绪", "设备节点不出来", "driver链接缺失", "模块未加载", "devtmpfs", "udev", "driver", "绑定"]
+aliases: ["Linux 驱动未创建设备节点", "Linux 驱动没有设备节点", "设备节点不出来", "driver链接缺失", "设备节点不见", "/dev 找不到设备", "dev 下面找不到设备"]
+keywords: ["Linux", "驱动", "设备节点", "/dev", "设备树", "compatible", "probe", "probe推迟", "probe deferred", "-517", "EPROBE_DEFER", "regulator未就绪", "依赖未就绪", "设备节点不出来", "driver链接缺失", "模块未加载", "devtmpfs", "udev", "driver", "绑定", "dev下面", "dev 下面", "/dev 找不到", "找不到设备", "进系统", "能进系统", "没有节点", "设备节点不见", "我的设备", "启动后", "用户空间", "设备节点缺失"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "调试", "验证", "维护"]
 user_tasks: ["分层定位 Linux 驱动不绑定或设备节点缺失"]
@@ -41,6 +41,8 @@ relations: []
 从应用报错和预期节点倒查：先确认设备接口、路径及权限；再查驱动注册的设备号、`/sys/bus/<总线>/devices/<设备>/driver` 链接和 probe 日志；若设备无绑定则查匹配、模块与资源供应者；若设备本身不存在则查运行时设备树、父总线及内核；最后对照 Bootloader 实际加载的内核、DTB 和启动参数。不同内核及总线路径、日志和可用命令可能不同，下面 `<总线>`、`<设备>` 是待替换占位符，不可原样执行。
 
 ## 分支判据
+
+板子能进系统后，在 dev 下面或 /dev 找不到我的设备、没有节点、设备节点不见，先确认设备接口是否应有设备节点，再从用户空间倒查绑定和启动过程。设备节点缺失或找不到设备需按下表分层取证。
 
 probe推迟（probe deferred、`-EPROBE_DEFER` 或 `-517`）、regulator未就绪和其他依赖未就绪都应沿供应者与资源引用检查；设备节点不出来或 driver链接缺失时也要先区分未绑定与节点创建问题。
 

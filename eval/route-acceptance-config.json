@@ -193,5 +193,33 @@
         "故障反向路径"
       ]
     }
+  ],
+  "电池待机电流过高": [
+    {
+      "id": "ekb-doc-000197",
+      "section_keywords": [
+        "分支判据"
+      ]
+    },
+    {
+      "id": "ekb-doc-000197",
+      "section_keywords": [
+        "故障反向路径"
+      ]
+    }
+  ],
+  "量产现场偶发故障": [
+    {
+      "id": "ekb-doc-000198",
+      "section_keywords": [
+        "分支判据"
+      ]
+    },
+    {
+      "id": "ekb-doc-000198",
+      "section_keywords": [
+        "故障反向路径"
+      ]
+    }
   ]
 }

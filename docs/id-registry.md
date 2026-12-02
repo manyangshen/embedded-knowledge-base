@@ -224,3 +224,5 @@ ID 一经分配不复用；保留已不在当前路径的记录，迁移时以�
 | ekb-doc-000194 | docs/problems/rtos-priority-inversion.md | RTOS 高优先级任务被低优先级任务拖慢 |
 | ekb-doc-000195 | docs/problems/linux-driver-no-dev-node.md | Linux 驱动启动后没有设备节点 |
 | ekb-doc-000196 | docs/problems/network-disconnect-send-fail.md | 设备联网断连与发送失败分层定位 |
+| ekb-doc-000197 | docs/problems/battery-standby-current.md | 电池设备待机电流过高与续航不足 |
+| ekb-doc-000198 | docs/problems/production-intermittent-fault.md | 量产设备现场偶发故障分层追溯 |
