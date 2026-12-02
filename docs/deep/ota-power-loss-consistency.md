@@ -20,7 +20,7 @@ sources:
     note: "公开参考，适用范围和查阅情况见正文来源"
 verification:
   status: 待复核
-  basis: "编译验证（主机）：GCC 14.2.0，代码和实测结果见验证实验；硬件及目标平台未验证"
+  basis: "主机 GCC 14.2.0 示例编译运行记录见 docs/deep/ota-power-loss-consistency.md 的验证实验及 eval/results-2026-12-02.md；仅覆盖主机固定示例，目标硬件、目标工具链和独立评审仍待验证"
 updated: "2026-12-02"
 relations: []
 ---

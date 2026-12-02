@@ -22,7 +22,7 @@ sources:
     note: "本文主机示例、实验方案和记录"
 verification:
   status: 待复核
-  basis: "编译验证（主机）：GCC 14.2.0 示例通过，命令和结果见验证实验；目标硬件、目标工具链及独立评审未验证"
+  basis: "主机 GCC 14.2.0 示例编译运行记录见 docs/deep/i2c-spi-uart-timing.md 的验证实验及 eval/results-2026-12-02.md；仅覆盖主机固定示例，目标硬件、目标工具链和独立评审仍待验证"
 updated: "2026-12-02"
 relations: []
 ---
