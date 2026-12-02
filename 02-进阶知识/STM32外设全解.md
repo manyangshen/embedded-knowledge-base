@@ -44,29 +44,7 @@ relations: []
 
 ## 实战示例
 
-从具体型号参考手册核对复用、时钟源、DMA 请求和中断映射。 下面是可独立运行的主机端 C 语言检查框架，展示把输入校验、处理和结果分开；它不访问硬件，也不代表目标芯片初始化代码。环境：Linux 或其他支持 C11 的主机，保存为 `example.c`，运行 `cc -std=c11 -Wall -Wextra -o example example.c && ./example`。
-
-```c
-#include <stdio.h>
-
-static int check_range(int value, int min, int max)
-{
-    return value >= min && value <= max;
-}
-
-int main(void)
-{
-    int value = 42;
-    if (!check_range(value, 0, 100)) {
-        puts("input out of range");
-        return 1;
-    }
-    printf("input=%d, check=ok\n", value);
-    return 0;
-}
-```
-
-移植到实际项目时，将示例输入替换成经过验证的采集数据，并按平台 API 实现初始化、超时和错误报告。先记录预期，再改变一个条件复测，保留工具版本和实验结果；不要把主机示例当成可直接烧录的固件。
+从具体型号参考手册核对复用、时钟源、DMA 请求和中断映射；见[时钟与外设协作原理](#原理细节)和[定时周期计算](#可编译示例定时周期计算)。
 
 ## 常见坑与排查
 
@@ -97,7 +75,7 @@ int main(void)
 
 ### 可编译示例：定时周期计算
 
-下面是独立的标准语言示例，用于验证本节核心计算或状态处理，不依赖特定芯片或外设。环境：普通电脑上的 GCC，支持 C11；不指定芯片。保存为 `example.c`，执行 `gcc -std=c11 -Wall -Wextra -Werror example.c -o example && ./example`。示例参数仅用于演示，移植到实际系统时须按照目标平台补充并发保护、错误处理和硬件接口。
+保存为 `example.c`，在支持 C11 的主机运行 `cc -std=c11 -Wall -Wextra -Werror example.c -o example && ./example`。此计算假设定时器时钟已知，实际时钟和计数模式须查具体型号手册。
 
 ```c
 #include <stdio.h>
@@ -110,7 +88,7 @@ int main(void) {
 }
 ```
 
-这个例子刻意保持单线程、有限输入和明确初始状态，便于先核对处理顺序。它不是完整设备驱动或生产级实现：实际项目需结合平台的数据表示、资源限制和故障策略扩展。计算结果应使用已知输入手工核对，再通过边界输入检查溢出、容量耗尽或非法参数。
+时钟为 1 MHz、预分频值为 9、重装值为 99 时，假设两者都按寄存器值加一计数，结果为 1000 Hz；其他计数模式须依手册核对。
 
 ### 调试方法与常见坑
 

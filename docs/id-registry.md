@@ -217,3 +217,6 @@ ID 一经分配不复用；保留已不在当前路径的记录，迁移时以�
 | ekb-workflow-000004 | workflows/learn-new-topic.md | 学习新主题 |
 | ekb-workflow-000005 | workflows/design-review.md | 方案设计评审 |
 | ekb-workflow-000006 | workflows/production-test-traceability.md | 量产测试与追溯 |
+| ekb-doc-000190 | docs/problems/i2c-speedup-read-errors.md | I2C 提速后偶发读错 |
+| ekb-doc-000191 | docs/problems/global-init-before-main.md | 全局变量在 main() 前如何初始化 |
+| ekb-doc-000192 | docs/problems/uart-layer-loss.md | 串口连续接收时数据丢在哪一层 |

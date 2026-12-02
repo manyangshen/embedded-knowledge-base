@@ -1,0 +1,19 @@
+{
+  "I2C 提速读错": [
+    {"id": "ekb-doc-000183", "section_keywords": ["原理深入"]},
+    {"id": "ekb-doc-000183", "section_keywords": ["常见故障案例与定位"]},
+    {"id": "ekb-doc-000037", "section_keywords": ["原理细节"]},
+    {"id": "ekb-fault-000005", "section_keywords": ["分支决策表"]}
+  ],
+  "全局变量初始化": [
+    {"id": "ekb-doc-000184", "section_keywords": ["零基础概念"]},
+    {"id": "ekb-doc-000184", "section_keywords": ["原理深入"]},
+    {"id": "ekb-doc-000184", "section_keywords": ["常见故障案例与定位"]},
+    {"id": "ekb-doc-000014", "section_keywords": ["段", "复位"]}
+  ],
+  "串口丢数分层": [
+    {"id": "ekb-fault-000001", "section_keywords": ["分支决策表"]},
+    {"id": "ekb-fault-000001", "section_keywords": ["可执行实验"]},
+    {"id": "ekb-doc-000131", "section_keywords": ["常见故障与排查"]}
+  ]
+}

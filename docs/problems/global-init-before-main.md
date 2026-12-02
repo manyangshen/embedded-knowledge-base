@@ -1,3 +1,11 @@
+---
+id: ekb-doc-000191
+title: 全局变量在 main() 前如何初始化
+verification_status: 待复核
+verification_level: host-compiled
+updated: 2026-12-03
+---
+
 # 全局变量在 main() 前如何初始化
 
 适用范围：C 静态存储期对象，以及 C++ 静态对象的启动边界。先阅读[启动过程与链接脚本：原理深入](../deep/boot-process-and-linker-script.md#原理深入)和其中的 [GNU ld 脚本片段](../deep/boot-process-and-linker-script.md#gnu-ld-脚本片段理解地址而非直接烧录)；运行地址、加载地址和启动代码必须作为一组核对。

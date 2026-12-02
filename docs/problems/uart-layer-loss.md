@@ -1,3 +1,11 @@
+---
+id: ekb-doc-000192
+title: 串口连续接收时数据丢在哪一层
+verification_status: 待复核
+verification_level: simulated
+updated: 2026-12-03
+---
+
 # 串口连续接收时数据丢在哪一层
 
 先沿[串口丢字节诊断路径的分支决策表](../diagnosis/serial-byte-loss.md#分支决策表)取证，并用[时间与数据流路线](../routes/time-and-dataflow.md#正向学习顺序)理解突发、服务间隔和缓存。终端显示缺字不能单独指认丢失层；先用发送端连续编号、长度和校验可确认的测试帧，保存原始数据与两端配置。
