@@ -72,3 +72,12 @@ relations: []
 - [评测框架](eval/README.md)：了解题集、执行方式和评分口径。
 - [ID 登记表](docs/id-registry.md)：查询文档及诊断实体的稳定 ID 和路径。
 - [阶段交付核查表](docs/stage1-checklist.md)：查看交付要求、核查方法和结果。
+
+## v2 第 2 阶段成果
+
+14 个领域各新增 4 篇专题，共 56 篇；另有 10 篇深度文档、4 条新诊断路径和 71 条来源索引。领域文档、深度文档与诊断路径的领域及 ID 可在[全局索引](索引/全局索引.md)查询。
+
+- 深度文档包括[中断与 DMA](docs/deep/interrupt-and-dma.md)、[OTA 与掉电一致性](docs/deep/ota-power-loss-consistency.md)等，[10 篇完整清单](索引/全局索引.md#v2-第-2-阶段深度文档)涵盖中断、缓存、RTOS、通信、启动、OTA、低功耗、异常及 Linux 驱动。主机示例的 GCC 验证范围见各文。
+- [来源索引](sources/README.md)：按 14 域查阅 71 条原始资料入口。
+- 新诊断路径：[设备运行数小时后重启](docs/diagnosis/device-random-reboot.md)、[偶发 HardFault](docs/diagnosis/hardfault-intermittent.md)、[I2C 偶发 NACK 或总线挂死](docs/diagnosis/i2c-nack-bus-hang.md)、[低功耗唤醒后外设异常](docs/diagnosis/low-power-wake-peripheral.md)。
+- [更新后的覆盖矩阵](docs/coverage-matrix.md)与[阶段 2 交付核查表](docs/stage2-checklist.md)：查看评级依据、剩余缺口及检查结果。

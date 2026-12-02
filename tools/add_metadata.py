@@ -36,6 +36,10 @@ def documents():
     for directory in sorted(ROOT.iterdir()):
         if directory.is_dir() and (re.match(r'^0[0-8]-', directory.name) or directory.name == '索引'):
             paths.extend(directory.rglob('*.md'))
+    # 深度文章和诊断路径属于内容实体；导航与其他设计文档不纳入分配范围。
+    for directory in (ROOT / 'docs' / 'deep', ROOT / 'docs' / 'diagnosis'):
+        if directory.is_dir():
+            paths.extend(path for path in directory.rglob('*.md') if path.name != 'README.md')
     return sorted(paths, key=lambda p: p.relative_to(ROOT).as_posix())
 
 

@@ -127,5 +127,75 @@ ID 一经分配不复用；保留已不在当前路径的记录，迁移时以�
 | ekb-doc-000121 | 索引/术语表.md | 术语表 |
 | ekb-doc-000122 | 索引/知识图谱.md | 知识图谱：学习链与故障链 |
 | ekb-doc-000123 | 索引/验收审计.md | 第六轮验收审计 |
+| ekb-doc-000124 | 01-基础知识/采样定理与混叠的工程应用.md | 采样定理与混叠的工程应用 |
+| ekb-doc-000125 | 01-基础知识/传递函数与频响测量.md | 传递函数与频响测量 |
+| ekb-doc-000126 | 02-进阶知识/PID整定与稳定性判据.md | PID整定与稳定性判据 |
+| ekb-doc-000127 | 08-工具链与调试/示波器测量误差与探头接地.md | 示波器测量误差与探头接地 |
+| ekb-doc-000128 | 01-基础知识/嵌入式C++语言特性取舍.md | 嵌入式C++语言特性取舍 |
+| ekb-doc-000129 | 01-基础知识/Cortex-M汇编阅读与调用约定.md | Cortex-M汇编阅读与调用约定 |
+| ekb-doc-000130 | 01-基础知识/C内存模型竞态与未定义行为.md | C内存模型竞态与未定义行为 |
+| ekb-doc-000131 | 01-基础知识/环形缓冲与静态内存池设计.md | 环形缓冲与静态内存池设计 |
+| ekb-doc-000132 | 08-工具链与调试/跨工具链ABI与兼容性.md | 跨工具链ABI与兼容性 |
+| ekb-doc-000133 | 08-工具链与调试/可重现构建与CMake工程化.md | 可重现构建与CMake工程化 |
+| ekb-doc-000134 | 08-工具链与调试/Map文件与符号分析.md | Map文件与符号分析 |
+| ekb-doc-000135 | 08-工具链与调试/优化等级与代码尺寸取舍.md | 优化等级与代码尺寸取舍 |
+| ekb-doc-000136 | 02-进阶知识/FPGA与MCU异构系统设计入门.md | FPGA与MCU异构系统设计入门 |
+| ekb-doc-000137 | 02-进阶知识/定点DSP运算与溢出处理.md | 定点DSP运算与溢出处理 |
+| ekb-doc-000138 | 02-进阶知识/MMU与MPU内存保护设计.md | MMU与MPU内存保护设计 |
+| ekb-doc-000139 | 02-进阶知识/缓存一致性与处理器平台迁移.md | 缓存一致性与处理器平台迁移 |
+| ekb-doc-000140 | 02-进阶知识/信号完整性定量设计与测量.md | 信号完整性定量设计与测量 |
+| ekb-doc-000141 | 02-进阶知识/EMC与ESD设计整改及验证.md | EMC与ESD设计整改及验证 |
+| ekb-doc-000142 | 02-进阶知识/电源完整性与去耦验证.md | 电源完整性与去耦验证 |
+| ekb-doc-000143 | 02-进阶知识/复位电路与电平转换故障排查.md | 复位电路与电平转换故障排查 |
+| ekb-doc-000144 | 02-进阶知识/CAN总线端到端设计与故障定位.md | CAN总线端到端设计与故障定位 |
+| ekb-doc-000145 | 02-进阶知识/Modbus工业协议端到端实践.md | Modbus工业协议端到端实践 |
+| ekb-doc-000146 | 02-进阶知识/BLE与WiFi无线选型及共存.md | BLE与WiFi无线选型及共存 |
+| ekb-doc-000147 | 02-进阶知识/USB枚举流程与跨层故障定位.md | USB枚举流程与跨层故障定位 |
+| ekb-doc-000148 | 02-进阶知识/RTOS任务设计与优先级分配.md | RTOS任务设计与优先级分配 |
+| ekb-doc-000149 | 02-进阶知识/嵌入式Linux驱动模型入门.md | 嵌入式Linux驱动模型入门 |
+| ekb-doc-000150 | 02-进阶知识/设备树编写与调试.md | 设备树编写与调试 |
+| ekb-doc-000151 | 02-进阶知识/IPC与同步原语选型.md | IPC与同步原语选型 |
+| ekb-doc-000152 | 02-进阶知识/配置管理与参数存储.md | 配置管理与参数存储 |
+| ekb-doc-000153 | 02-进阶知识/嵌入式日志系统设计.md | 嵌入式日志系统设计 |
+| ekb-doc-000154 | 02-进阶知识/远程管理与设备影子.md | 远程管理与设备影子 |
+| ekb-doc-000155 | 02-进阶知识/掉电一致性设计与恢复.md | 掉电一致性设计与恢复 |
+| ekb-doc-000156 | 03-企业级项目全流程/实时性预算与WCET估算.md | 实时性预算与WCET估算 |
+| ekb-doc-000157 | 03-企业级项目全流程/嵌入式性能剖析与长稳测试.md | 嵌入式性能剖析与长稳测试 |
+| ekb-doc-000158 | 03-企业级项目全流程/故障注入方法与用例.md | 故障注入方法与用例 |
+| ekb-doc-000159 | 03-企业级项目全流程/功耗测量与长稳测试设计.md | 功耗测量与长稳测试设计 |
+| ekb-doc-000160 | 02-进阶知识/音频采集与处理链.md | 音频采集与处理链 |
+| ekb-doc-000161 | 02-进阶知识/视频基础与摄像头接口编码.md | 视频基础与摄像头接口编码 |
+| ekb-doc-000162 | 02-进阶知识/传感器标定方法与误差验证.md | 传感器标定方法与误差验证 |
+| ekb-doc-000163 | 02-进阶知识/FOC电机控制实验路径.md | FOC电机控制实验路径 |
+| ekb-doc-000164 | 03-企业级项目全流程/嵌入式持续集成流水线.md | 嵌入式持续集成流水线 |
+| ekb-doc-000165 | 03-企业级项目全流程/硬件在环测试入门.md | 硬件在环测试入门 |
+| ekb-doc-000166 | 03-企业级项目全流程/生产烧录校准与测试流程.md | 生产烧录校准与测试流程 |
+| ekb-doc-000167 | 03-企业级项目全流程/版本发布量产追溯与现场维护.md | 版本发布量产追溯与现场维护 |
+| ekb-doc-000168 | 03-企业级项目全流程/工业控制应用入口.md | 工业控制应用入口 |
+| ekb-doc-000169 | 03-企业级项目全流程/汽车电子应用入口.md | 汽车电子应用入口 |
+| ekb-doc-000170 | 03-企业级项目全流程/医疗设备应用入口.md | 医疗设备应用入口 |
+| ekb-doc-000171 | 03-企业级项目全流程/能源与消费电子应用入口.md | 能源与消费电子应用入口 |
+| ekb-doc-000172 | 02-进阶知识/边缘AI部署与模型量化.md | 边缘AI部署与模型量化 |
+| ekb-doc-000173 | 02-进阶知识/TinyML开发工作流.md | TinyML开发工作流 |
+| ekb-doc-000174 | 02-进阶知识/物联网安全接入与证书管理.md | 物联网安全接入与证书管理 |
+| ekb-doc-000175 | 02-进阶知识/边缘计算架构与数据管道.md | 边缘计算架构与数据管道 |
+| ekb-doc-000176 | 02-进阶知识/安全启动链设计.md | 安全启动链设计 |
+| ekb-doc-000177 | 02-进阶知识/固件加密与密钥管理.md | 固件加密与密钥管理 |
+| ekb-doc-000178 | 02-进阶知识/安全相关容错设计与降级策略.md | 安全相关容错设计与降级策略 |
+| ekb-doc-000179 | 02-进阶知识/FMEA与故障模式分析入门.md | FMEA与故障模式分析入门 |
+| ekb-doc-000180 | docs/deep/interrupt-and-dma.md | 中断与 DMA 深度 |
+| ekb-doc-000181 | docs/deep/cache-coherency.md | 缓存一致性深度 |
+| ekb-doc-000182 | docs/deep/rtos-scheduling-priority-inversion.md | RTOS 调度与优先级反转深度 |
+| ekb-doc-000183 | docs/deep/i2c-spi-uart-timing.md | I2C/SPI/UART 时序深度 |
+| ekb-doc-000184 | docs/deep/boot-process-and-linker-script.md | 启动过程与链接脚本深度 |
+| ekb-doc-000185 | docs/deep/ota-power-loss-consistency.md | OTA 与掉电一致性深度 |
+| ekb-doc-000186 | docs/deep/low-power-design.md | 低功耗设计深度 |
+| ekb-doc-000187 | docs/deep/hardfault-diagnosis.md | HardFault 定位深度 |
+| ekb-doc-000188 | docs/deep/can-bus-deep.md | CAN 总线深度 |
+| ekb-doc-000189 | docs/deep/linux-driver-model.md | 嵌入式 Linux 驱动模型深度 |
 | ekb-fault-000001 | docs/diagnosis/serial-byte-loss.md | 串口偶尔丢字节诊断路径 |
 | ekb-fault-000002 | docs/diagnosis/stale-data-after-optimization.md | 开编译优化后偶尔读到旧数据诊断路径 |
+| ekb-fault-000003 | docs/diagnosis/device-random-reboot.md | 设备跑几小时自己重启诊断路径 |
+| ekb-fault-000004 | docs/diagnosis/hardfault-intermittent.md | HardFault 偶发诊断路径 |
+| ekb-fault-000005 | docs/diagnosis/i2c-nack-bus-hang.md | I2C 偶发 NACK/总线挂死诊断路径 |
+| ekb-fault-000006 | docs/diagnosis/low-power-wake-peripheral.md | 低功耗唤醒后外设异常诊断路径 |

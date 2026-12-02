@@ -2,6 +2,10 @@
 
 - [串口偶尔丢字节诊断路径](serial-byte-loss.md)：从线路到应用逐段定位。
 - [开编译优化后偶尔读到旧数据诊断路径](stale-data-after-optimization.md)：区分编译器、并发、缓存和内存放置。
+- [设备跑几小时自己重启诊断路径](device-random-reboot.md)：结合复位源、供电、软件和环境证据定位。
+- [HardFault 偶发诊断路径](hardfault-intermittent.md)：从有效异常现场追查内存、中断及时钟配置。
+- [I2C 偶发 NACK/总线挂死诊断路径](i2c-nack-bus-hang.md)：区分电气、协议、设备状态和驱动恢复。
+- [低功耗唤醒后外设异常诊断路径](low-power-wake-peripheral.md)：核查时钟、状态、电源域和唤醒时序。
 
 ## 写法说明
 
