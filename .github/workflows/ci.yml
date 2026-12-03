@@ -18,3 +18,9 @@ jobs:
         run: python3 tools/check_links.py
       - name: 公开路线回归
         run: python3 eval/run_route_acceptance.py
+      - name: 路线验收反例测试
+        run: python3 -m unittest discover -s eval -p 'test_route_acceptance.py'
+      - name: 传感器节点基准主机测试
+        run: make -C projects/sensor-node-benchmark test
+      - name: 联网网关主机测试
+        run: make -C projects/connected-gateway-device test
