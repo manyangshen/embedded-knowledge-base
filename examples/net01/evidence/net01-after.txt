@@ -1,0 +1,15 @@
+requested opportunity 1: len=6 a5 02 00 65 80 90 queue=3 dropped=0
+requested opportunity 2: len=6 a5 02 00 ca c4 95 queue=2 dropped=0
+requested opportunity 3: len=6 a5 02 01 2f 5a 2f queue=1 dropped=0
+requested opportunity 4: len=6 a5 02 01 94 4c 9f queue=0 dropped=0
+requested after four: frames=4/4 valid_ordered=4/4 queue=0 dropped=0
+requested fifth: len=0 queue=0 dropped=0
+alternate opportunity 1: len=6 a5 02 ff ff a1 9c queue=3 dropped=0
+alternate opportunity 2: len=6 a5 02 00 00 bc 93 queue=2 dropped=0
+alternate opportunity 3: len=6 a5 02 12 34 af 55 queue=1 dropped=0
+alternate opportunity 4: len=6 a5 02 a5 02 7e 5a queue=0 dropped=0
+alternate after four: frames=4/4 valid_ordered=4/4 queue=0 dropped=0
+alternate fifth: len=0 queue=0 dropped=0
+simultaneous final: len=0 queue=0 dropped=0
+short-buffer retry: len=6 queue=0 dropped=0
+NET-01 acceptance: PASS (0 failures)

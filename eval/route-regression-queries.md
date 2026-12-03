@@ -80,3 +80,9 @@
 - Rx buffer should be placed in a nocache memory region
 - Zephyr 升级后串口异步 DMA 接收缓冲区报错还堆崩溃
 - STM32F7 Zephyr 3.7.0 UART DMA
+
+## NET-01 离线缓存恢复不补发
+
+- 离线缓存后链路恢复不补发，为什么没有新采样就发不出去？
+- NET-01 断网恢复后缓存数据不上传，怎么重现实验？
+- NET-01 接收端怎么判断重复，样本相同能去重吗？

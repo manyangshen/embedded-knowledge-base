@@ -256,5 +256,31 @@
         "迁移核对表"
       ]
     }
+  ],
+  "NET-01 离线缓存恢复不补发": [
+    {
+      "id": "ekb-doc-000200",
+      "section_keywords": [
+        "适用条件与根因"
+      ]
+    },
+    {
+      "id": "ekb-doc-000200",
+      "section_keywords": [
+        "运行命令与证据"
+      ]
+    },
+    {
+      "id": "ekb-doc-000200",
+      "section_keywords": [
+        "接收端重复判别与证据边界"
+      ]
+    },
+    {
+      "id": "ekb-doc-000200",
+      "section_keywords": [
+        "零基础原理与最小实验"
+      ]
+    }
   ]
 }
