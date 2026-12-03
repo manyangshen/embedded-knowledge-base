@@ -6,6 +6,8 @@
 - **产物路径** `evidence/j2-pcie-r1-20261204/`
 - **日期** 2026-12-04
 
+本页和配套 JSON 记录首轮结果。当前脚本已加入 NVIDIA 的 0.15 mm 对内偏斜限值，原始板的 RX0 复跑为违规，退出 1。 [第二轮偏斜复跑](../../docs/quality-upgrade-round2-skew-2026-12-04.md)
+
 原始板上的 `/PCIE0_RX0_P` 和 `/PCIE0_RX0_N` 均有完整的 J15–J2 端点路径，通过已确认的线宽下限和同层 P/N 线段净距检查。候选只将 P 腿一段线从 0.200 mm 缩至 0.080 mm，保持两腿路径和 1.664115 mm 的长度偏斜。检查脚本与 KiCad DRC 命中同一段的板级最小线宽违规。现板缺少偏斜或等长限值，偏斜仅报告测量值。
 
 ## 输入快照和 J2 网络
@@ -89,7 +91,7 @@ RX0 是无串接器件的已布直连对。P 腿从 J15.133（板文件 37965–
 
 ## 复现
 
-从知识库根目录执行。下例优先使用主机上的 KiCad 10.0.8 AppImage 解包版，`KICAD_CLI` 可指定同版本的其他安装。所有新工作文件均写入新建的临时目录。
+从知识库根目录执行。下例提取首轮归档脚本，优先使用主机上的 KiCad 10.0.8 AppImage 解包版。`KICAD_CLI` 可指定同版本的其他安装。所有新工作文件均写入新建的临时目录。
 
 ```bash
 set -eu
@@ -98,6 +100,7 @@ evidence="$PWD/evidence/j2-pcie-r1-20261204"
 work=$(mktemp -d /tmp/j2-pcie-r1-replay.XXXXXX)
 cli=${KICAD_CLI:-/tmp/AppDir/usr/bin/kicad-cli}
 board=carrier-clean-sheet.kicad_pcb
+git show 877235a:evidence/j2-pcie-r1-20261204/check_j2.py > "$work/check_j2.py"
 export XDG_CONFIG_HOME="$work/config" XDG_CACHE_HOME="$work/cache"
 export XDG_STATE_HOME="$work/state" XDG_DATA_HOME="$work/data"
 mkdir -p "$XDG_CONFIG_HOME/kicad/10.0"
@@ -115,11 +118,11 @@ for mode in original candidate; do
 done
 (cd "$work/candidate" && patch --batch --forward --fuzz=0 -p0 < "$evidence/candidate.patch")
 
-python3 "$evidence/check_j2.py" check "$work/original/$board" > "$work/original-check.json"
+python3 "$work/check_j2.py" check "$work/original/$board" > "$work/original-check.json"
 candidate_status=0
-python3 "$evidence/check_j2.py" check "$work/candidate/$board" > "$work/candidate-check.json" || candidate_status=$?
+python3 "$work/check_j2.py" check "$work/candidate/$board" > "$work/candidate-check.json" || candidate_status=$?
 test "$candidate_status" -eq 1
-python3 "$evidence/check_j2.py" compare-zones "$work/original/$board" "$work/candidate/$board" \
+python3 "$work/check_j2.py" compare-zones "$work/original/$board" "$work/candidate/$board" \
   > "$work/zones-before-refill.json"
 
 for mode in original candidate; do
@@ -131,8 +134,8 @@ for mode in original candidate; do
     test "$status" -eq 5
   )
 done
-python3 "$evidence/check_j2.py" compare-drc "$work/original-drc.json" "$work/candidate-drc.json" > "$work/drc-diff.json"
-python3 "$evidence/check_j2.py" compare-zones "$work/original/$board" "$work/candidate/$board" \
+python3 "$work/check_j2.py" compare-drc "$work/original-drc.json" "$work/candidate-drc.json" > "$work/drc-diff.json"
+python3 "$work/check_j2.py" compare-zones "$work/original/$board" "$work/candidate/$board" \
   > "$work/zones-after-refill.json"
 printf '%s\n' "$work"
 ```

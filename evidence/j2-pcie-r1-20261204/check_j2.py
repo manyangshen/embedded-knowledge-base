@@ -16,6 +16,13 @@ PAIR = {
     "/PCIE0_RX0_P": {("J15", "133"), ("J2", "43")},
     "/PCIE0_RX0_N": {("J15", "131"), ("J2", "41")},
 }
+# Frozen design: P3767 PCIe0 Gen3 x4 Root Port to J2 M.2 NVMe.
+# Apply the PCB trace-length limit to the planar pad-to-pad mismatch.
+RX0_MAX_SKEW_MM = 0.15
+RX0_SKEW_SOURCE = (
+    "NVIDIA Jetson-Orin-NX-Nano-Design-Guide_DG-10931-001_v1.5.pdf, "
+    "section 7.2.1, Table 7-10, printed p. 39 (PDF p. 49), PCB within pair (intra-pair) skew"
+)
 NM_PER_MM = 1_000_000
 TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|[()]|[^\s()"]+')
 
@@ -245,7 +252,9 @@ def project_constraints(project_path):
         "default_diff_pair_gap_opt_mm": default["diff_pair_gap"],
         "default_diff_pair_via_gap_opt_mm": default["diff_pair_via_gap"],
         "rx0_specific_diff_pair_limits": None,
-        "rx0_skew_or_matched_length_limit_mm": None,
+        "rx0_skew_or_matched_length_limit_mm": RX0_MAX_SKEW_MM,
+        "rx0_skew_limit_source": RX0_SKEW_SOURCE,
+        "rx0_skew_limit_metric": "planar_skew_abs_mm",
     }
 
 
@@ -282,18 +291,25 @@ def check(board_path, project_path):
                                    "minimum_mm": clearance, **witness})
     p_leg, n_leg = legs.values()
     planar_skew = skew = None
+    skew_status = "not_measurable"
     if all(leg["single_unbranched_path"] for leg in legs.values()):
-        planar_skew = abs(p_leg["pad_to_pad_planar_mm"] - n_leg["pad_to_pad_planar_mm"])
-        skew = abs(p_leg["pad_to_pad_with_vias_mm"] - n_leg["pad_to_pad_with_vias_mm"])
+        planar_skew = round(abs(p_leg["pad_to_pad_planar_mm"] - n_leg["pad_to_pad_planar_mm"]), 6)
+        skew = round(abs(p_leg["pad_to_pad_with_vias_mm"] - n_leg["pad_to_pad_with_vias_mm"]), 6)
+        skew_status = "pass_planar_skew"
+        skew_limit = constraints["rx0_skew_or_matched_length_limit_mm"]
+        if planar_skew > skew_limit:
+            skew_status = "violation"
+            violations.append({"rule": "rx0_intra_pair_skew", "nets": list(PAIR),
+                               "planar_skew_abs_mm": planar_skew, "maximum_mm": skew_limit})
     return {
         "board": board_path.name,
         "constraints": constraints,
         "legs": legs,
         "min_opposite_track_edge_gap_by_layer": layer_gaps,
         "track_clearance_minimum_mm": clearance,
-        "planar_skew_abs_mm": round(planar_skew, 6) if planar_skew is not None else None,
-        "with_vias_skew_abs_mm": round(skew, 6) if skew is not None else None,
-        "skew_status": "no_confirmed_limit",
+        "planar_skew_abs_mm": planar_skew,
+        "with_vias_skew_abs_mm": skew,
+        "skew_status": skew_status,
         "status": "violation" if violations else "pass_checked_constraints",
         "violations": violations,
     }

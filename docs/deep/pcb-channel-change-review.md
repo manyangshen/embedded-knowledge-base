@@ -46,6 +46,14 @@
 4. 以实际叠层复核参考面。固定空间比较需事先冻结基线样本坐标、来源对象、网络、目标参考层、采样间距及纳入/排除规则，两板用同一批绝对点、同一方法评估，报告每层命中/总数和未覆盖坐标；不能将各板各自沿线采样的比例视为同口径变化。另沿改后完整实际路径、焊盘和过孔采样，单列结果及分母；核查空洞、跨层过渡、铜岛与全局连接和回流路径。采样只是局部筛查，不能证明连续回流或阻抗合格。
 5. 将数值 DRC 门槛与完整验收分别判定：逐项核查差分耦合和偏斜、阻抗、回流、VBUS 供电与保护、原理图一致性、3D 装配及插拔、USB 链路、ESD/EMC、制造和实板测试；列出依据、判据、证据、责任人与状态。未执行或证据不足标记待验证，不因 DRC 达标而关闭。
 
+## Jetson Orin Nano 载板 J2 的 PCIe 对内偏斜
+
+产品冻结输入 `requirements/v5-frozen-design-input.md` 第 5–6 行将 J15 的 Jetson Orin Nano 8GB P3767 至 J2 的 M.2 2280 Key M NVMe 链路配置为 **PCIe Gen3 x4**。模块侧为 PCIe0（C4，UPHY0 lanes 7–4）Root Port。登记限值时应核对代际、模组和通道配置。 [NVIDIA 模块设计指南 §3.1](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · [NVIDIA Jetson Linux r36.3 的 PCIe 控制器说明](https://docs.nvidia.com/jetson/archives/r36.3/DeveloperGuide/HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html#pcie-controller-features)
+
+载板数据差分对 P/N 的对内偏斜上限为 **0.15 mm**。NVIDIA `Jetson-Orin-NX-Nano-Design-Guide_DG-10931-001_v1.5.pdf` §7.2.1 表 7-10 在印刷第 39 页（PDF 第 49 页）列出该限值，对应延时栏为 **1 ps**。脚本用 J15 至 J2 焊盘中心之间的平面走线长度差与 0.15 mm 比较，同时报告含过孔垂直跨度的几何差值。指南还规定在不连续点前及相邻不连续点之间进行对内匹配，分段匹配和电气传播时延仍待验证。 [NVIDIA 模块设计指南 §7.2.1](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide)
+
+原始 PCB 的 RX0 平面偏斜 **1.664115 mm**，超限 **1.514115 mm**。脚本报告 `rx0_intra_pair_skew` 并退出 1。本次在 CAD 文件上复跑，未做实板测试。 [检查脚本](../../evidence/j2-pcie-r1-20261204/check_j2.py) · [检索与复跑记录](../quality-upgrade-round2-skew-2026-12-04.md)
+
 ## 第二步第二次返工：已知结果与证据边界
 
 任务摘要称：PCIe J2 边界删铜后，使用 freerouting 2.6.0 / Java 25 并优化 DSN，仍未取得可导入的 SES；该路径是自动布线失败边界，不能据此声称 J2 已重布。之后改选影响面较小的 J3 USB 调试通道，联动调整 J12、D53、R117、R127，经 SES 重布和局部修正达到项目数值 DRC 门槛 **6/0/0/1**。摘要未提供四个数各自的类别、顺序、规则配置或完整报告，须以原始记录核对，不能将其解读为零错误或通用门槛。
