@@ -62,6 +62,6 @@ relations: []
 
 ## 更多入口与维护
 
-[问题案例](docs/problems/zephyr-stm32-uart-dma-nocache.md) · [工具与 Skills](skills/README.md) · [项目](projects/README.md) · [来源](sources/README.md) · [验收题集](eval/README.md) · [贡献说明](CONTRIBUTING.md)
+[问题案例](docs/problems/zephyr-stm32-uart-dma-nocache.md) · [NET-01 离线缓存恢复案例](docs/problems/net01-offline-recovery.md) · [业务项目接入](templates/project-onboarding/README.md) · [工具与 Skills](skills/README.md) · [项目](projects/README.md) · [来源](sources/README.md) · [验收题集](eval/README.md) · [贡献说明](CONTRIBUTING.md)
 
 维护者可查看[批次开发记录](docs/batch-log-2026-12-03.md)、[知识模型](docs/knowledge-model.md)、[覆盖矩阵](docs/coverage-matrix.md)和[下一轮覆盖缺口](docs/next-coverage-gaps.md)。

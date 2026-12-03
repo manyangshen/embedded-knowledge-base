@@ -1,0 +1,26 @@
+requested opportunity 1: len=0 queue=4 dropped=0
+requested opportunity 2: len=0 queue=4 dropped=0
+requested opportunity 3: len=0 queue=4 dropped=0
+requested opportunity 4: len=0 queue=4 dropped=0
+requested after four: frames=0/4 valid_ordered=0/4 queue=4 dropped=0
+FAIL: four opportunities must produce four frames
+FAIL: frames must be valid and in FIFO order
+FAIL: queue must be empty after four opportunities
+requested fifth: len=0 queue=4 dropped=0
+FAIL: fifth opportunity changed empty queue or drop counter
+alternate opportunity 1: len=0 queue=4 dropped=0
+alternate opportunity 2: len=0 queue=4 dropped=0
+alternate opportunity 3: len=0 queue=4 dropped=0
+alternate opportunity 4: len=0 queue=4 dropped=0
+alternate after four: frames=0/4 valid_ordered=0/4 queue=4 dropped=0
+FAIL: four opportunities must produce four frames
+FAIL: frames must be valid and in FIFO order
+FAIL: queue must be empty after four opportunities
+alternate fifth: len=0 queue=4 dropped=0
+FAIL: fifth opportunity changed empty queue or drop counter
+FAIL: second simultaneous-case frame must be new sample
+FAIL: simultaneous case must drain without a drop
+simultaneous final: len=0 queue=1 dropped=0
+FAIL: sample retained after short buffer must send on next opportunity
+short-buffer retry: len=0 queue=1 dropped=0
+NET-01 acceptance: FAIL (11 failures)

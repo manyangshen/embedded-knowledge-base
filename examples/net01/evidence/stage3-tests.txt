@@ -1,0 +1,49 @@
+date: 2026-12-03 UTC
+environment: Linux x86_64; GCC 14.2.0; Python 3.13.5; C host state machine + Python receiver
+command: make clean && make && make test
+rm -f test_runner
+gcc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/node.c tests/main.c -o test_runner -lm
+./test_runner
+传感器节点测试通过：CRC、环形缓冲、状态转换、离线缓存与丢弃计数
+exit=0
+command: gcc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/node.c tests/net01_acceptance.c -o /tmp/net01_acceptance && /tmp/net01_acceptance
+requested opportunity 1: len=6 a5 02 00 65 80 90 queue=3 dropped=0
+requested opportunity 2: len=6 a5 02 00 ca c4 95 queue=2 dropped=0
+requested opportunity 3: len=6 a5 02 01 2f 5a 2f queue=1 dropped=0
+requested opportunity 4: len=6 a5 02 01 94 4c 9f queue=0 dropped=0
+requested after four: frames=4/4 valid_ordered=4/4 queue=0 dropped=0
+requested fifth: len=0 queue=0 dropped=0
+alternate opportunity 1: len=6 a5 02 ff ff a1 9c queue=3 dropped=0
+alternate opportunity 2: len=6 a5 02 00 00 bc 93 queue=2 dropped=0
+alternate opportunity 3: len=6 a5 02 12 34 af 55 queue=1 dropped=0
+alternate opportunity 4: len=6 a5 02 a5 02 7e 5a queue=0 dropped=0
+alternate after four: frames=4/4 valid_ordered=4/4 queue=0 dropped=0
+alternate fifth: len=0 queue=0 dropped=0
+simultaneous final: len=0 queue=0 dropped=0
+short-buffer retry: len=6 queue=0 dropped=0
+NET-01 acceptance: PASS (0 failures)
+exit=0
+command: make test-receiver
+gcc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/node.c tests/e2e_source.c -o /tmp/offline_e2e_source
+python3 tests/test_receiver.py
+test_boundaries_and_cli (__main__.EndToEnd.test_boundaries_and_cli) ... ok
+test_scenarios (__main__.EndToEnd.test_scenarios) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.018s
+
+OK
+boundary/CLI: CRC vector, invalid header, truncation, streaming and JSON PASS
+group=0 normal: values=[101, 202, 303, 404] accepted=4; final queue=0 dropped=0
+group=0 offline: offline queue=4 dropped=0 frames=0
+group=0 recovery: values=[101, 202, 303, 404] accepted=4 queue=0 dropped=0 fifth=0
+group=0 corruption: accepted=3 crc_failed=1 values=[101, 303, 404]
+group=0 duplicate: accepted=5 possible_duplicates=1 retained=1 (identity ambiguous)
+group=0 frames: a50200658090 a50200cac495 a502012f5a2f a50201944c9f
+group=1 normal: values=[65535, 0, 4660, 42242] accepted=4; final queue=0 dropped=0
+group=1 offline: offline queue=4 dropped=0 frames=0
+group=1 recovery: values=[65535, 0, 4660, 42242] accepted=4 queue=0 dropped=0 fifth=0
+group=1 corruption: accepted=3 crc_failed=1 values=[65535, 4660, 42242]
+group=1 duplicate: accepted=5 possible_duplicates=1 retained=1 (identity ambiguous)
+group=1 frames: a502ffffa19c a5020000bc93 a5021234af55 a502a5027e5a
+exit=0

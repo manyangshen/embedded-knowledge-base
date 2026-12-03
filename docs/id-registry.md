@@ -227,3 +227,4 @@ ID 一经分配不复用；保留已不在当前路径的记录，迁移时以�
 | ekb-doc-000197 | docs/problems/battery-standby-current.md | 电池设备待机电流过高与续航不足 |
 | ekb-doc-000198 | docs/problems/production-intermittent-fault.md | 量产设备现场偶发故障分层追溯 |
 | ekb-doc-000199 | docs/problems/zephyr-stm32-uart-dma-nocache.md | STM32F7 升级 Zephyr 后 UART DMA 接收缓冲区 nocache 报错 |
+| ekb-doc-000200 | docs/problems/net01-offline-recovery.md | NET-01 离线缓存后链路恢复不补发 |

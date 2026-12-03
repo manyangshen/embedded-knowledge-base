@@ -115,6 +115,7 @@ def main():
     stage13_groups = {"电池待机电流过高", "量产现场偶发故障"}
     old_counts = Counter()
     batch2_counts = Counter()
+    net01_counts = Counter()
     number = 0
     for group, questions in groups.items():
         for index, query in enumerate(questions):
@@ -148,7 +149,9 @@ def main():
                           *([] if results else ["无返回小节。"]), ""]
                 continue
             counts[category] += 1
-            if group == "Zephyr STM32 UART DMA 迁移案例":
+            if group == "NET-01 离线缓存恢复不补发":
+                net01_counts[category] += 1
+            elif group == "Zephyr STM32 UART DMA 迁移案例":
                 batch2_counts[category] += 1
             elif group in stage13_groups:
                 stage13_counts[category] += 1
@@ -181,7 +184,7 @@ def main():
     summaries = [distribution('承诺路线（失败计入门槛）', counts),
                  distribution('探索性路线（不计入门槛）', exploratory_counts),
                  f"新增 CLI 三类：通过 {cli_counts['通过']} 题；失败 {cli_counts['失败']} 题。" + '；'.join(f'{name} {result}' for name, result in cli_by_group.items()) + '。',
-                 distribution('本批迁移案例', batch2_counts), distribution('阶段13新增子集', stage13_counts), distribution('全部旧回归（含阶段13修复问法）', old_counts), distribution('旧23题', prior_counts), distribution('阶段13修复问法', repair_counts), distribution('阶段12子集', stage12_counts), distribution('阶段8/9子集', stage89_counts), distribution('原九题', original_counts), distribution('阶段9新增题', added_counts), distribution('阶段10子集', stage10_counts), distribution('阶段10组后续新增题', stage11_counts)]
+                 distribution('NET-01 案例', net01_counts), distribution('本批迁移案例', batch2_counts), distribution('阶段13新增子集', stage13_counts), distribution('全部旧回归（含阶段13修复问法）', old_counts), distribution('旧23题', prior_counts), distribution('阶段13修复问法', repair_counts), distribution('阶段12子集', stage12_counts), distribution('阶段8/9子集', stage89_counts), distribution('原九题', original_counts), distribution('阶段9新增题', added_counts), distribution('阶段10子集', stage10_counts), distribution('阶段10组后续新增题', stage11_counts)]
     lines[8:8] = [*summaries, ""]
     args.output.write_text("\n".join(lines), encoding="utf-8")
     print('\n'.join(summaries))

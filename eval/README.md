@@ -38,6 +38,8 @@
 
 ## 案例、工具与验收的关联
 
+- [NET-01 离线恢复承诺路线题](route-regression-queries.md#net-01-离线缓存恢复不补发)检索案例的根因、实验和接收端边界。
+
 - [Zephyr 原始报错路线题](route-regression-queries.md#zephyr-stm32-uart-dma-迁移案例)检查版本案例的检索定位；[适用性反例](../assistant/tests/test_case_applicability.py)检查明确排除 DMA 等必要条件的输入。
 - [串口预算实例](../docs/decisions/uart-buffer-budget.md#从预算到实验和回归)与[分层路线题](route-regression-queries.md#串口丢数分层)配合；[决策工具测试](../tools/tests/test_decision_tools.py)检查预算与返修分组边界。
 - [返修分组实例](../docs/decisions/repair-analysis.md#从分组到现场验收)与[现场故障路线题](route-regression-queries.md#量产现场偶发故障)连接分层统计和补证。
