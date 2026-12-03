@@ -36,7 +36,7 @@ def metadata(text):
         top = re.match(r'^([\w-]+):\s*(.*)$', line)
         if top:
             active, value = top.groups()
-            if active in ('aliases', 'keywords', 'platforms'):
+            if active in ('aliases', 'keywords', 'platforms', 'requires'):
                 if value.startswith('[') and value.endswith(']'):
                     data[active] = [scalar(x) for x in next(csv.reader([value[1:-1]], skipinitialspace=True)) if x.strip()]
                 else:
@@ -47,7 +47,7 @@ def metadata(text):
                 status = re.search(r'["\']?status["\']?\s*:\s*(["\']?)([^,}\"\']+)\1', value)
                 if status:
                     data['status'] = status.group(2).strip()
-        elif active in ('aliases', 'keywords', 'platforms'):
+        elif active in ('aliases', 'keywords', 'platforms', 'requires'):
             item = re.match(r'^\s+-\s+(.+?)\s*$', line)
             if item:
                 data[active].append(scalar(item.group(1)))
@@ -294,11 +294,23 @@ def excerpt(text, terms, bigrams, forbidden):
     return sentence if len(sentence) <= 220 else sentence[:219] + '…'
 
 
+def negated_requirement(query, term):
+    """识别紧邻术语的否定；只约束文档声明的必要条件。"""
+    escaped = re.escape(term)
+    return bool(re.search(r'(?:没有使用|没有启用|未使用|未启用|不使用|不启用|无需|没有|不用|无|非)\s*' + escaped + r'(?![a-z0-9_])', query, re.I)
+                or re.search(r'(?<![a-z0-9_])' + escaped + r'\s*(?:未启用|未使用|没有启用|没有使用|已关闭|关闭)', query, re.I))
+
+
 def search(query, top, documents):
     forbidden = constraints(query)
     positive_query = re.sub(r'(?:没有|无|不用|不能用|无法使用|不能使用|没(?:有)?)(?:任何|可用的?|一台|一个|使用|用)?\s*(?=' + TOOL_PATTERN + ')', '', query)
     for tool in forbidden:
         positive_query = positive_query.replace(tool, ' ')
+    # 已否定的前提不作为正向关键词扩展；前提来自文档元数据。
+    requirements = {term for _, meta, _, _ in documents for term in meta.get('requires', [])}
+    for term in requirements:
+        if negated_requirement(query, term):
+            positive_query = re.sub(re.escape(term), ' ', positive_query, flags=re.I)
     original, terms, expanded, core = query_terms(positive_query, documents)
     suffixes = set(re.findall(r'(?<!\.)\.[a-z][a-z0-9]{0,9}(?![a-z0-9_])', query.lower()))
     if not original:
@@ -317,6 +329,9 @@ def search(query, top, documents):
     ]
     results = []
     for path, meta, title, parts in documents:
+        # 明确排除与用户所述条件矛盾的专门案例；缺少条件不等于否定。
+        if any(negated_requirement(query, term) for term in meta.get('requires', [])):
+            continue
         aliases = meta.get('aliases', [])
         keywords = meta.get('keywords', [])
         title_hits = term_hits(title, terms)
@@ -325,8 +340,8 @@ def search(query, top, documents):
         alias_hits = [a for a in aliases if len(a) >= 2 and contains(query.lower(), a.lower())]
         # 同时识别嵌在中文长句中的元数据术语，不把整句当成唯一词。
         keyword_hits = [k for k in keywords if term_hits(k, terms) or
-                        (len(k) >= 2 and contains(query.lower(), k.lower()))]
-        exact_keywords = [k for k in keywords if len(k) >= 2 and contains(query.lower(), k.lower())]
+                        (len(k) >= 2 and contains(positive_query.lower(), k.lower()))]
+        exact_keywords = [k for k in keywords if len(k) >= 2 and contains(positive_query.lower(), k.lower())]
         ranked_sections = []
         for heading, text in parts:
             hits = term_hits(heading + '\n' + text, terms)

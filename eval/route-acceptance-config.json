@@ -236,5 +236,25 @@
   "CLI 文件后缀": {
     "cli_assertion": "suffix",
     "id": "ekb-skill-000006"
-  }
+  },
+  "Zephyr STM32 UART DMA 迁移案例": [
+    {
+      "id": "ekb-doc-000199",
+      "section_keywords": [
+        "上游现象与证据"
+      ]
+    },
+    {
+      "id": "ekb-doc-000199",
+      "section_keywords": [
+        "分支判据"
+      ]
+    },
+    {
+      "id": "ekb-doc-000199",
+      "section_keywords": [
+        "迁移核对表"
+      ]
+    }
+  ]
 }

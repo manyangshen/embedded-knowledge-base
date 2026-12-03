@@ -5,6 +5,7 @@ entity_type: doc
 content_form: 操作指南
 aliases: ["DMA 缓存旧数据", "DMA 缓存不一致", "DMA完成中断", "读到上一包序号", "上一包数据", "完成计数正常但内容旧", "DMA写后CPU读前"]
 keywords: ["DMA", "缓存", "Cache", "D-Cache", "旧数据", "旧值", "数据不更新", "接收", "发送", "invalidate", "clean", "缓存行", "完成中断", "DMA完成中断", "读到上一包序号", "上一包数据", "完成计数正常但内容旧", "DMA写后CPU读前", "上一包", "半满", "全满", "缓冲区所有权", "volatile"]
+requires: ["DMA"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "开发", "调试", "验证"]
 user_tasks: ["判断 DMA 传输后旧数据出现在哪个交接环节", "验证缓存维护及缓冲所有权"]

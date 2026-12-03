@@ -68,3 +68,9 @@
 ## CLI 文件后缀
 
 - .su文件怎么看栈占用
+
+## Zephyr STM32 UART DMA 迁移案例
+
+- Rx buffer should be placed in a nocache memory region
+- Zephyr 升级后串口异步 DMA 接收缓冲区报错还堆崩溃
+- STM32F7 Zephyr 3.7.0 UART DMA
