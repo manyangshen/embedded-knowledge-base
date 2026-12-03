@@ -138,3 +138,11 @@ python3 assistant/assistant.py tool stack-analysis --input assistant/examples/03
 
 - [传感器节点故障注入基准](projects/sensor-node-benchmark/README.md)：主机运行串口丢字节、I2C 读错和队列满的注入及恢复。
 - [Buildroot + QEMU Linux 路线](docs/routes/buildroot-qemu-linux.md)：含主机前置条件实测；构建与启动步骤尚未实测。
+
+### 设计与发布决策实例
+
+- [OTA 配置迁移与回滚](projects/connected-gateway-device/ota-persistence.md)：主机持久字节和四个重启点。
+- [串口缓冲区预算](docs/decisions/uart-buffer-budget.md)：可调整帧、服务时间与流控，计算可写空间下界。
+- [量产返修分组记录](docs/decisions/repair-analysis.md)：合成小样本、分组工具和跨团队模板。
+
+以上为主机仿真或合成数据，均未在实板或真实量产数据上验证。
