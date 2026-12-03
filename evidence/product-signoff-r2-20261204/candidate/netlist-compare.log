@@ -1,0 +1,4 @@
+All 220 nets have identical names and ref/pin membership.
+/PCIE0_PERST [('J15', '181'), ('J2', '50')]
+/PCIE0_RX1_P [('J15', '139'), ('J2', '31')]
+/PCIE_WAKE [('J15', '179'), ('J2', '54')]
