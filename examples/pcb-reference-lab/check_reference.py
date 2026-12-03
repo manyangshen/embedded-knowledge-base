@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the reference copper under the straight CLK_DEMO trace in these fixtures."""
+"""Check reference copper under a collinear horizontal trace chain."""
 import argparse
 import json
 import math
@@ -20,12 +20,26 @@ def check(path, config):
     if (config["signal_layer"], config["reference_layer"]) != ("F.Cu", "In1.Cu"):
         raise ValueError("本几何检查仅支持顶层水平直线和紧邻的 In1.Cu")
     signal = [t for t in b.GetTracks() if t.GetNetname() == config["signal_net"]]
-    if len(signal) != 1 or type(signal[0]) is not pcbnew.PCB_TRACK:
-        raise ValueError("被测网络必须是单段直线。分支、换层或圆弧需要其他检查")
-    track = signal[0]
-    a, z = track.GetStart(), track.GetEnd()
-    if track.GetLayer() != pcbnew.F_Cu or a.y != z.y:
-        raise ValueError("本试件的走线应为 F.Cu 上的水平直线")
+    if not signal or any(type(t) is not pcbnew.PCB_TRACK for t in signal):
+        raise ValueError("网络须仅包含直线段；过孔或圆弧不支持")
+    pads = [pad for fp in b.GetFootprints() for pad in fp.Pads()
+            if pad.GetNetname() == config["signal_net"]]
+    if len(pads) > 2:
+        raise ValueError("网络包含多于两个焊盘，无法排除分支")
+    width = signal[0].GetWidth()
+    y = signal[0].GetStart().y
+    intervals = []
+    for track in signal:
+        a, z = track.GetStart(), track.GetEnd()
+        if (track.GetLayer() != pcbnew.F_Cu or a.y != y or z.y != y
+                or track.GetWidth() != width or width <= 0 or a.x == z.x):
+            raise ValueError("仅支持同层、等宽、共线的水平直线段")
+        intervals.append(tuple(sorted((a.x, z.x))))
+    intervals.sort()
+    # Strict endpoint equality rules out gaps, duplicate/overlapping segments,
+    # branches and ambiguous topology. Never interpolate missing copper.
+    if any(prev[1] != cur[0] for prev, cur in zip(intervals, intervals[1:])):
+        raise ValueError("线段必须无重叠且首尾相接；断线或其他拓扑无法判定")
     refs = [zone for zone in b.Zones()
             if not zone.GetIsRuleArea() and zone.IsOnLayer(pcbnew.In1_Cu)
             and zone.GetNetname() == config["reference_net"]
@@ -34,17 +48,17 @@ def check(path, config):
         raise ValueError("需要规则指定的唯一 In1.Cu 参考覆铜")
 
     # Exclude the two connector launches, including pad antipads, from this local test.
-    left, right = sorted([a.x, z.x])
+    left, right = intervals[0][0], intervals[-1][1]
     margin_mm = config["pad_end_exclusion_mm"]
     if not math.isfinite(margin_mm) or margin_mm < 0:
         raise ValueError("焊盘端排除长度须为有限非负值")
     margin = pcbnew.FromMM(margin_mm)
     left += margin
     right -= margin
-    if left >= right or track.GetWidth() <= 0:
+    if left >= right or width <= 0:
         raise ValueError("走线内部检查区域为空")
-    y1 = a.y - track.GetWidth() // 2
-    y2 = y1 + track.GetWidth()
+    y1 = y - width // 2
+    y2 = y1 + width
     strip = pcbnew.SHAPE_POLY_SET()
     strip.NewOutline()
     for x, y in [(left, y1), (right, y1), (right, y2), (left, y2)]:
