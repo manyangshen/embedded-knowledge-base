@@ -24,3 +24,5 @@ jobs:
         run: make -C projects/sensor-node-benchmark test
       - name: 联网网关主机测试
         run: make -C projects/connected-gateway-device test
+      - name: 串口预算与返修分组测试
+        run: python3 -m unittest discover -s tools/tests -p "test_*.py"
