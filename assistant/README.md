@@ -4,9 +4,9 @@
 
 ## 索引与评分
 
-每次启动子命令时扫描 Markdown 文件，读取顶部 front matter 中的 `id`、`title`、`aliases`、`keywords`、`platforms` 和 `verification.status`，并按 Markdown 标题切分正文小节（跳过代码块中的标题）。未迁移的文档使用标题或文件名，缺失 ID、平台和状态时明确显示未知。解析器支持仓库现用的标量、行内及分行字符串数组和行内或分行的验证状态，不是通用 YAML 解析器。`.git`、`.venv`、`node_modules`、`__pycache__` 目录不扫描。
+每次启动子命令时扫描 Markdown 文件，读取顶部 front matter 中的 `id`、`title`、`aliases`、`keywords`、`platforms`、可选的 `requires` 和 `verification.status`，并按 Markdown 标题切分正文小节（跳过代码块中的标题）。未迁移的文档使用标题或文件名，缺失 ID、平台和状态时明确显示未知。解析器支持仓库现用的标量、行内及分行字符串数组和行内或分行的验证状态，不是通用 YAML 解析器。`.git`、`.venv`、`node_modules`、`__pycache__` 目录不扫描。
 
-英文和数字按词边界匹配，中文按连续子串及二元组匹配；加入 UART/串口、DMA、HardFault、NACK、cache 及丢字节等内置别名，并匹配各文档的元数据别名。标题和别名的命中权重高于关键词及正文；中文二元组只提供有限加分，单独一个二元组不足以构成命中。同分按路径排序。每个结果给出匹配原因、平台、按路径归类的内容类型、验证状态、ID、小节、路径和下一步。缺少 ID 时不会编造；零结果退出码为 0，并提示更换关键词及查看[覆盖矩阵](../docs/coverage-matrix.md)。
+英文和数字按词边界匹配，中文按连续子串及二元组匹配；加入 UART/串口、DMA、HardFault、NACK、cache 及丢字节等内置别名，并匹配各文档的元数据别名。标题和别名的命中权重高于关键词及正文；中文二元组只提供有限加分，单独一个二元组不足以构成命中。对声明 `requires` 的案例，如果问题明确否定其中必要条件，则不返回该案例；未提及条件不会视为否定。此规则只识别紧邻术语的常见否定表达，不构成完整语义理解。同分按路径排序。每个结果给出匹配原因、平台、按路径归类的内容类型、验证状态、ID、小节、路径和下一步。缺少 ID 时不会编造；零结果退出码为 0，并提示更换关键词及查看[覆盖矩阵](../docs/coverage-matrix.md)。
 
 ## 用法
 
@@ -29,3 +29,15 @@ python3 assistant/assistant.py tool stack-analysis --input assistant/examples/03
 - [栈分析工具](examples/03-tool-stack/run-record.md)。
 
 按各记录中的命令从仓库根目录重新运行，对照真实输出与退出码；文档、元数据或索引变化会使排序和文本发生变化，应人工复核引用。最后执行 `python3 tools/check_links.py`。这些样例是功能回归，并非 [eval 评测框架](../eval/README.md) 中的完整独立评测，也不能据此宣称通过其门槛。
+
+## 分析日志、配置或表格
+
+`analyze` 接受 UTF-8 文件或标准输入，默认按文本处理；CSV 必须显式指定 `--format csv`，包括表头。命令在仓库根目录运行：
+
+```sh
+printf '%s\n' 'Rx buffer should be placed in a nocache memory region' | python3 assistant/assistant.py analyze
+printf '%s\n' 'CONFIG_DCACHE=y' | python3 assistant/assistant.py analyze
+python3 assistant/assistant.py analyze --format csv --input tools/data/repair-simpson.csv
+```
+
+输出包含引用文档和小节、适用条件、当前判断、缺失证据及成本最低的下一次验证。报错原文和相关配置项使用有限规则匹配；未知文本给出通用补证建议。CSV 若有 `firmware,hardware,observed,returns,window_start,window_end` 表头，则按[返修分组工具](../docs/decisions/repair-analysis.md#示例记录合成数据)验证并描述各组及总体比例；其他结构只报告行列数并要求字段解释。输入格式错误或空输入退出 2，成功处理退出 0 不代表诊断正确或测试通过。规则不理解所有否定、格式及上下文；配置片段不能代替最终构建结果，比例不能证明因果关系。请去除密钥及敏感信息并人工核对引用。

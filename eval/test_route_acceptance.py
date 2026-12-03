@@ -44,7 +44,7 @@ class RouteAcceptanceTest(unittest.TestCase):
                     answer['id'] = 'impossible-document-id-for-acceptance-test'
         proc, report = self.run_acceptance(config, self.groups)
         self.assertNotEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertIn('承诺路线（失败计入门槛）：正确小节 0 题；命中文章但错小节 0 题；未命中 30 题。', proc.stdout)
+        self.assertIn(f'承诺路线（失败计入门槛）：正确小节 0 题；命中文章但错小节 0 题；未命中 {sum(len(q) for name, q in self.groups.items() if isinstance(self.config[name], list))} 题。', proc.stdout)
         self.assertIn('新增 CLI 三类：通过 3 题；失败 0 题', report)
 
     def test_wrong_section_fails_and_exploratory_does_not(self):

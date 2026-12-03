@@ -1,13 +1,15 @@
 # 路线检索回归结果（指定文件日期 2026-12-03）
 
-实际运行时间：2026-12-02 21:23:11 UTC。
+实际运行时间：2026-12-03 03:36:06 UTC。
 
 方法：每条原句单独作为 `search` 的查询参数，取前 5 条；答案配置与题集分离，检索参数不含答案配置。新增 CLI 三题分别检查所有结果摘录、否定约束下首位及后缀查询首位；原有 30 题按前五条中最佳匹配判定：文档 ID 和该配置的全部小节关键词匹配为正确小节；只有可接受文档 ID 为命中文章但错小节；否则未命中。结果反映检索输出，不代表人工已经验证答案或故障原因。
 
 未命中表示未命中配置中的答案，并不表示知识库没有相关内容。原九题按阶段8/9三个问题组的前三条统计，其余为阶段9新增题；DMA 和 RTOS 组各前三条为阶段10子集，其后新增题单独统计；阶段12原有六题单独统计；Linux 组第四题为阶段13修复问法。阶段13两组为新增子集；全部旧回归包括旧23题及修复问法。
 
-原有30题：正确小节 30 题；命中文章但错小节 0 题；未命中 0 题。
+承诺路线（失败计入门槛）：正确小节 33 题；命中文章但错小节 0 题；未命中 0 题。
+探索性路线（不计入门槛）：正确小节 0 题；命中文章但错小节 0 题；未命中 0 题。
 新增 CLI 三类：通过 3 题；失败 0 题。CLI 答案摘录 通过；CLI 否定约束 通过；CLI 文件后缀 通过。
+本批迁移案例：正确小节 3 题；命中文章但错小节 0 题；未命中 0 题。
 阶段13新增子集：正确小节 6 题；命中文章但错小节 0 题；未命中 0 题。
 全部旧回归（含阶段13修复问法）：正确小节 24 题；命中文章但错小节 0 题；未命中 0 题。
 旧23题：正确小节 23 题；命中文章但错小节 0 题；未命中 0 题。
@@ -127,9 +129,9 @@
 
 1. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
 2. `ekb-fault-000001` / 分支决策表 / `docs/diagnosis/serial-byte-loss.md`
-3. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
-4. `ekb-doc-000078` / 现场排查卡 / `05-问题速查/串口乱码.md`
-5. `ekb-doc-000017` / 常见坑与排查 / `02-进阶知识/CAN总线详解.md`
+3. `ekb-doc-000078` / 现场排查卡 / `05-问题速查/串口乱码.md`
+4. `ekb-doc-000017` / 常见坑与排查 / `02-进阶知识/CAN总线详解.md`
+5. `ekb-doc-000018` / 常见坑与排查 / `02-进阶知识/FOC电机控制入门.md`
 
 ## 第 9 题：串口丢数分层
 
@@ -142,19 +144,19 @@
 1. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
 2. `ekb-fault-000001` / 分支决策表 / `docs/diagnosis/serial-byte-loss.md`
 3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
-4. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
+4. `ekb-doc-000199` / 分支判据与对照测量 / `docs/problems/zephyr-stm32-uart-dma-nocache.md`
 5. `ekb-doc-000078` / 现场排查卡 / `05-问题速查/串口乱码.md`
 
 ## 第 10 题：串口丢数分层
 
 实际查询原句：发送端序号连续，应用拿到的数据有缺口，怎么逐层找丢失位置？
 
-判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000192，小节包含配置关键词：分层观测。
+判定：**正确小节**。第 2 条的文档 ID 为 ekb-doc-000192，小节包含配置关键词：分层观测。
 
 返回小节（按检索顺序）：
 
-1. `ekb-doc-000192` / 分层观测 / `docs/problems/uart-layer-loss.md`
-2. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
+1. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
+2. `ekb-doc-000192` / 分层观测 / `docs/problems/uart-layer-loss.md`
 3. `ekb-doc-000071` / 常见坑与排查 / `05-问题速查/HardFault.md`
 4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
 5. `ekb-doc-000077` / 常见坑与排查 / `05-问题速查/下载失败.md`
@@ -169,9 +171,9 @@
 
 1. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
 2. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
-3. `ekb-fault-000002` / 分支决策表 / `docs/diagnosis/stale-data-after-optimization.md`
-4. `ekb-doc-000069` / 排查步骤 / `05-问题速查/DMA传输错误.md`
-5. `ekb-doc-000028` / 常见坑与排查 / `02-进阶知识/中断与DMA详解.md`
+3. `ekb-doc-000199` / 分支判据与对照测量 / `docs/problems/zephyr-stm32-uart-dma-nocache.md`
+4. `ekb-fault-000002` / 分支决策表 / `docs/diagnosis/stale-data-after-optimization.md`
+5. `ekb-doc-000069` / 排查步骤 / `05-问题速查/DMA传输错误.md`
 
 ## 第 12 题：DMA 缓存旧数据
 
@@ -182,10 +184,10 @@
 返回小节（按检索顺序）：
 
 1. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
-2. `ekb-fault-000002` / 分支决策表 / `docs/diagnosis/stale-data-after-optimization.md`
-3. `ekb-doc-000069` / 排查步骤 / `05-问题速查/DMA传输错误.md`
-4. `ekb-doc-000181` / 验证实验 / `docs/deep/cache-coherency.md`
-5. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
+2. `ekb-doc-000199` / 分支判据与对照测量 / `docs/problems/zephyr-stm32-uart-dma-nocache.md`
+3. `ekb-fault-000002` / 分支决策表 / `docs/diagnosis/stale-data-after-optimization.md`
+4. `ekb-doc-000069` / 排查步骤 / `05-问题速查/DMA传输错误.md`
+5. `ekb-doc-000181` / 验证实验 / `docs/deep/cache-coherency.md`
 
 ## 第 13 题：DMA 缓存旧数据
 
@@ -196,10 +198,10 @@
 返回小节（按检索顺序）：
 
 1. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
-2. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
-3. `ekb-doc-000069` / 排查步骤 / `05-问题速查/DMA传输错误.md`
-4. `ekb-doc-000028` / 常见坑与排查 / `02-进阶知识/中断与DMA详解.md`
-5. `ekb-doc-000180` / 常见故障案例与定位 / `docs/deep/interrupt-and-dma.md`
+2. `ekb-doc-000069` / 排查步骤 / `05-问题速查/DMA传输错误.md`
+3. `ekb-doc-000028` / 常见坑与排查 / `02-进阶知识/中断与DMA详解.md`
+4. `ekb-doc-000180` / 常见故障案例与定位 / `docs/deep/interrupt-and-dma.md`
+5. `ekb-fault-000004` / 分支决策表 / `docs/diagnosis/hardfault-intermittent.md`
 
 ## 第 14 题：RTOS 优先级反转
 
@@ -331,12 +333,12 @@
 
 实际查询原句：DHCP 续租失败后连接断了，应该先看什么？
 
-判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000196，小节包含配置关键词：分支判据。
+判定：**正确小节**。第 2 条的文档 ID 为 ekb-doc-000196，小节包含配置关键词：分支判据。
 
 返回小节（按检索顺序）：
 
-1. `ekb-doc-000196` / 分支判据 / `docs/problems/network-disconnect-send-fail.md`
-2. `ekb-doc-000076` / 排查步骤 / `05-问题速查/USB枚举失败.md`
+1. `ekb-doc-000076` / 排查步骤 / `05-问题速查/USB枚举失败.md`
+2. `ekb-doc-000196` / 分支判据 / `docs/problems/network-disconnect-send-fail.md`
 3. `ekb-doc-000146` / 常见故障与排查 / `02-进阶知识/BLE与WiFi无线选型及共存.md`
 4. `ekb-doc-000017` / 常见坑与排查 / `02-进阶知识/CAN总线详解.md`
 5. `ekb-doc-000018` / 常见坑与排查 / `02-进阶知识/FOC电机控制入门.md`
@@ -350,10 +352,10 @@
 返回小节（按检索顺序）：
 
 1. `ekb-doc-000196` / 分支判据 / `docs/problems/network-disconnect-send-fail.md`
-2. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
-3. `ekb-fault-000006` / 分支决策表 / `docs/diagnosis/low-power-wake-peripheral.md`
-4. `ekb-doc-000197` / 分支判据 / `docs/problems/battery-standby-current.md`
-5. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
+2. `ekb-doc-000197` / 分支判据 / `docs/problems/battery-standby-current.md`
+3. `ekb-doc-000194` / 分支判据 / `docs/problems/rtos-priority-inversion.md`
+4. `ekb-fault-000006` / 分支决策表 / `docs/diagnosis/low-power-wake-peripheral.md`
+5. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
 
 ## 第 25 题：电池待机电流过高
 
@@ -485,10 +487,52 @@ CLI 断言：**通过**。首位 ekb-skill-000006 / 执行步骤 / skills/analyz
 2. `未登记 ID` / 助理 CLI 回归 / `docs/stage3-checklist.md`
 3. `未登记 ID` / 输入材料 / `skills/analyze-resources/example.md`
 4. `未登记 ID` / 样例运行记录 / `skills/analyze-resources/run-record.md`
-5. `未登记 ID` / 栈分析工具回归 / `assistant/examples/03-tool-stack/run-record.md`
+5. `未登记 ID` / README 模拟与工具示例 / `docs/stage19-host-verification.md`
 
 - 答案摘录：用与目标一致的工具链和优化选项构建并保留 .su 和 map；运行脚本排序函数栈帧，另核对 map 中段及内存区域、调用链、中断嵌套和运行时高水位与执行时间。
 - 答案摘录：0；输出单函数栈占用报告，默认阈值 100 字节。
 - 答案摘录：以下内容与 input.su 完全一致；保存文件后运行技能中的命令。
 - 答案摘录：此记录仅证明主机样例处理结果，不证明目标硬件或完整工程已验证。
-- 答案摘录：退出码 0。input.txt 说明任务，input.su 是输入，真实标准输出见 output.txt，报告见 stack-report.txt。
+- 答案摘录：README 的 simulated 仅反映排障演示；栈报告不代表总栈或目标验证。
+
+## 第 34 题：Zephyr STM32 UART DMA 迁移案例
+
+实际查询原句：Rx buffer should be placed in a nocache memory region
+
+判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000199，小节包含配置关键词：上游现象与证据。
+
+返回小节（按检索顺序）：
+
+1. `ekb-doc-000199` / 上游现象与证据 / `docs/problems/zephyr-stm32-uart-dma-nocache.md`
+2. `ekb-doc-000184` / GNU ld 脚本片段：理解地址而非直接烧录 / `docs/deep/boot-process-and-linker-script.md`
+3. `ekb-doc-000119` / v2 第 13 阶段问题条目 / `索引/全局索引.md`
+4. `ekb-doc-000010` / 实战示例 / `01-基础知识/操作系统概念.md`
+5. `ekb-doc-000145` / 操作步骤与决策 / `02-进阶知识/Modbus工业协议端到端实践.md`
+
+## 第 35 题：Zephyr STM32 UART DMA 迁移案例
+
+实际查询原句：Zephyr 升级后串口异步 DMA 接收缓冲区报错还堆崩溃
+
+判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000199，小节包含配置关键词：分支判据。
+
+返回小节（按检索顺序）：
+
+1. `ekb-doc-000199` / 分支判据与对照测量 / `docs/problems/zephyr-stm32-uart-dma-nocache.md`
+2. `ekb-doc-000193` / 分支判据 / `docs/problems/dma-cache-stale-data.md`
+3. `ekb-doc-000192` / 分支判据 / `docs/problems/uart-layer-loss.md`
+4. `ekb-doc-000069` / 排查步骤 / `05-问题速查/DMA传输错误.md`
+5. `ekb-doc-000028` / 常见坑与排查 / `02-进阶知识/中断与DMA详解.md`
+
+## 第 36 题：Zephyr STM32 UART DMA 迁移案例
+
+实际查询原句：STM32F7 Zephyr 3.7.0 UART DMA
+
+判定：**正确小节**。第 1 条的文档 ID 为 ekb-doc-000199，小节包含配置关键词：上游现象与证据。
+
+返回小节（按检索顺序）：
+
+1. `ekb-doc-000199` / 上游现象与证据 / `docs/problems/zephyr-stm32-uart-dma-nocache.md`
+2. `ekb-doc-000193` / 零基础正向路径 / `docs/problems/dma-cache-stale-data.md`
+3. `ekb-doc-000028` / 实战示例 / `02-进阶知识/中断与DMA详解.md`
+4. `ekb-doc-000183` / 原理深入 / `docs/deep/i2c-spi-uart-timing.md`
+5. `ekb-doc-000069` / 现象 / `05-问题速查/DMA传输错误.md`

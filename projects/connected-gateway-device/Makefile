@@ -7,5 +7,6 @@ test_runner: $(SOURCES) $(wildcard src/*.h)
 	$(CC) $(CFLAGS) -Isrc $(SOURCES) -o $@ -lm
 test: test_runner
 	./test_runner
+	python3 -m unittest discover -s tests -p "test_*.py"
 clean:
 	rm -f test_runner
