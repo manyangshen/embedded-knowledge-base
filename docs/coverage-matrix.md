@@ -407,3 +407,37 @@ D10 的传感器标定及 FOC 仍需具体设备实验；D11 的 CI、HIL、产�
 | 合计 | 123 | 56 | 179 |
 
 另有 10 篇深度文档（000180–000189）和 6 条诊断路径，其中阶段 2 新增 4 条；跨域支撑关系详见[全局索引](../索引/全局索引.md)。
+
+## 附录：全量统计的补充主领域
+
+全量领域统计使用本矩阵的逐项映射和下表，每个已登记的 `doc` 或 `fault` 对应一行。新增条目时，按其主要解决的问题选择一个主领域并补入矩阵。下表补齐深度文档、诊断路径和现场问题文档的主属，前面的阶段汇总保留原统计范围。
+
+| ID | 文档 | 主领域 | 归属依据 |
+| --- | --- | --- | --- |
+| ekb-doc-000180 | [中断与 DMA 深度](deep/interrupt-and-dma.md) | D04 | 中断和 DMA 的硬件执行与交接 |
+| ekb-doc-000181 | [缓存一致性深度](deep/cache-coherency.md) | D04 | 缓存维护和共享内存一致性 |
+| ekb-doc-000182 | [RTOS 调度与优先级反转深度](deep/rtos-scheduling-priority-inversion.md) | D07 | RTOS 调度与同步 |
+| ekb-doc-000183 | [I2C/SPI/UART 时序深度](deep/i2c-spi-uart-timing.md) | D06 | 通信外设的时序 |
+| ekb-doc-000184 | [启动过程与链接脚本深度](deep/boot-process-and-linker-script.md) | D03 | 启动流程和链接布局 |
+| ekb-doc-000185 | [OTA 与掉电一致性深度](deep/ota-power-loss-consistency.md) | D08 | 升级、持久化和掉电恢复 |
+| ekb-doc-000186 | [低功耗设计深度](deep/low-power-design.md) | D09 | 功耗预算与测量 |
+| ekb-doc-000187 | [HardFault 定位深度](deep/hardfault-diagnosis.md) | D04 | 处理器异常与现场寄存器 |
+| ekb-doc-000188 | [CAN 总线深度](deep/can-bus-deep.md) | D06 | 总线协议与诊断 |
+| ekb-doc-000189 | [嵌入式 Linux 驱动模型深度](deep/linux-driver-model.md) | D07 | Linux 驱动绑定模型 |
+| ekb-doc-000190 | [I2C 提速后偶发读错](problems/i2c-speedup-read-errors.md) | D06 | I2C 应答、读数与总线时序的分层诊断 |
+| ekb-doc-000191 | [全局变量在 main() 前如何初始化](problems/global-init-before-main.md) | D03 | 启动代码和链接布局如何初始化静态对象 |
+| ekb-doc-000192 | [串口连续接收时数据丢在哪一层](problems/uart-layer-loss.md) | D06 | UART 接收从外设到应用的丢失定位 |
+| ekb-doc-000193 | [DMA 传输完成后读到旧数据](problems/dma-cache-stale-data.md) | D04 | DMA 与 CPU 缓存的缓冲区交接 |
+| ekb-doc-000194 | [RTOS 高优先级任务被低优先级任务拖慢](problems/rtos-priority-inversion.md) | D07 | RTOS 调度、互斥与优先级继承 |
+| ekb-doc-000195 | [Linux 驱动启动后没有设备节点](problems/linux-driver-no-dev-node.md) | D07 | Linux 驱动绑定和设备节点创建 |
+| ekb-doc-000196 | [设备联网断连与发送失败分层定位](problems/network-disconnect-send-fail.md) | D06 | 链路、地址、传输与应用发送的分层定位 |
+| ekb-doc-000197 | [电池设备待机电流过高与续航不足](problems/battery-standby-current.md) | D09 | 待机电流测量和周期功耗预算 |
+| ekb-doc-000198 | [量产设备现场偶发故障分层追溯](problems/production-intermittent-fault.md) | D11 | 量产批次、版本和现场维护记录的追溯 |
+| ekb-doc-000199 | [STM32F7 升级 Zephyr 后 UART DMA 接收缓冲区 nocache 报错](problems/zephyr-stm32-uart-dma-nocache.md) | D04 | DMA 缓冲区的内存位置与缓存属性 |
+| ekb-doc-000200 | [NET-01 离线缓存后链路恢复不补发](problems/net01-offline-recovery.md) | D06 | 链路恢复后的应用层补发与接收判别 |
+| ekb-fault-000001 | [串口偶尔丢字节诊断路径](diagnosis/serial-byte-loss.md) | D06 | UART 接收链路的故障诊断 |
+| ekb-fault-000002 | [开编译优化后偶尔读到旧数据诊断路径](diagnosis/stale-data-after-optimization.md) | D02 | C 内存语义与共享数据访问 |
+| ekb-fault-000003 | [设备跑几小时自己重启诊断路径](diagnosis/device-random-reboot.md) | D09 | 长稳运行与异常重启定位 |
+| ekb-fault-000004 | [HardFault 偶发诊断路径](diagnosis/hardfault-intermittent.md) | D04 | 处理器异常记录与故障定位 |
+| ekb-fault-000005 | [I2C 偶发 NACK/总线挂死诊断路径](diagnosis/i2c-nack-bus-hang.md) | D06 | I2C 应答与总线状态诊断 |
+| ekb-fault-000006 | [低功耗唤醒后外设异常诊断路径](diagnosis/low-power-wake-peripheral.md) | D09 | 低功耗状态与唤醒回归 |

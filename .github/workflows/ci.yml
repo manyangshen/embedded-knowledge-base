@@ -18,8 +18,8 @@ jobs:
         run: python3 tools/check_links.py
       - name: 公开路线回归
         run: python3 eval/run_route_acceptance.py
-      - name: 路线验收反例测试
-        run: python3 -m unittest discover -s eval -p 'test_route_acceptance.py'
+      - name: 评测和统计回归
+        run: python3 -m unittest discover -s eval -p 'test_*.py'
       - name: 助理输入与检索回归
         run: python3 -m unittest discover -s assistant/tests -p "test_*.py"
       - name: 文档站构建
