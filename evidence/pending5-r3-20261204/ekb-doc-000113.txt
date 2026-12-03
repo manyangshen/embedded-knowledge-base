@@ -1,0 +1,4 @@
+TX hex: 41 0D 0A
+raw PTY RX hex: 41 0D 0A
+text view with CRLF rendered as one newline: 'A\n'
+PTY RX hex with ICRNL enabled: 41 0A 0A

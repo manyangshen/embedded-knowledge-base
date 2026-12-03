@@ -1,0 +1,26 @@
++ make -n example
+gcc -std=c11 -Wall -Wextra -Werror   -c -o main.o main.c
+gcc -std=c11 -Wall -Wextra -Werror   -c -o foo.o foo.c
+gcc main.o foo.o -o example
++ test '!' -e main.o
++ test '!' -e foo.o
++ test '!' -e example
++ make example
+gcc -std=c11 -Wall -Wextra -Werror   -c -o main.o main.c
+gcc -std=c11 -Wall -Wextra -Werror   -c -o foo.o foo.c
+gcc main.o foo.o -o example
++ ./example
+foo() = 42
++ link_exit=0
++ gcc main.o -o missing-foo
++ link_exit=1
++ cat missing-foo.txt
+/usr/bin/ld: main.o: in function `main':
+main.c:(.text+0x9): undefined reference to `foo'
+collect2: error: ld returned 1 exit status
++ printf 'missing foo.o: gcc exit=%d\n' 1
+missing foo.o: gcc exit=1
++ test 1 -eq 1
++ test '!' -e missing-foo
++ rg -Fq 'undefined reference to `foo' missing-foo.txt
++ rm -rf -- /tmp/tmp.ZrCGViSnFv
