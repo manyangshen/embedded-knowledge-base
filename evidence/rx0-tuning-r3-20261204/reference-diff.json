@@ -1,0 +1,411 @@
+{
+  "match_official_sample_totals": true,
+  "no_reference_screen_regression": true,
+  "official_result": {
+    "before": "FAIL",
+    "after": "FAIL"
+  },
+  "common_segments_compared": 237,
+  "common_segments_with_changed_geometry_or_hits": [],
+  "leading_retained_portion": {
+    "before": {
+      "samples": 65,
+      "covered": 57,
+      "missing": 8
+    },
+    "after": {
+      "samples": 65,
+      "covered": 57,
+      "missing": 8
+    },
+    "max_sample_coordinate_displacement_nm": 1.0,
+    "sample_hits_identical": true
+  },
+  "trailing_retained_portion": {
+    "before": {
+      "samples": 65,
+      "covered": 34,
+      "missing": 31
+    },
+    "after": {
+      "samples": 65,
+      "covered": 34,
+      "missing": 31
+    },
+    "max_sample_coordinate_displacement_nm": 1.0,
+    "sample_hits_identical": true
+  },
+  "original_span_before_tuning": {
+    "samples": 54,
+    "covered": 54,
+    "missing": 0
+  },
+  "detour_segments_in_route_order": {
+    "f691b4d8-7280-5b29-91da-6bf6c6d9403d": {
+      "samples": 15,
+      "covered": 15,
+      "missing": 0
+    },
+    "6bf5f638-22e9-5f9c-81d8-a05b760bfcb2": {
+      "samples": 5,
+      "covered": 5,
+      "missing": 0
+    },
+    "6707bfb6-4834-5a79-8a0f-e915346855b3": {
+      "samples": 15,
+      "covered": 15,
+      "missing": 0
+    },
+    "cadb6702-e907-5a61-923c-c794a2ba99b0": {
+      "samples": 5,
+      "covered": 5,
+      "missing": 0
+    },
+    "fec1a481-3f4c-5825-9a43-63291c2b76d3": {
+      "samples": 15,
+      "covered": 15,
+      "missing": 0
+    },
+    "2422be07-c797-55fa-b4fc-78dc000c2d34": {
+      "samples": 5,
+      "covered": 5,
+      "missing": 0
+    },
+    "7f404f4c-7c15-5433-a393-dcdc45c59afd": {
+      "samples": 15,
+      "covered": 15,
+      "missing": 0
+    }
+  },
+  "detour_total": {
+    "samples": 75,
+    "covered": 75,
+    "missing": 0
+  },
+  "whole_board": {
+    "before": {
+      "samples": 11883,
+      "covered": 4455,
+      "missing": 7428
+    },
+    "after": {
+      "samples": 11904,
+      "covered": 4476,
+      "missing": 7428
+    }
+  },
+  "nets": {
+    "/C_PCIE0_TX0_N": {
+      "before": {
+        "samples": 316,
+        "covered": 254,
+        "missing": 62
+      },
+      "after": {
+        "samples": 316,
+        "covered": 254,
+        "missing": 62
+      }
+    },
+    "/C_PCIE0_TX0_P": {
+      "before": {
+        "samples": 393,
+        "covered": 254,
+        "missing": 139
+      },
+      "after": {
+        "samples": 393,
+        "covered": 254,
+        "missing": 139
+      }
+    },
+    "/C_PCIE0_TX1_N": {
+      "before": {
+        "samples": 262,
+        "covered": 225,
+        "missing": 37
+      },
+      "after": {
+        "samples": 262,
+        "covered": 225,
+        "missing": 37
+      }
+    },
+    "/C_PCIE0_TX1_P": {
+      "before": {
+        "samples": 245,
+        "covered": 195,
+        "missing": 50
+      },
+      "after": {
+        "samples": 245,
+        "covered": 195,
+        "missing": 50
+      }
+    },
+    "/C_PCIE0_TX2_N": {
+      "before": {
+        "samples": 249,
+        "covered": 185,
+        "missing": 64
+      },
+      "after": {
+        "samples": 249,
+        "covered": 185,
+        "missing": 64
+      }
+    },
+    "/C_PCIE0_TX2_P": {
+      "before": {
+        "samples": 214,
+        "covered": 0,
+        "missing": 214
+      },
+      "after": {
+        "samples": 214,
+        "covered": 0,
+        "missing": 214
+      }
+    },
+    "/C_PCIE0_TX3_N": {
+      "before": {
+        "samples": 194,
+        "covered": 5,
+        "missing": 189
+      },
+      "after": {
+        "samples": 194,
+        "covered": 5,
+        "missing": 189
+      }
+    },
+    "/C_PCIE0_TX3_P": {
+      "before": {
+        "samples": 138,
+        "covered": 4,
+        "missing": 134
+      },
+      "after": {
+        "samples": 138,
+        "covered": 4,
+        "missing": 134
+      }
+    },
+    "/PCIE0_CLKREQ": {
+      "before": {
+        "samples": 582,
+        "covered": 331,
+        "missing": 251
+      },
+      "after": {
+        "samples": 582,
+        "covered": 331,
+        "missing": 251
+      }
+    },
+    "/PCIE0_CLK_N": {
+      "before": {
+        "samples": 618,
+        "covered": 363,
+        "missing": 255
+      },
+      "after": {
+        "samples": 618,
+        "covered": 363,
+        "missing": 255
+      }
+    },
+    "/PCIE0_CLK_P": {
+      "before": {
+        "samples": 542,
+        "covered": 485,
+        "missing": 57
+      },
+      "after": {
+        "samples": 542,
+        "covered": 485,
+        "missing": 57
+      }
+    },
+    "/PCIE0_RX0_N": {
+      "before": {
+        "samples": 587,
+        "covered": 209,
+        "missing": 378
+      },
+      "after": {
+        "samples": 587,
+        "covered": 209,
+        "missing": 378
+      }
+    },
+    "/PCIE0_RX0_P": {
+      "before": {
+        "samples": 569,
+        "covered": 265,
+        "missing": 304
+      },
+      "after": {
+        "samples": 590,
+        "covered": 286,
+        "missing": 304
+      }
+    },
+    "/PCIE0_RX1_N": {
+      "before": {
+        "samples": 623,
+        "covered": 283,
+        "missing": 340
+      },
+      "after": {
+        "samples": 623,
+        "covered": 283,
+        "missing": 340
+      }
+    },
+    "/PCIE0_RX2_N": {
+      "before": {
+        "samples": 687,
+        "covered": 197,
+        "missing": 490
+      },
+      "after": {
+        "samples": 687,
+        "covered": 197,
+        "missing": 490
+      }
+    },
+    "/PCIE0_RX2_P": {
+      "before": {
+        "samples": 651,
+        "covered": 21,
+        "missing": 630
+      },
+      "after": {
+        "samples": 651,
+        "covered": 21,
+        "missing": 630
+      }
+    },
+    "/PCIE0_RX3_N": {
+      "before": {
+        "samples": 748,
+        "covered": 89,
+        "missing": 659
+      },
+      "after": {
+        "samples": 748,
+        "covered": 89,
+        "missing": 659
+      }
+    },
+    "/PCIE0_RX3_P": {
+      "before": {
+        "samples": 698,
+        "covered": 255,
+        "missing": 443
+      },
+      "after": {
+        "samples": 698,
+        "covered": 255,
+        "missing": 443
+      }
+    },
+    "/PCIE0_TX0_N": {
+      "before": {
+        "samples": 324,
+        "covered": 106,
+        "missing": 218
+      },
+      "after": {
+        "samples": 324,
+        "covered": 106,
+        "missing": 218
+      }
+    },
+    "/PCIE0_TX0_P": {
+      "before": {
+        "samples": 343,
+        "covered": 8,
+        "missing": 335
+      },
+      "after": {
+        "samples": 343,
+        "covered": 8,
+        "missing": 335
+      }
+    },
+    "/PCIE0_TX1_N": {
+      "before": {
+        "samples": 358,
+        "covered": 306,
+        "missing": 52
+      },
+      "after": {
+        "samples": 358,
+        "covered": 306,
+        "missing": 52
+      }
+    },
+    "/PCIE0_TX1_P": {
+      "before": {
+        "samples": 397,
+        "covered": 16,
+        "missing": 381
+      },
+      "after": {
+        "samples": 397,
+        "covered": 16,
+        "missing": 381
+      }
+    },
+    "/PCIE0_TX2_N": {
+      "before": {
+        "samples": 416,
+        "covered": 0,
+        "missing": 416
+      },
+      "after": {
+        "samples": 416,
+        "covered": 0,
+        "missing": 416
+      }
+    },
+    "/PCIE0_TX2_P": {
+      "before": {
+        "samples": 534,
+        "covered": 2,
+        "missing": 532
+      },
+      "after": {
+        "samples": 534,
+        "covered": 2,
+        "missing": 532
+      }
+    },
+    "/PCIE0_TX3_N": {
+      "before": {
+        "samples": 570,
+        "covered": 194,
+        "missing": 376
+      },
+      "after": {
+        "samples": 570,
+        "covered": 194,
+        "missing": 376
+      }
+    },
+    "/PCIE0_TX3_P": {
+      "before": {
+        "samples": 625,
+        "covered": 203,
+        "missing": 422
+      },
+      "after": {
+        "samples": 625,
+        "covered": 203,
+        "missing": 422
+      }
+    }
+  }
+}
