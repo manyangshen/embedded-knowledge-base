@@ -257,3 +257,7 @@ device=1->2 cpu=2->3
 - [Linux 内核 DMA 映射指南](https://www.kernel.org/doc/html/latest/core-api/dma-api-howto.html)：用于理解本篇相关机制；在线核查日期 2026-12-02。具体设备参数仍以对应型号和修订版手册为准。
 
 规格及应用说明不能替代所用器件的数据手册、参考手册、勘误和实际系统验证。
+
+## 迁移案例与回归
+
+[Zephyr STM32 UART DMA 案例](../problems/zephyr-stm32-uart-dma-nocache.md#上游现象与证据)说明 3.7.0 前后的驱动检查和仍未解释的堆崩溃；[适用性反例](../../assistant/tests/test_case_applicability.py)检验非 DMA 场景不应套用该案例。

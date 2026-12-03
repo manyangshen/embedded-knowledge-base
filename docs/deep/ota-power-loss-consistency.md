@@ -282,3 +282,7 @@ invariant=PASS; failed trial rollback=PASS
 
 示例是自定义抽象状态机，并非 MCUboot 的存储格式或完整算法。
 
+
+## 配置回滚实例
+
+[网关 OTA 持久化模拟](../../projects/connected-gateway-device/ota-persistence.md#原理来源与回归)验证旧镜像和配置共同回滚，并以静默恢复默认值为反例；模拟的文件持久化假设不能代替目标 Flash 掉电实验。

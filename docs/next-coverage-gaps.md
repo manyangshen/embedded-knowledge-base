@@ -1,0 +1,14 @@
+# 下一轮覆盖缺口与优先级
+
+排序是维护者基于当前仓库案例和可获取证据的规划假设，不是现场频率统计。先看预期出现频率，再看误判代价，最后看能否获得原始日志、版本或测量；高代价低频问题仍需进入发布门禁。H/M 是相对判断，缺少工单数据时应以真实工单频次、严重度及可提供证据重新排序。所有成果需注明版本及模拟/实测边界。
+
+| 顺位/方向 | 频率 / 误判代价 / 证据可得性及理由 | 先解决的具体问题 | 先修底层知识 | 可用开源项目（按目标版本核对） | 可验收成果 |
+| --- | --- | --- | --- | --- | --- |
+| 1 通信 | H / M-H / H：丢包与超时常见，计数和抓包较易获取，错判可能掩盖数据丢失 | UART ORE 与队列溢出如何分层；I2C NACK 发生在哪一拍 | 帧时序、缓冲与中断、上拉和采样 | [Zephyr](https://github.com/zephyrproject-rtos/zephyr)、[sigrok](https://sigrok.org/wiki/Main_Page) | 含原错、反例和逐层计数的案例；题集要求指出缺失层及可复现实验 |
+| 2 MCU/RTOS | H / H / M：死锁、栈溢出影响运行，任务与寄存器记录需配置 | 中断延迟与优先级反转如何区分；DMA 完成却读旧值 | 调度、锁、异常帧、DMA 与缓存所有权 | [FreeRTOS-Kernel](https://github.com/FreeRTOS/FreeRTOS-Kernel)、[Zephyr](https://github.com/zephyrproject-rtos/zephyr) | 带版本、任务时间线和反例的主机/目标案例；测试不得仅凭症状断言根因 |
+| 3 嵌入式 Linux/BSP | H / H / M：设备不绑定或启动失败常见，需完整内核及板级信息 | probe defer、设备树不匹配和模块未加载如何区分 | 启动链、设备树、驱动模型、依赖 | [Linux](https://github.com/torvalds/linux)、[Buildroot](https://buildroot.org/) | 固定版本 QEMU 或可公开日志复现，含三分支与错误配置反例、可运行验收题 |
+| 4 硬件上电 | M / H / M：上电失败易损硬件，测点和电源波形不总可得 | 电源未达标、复位保持与时钟未起振如何先后隔离 | 供电时序、复位阈值、时钟、限流与测量负载 | [KiCad](https://www.kicad.org/)、[ngspice](https://ngspice.sourceforge.io/) | 标注测点和器件限值的最小电路与合成波形，含反例和目标板待验证项 |
+| 5 测量与低功耗 | M / H / M：误测或漏算会导致续航判断错误，仪表和波形较难获得 | 表的负担电压或采样带宽如何扭曲睡眠电流；唤醒尖峰如何计入平均值 | 测量不确定度、积分、占空比、睡眠状态 | [Joulescope UI](https://github.com/jetperch/pyjoulescope_ui)、[sigrok](https://sigrok.org/wiki/Main_Page) | 带单位和采样率的电流轨迹、积分脚本、低采样率反例及仪表限制 |
+| 6 量产维护 | M / H / L-M：现场返修及 OTA 掉电代价高，但分母和掉电证据常受限 | 总体返修率变化是否由硬件批次混杂；回滚后校准值是否保留 | 分层统计、暴露与随访、原子写入、启动状态机 | [MCUboot](https://github.com/mcu-tools/mcuboot)、[Zephyr](https://github.com/zephyrproject-rtos/zephyr) | 匿名分层 CSV 与混杂反例；逐写入点掉电矩阵及目标设备数据读回记录 |
+
+现有[覆盖矩阵](coverage-matrix.md)记录领域状态；[返修分组](decisions/repair-analysis.md)和 [OTA 模拟](../projects/connected-gateway-device/ota-persistence.md)可作为下一轮题目起点，均不是现场因果或目标板证据。

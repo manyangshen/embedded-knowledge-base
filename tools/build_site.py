@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import sys
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -286,13 +287,14 @@ def main():
     (SITE / 'search-index.json').write_text(json.dumps(index, ensure_ascii=False), encoding='utf-8')
     problem_pages = [p for p in index if p['url'].startswith('docs/problems/')]
     problem_links = ''.join(f'<li><a href="{html.escape(p["url"], quote=True)}">{html.escape(p["title"])}</a></li>' for p in problem_pages)
-    home = '''<h1>嵌入式学习与求职知识库</h1><p>从先修路线开始，或按现象查找问题与诊断方法。</p><div class="cards"><a class="card" href="docs/routes/circuit-and-signal.html"><strong>电路与信号</strong>板上电压和波形为何这样？</a><a class="card" href="docs/routes/program-and-hardware.html"><strong>程序与硬件</strong>程序如何让硬件工作？</a><a class="card" href="docs/routes/time-and-dataflow.html"><strong>时间与数据流</strong>数据何时产生、为何延迟或丢失？</a></div><p><a href="docs/routes/README.html">查看三条路线的学习建议</a> · <a href="docs/diagnosis/README.html">按症状排查</a> · <a href="README.html">知识库总览</a></p><h2 id="search">全文搜索</h2><label for="query">搜索知识库页面</label><input id="query" type="search" placeholder="输入关键词" autocomplete="off"><p id="search-status" role="status">输入关键词搜索全文</p><ul id="results"></ul><h2 id="problems">问题页入口</h2>''' + '<ul>' + problem_links + '</ul>'
+    home = '''<h1>嵌入式学习与求职知识库</h1><p>从当前目标直接进入。</p><div class="cards"><a class="card" href="docs/routes/README.html"><strong>我要从零学习</strong>选择先修路线与实验</a><a class="card" href="docs/diagnosis/README.html"><strong>我带着故障来</strong>按症状查找诊断路径</a><a class="card" href="docs/decisions/uart-buffer-budget.html"><strong>我要比较方案</strong>比较 UART 缓冲预算与假设</a><a class="card" href="workflows/firmware-release.html"><strong>我要验证发版</strong>检查测试、升级与回滚证据</a></div><p><a href="assistant/README.html">助理：分析日志、配置或表格</a> · <a href="CONTRIBUTING.html">贡献一条线索</a> · <a href="README.html">知识库总览</a></p><h2 id="search">全文搜索</h2><label for="query">搜索知识库页面</label><input id="query" type="search" placeholder="输入关键词" autocomplete="off"><p id="search-status" role="status">输入关键词搜索全文</p><ul id="results"></ul><h2 id="problems">问题页入口</h2>''' + '<ul>' + problem_links + '</ul>'
     (SITE / 'index.html').write_text(document('首页', home, SITE / 'index.html', SEARCH), encoding='utf-8')
     broken = check_links()
     for file, link, reason in broken:
         print(f'{file.relative_to(SITE)}: {link} ({reason})')
     print(f'生成文件数: {sum(p.is_file() for p in SITE.rglob("*"))}；断链数: {len(broken)}')
+    return 1 if broken else 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

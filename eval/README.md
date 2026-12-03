@@ -35,3 +35,10 @@
 ## 路线回归门槛
 
 运行 `python3 eval/run_route_acceptance.py`，普通题组默认是承诺路线：每题前五条必须有文档 ID 和全部小节关键词均匹配的结果，否则退出码非零；CLI 断言失败也会使退出码非零。探索性题组在 `route-acceptance-config.json` 中使用 `{"route": "exploratory", "accepted": [{"id": "文档ID", "section_keywords": ["小节关键词"]}]}`，与承诺路线分开报告，不计入退出码门槛。题集和配置的组名必须一致。可用 `--queries`、`--config` 和 `--output` 指定独立文件；`python3 -m unittest discover -s eval -p 'test_route_acceptance.py'` 运行退出码反例测试。
+
+## 案例、工具与验收的关联
+
+- [Zephyr 原始报错路线题](route-regression-queries.md#zephyr-stm32-uart-dma-迁移案例)检查版本案例的检索定位；[适用性反例](../assistant/tests/test_case_applicability.py)检查明确排除 DMA 等必要条件的输入。
+- [串口预算实例](../docs/decisions/uart-buffer-budget.md#从预算到实验和回归)与[分层路线题](route-regression-queries.md#串口丢数分层)配合；[决策工具测试](../tools/tests/test_decision_tools.py)检查预算与返修分组边界。
+- [返修分组实例](../docs/decisions/repair-analysis.md#从分组到现场验收)与[现场故障路线题](route-regression-queries.md#量产现场偶发故障)连接分层统计和补证。
+- [OTA 回滚实例](../projects/connected-gateway-device/ota-persistence.md#原理来源与回归)的[自动验收](../projects/connected-gateway-device/tests/test_ota_persistence.py)检查注入点及静默默认值反例；[发布工作流](../workflows/firmware-release.md#步骤依赖阶段产物与质量检查)要求在目标设备补做掉电验证。

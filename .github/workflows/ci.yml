@@ -20,6 +20,10 @@ jobs:
         run: python3 eval/run_route_acceptance.py
       - name: 路线验收反例测试
         run: python3 -m unittest discover -s eval -p 'test_route_acceptance.py'
+      - name: 助理输入与检索回归
+        run: python3 -m unittest discover -s assistant/tests -p "test_*.py"
+      - name: 文档站构建
+        run: python3 tools/build_site.py
       - name: 传感器节点基准主机测试
         run: make -C projects/sensor-node-benchmark test
       - name: 联网网关主机测试
