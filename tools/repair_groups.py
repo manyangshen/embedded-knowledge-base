@@ -7,20 +7,19 @@ from datetime import date
 from pathlib import Path
 
 
-def analyze(path):
+def analyze_rows(rows):
     groups = defaultdict(lambda: [0, 0])
     seen = set()
     windows = set()
-    with open(path, newline='', encoding='utf-8') as f:
-        for row in csv.DictReader(f):
-            fw, hw = row['firmware'].strip(), row['hardware'].strip()
-            n, returns = int(row['observed']), int(row['returns'])
-            start, end = date.fromisoformat(row['window_start']), date.fromisoformat(row['window_end'])
-            if not fw or not hw or n <= 0 or not 0 <= returns <= n or start > end or (fw, hw) in seen:
-                raise ValueError('invalid or duplicate cohort')
-            seen.add((fw, hw))
-            windows.add((start, end))
-            groups[(fw, hw)] = [returns, n]
+    for row in rows:
+        fw, hw = row['firmware'].strip(), row['hardware'].strip()
+        n, returns = int(row['observed']), int(row['returns'])
+        start, end = date.fromisoformat(row['window_start']), date.fromisoformat(row['window_end'])
+        if not fw or not hw or n <= 0 or not 0 <= returns <= n or start > end or (fw, hw) in seen:
+            raise ValueError('invalid or duplicate cohort')
+        seen.add((fw, hw))
+        windows.add((start, end))
+        groups[(fw, hw)] = [returns, n]
     if not groups or len(windows) != 1:
         raise ValueError('cohorts must share one nonempty observation window')
     totals = defaultdict(lambda: [0, 0])
@@ -28,6 +27,11 @@ def analyze(path):
         totals[fw][0] += r
         totals[fw][1] += n
     return windows.pop(), groups, totals
+
+
+def analyze(path):
+    with open(path, newline='', encoding='utf-8') as f:
+        return analyze_rows(csv.DictReader(f))
 
 
 def main():

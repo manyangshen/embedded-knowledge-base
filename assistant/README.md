@@ -29,3 +29,15 @@ python3 assistant/assistant.py tool stack-analysis --input assistant/examples/03
 - [栈分析工具](examples/03-tool-stack/run-record.md)。
 
 按各记录中的命令从仓库根目录重新运行，对照真实输出与退出码；文档、元数据或索引变化会使排序和文本发生变化，应人工复核引用。最后执行 `python3 tools/check_links.py`。这些样例是功能回归，并非 [eval 评测框架](../eval/README.md) 中的完整独立评测，也不能据此宣称通过其门槛。
+
+## 分析日志、配置或表格
+
+`analyze` 接受 UTF-8 文件或标准输入，默认按文本处理；CSV 必须显式指定 `--format csv`，包括表头。命令在仓库根目录运行：
+
+```sh
+printf '%s\n' 'Rx buffer should be placed in a nocache memory region' | python3 assistant/assistant.py analyze
+printf '%s\n' 'CONFIG_DCACHE=y' | python3 assistant/assistant.py analyze
+python3 assistant/assistant.py analyze --format csv --input tools/data/repair-simpson.csv
+```
+
+输出包含引用文档和小节、适用条件、当前判断、缺失证据及成本最低的下一次验证。报错原文和相关配置项使用有限规则匹配；未知文本给出通用补证建议。CSV 若有 `firmware,hardware,observed,returns,window_start,window_end` 表头，则按[返修分组工具](../docs/decisions/repair-analysis.md#示例记录合成数据)验证并描述各组及总体比例；其他结构只报告行列数并要求字段解释。输入格式错误或空输入退出 2，成功处理退出 0 不代表诊断正确或测试通过。规则不理解所有否定、格式及上下文；配置片段不能代替最终构建结果，比例不能证明因果关系。请去除密钥及敏感信息并人工核对引用。

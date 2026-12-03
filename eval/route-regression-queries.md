@@ -15,6 +15,8 @@
 
 ## 串口丢数分层
 
+[串口预算实例](../docs/decisions/uart-buffer-budget.md#从预算到实验和回归)将容量下界与本题分层判据连接。
+
 - 串口接收老是丢字节，怎么区分是硬件还是软件丢的？
 - UART 接收出现 ORE，队列也可能满了，怎么分层定位丢字节？
 - 发送端序号连续，应用拿到的数据有缺口，怎么逐层找丢失位置？
@@ -53,6 +55,8 @@
 
 ## 量产现场偶发故障
 
+[返修分组实例](../docs/decisions/repair-analysis.md#从分组到现场验收)展示总体比例和分层结果的区别。
+
 - 出货的板子只有一部分偶尔出问题，怎么按批次找线索？
 - 量产设备到了现场偶发异常，不同固件版本和物料怎么对比？
 - 客户那边机器偶尔坏但日志不全，怎么收集信息和复现？
@@ -70,6 +74,8 @@
 - .su文件怎么看栈占用
 
 ## Zephyr STM32 UART DMA 迁移案例
+
+[上游案例](../docs/problems/zephyr-stm32-uart-dma-nocache.md#上游现象与证据)记录版本及原始报错；[适用性反例测试](../assistant/tests/test_case_applicability.py)检查否定条件。
 
 - Rx buffer should be placed in a nocache memory region
 - Zephyr 升级后串口异步 DMA 接收缓冲区报错还堆崩溃

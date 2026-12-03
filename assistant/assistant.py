@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import io
 import os
 import re
 import subprocess
@@ -538,6 +539,59 @@ def stack_analysis(input_path, output_path, limit):
     return 0
 
 
+def analyze_input(text, input_format):
+    """Conservative, bounded triage for supplied evidence, never a root-cause oracle."""
+    if not text.strip():
+        raise ValueError('输入为空；请提供原始文本或 CSV。')
+    if input_format == 'csv':
+        reader = csv.DictReader(io.StringIO(text, newline=''), strict=True)
+        fields = reader.fieldnames
+        if not fields or any(not f or not f.strip() for f in fields) or len(set(fields)) != len(fields):
+            raise ValueError('CSV 需要非空且不重复的表头。')
+        rows = list(reader)
+        if not rows or any(None in row or None in row.values() for row in rows):
+            raise ValueError('CSV 需要至少一行且每行列数必须与表头一致。')
+        required = {'firmware', 'hardware', 'observed', 'returns', 'window_start', 'window_end'}
+        if required.issubset(fields):
+            sys.path.insert(0, str(ROOT))
+            from tools.repair_groups import analyze_rows
+            window, groups, totals = analyze_rows(rows)
+            print('引用位置：docs/decisions/repair-analysis.md / 示例记录（合成数据）；docs/problems/production-intermittent-fault.md / 分支判据')
+            print('适用条件：各行是同一观察期内、固件和硬件组合唯一的设备数与返修设备数；还需核实去重及随访。')
+            print(f'当前判断：输入有 {len(groups)} 组，观察期 {window[0]} 至 {window[1]}；描述性比例如下：')
+            for (fw, hw), (returns, n) in sorted(groups.items()):
+                print(f'  固件={fw} 硬件={hw}: {returns}/{n} ({100*returns/n:.1f}%)')
+            for fw, (returns, n) in sorted(totals.items()):
+                print(f'  固件={fw} 总体: {returns}/{n} ({100*returns/n:.1f}%)')
+            print('仍缺的证据：证据不足以归因；缺少随访、暴露时长、批次、失效模式和其他混杂因素。')
+            print('成本最低的下一次验证：先核对各组分母、去重和观察期，并按硬件逐层比较，再补小组样本。')
+        else:
+            print('引用位置：docs/problems/production-intermittent-fault.md / 日志回收与复现矩阵模板')
+            print('适用条件：该模板用于现场故障记录；尚未确认此表是否属于现场故障。')
+            print(f'当前判断：已读取 {len(rows)} 行、{len(fields)} 列；不认识此表结构，未推断数据含义。')
+            print('仍缺的证据：证据不足；需要字段定义、单位、采样条件、版本及故障现象。')
+            print('成本最低的下一次验证：补充表头含义和一行对应的原始现象，再按模板核对记录。')
+        return
+    lower = text.lower()
+    if 'rx buffer should be placed in a nocache memory region' in lower:
+        print('引用位置：docs/problems/zephyr-stm32-uart-dma-nocache.md / 上游现象与证据；迁移核对表')
+        print('适用条件：上游案例为 STM32F7、Zephyr 3.6.0 至 3.7.0-rc1 的异步 UART DMA 与 D-Cache；本输入的条件须核实。')
+        print('当前判断：原始报错与上游缓冲区缓存属性检查一致，是排查线索；不能仅凭报错认定现场根因或堆崩溃同因。')
+        print('仍缺的证据：证据不足；缺少精确版本、最终配置、DMA 路径、缓冲地址和内存属性及 API 返回值。')
+        print('成本最低的下一次验证：先保存最终 .config 和报错处的接收缓冲地址，再与 map、MPU 属性和 DMA 可达区核对。')
+    elif re.search(r'CONFIG_(?:DCACHE|NOCACHE_MEMORY|UART_ASYNC_API)', text, re.I):
+        print('引用位置：docs/problems/zephyr-stm32-uart-dma-nocache.md / 迁移核对表')
+        print('适用条件：仅当使用相关 Zephyr STM32 异步 UART DMA 路径时可参考；片段不代表最终配置。')
+        print('当前判断：输入包含相关配置项；单个配置片段不能证明 DMA 缓冲的实际位置或属性。')
+        print('仍缺的证据：证据不足；缺少目标型号、精确版本、最终 .config、缓冲地址、MPU 属性及故障现象。')
+        print('成本最低的下一次验证：对照构建目录的最终 .config 和现场报错，记录运行时缓冲地址。')
+    else:
+        print('引用位置：docs/diagnosis/README.md / 写法说明')
+        print('适用条件：通用故障排查入口；具体平台与症状尚待确认。')
+        print('当前判断：证据不足，无法定位故障或确定根因。')
+        print('仍缺的证据：原始报错、型号和版本、触发条件、预期与实际现象及复现记录。')
+        print('成本最低的下一次验证：保留一次完整原始报错和触发前后的日志，补充设备型号及版本。')
+
 def positive(value):
     number = int(value)
     if number < 1:
@@ -551,6 +605,9 @@ def main():
     find = sub.add_parser('search', help='关键词检索')
     find.add_argument('query', help='查询文本')
     find.add_argument('--top', type=positive, default=5, help='最多返回条数，默认 5')
+    triage = sub.add_parser('analyze', help='分析日志、配置片段或 CSV（文件或标准输入）')
+    triage.add_argument('--input', default='-', help='UTF-8 文件；- 或省略表示标准输入')
+    triage.add_argument('--format', choices=('text', 'csv'), default='text', help='输入格式，默认 text')
     sub.add_parser('demo-troubleshoot', help='串口丢字节多轮排障演示')
     tool = sub.add_parser('tool', help='执行工具')
     tool_sub = tool.add_subparsers(dest='tool', required=True)
@@ -560,14 +617,16 @@ def main():
     stack.add_argument('--limit', type=int, default=100, help='单函数告警阈值（字节），默认 100')
     args = parser.parse_args()
     try:
-        documents = list(index())
-        if args.action == 'search':
-            search(args.query, args.top, documents)
+        if args.action == 'analyze':
+            text = sys.stdin.read() if args.input == '-' else Path(args.input).read_text(encoding='utf-8-sig')
+            analyze_input(text, args.format)
+        elif args.action == 'search':
+            search(args.query, args.top, list(index()))
         elif args.action == 'demo-troubleshoot':
             demo()
         else:
             return stack_analysis(args.input, args.out, args.limit)
-    except (OSError, UnicodeError, ValueError) as exc:
+    except (OSError, UnicodeError, ValueError, KeyError, csv.Error) as exc:
         print(f'执行错误：{exc}', file=sys.stderr)
         return 2
     return 0
