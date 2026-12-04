@@ -1,0 +1,4 @@
+1 us acquisition: 2.213061 V
+20 us acquisition: 1.000091 V
+same-channel control: 1.000000 V
+EXIT:0

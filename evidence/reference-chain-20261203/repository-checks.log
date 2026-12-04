@@ -1,0 +1,92 @@
+
+$ python3 tools/validate_skills.py
+Skills 校验：12/12 通过
+exit=0
+
+$ python3 tools/check_links.py
+失效链接: 0
+exit=0
+
+$ python3 eval/run_route_acceptance.py
+承诺路线（失败计入门槛）：正确小节 36 题；命中文章但错小节 0 题；未命中 0 题。
+探索性路线（不计入门槛）：正确小节 0 题；命中文章但错小节 0 题；未命中 0 题。
+新增 CLI 三类：通过 3 题；失败 0 题。CLI 答案摘录 通过；CLI 否定约束 通过；CLI 文件后缀 通过。
+NET-01 案例：正确小节 3 题；命中文章但错小节 0 题；未命中 0 题。
+本批迁移案例：正确小节 3 题；命中文章但错小节 0 题；未命中 0 题。
+阶段13新增子集：正确小节 6 题；命中文章但错小节 0 题；未命中 0 题。
+全部旧回归（含阶段13修复问法）：正确小节 24 题；命中文章但错小节 0 题；未命中 0 题。
+旧23题：正确小节 23 题；命中文章但错小节 0 题；未命中 0 题。
+阶段13修复问法：正确小节 1 题；命中文章但错小节 0 题；未命中 0 题。
+阶段12子集：正确小节 6 题；命中文章但错小节 0 题；未命中 0 题。
+阶段8/9子集：正确小节 10 题；命中文章但错小节 0 题；未命中 0 题。
+原九题：正确小节 9 题；命中文章但错小节 0 题；未命中 0 题。
+阶段9新增题：正确小节 1 题；命中文章但错小节 0 题；未命中 0 题。
+阶段10子集：正确小节 6 题；命中文章但错小节 0 题；未命中 0 题。
+阶段10组后续新增题：正确小节 1 题；命中文章但错小节 0 题；未命中 0 题。
+结果已写入 /data/home/embedded-knowledge-base/eval/route-regression-results-2026-12-03.md
+exit=0
+
+$ python3 -m unittest discover -s eval -p test_route_acceptance.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 12.765s
+
+OK
+exit=0
+
+$ python3 -m unittest discover -s assistant/tests -p test_\*.py
+............
+----------------------------------------------------------------------
+Ran 12 tests in 2.362s
+
+OK
+exit=0
+
+$ python3 tools/build_site.py
+evidence/pcb-engineering-20261203/README.html: replay/README.html (目标不存在)
+生成文件数: 454；断链数: 1
+exit=1
+
+$ make -C projects/sensor-node-benchmark test
+make: Entering directory '/data/home/embedded-knowledge-base/projects/sensor-node-benchmark'
+build/sensor-node-benchmark none
+baseline sensor=valid sample=42 frame=valid received=3 queued=0
+build/sensor-node-benchmark uart-loss
+fault=uart-loss sent=3 received=2 frame=invalid
+recovery=uart-loss sent=3 received=3 frame=valid sample=42
+build/sensor-node-benchmark i2c-error
+fault=i2c-error sensor=invalid enqueued=0
+recovery=i2c-error sensor=valid sample=42 frame=valid
+build/sensor-node-benchmark queue-full
+fault=queue-full queued=2 dropped=1 policy=drop-new
+recovery=queue-full drained=10,20,40 queued=0 dropped=1
+make: Leaving directory '/data/home/embedded-knowledge-base/projects/sensor-node-benchmark'
+exit=0
+
+$ make -C projects/connected-gateway-device test
+make: Entering directory '/data/home/embedded-knowledge-base/projects/connected-gateway-device'
+gcc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/gateway.c tests/main.c -o test_runner -lm
+./test_runner
+网关测试通过：MQTT 编解码与异常帧、OTA 失败/掉电回滚和确认
+python3 -m unittest discover -s tests -p "test_*.py"
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.589s
+
+OK
+make: Leaving directory '/data/home/embedded-knowledge-base/projects/connected-gateway-device'
+exit=0
+
+$ python3 -m unittest discover -s tools/tests -p test_\*.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.065s
+
+OK
+exit=0
+
+After fixing the site directory link:
+失效链接: 0
+link_exit=0
+生成文件数: 454；断链数: 0
+site_exit=0

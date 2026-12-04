@@ -1,0 +1,42 @@
+$ /tmp/AppDir/bin/kicad-cli version
+10.0.8
+exit=0 expected=0
+
+$ /tmp/AppDir/bin/python3.11 -c import pcbnew; print(pcbnew.Version())
+10.0.8
+exit=0 expected=0
+
+$ python3 verification/check_baseline.py
+PASS baseline files and pinned knowledge-base commit exist; hardware acceptance not performed
+exit=0 expected=0
+
+$ /tmp/AppDir/bin/python3.11 evidence/reference-variant/check_reference.py evidence/reference-variant/moved-void.kicad_pcb --rule evidence/reference-variant/rule.json
+FAIL 受检走线投影缺铜 1.400 mm²，缺铜范围 x=35.000…39.000 mm
+exit=1 expected=1
+
+$ python3 -m unittest discover -s software/tests -v
+test_bounded_payload (test_recordlog.Records.test_bounded_payload) ... ok
+test_corruption (test_recordlog.Records.test_corruption) ... ok
+test_missing_duplicate_reordered_detected (test_recordlog.Records.test_missing_duplicate_reordered_detected) ... ok
+test_truncated_and_invalid (test_recordlog.Records.test_truncated_and_invalid) ... ok
+test_valid (test_recordlog.Records.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+exit=0 expected=0
+
+$ python3 software/recordlog.py generate <temporary-directory>/synthetic.bin --records 100 --size 1024
+generated 100 synthetic records
+exit=0 expected=0
+
+$ python3 software/recordlog.py verify <temporary-directory>/synthetic.bin
+records=100 errors=0
+exit=0 expected=0
+
+sha256 130f26f73376cb8df1815f6c69b692b8830b58aeccd2d57fd44165722f8c6889  evidence/reference-variant/check_reference.py
+sha256 fe9abe6224d93d32cd576d8a82a86ea7ea749405cd0d2d4dabedf69a9a551c22  evidence/reference-variant/rule.json
+sha256 8da2c2cf53379a3fd509c5c26f56a4b0ce365e7e56478ed185dbca4fed2dcc09  evidence/reference-variant/moved-void.kicad_pcb
+sha256 78fe28c57b446a5af0f8f6c9cfdb0f7f2f52bfc6525577f8db6606a6a6c23f9a  software/recordlog.py
+sha256 2a6c5a341ab62ac02c10e31a97d69ebb3bc4ae547ba1f0bbc6f2a8fda22ab921  software/tests/test_recordlog.py

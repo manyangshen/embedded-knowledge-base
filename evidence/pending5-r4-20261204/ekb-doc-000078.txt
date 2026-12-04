@@ -1,0 +1,3 @@
+115200 baud: 8.680556 us/bit, decoded 0x55
+9600 baud: decoded 0xFF from the same frame
+EXIT:0

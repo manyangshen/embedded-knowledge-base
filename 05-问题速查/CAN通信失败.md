@@ -12,9 +12,9 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "05-问题速查/CAN通信失败.md", "note": "原文定位；不代表独立验证证据"}]
-verification_level: pending
-verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
-updated: "2026-12-02"
+verification_level: simulated
+verification: {"status": "待复核", "basis": "evidence/pending5-r4-20261204/ekb-doc-000068.txt 记录合成输入下的终端电阻对照，目标硬件及故障根因待复核"}
+updated: "2026-12-04"
 relations: [{"type": "same_mechanism", "target": "ekb-doc-000144", "evidence": "05-问题速查/CAN通信失败.md#可能原因 与 02-进阶知识/CAN总线端到端设计与故障定位.md#原理与边界：位时序、终端和收发器状态可影响 CAN 通信及错误状态；具体故障须逐项验证。"}]
 ---
 # CAN通信失败
@@ -34,6 +34,10 @@ relations: [{"type": "same_mechanism", "target": "ekb-doc-000144", "evidence": "
 ## 解决办法
 
 修复总线和位时序，确保有正常接收节点应答；按控制器手册配置 bus-off 恢复并验证断线重连。
+
+## 主机模拟
+
+在仓库根目录运行 `python3 evidence/pending5-r4-20261204/ekb-doc-000068.py`。断电条件下的理想并联模型得到两个 120 Ω 终端为 60 Ω、单终端为 120 Ω、无终端为开路、三个终端为 40 Ω。实际测量还受节点电路与接线影响，位时序与 ACK 需要总线证据。 [脚本](../evidence/pending5-r4-20261204/ekb-doc-000068.py) · [原始输出](../evidence/pending5-r4-20261204/ekb-doc-000068.txt)
 
 ## 关联阅读
 

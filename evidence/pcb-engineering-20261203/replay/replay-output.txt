@@ -1,0 +1,18 @@
+15:28:04: Debug: Adding duplicate image handler for 'PNG file'
+15:28:04: Debug: Adding duplicate image handler for 'JPEG file'
+15:28:04: Debug: Adding duplicate image handler for 'TIFF file'
+15:28:04: Debug: Adding duplicate image handler for 'GIF file'
+15:28:04: Debug: Adding duplicate image handler for 'PNM file'
+15:28:04: Debug: Adding duplicate image handler for 'PCX file'
+15:28:04: Debug: Adding duplicate image handler for 'IFF file'
+15:28:04: Debug: Adding duplicate image handler for 'Windows icon file'
+15:28:04: Debug: Adding duplicate image handler for 'Windows cursor file'
+15:28:04: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+15:28:04: Debug: Adding duplicate image handler for 'TGA file'
+15:28:04: Debug: Adding duplicate image handler for 'XPM file'
+15:28:04: Debug: Adding duplicate image handler for 'WebP file'
+continuous       DRC=0  REF=0  PASS 受检走线投影全部有参考铜，缺铜面积 0 mm²
+plane-void       DRC=0  REF=1  FAIL 受检走线投影缺铜 1.400 mm²，缺铜范围 x=28.000…32.000 mm
+off-trace-void   DRC=0  REF=0  PASS 受检走线投影全部有参考铜，缺铜面积 0 mm²
+disconnected     DRC=5  REF=0  PASS 受检走线投影全部有参考铜，缺铜面积 0 mm²
+exit=0

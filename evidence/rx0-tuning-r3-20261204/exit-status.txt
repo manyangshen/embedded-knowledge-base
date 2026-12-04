@@ -1,0 +1,8 @@
+KiCad CLI 10.0.8
+before-drc 5
+before-check 1
+before-reference-screen 1
+after-drc 5
+after-check 0
+after-reference-screen 1
+reference-diff 0

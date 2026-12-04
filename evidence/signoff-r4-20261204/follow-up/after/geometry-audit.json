@@ -1,0 +1,6582 @@
+{
+  "pcie_tracks_with_unchanged_centerline_geometry": 381,
+  "pcie_vias_with_unchanged_positions_and_drills": 72,
+  "pcie_vias_with_removed_unconnected_inner_annuli": 71,
+  "changed_via_uuids": [
+    "00d446d0-86ff-49e6-819e-07ba63a2da6b",
+    "03e28b02-d58e-43ec-ac3a-64c0ea6a6d6a",
+    "0e3426bf-da63-558b-bdec-0535a50d8c33",
+    "109acb72-16d0-4748-85a0-159bac8c57ae",
+    "13eef188-346c-4ac2-8d3a-2432590f2c92",
+    "1528f317-a736-4d18-9c28-896f2a84909c",
+    "17a933ce-3772-43d4-8a8f-d1c204fa395e",
+    "17cd4d77-1859-4a0e-98e7-c825a9b20652",
+    "18c36840-d9ae-4257-aa31-7c7fcf4c846d",
+    "191b5ce8-a1ef-40bc-a134-35776f872c07",
+    "1b84a396-f049-4aaf-bfad-bef2aa9aa7c8",
+    "1c0ff583-3bbd-4044-ac14-b762d38f9031",
+    "1d1192dd-6e60-4d08-8cba-446ef86bda4b",
+    "269aee0a-af6d-4b0a-8a1f-b73a788b459b",
+    "28b370f1-6657-4966-b47a-fe0869497e2d",
+    "2b36ebfb-e664-4dc7-80e2-aa9d66268fbe",
+    "2c014a89-cba7-4d9f-9e12-08e8cfa54cd9",
+    "2eed1ecf-2a93-4f5c-b79d-4079bed01bd2",
+    "321f24d1-e9b2-4e07-b75d-fa0302f6291b",
+    "33e66714-c24f-47fd-a766-e09d27070983",
+    "35b71ad8-89a0-43c8-a108-1a86994ae7f7",
+    "3b040708-6d07-424f-865f-59bf9364138a",
+    "3baed408-dabd-4446-9dae-b8e943936801",
+    "3c2765d2-eb23-4fb3-b368-cdeb0766b6cb",
+    "450af4b7-f179-4ae0-bfe0-c4d588da5637",
+    "45bd47c5-3292-4c5a-9c47-6a322736c150",
+    "48eee866-d3ec-4bd0-a6ba-5fd3df5271df",
+    "49d77253-10e5-4f34-83e6-9a4420f35d22",
+    "4db72ea2-27fc-4609-a004-6278f152e276",
+    "4f2238ea-e1fe-4699-9efc-87d522f74dfe",
+    "51f069ea-a21c-44d0-9791-59c9eb71c1a0",
+    "536b99cf-f283-487d-8cfa-9eecae9ff287",
+    "548129e6-d7f4-4b84-96aa-d20605a369a8",
+    "5495af03-156e-43a2-ae82-fab0955a709f",
+    "5a225c4a-28c5-40cf-843c-96449218a99f",
+    "5d52f32d-cbb8-45c8-a72b-0de487a067fc",
+    "5ed81112-ce98-4713-8aae-2760f32ce35f",
+    "62847255-7d39-484a-a01e-9848118d90ab",
+    "667ad79d-cb85-47d5-819e-d91036027a5f",
+    "6f4b59e3-d464-4592-8e90-2d286621396e",
+    "6fd5d473-6bbd-45ca-ae2c-f015cc128ab0",
+    "71ab98b0-7d52-4066-a701-b407666f504b",
+    "71e638f4-bf23-44b8-92dd-cf9254722e8f",
+    "794b2dbc-4750-49e1-a5da-969204e7afc0",
+    "7db2a569-6338-43c7-b420-6b25db19e95a",
+    "881070a3-cf3e-4985-b5e2-a37527091238",
+    "8ef7ca9d-462d-41a9-a223-1af6388c5d5d",
+    "91899bc8-2587-4533-a9b5-4d87988923fb",
+    "99f0deb8-0617-4def-b849-3e4f05e730a8",
+    "9ad486dd-0d38-4f3d-b7e3-1cbba83ab166",
+    "9b458c53-f45f-441b-93aa-4182dd2abd34",
+    "a1b5b43d-1862-4382-9939-ccc74082eed9",
+    "a4f849e1-cb1a-4c83-9c5a-f61a265101ed",
+    "a7f37b45-ad19-4232-ab66-617c1c585ca7",
+    "a9e35ef5-7377-4db5-90eb-5460f67160d2",
+    "ac8ffda9-c34e-4e5f-9bbd-c3fefca797d6",
+    "b07ba5ba-13f5-42b3-ba5d-e5f82cdbbe7a",
+    "b6c85d29-657a-4f33-8ac2-3bff51433f79",
+    "b6f35fe6-1ee4-4979-affb-a0368c718fda",
+    "b9845fea-b744-48b5-ad6d-98ce72df12dd",
+    "cc764766-bdff-4474-911b-94b94b4f4613",
+    "d031ec1b-daf1-4463-a217-5af393978ce7",
+    "de59e0ec-e4fd-4104-9227-c0d5eb8b4659",
+    "e19e3b6f-6aec-43b2-b84a-50f69f5f577e",
+    "e74d2eea-488f-423a-9392-3e4ad280a90b",
+    "f2450850-8a8f-4ef8-9ea6-0908ecd53c54",
+    "f68fda28-9a36-4903-b46b-9289486a7321",
+    "f9088877-913b-4985-9995-0b4a93b15530",
+    "f934e316-5f25-445a-81d9-a2af0161fb3e",
+    "fd44161d-8870-4d9a-a233-fe9206b67819",
+    "fe68cc6c-299a-43f0-ad44-fc270a88d3a7"
+  ],
+  "zones_before_after": {
+    "In1.Cu": [
+      {
+        "uuid": "47e27957-9bff-41df-9cf9-aa6b817daf5c",
+        "local_clearance_mm": 0.5,
+        "filled": true
+      },
+      {
+        "uuid": "47e27957-9bff-41df-9cf9-aa6b817daf5c",
+        "local_clearance_mm": 0.2,
+        "filled": true
+      }
+    ],
+    "In3.Cu": [
+      {
+        "uuid": "e7690101-cd63-46b2-a3ac-6b1900c89b42",
+        "local_clearance_mm": 0.5,
+        "filled": true
+      },
+      {
+        "uuid": "e7690101-cd63-46b2-a3ac-6b1900c89b42",
+        "local_clearance_mm": 0.2,
+        "filled": true
+      }
+    ],
+    "In6.Cu": [
+      {
+        "uuid": "507b2080-d31b-49a3-8e0e-9dd5e25e31bf",
+        "local_clearance_mm": 0.5,
+        "filled": true
+      },
+      {
+        "uuid": "507b2080-d31b-49a3-8e0e-9dd5e25e31bf",
+        "local_clearance_mm": 0.2,
+        "filled": true
+      }
+    ]
+  },
+  "recovery_pcb": {
+    "jumper_side": "B.Cu",
+    "jumper_position_mm": [
+      28.77,
+      14.4
+    ],
+    "signal_net": "/FORCE_RECOVERY_N",
+    "ground_net": "/GND",
+    "connected_signal_items": [
+      "574fe609-b18e-55f6-9e60-ce45781d31d4",
+      "b48b5906-5f29-4a22-996c-d852fc1a482d",
+      "b7dcc695-03e8-5e1c-beab-d5eeb4a9e562",
+      "ed469fe2-996d-466a-96e5-67e1f5bce316",
+      "fecfcd02-fae8-574f-bfbf-7842fb5dffab"
+    ],
+    "j2_ground_connected": true
+  },
+  "board_hole_clearance_mm": 0.25,
+  "uncovered_by_nearest_through_via": {
+    "same_net_endpoint_hole_clearance": 242,
+    "same_net_other_segment_hole_clearance": 96,
+    "outside_board_hole_clearance": 1
+  },
+  "uncovered_witnesses": [
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX0_N",
+      "layer": "B.Cu",
+      "track_uuid": "31256559-ca85-479c-8134-05dad55c0ca4",
+      "sample_mm": [
+        81.670188,
+        32.004112
+      ],
+      "nearest_via_uuid": "e19e3b6f-6aec-43b2-b84a-50f69f5f577e",
+      "via_net": "/C_PCIE0_TX0_N",
+      "via_center_mm": [
+        81.4734,
+        32.2009
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.128300259,
+      "distance_from_filled_ground_mm": 0.1222
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX0_N",
+      "layer": "B.Cu",
+      "track_uuid": "31256559-ca85-479c-8134-05dad55c0ca4",
+      "sample_mm": [
+        81.613962,
+        32.060338
+      ],
+      "nearest_via_uuid": "e19e3b6f-6aec-43b2-b84a-50f69f5f577e",
+      "via_net": "/C_PCIE0_TX0_N",
+      "via_center_mm": [
+        81.4734,
+        32.2009
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.048784687,
+      "distance_from_filled_ground_mm": 0.201715
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_N",
+      "layer": "B.Cu",
+      "track_uuid": "8f0dbd40-386d-49a9-a2ca-f0d04cae511a",
+      "sample_mm": [
+        81.6983,
+        31.9385
+      ],
+      "nearest_via_uuid": "e19e3b6f-6aec-43b2-b84a-50f69f5f577e",
+      "via_net": "/C_PCIE0_TX0_N",
+      "via_center_mm": [
+        81.4734,
+        32.2009
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.195591913,
+      "distance_from_filled_ground_mm": 0.055927
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX0_N",
+      "layer": "F.Cu",
+      "track_uuid": "9231de80-75e1-4148-8794-4c7c143861a3",
+      "sample_mm": [
+        81.123725,
+        32.2009
+      ],
+      "nearest_via_uuid": "e19e3b6f-6aec-43b2-b84a-50f69f5f577e",
+      "via_net": "/C_PCIE0_TX0_N",
+      "via_center_mm": [
+        81.4734,
+        32.2009
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199675,
+      "distance_from_filled_ground_mm": 0.050825
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX0_N",
+      "layer": "F.Cu",
+      "track_uuid": "9231de80-75e1-4148-8794-4c7c143861a3",
+      "sample_mm": [
+        81.223632,
+        32.2009
+      ],
+      "nearest_via_uuid": "e19e3b6f-6aec-43b2-b84a-50f69f5f577e",
+      "via_net": "/C_PCIE0_TX0_N",
+      "via_center_mm": [
+        81.4734,
+        32.2009
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099768,
+      "distance_from_filled_ground_mm": 0.150732
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "2f1607a8-be2b-4bae-a664-d6f210b9716b",
+      "sample_mm": [
+        84.443043,
+        31.2882
+      ],
+      "nearest_via_uuid": "03e28b02-d58e-43ec-ac3a-64c0ea6a6d6a",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        84.6925,
+        31.2882
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099457,
+      "distance_from_filled_ground_mm": 0.151043
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "2f1607a8-be2b-4bae-a664-d6f210b9716b",
+      "sample_mm": [
+        84.343261,
+        31.2882
+      ],
+      "nearest_via_uuid": "03e28b02-d58e-43ec-ac3a-64c0ea6a6d6a",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        84.6925,
+        31.2882
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199239,
+      "distance_from_filled_ground_mm": 0.051261
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "45b0bf6c-a53a-4ca1-b315-0fffdf62c073",
+      "sample_mm": [
+        57.48,
+        40.522683
+      ],
+      "nearest_via_uuid": "28b370f1-6657-4966-b47a-fe0869497e2d",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        57.5296,
+        40.6198
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.040950141,
+      "distance_from_filled_ground_mm": 0.291594
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "45b0bf6c-a53a-4ca1-b315-0fffdf62c073",
+      "sample_mm": [
+        57.48,
+        40.42765
+      ],
+      "nearest_via_uuid": "28b370f1-6657-4966-b47a-fe0869497e2d",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        57.5296,
+        40.6198
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.048448438,
+      "distance_from_filled_ground_mm": 0.20206
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "45b0bf6c-a53a-4ca1-b315-0fffdf62c073",
+      "sample_mm": [
+        57.48,
+        40.332617
+      ],
+      "nearest_via_uuid": "28b370f1-6657-4966-b47a-fe0869497e2d",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        57.5296,
+        40.6198
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.141434788,
+      "distance_from_filled_ground_mm": 0.110265
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "45b0bf6c-a53a-4ca1-b315-0fffdf62c073",
+      "sample_mm": [
+        57.48,
+        40.237583
+      ],
+      "nearest_via_uuid": "28b370f1-6657-4966-b47a-fe0869497e2d",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        57.5296,
+        40.6198
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.23542184,
+      "distance_from_filled_ground_mm": 0.018283
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "B.Cu",
+      "track_uuid": "45f784a1-e35a-470e-802c-27897676f6cd",
+      "sample_mm": [
+        84.308929,
+        31.251
+      ],
+      "nearest_via_uuid": "03e28b02-d58e-43ec-ac3a-64c0ea6a6d6a",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        84.6925,
+        31.2882
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.235370668,
+      "distance_from_filled_ground_mm": 0.016929
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "B.Cu",
+      "track_uuid": "45f784a1-e35a-470e-802c-27897676f6cd",
+      "sample_mm": [
+        84.407892,
+        31.251
+      ],
+      "nearest_via_uuid": "03e28b02-d58e-43ec-ac3a-64c0ea6a6d6a",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        84.6925,
+        31.2882
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.137028838,
+      "distance_from_filled_ground_mm": 0.115892
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "B.Cu",
+      "track_uuid": "45f784a1-e35a-470e-802c-27897676f6cd",
+      "sample_mm": [
+        84.506855,
+        31.251
+      ],
+      "nearest_via_uuid": "03e28b02-d58e-43ec-ac3a-64c0ea6a6d6a",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        84.6925,
+        31.2882
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.039335433,
+      "distance_from_filled_ground_mm": 0.211552
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "B.Cu",
+      "track_uuid": "45f784a1-e35a-470e-802c-27897676f6cd",
+      "sample_mm": [
+        84.605818,
+        31.251
+      ],
+      "nearest_via_uuid": "03e28b02-d58e-43ec-ac3a-64c0ea6a6d6a",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        84.6925,
+        31.2882
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.055672861,
+      "distance_from_filled_ground_mm": 0.306831
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "4c79a4f7-67e8-4de4-aaf0-a9759781ac8b",
+      "sample_mm": [
+        57.878175,
+        31.6455
+      ],
+      "nearest_via_uuid": "321f24d1-e9b2-4e07-b75d-fa0302f6291b",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        57.5297,
+        31.6455
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.198475,
+      "distance_from_filled_ground_mm": 0.052025
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "4c79a4f7-67e8-4de4-aaf0-a9759781ac8b",
+      "sample_mm": [
+        57.778611,
+        31.6455
+      ],
+      "nearest_via_uuid": "321f24d1-e9b2-4e07-b75d-fa0302f6291b",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        57.5297,
+        31.6455
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098911,
+      "distance_from_filled_ground_mm": 0.151589
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "In5.Cu",
+      "track_uuid": "c588c6d1-7284-4aa1-bde2-00aefa3b6a07",
+      "sample_mm": [
+        57.5297,
+        40.569943
+      ],
+      "nearest_via_uuid": "28b370f1-6657-4966-b47a-fe0869497e2d",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        57.5296,
+        40.6198
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.1001429,
+      "distance_from_filled_ground_mm": 0.350643
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "In5.Cu",
+      "track_uuid": "c588c6d1-7284-4aa1-bde2-00aefa3b6a07",
+      "sample_mm": [
+        57.5297,
+        40.470228
+      ],
+      "nearest_via_uuid": "28b370f1-6657-4966-b47a-fe0869497e2d",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        57.5296,
+        40.6198
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.000427967,
+      "distance_from_filled_ground_mm": 0.250928
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "In5.Cu",
+      "track_uuid": "c588c6d1-7284-4aa1-bde2-00aefa3b6a07",
+      "sample_mm": [
+        57.5297,
+        40.370514
+      ],
+      "nearest_via_uuid": "28b370f1-6657-4966-b47a-fe0869497e2d",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        57.5296,
+        40.6198
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.09928602,
+      "distance_from_filled_ground_mm": 0.151214
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "In5.Cu",
+      "track_uuid": "c588c6d1-7284-4aa1-bde2-00aefa3b6a07",
+      "sample_mm": [
+        57.5297,
+        40.270799
+      ],
+      "nearest_via_uuid": "28b370f1-6657-4966-b47a-fe0869497e2d",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        57.5296,
+        40.6198
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199001014,
+      "distance_from_filled_ground_mm": 0.051499
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "In5.Cu",
+      "track_uuid": "c588c6d1-7284-4aa1-bde2-00aefa3b6a07",
+      "sample_mm": [
+        57.5297,
+        31.994501
+      ],
+      "nearest_via_uuid": "321f24d1-e9b2-4e07-b75d-fa0302f6291b",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        57.5297,
+        31.6455
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199001,
+      "distance_from_filled_ground_mm": 0.051499
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX0_P",
+      "layer": "In5.Cu",
+      "track_uuid": "c588c6d1-7284-4aa1-bde2-00aefa3b6a07",
+      "sample_mm": [
+        57.5297,
+        31.894786
+      ],
+      "nearest_via_uuid": "321f24d1-e9b2-4e07-b75d-fa0302f6291b",
+      "via_net": "/C_PCIE0_TX0_P",
+      "via_center_mm": [
+        57.5297,
+        31.6455
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099286,
+      "distance_from_filled_ground_mm": 0.151214
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "0c1abc3b-b012-41ed-9794-4401bc09ca4c",
+      "sample_mm": [
+        59.649933,
+        39.219167
+      ],
+      "nearest_via_uuid": "f9088877-913b-4985-9995-0b4a93b15530",
+      "via_net": "/C_PCIE0_TX1_N",
+      "via_center_mm": [
+        59.48,
+        39.3891
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.090321553,
+      "distance_from_filled_ground_mm": 0.160178
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "0c1abc3b-b012-41ed-9794-4401bc09ca4c",
+      "sample_mm": [
+        59.717907,
+        39.151193
+      ],
+      "nearest_via_uuid": "f9088877-913b-4985-9995-0b4a93b15530",
+      "via_net": "/C_PCIE0_TX1_N",
+      "via_center_mm": [
+        59.48,
+        39.3891
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.186451306,
+      "distance_from_filled_ground_mm": 0.064049
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "8ec657d3-ac01-49c0-bdc6-851e83a7f620",
+      "sample_mm": [
+        79.907612,
+        36.379488
+      ],
+      "nearest_via_uuid": "fe68cc6c-299a-43f0-ad44-fc270a88d3a7",
+      "via_net": "/C_PCIE0_TX1_N",
+      "via_center_mm": [
+        80.152,
+        36.1351
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.195616824,
+      "distance_from_filled_ground_mm": 0.054883
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "8ec657d3-ac01-49c0-bdc6-851e83a7f620",
+      "sample_mm": [
+        79.977438,
+        36.309662
+      ],
+      "nearest_via_uuid": "fe68cc6c-299a-43f0-ad44-fc270a88d3a7",
+      "via_net": "/C_PCIE0_TX1_N",
+      "via_center_mm": [
+        80.152,
+        36.1351
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.096867948,
+      "distance_from_filled_ground_mm": 0.153632
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_N",
+      "layer": "F.Cu",
+      "track_uuid": "e3dff9c7-2f9d-4bf1-8783-fa171c99759b",
+      "sample_mm": [
+        59.48,
+        39.607279
+      ],
+      "nearest_via_uuid": "f9088877-913b-4985-9995-0b4a93b15530",
+      "via_net": "/C_PCIE0_TX1_N",
+      "via_center_mm": [
+        59.48,
+        39.3891
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.068179,
+      "distance_from_filled_ground_mm": 0.182321
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_N",
+      "layer": "F.Cu",
+      "track_uuid": "e3dff9c7-2f9d-4bf1-8783-fa171c99759b",
+      "sample_mm": [
+        59.48,
+        39.69455
+      ],
+      "nearest_via_uuid": "f9088877-913b-4985-9995-0b4a93b15530",
+      "via_net": "/C_PCIE0_TX1_N",
+      "via_center_mm": [
+        59.48,
+        39.3891
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.15545,
+      "distance_from_filled_ground_mm": 0.09505
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_N",
+      "layer": "F.Cu",
+      "track_uuid": "e3dff9c7-2f9d-4bf1-8783-fa171c99759b",
+      "sample_mm": [
+        59.48,
+        39.781821
+      ],
+      "nearest_via_uuid": "f9088877-913b-4985-9995-0b4a93b15530",
+      "via_net": "/C_PCIE0_TX1_N",
+      "via_center_mm": [
+        59.48,
+        39.3891
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.242721,
+      "distance_from_filled_ground_mm": 0.007779
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_N",
+      "layer": "B.Cu",
+      "track_uuid": "f52bf73b-32af-4fb4-bac6-3d49574729ff",
+      "sample_mm": [
+        80.394218,
+        35.892882
+      ],
+      "nearest_via_uuid": "fe68cc6c-299a-43f0-ad44-fc270a88d3a7",
+      "via_net": "/C_PCIE0_TX1_N",
+      "via_center_mm": [
+        80.152,
+        36.1351
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.192547981,
+      "distance_from_filled_ground_mm": 0.057952
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_N",
+      "layer": "B.Cu",
+      "track_uuid": "f52bf73b-32af-4fb4-bac6-3d49574729ff",
+      "sample_mm": [
+        80.325012,
+        35.962088
+      ],
+      "nearest_via_uuid": "fe68cc6c-299a-43f0-ad44-fc270a88d3a7",
+      "via_net": "/C_PCIE0_TX1_N",
+      "via_center_mm": [
+        80.152,
+        36.1351
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.094675917,
+      "distance_from_filled_ground_mm": 0.155824
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_P",
+      "layer": "B.Cu",
+      "track_uuid": "09e6e962-f29c-41e5-a627-b218f0bcbf9c",
+      "sample_mm": [
+        81.204035,
+        34.251
+      ],
+      "nearest_via_uuid": "667ad79d-cb85-47d5-819e-d91036027a5f",
+      "via_net": "/C_PCIE0_TX1_P",
+      "via_center_mm": [
+        80.8708,
+        34.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.183235,
+      "distance_from_filled_ground_mm": 0.067265
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_P",
+      "layer": "B.Cu",
+      "track_uuid": "09e6e962-f29c-41e5-a627-b218f0bcbf9c",
+      "sample_mm": [
+        81.108825,
+        34.251
+      ],
+      "nearest_via_uuid": "667ad79d-cb85-47d5-819e-d91036027a5f",
+      "via_net": "/C_PCIE0_TX1_P",
+      "via_center_mm": [
+        80.8708,
+        34.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.088025,
+      "distance_from_filled_ground_mm": 0.162475
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_P",
+      "layer": "F.Cu",
+      "track_uuid": "51056276-0b95-4e2e-9ad5-08dd3e879caf",
+      "sample_mm": [
+        67.207956,
+        37.2302
+      ],
+      "nearest_via_uuid": "8ef7ca9d-462d-41a9-a223-1af6388c5d5d",
+      "via_net": "/C_PCIE0_TX1_P",
+      "via_center_mm": [
+        67.4532,
+        37.2302
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.095244,
+      "distance_from_filled_ground_mm": 0.155256
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_P",
+      "layer": "F.Cu",
+      "track_uuid": "51056276-0b95-4e2e-9ad5-08dd3e879caf",
+      "sample_mm": [
+        67.109859,
+        37.2302
+      ],
+      "nearest_via_uuid": "8ef7ca9d-462d-41a9-a223-1af6388c5d5d",
+      "via_net": "/C_PCIE0_TX1_P",
+      "via_center_mm": [
+        67.4532,
+        37.2302
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.193341,
+      "distance_from_filled_ground_mm": 0.057159
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_P",
+      "layer": "In5.Cu",
+      "track_uuid": "73b32f18-f390-4cb3-b108-602dc1bdf67e",
+      "sample_mm": [
+        67.626409,
+        37.056991
+      ],
+      "nearest_via_uuid": "8ef7ca9d-462d-41a9-a223-1af6388c5d5d",
+      "via_net": "/C_PCIE0_TX1_P",
+      "via_center_mm": [
+        67.4532,
+        37.2302
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.094954517,
+      "distance_from_filled_ground_mm": 0.155545
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_P",
+      "layer": "In5.Cu",
+      "track_uuid": "73b32f18-f390-4cb3-b108-602dc1bdf67e",
+      "sample_mm": [
+        67.695693,
+        36.987707
+      ],
+      "nearest_via_uuid": "8ef7ca9d-462d-41a9-a223-1af6388c5d5d",
+      "via_net": "/C_PCIE0_TX1_P",
+      "via_center_mm": [
+        67.4532,
+        37.2302
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.192936889,
+      "distance_from_filled_ground_mm": 0.057563
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_P",
+      "layer": "In5.Cu",
+      "track_uuid": "d7dc42b2-9b4b-49f1-b991-da301d41f3ab",
+      "sample_mm": [
+        80.522853,
+        34.251
+      ],
+      "nearest_via_uuid": "667ad79d-cb85-47d5-819e-d91036027a5f",
+      "via_net": "/C_PCIE0_TX1_P",
+      "via_center_mm": [
+        80.8708,
+        34.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.197947,
+      "distance_from_filled_ground_mm": 0.052553
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX1_P",
+      "layer": "In5.Cu",
+      "track_uuid": "d7dc42b2-9b4b-49f1-b991-da301d41f3ab",
+      "sample_mm": [
+        80.622267,
+        34.251
+      ],
+      "nearest_via_uuid": "667ad79d-cb85-47d5-819e-d91036027a5f",
+      "via_net": "/C_PCIE0_TX1_P",
+      "via_center_mm": [
+        80.8708,
+        34.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098533,
+      "distance_from_filled_ground_mm": 0.151967
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX2_N",
+      "layer": "In2.Cu",
+      "track_uuid": "936017b2-fdad-4a40-b5cc-66937d29e44c",
+      "sample_mm": [
+        63.721344,
+        40.854644
+      ],
+      "nearest_via_uuid": "548129e6-d7f4-4b84-96aa-d20605a369a8",
+      "via_net": "/C_PCIE0_TX2_N",
+      "via_center_mm": [
+        63.48,
+        40.6133
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.191311958,
+      "distance_from_filled_ground_mm": 0.059188
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX2_N",
+      "layer": "In2.Cu",
+      "track_uuid": "936017b2-fdad-4a40-b5cc-66937d29e44c",
+      "sample_mm": [
+        63.652389,
+        40.785689
+      ],
+      "nearest_via_uuid": "548129e6-d7f4-4b84-96aa-d20605a369a8",
+      "via_net": "/C_PCIE0_TX2_N",
+      "via_center_mm": [
+        63.48,
+        40.6133
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.093794862,
+      "distance_from_filled_ground_mm": 0.156705
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX2_N",
+      "layer": "B.Cu",
+      "track_uuid": "aa396663-c454-4c2b-aca3-6eea544c1b15",
+      "sample_mm": [
+        83.7874,
+        37.9035
+      ],
+      "nearest_via_uuid": "fd44161d-8870-4d9a-a233-fe9206b67819",
+      "via_net": "/C_PCIE0_TX2_N",
+      "via_center_mm": [
+        84.0619,
+        38.178
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.238201623,
+      "distance_from_filled_ground_mm": 0.012299
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX2_N",
+      "layer": "B.Cu",
+      "track_uuid": "aa396663-c454-4c2b-aca3-6eea544c1b15",
+      "sample_mm": [
+        83.8484,
+        37.9645
+      ],
+      "nearest_via_uuid": "fd44161d-8870-4d9a-a233-fe9206b67819",
+      "via_net": "/C_PCIE0_TX2_N",
+      "via_center_mm": [
+        84.0619,
+        38.178
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.151934596,
+      "distance_from_filled_ground_mm": 0.098566
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX2_N",
+      "layer": "B.Cu",
+      "track_uuid": "aa396663-c454-4c2b-aca3-6eea544c1b15",
+      "sample_mm": [
+        83.9094,
+        38.0255
+      ],
+      "nearest_via_uuid": "fd44161d-8870-4d9a-a233-fe9206b67819",
+      "via_net": "/C_PCIE0_TX2_N",
+      "via_center_mm": [
+        84.0619,
+        38.178
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.065667568,
+      "distance_from_filled_ground_mm": 0.184833
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX2_N",
+      "layer": "F.Cu",
+      "track_uuid": "b74af163-5cb7-4bcd-b94c-c938467d5a82",
+      "sample_mm": [
+        63.48,
+        40.219036
+      ],
+      "nearest_via_uuid": "548129e6-d7f4-4b84-96aa-d20605a369a8",
+      "via_net": "/C_PCIE0_TX2_N",
+      "via_center_mm": [
+        63.48,
+        40.6133
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.244264,
+      "distance_from_filled_ground_mm": 0.006236
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX2_N",
+      "layer": "F.Cu",
+      "track_uuid": "b74af163-5cb7-4bcd-b94c-c938467d5a82",
+      "sample_mm": [
+        63.48,
+        40.30665
+      ],
+      "nearest_via_uuid": "548129e6-d7f4-4b84-96aa-d20605a369a8",
+      "via_net": "/C_PCIE0_TX2_N",
+      "via_center_mm": [
+        63.48,
+        40.6133
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.15665,
+      "distance_from_filled_ground_mm": 0.09385
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX2_N",
+      "layer": "F.Cu",
+      "track_uuid": "b74af163-5cb7-4bcd-b94c-c938467d5a82",
+      "sample_mm": [
+        63.48,
+        40.394264
+      ],
+      "nearest_via_uuid": "548129e6-d7f4-4b84-96aa-d20605a369a8",
+      "via_net": "/C_PCIE0_TX2_N",
+      "via_center_mm": [
+        63.48,
+        40.6133
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.069036,
+      "distance_from_filled_ground_mm": 0.181464
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX2_N",
+      "layer": "In2.Cu",
+      "track_uuid": "cfcb5a74-61b0-4b57-bc74-c924bec5853b",
+      "sample_mm": [
+        84.0619,
+        38.4025
+      ],
+      "nearest_via_uuid": "fd44161d-8870-4d9a-a233-fe9206b67819",
+      "via_net": "/C_PCIE0_TX2_N",
+      "via_center_mm": [
+        84.0619,
+        38.178
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.0745,
+      "distance_from_filled_ground_mm": 0.176
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX2_N",
+      "layer": "In2.Cu",
+      "track_uuid": "cfcb5a74-61b0-4b57-bc74-c924bec5853b",
+      "sample_mm": [
+        84.0619,
+        38.4923
+      ],
+      "nearest_via_uuid": "fd44161d-8870-4d9a-a233-fe9206b67819",
+      "via_net": "/C_PCIE0_TX2_N",
+      "via_center_mm": [
+        84.0619,
+        38.178
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.1643,
+      "distance_from_filled_ground_mm": 0.0862
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX2_P",
+      "layer": "B.Cu",
+      "track_uuid": "3caec1c0-ff5f-45c2-8563-b7f5532fbc92",
+      "sample_mm": [
+        83.597658,
+        37.251
+      ],
+      "nearest_via_uuid": "1528f317-a736-4d18-9c28-896f2a84909c",
+      "via_net": "/C_PCIE0_TX2_P",
+      "via_center_mm": [
+        83.9612,
+        37.2262
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.214386918,
+      "distance_from_filled_ground_mm": 0.036958
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX2_P",
+      "layer": "B.Cu",
+      "track_uuid": "3caec1c0-ff5f-45c2-8563-b7f5532fbc92",
+      "sample_mm": [
+        83.694442,
+        37.251
+      ],
+      "nearest_via_uuid": "1528f317-a736-4d18-9c28-896f2a84909c",
+      "via_net": "/C_PCIE0_TX2_P",
+      "via_center_mm": [
+        83.9612,
+        37.2262
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.117908325,
+      "distance_from_filled_ground_mm": 0.133742
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX2_P",
+      "layer": "B.Cu",
+      "track_uuid": "3caec1c0-ff5f-45c2-8563-b7f5532fbc92",
+      "sample_mm": [
+        83.791225,
+        37.251
+      ],
+      "nearest_via_uuid": "1528f317-a736-4d18-9c28-896f2a84909c",
+      "via_net": "/C_PCIE0_TX2_P",
+      "via_center_mm": [
+        83.9612,
+        37.2262
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.02177468,
+      "distance_from_filled_ground_mm": 0.229897
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX2_P",
+      "layer": "B.Cu",
+      "track_uuid": "3caec1c0-ff5f-45c2-8563-b7f5532fbc92",
+      "sample_mm": [
+        83.888008,
+        37.251
+      ],
+      "nearest_via_uuid": "1528f317-a736-4d18-9c28-896f2a84909c",
+      "via_net": "/C_PCIE0_TX2_P",
+      "via_center_mm": [
+        83.9612,
+        37.2262
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.072720579,
+      "distance_from_filled_ground_mm": 0.323382
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX2_P",
+      "layer": "F.Cu",
+      "track_uuid": "e74ff2a5-b752-4352-bd7f-484b57199d3d",
+      "sample_mm": [
+        83.72565,
+        37.46175
+      ],
+      "nearest_via_uuid": "1528f317-a736-4d18-9c28-896f2a84909c",
+      "via_net": "/C_PCIE0_TX2_P",
+      "via_center_mm": [
+        83.9612,
+        37.2262
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.183118005,
+      "distance_from_filled_ground_mm": 0.067382
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX2_P",
+      "layer": "F.Cu",
+      "track_uuid": "e74ff2a5-b752-4352-bd7f-484b57199d3d",
+      "sample_mm": [
+        83.79295,
+        37.39445
+      ],
+      "nearest_via_uuid": "1528f317-a736-4d18-9c28-896f2a84909c",
+      "via_net": "/C_PCIE0_TX2_P",
+      "via_center_mm": [
+        83.9612,
+        37.2262
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.087941432,
+      "distance_from_filled_ground_mm": 0.162558
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX3_N",
+      "layer": "B.Cu",
+      "track_uuid": "09891f09-1de7-4ae4-be4d-de283f819b29",
+      "sample_mm": [
+        83.8517,
+        40.7417
+      ],
+      "nearest_via_uuid": "7db2a569-6338-43c7-b420-6b25db19e95a",
+      "via_net": "/C_PCIE0_TX3_N",
+      "via_center_mm": [
+        84.0458,
+        40.5373
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.131876161,
+      "distance_from_filled_ground_mm": 0.118718
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX3_N",
+      "layer": "B.Cu",
+      "track_uuid": "57bd4007-be98-4073-9a97-ed7b9c2c0f8b",
+      "sample_mm": [
+        83.88405,
+        40.69905
+      ],
+      "nearest_via_uuid": "7db2a569-6338-43c7-b420-6b25db19e95a",
+      "via_net": "/C_PCIE0_TX3_N",
+      "via_center_mm": [
+        84.0458,
+        40.5373
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.078749044,
+      "distance_from_filled_ground_mm": 0.171751
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX3_N",
+      "layer": "F.Cu",
+      "track_uuid": "d53dd8e7-4f4e-4b47-a40f-c261a7a66cee",
+      "sample_mm": [
+        83.80171,
+        40.29321
+      ],
+      "nearest_via_uuid": "7db2a569-6338-43c7-b420-6b25db19e95a",
+      "via_net": "/C_PCIE0_TX3_N",
+      "via_center_mm": [
+        84.0458,
+        40.5373
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.195195388,
+      "distance_from_filled_ground_mm": 0.055305
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX3_N",
+      "layer": "F.Cu",
+      "track_uuid": "d53dd8e7-4f4e-4b47-a40f-c261a7a66cee",
+      "sample_mm": [
+        83.87145,
+        40.36295
+      ],
+      "nearest_via_uuid": "7db2a569-6338-43c7-b420-6b25db19e95a",
+      "via_net": "/C_PCIE0_TX3_N",
+      "via_center_mm": [
+        84.0458,
+        40.5373
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.096568135,
+      "distance_from_filled_ground_mm": 0.153932
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX3_N",
+      "layer": "B.Cu",
+      "track_uuid": "ec25fc64-8be9-4440-9a9d-6069ad5a4c15",
+      "sample_mm": [
+        83.802759,
+        40.752
+      ],
+      "nearest_via_uuid": "7db2a569-6338-43c7-b420-6b25db19e95a",
+      "via_net": "/C_PCIE0_TX3_N",
+      "via_center_mm": [
+        84.0458,
+        40.5373
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.174291563,
+      "distance_from_filled_ground_mm": 0.076828
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "47f11761-c169-4c6a-8416-13afb130b75d",
+      "sample_mm": [
+        69.826742,
+        40.0171
+      ],
+      "nearest_via_uuid": "62847255-7d39-484a-a01e-9848118d90ab",
+      "via_net": "/C_PCIE0_TX3_P",
+      "via_center_mm": [
+        70.0622,
+        40.0171
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.085458,
+      "distance_from_filled_ground_mm": 0.165042
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "47f11761-c169-4c6a-8416-13afb130b75d",
+      "sample_mm": [
+        69.732558,
+        40.0171
+      ],
+      "nearest_via_uuid": "62847255-7d39-484a-a01e-9848118d90ab",
+      "via_net": "/C_PCIE0_TX3_P",
+      "via_center_mm": [
+        70.0622,
+        40.0171
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.179642,
+      "distance_from_filled_ground_mm": 0.070858
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "676b5590-fceb-46e5-b531-92558a37b84d",
+      "sample_mm": [
+        81.294271,
+        40.3855
+      ],
+      "nearest_via_uuid": "2eed1ecf-2a93-4f5c-b79d-4079bed01bd2",
+      "via_net": "/C_PCIE0_TX3_P",
+      "via_center_mm": [
+        81.5423,
+        40.3855
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098029,
+      "distance_from_filled_ground_mm": 0.152471
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "676b5590-fceb-46e5-b531-92558a37b84d",
+      "sample_mm": [
+        81.195059,
+        40.3855
+      ],
+      "nearest_via_uuid": "2eed1ecf-2a93-4f5c-b79d-4079bed01bd2",
+      "via_net": "/C_PCIE0_TX3_P",
+      "via_center_mm": [
+        81.5423,
+        40.3855
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.197241,
+      "distance_from_filled_ground_mm": 0.053259
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX3_P",
+      "layer": "B.Cu",
+      "track_uuid": "72ffeaec-33d9-4c41-9d20-ad25dded158a",
+      "sample_mm": [
+        81.825691,
+        40.252
+      ],
+      "nearest_via_uuid": "2eed1ecf-2a93-4f5c-b79d-4079bed01bd2",
+      "via_net": "/C_PCIE0_TX3_P",
+      "via_center_mm": [
+        81.5423,
+        40.3855
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.163261407,
+      "distance_from_filled_ground_mm": 0.088326
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/C_PCIE0_TX3_P",
+      "layer": "B.Cu",
+      "track_uuid": "72ffeaec-33d9-4c41-9d20-ad25dded158a",
+      "sample_mm": [
+        81.725764,
+        40.252
+      ],
+      "nearest_via_uuid": "2eed1ecf-2a93-4f5c-b79d-4079bed01bd2",
+      "via_net": "/C_PCIE0_TX3_P",
+      "via_center_mm": [
+        81.5423,
+        40.3855
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.076894886,
+      "distance_from_filled_ground_mm": 0.174865
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "741ac023-2872-4eb4-ab62-1c4bfcd04250",
+      "sample_mm": [
+        70.3385,
+        40.2934
+      ],
+      "nearest_via_uuid": "62847255-7d39-484a-a01e-9848118d90ab",
+      "via_net": "/C_PCIE0_TX3_P",
+      "via_center_mm": [
+        70.0622,
+        40.0171
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.240747207,
+      "distance_from_filled_ground_mm": 0.009753
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "741ac023-2872-4eb4-ab62-1c4bfcd04250",
+      "sample_mm": [
+        70.2771,
+        40.232
+      ],
+      "nearest_via_uuid": "62847255-7d39-484a-a01e-9848118d90ab",
+      "via_net": "/C_PCIE0_TX3_P",
+      "via_center_mm": [
+        70.0622,
+        40.0171
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.153914495,
+      "distance_from_filled_ground_mm": 0.096585
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/C_PCIE0_TX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "741ac023-2872-4eb4-ab62-1c4bfcd04250",
+      "sample_mm": [
+        70.2157,
+        40.1706
+      ],
+      "nearest_via_uuid": "62847255-7d39-484a-a01e-9848118d90ab",
+      "via_net": "/C_PCIE0_TX3_P",
+      "via_center_mm": [
+        70.0622,
+        40.0171
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.067081782,
+      "distance_from_filled_ground_mm": 0.183418
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_CLKREQ",
+      "layer": "F.Cu",
+      "track_uuid": "1c6f2bee-dbda-4aa0-aa5a-2d01595ca4d5",
+      "sample_mm": [
+        36.619,
+        7.652522
+      ],
+      "nearest_via_uuid": "9b458c53-f45f-441b-93aa-4182dd2abd34",
+      "via_net": "/PCIE0_CLKREQ",
+      "via_center_mm": [
+        36.755,
+        7.3682
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.165174554,
+      "distance_from_filled_ground_mm": 0.08627
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_CLKREQ",
+      "layer": "F.Cu",
+      "track_uuid": "1c6f2bee-dbda-4aa0-aa5a-2d01595ca4d5",
+      "sample_mm": [
+        36.619,
+        7.553641
+      ],
+      "nearest_via_uuid": "9b458c53-f45f-441b-93aa-4182dd2abd34",
+      "via_net": "/PCIE0_CLKREQ",
+      "via_center_mm": [
+        36.755,
+        7.3682
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.079966007,
+      "distance_from_filled_ground_mm": 0.171903
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLKREQ",
+      "layer": "In4.Cu",
+      "track_uuid": "49a8726a-bf68-422a-aacc-95abd05aea74",
+      "sample_mm": [
+        39.875236,
+        22.377136
+      ],
+      "nearest_via_uuid": "1b84a396-f049-4aaf-bfad-bef2aa9aa7c8",
+      "via_net": "/PCIE0_CLKREQ",
+      "via_center_mm": [
+        39.6988,
+        22.2007
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099518184,
+      "distance_from_filled_ground_mm": 0.150982
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLKREQ",
+      "layer": "In4.Cu",
+      "track_uuid": "49a8726a-bf68-422a-aacc-95abd05aea74",
+      "sample_mm": [
+        39.94581,
+        22.44771
+      ],
+      "nearest_via_uuid": "1b84a396-f049-4aaf-bfad-bef2aa9aa7c8",
+      "via_net": "/PCIE0_CLKREQ",
+      "via_center_mm": [
+        39.6988,
+        22.2007
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199324892,
+      "distance_from_filled_ground_mm": 0.051175
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLKREQ",
+      "layer": "In2.Cu",
+      "track_uuid": "8df5ef03-0118-4bf4-b3e4-ec1076ec2dbf",
+      "sample_mm": [
+        39.6988,
+        21.851032
+      ],
+      "nearest_via_uuid": "1b84a396-f049-4aaf-bfad-bef2aa9aa7c8",
+      "via_net": "/PCIE0_CLKREQ",
+      "via_center_mm": [
+        39.6988,
+        22.2007
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199668,
+      "distance_from_filled_ground_mm": 0.050832
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLKREQ",
+      "layer": "In2.Cu",
+      "track_uuid": "8df5ef03-0118-4bf4-b3e4-ec1076ec2dbf",
+      "sample_mm": [
+        39.6988,
+        21.950937
+      ],
+      "nearest_via_uuid": "1b84a396-f049-4aaf-bfad-bef2aa9aa7c8",
+      "via_net": "/PCIE0_CLKREQ",
+      "via_center_mm": [
+        39.6988,
+        22.2007
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099763,
+      "distance_from_filled_ground_mm": 0.150737
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLKREQ",
+      "layer": "B.Cu",
+      "track_uuid": "967694d1-0233-40d1-b99d-90481bbe2e4a",
+      "sample_mm": [
+        73.549968,
+        29.787568
+      ],
+      "nearest_via_uuid": "6fd5d473-6bbd-45ca-ae2c-f015cc128ab0",
+      "via_net": "/PCIE0_CLKREQ",
+      "via_center_mm": [
+        73.3734,
+        29.611
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.09970486,
+      "distance_from_filled_ground_mm": 0.150795
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLKREQ",
+      "layer": "B.Cu",
+      "track_uuid": "967694d1-0233-40d1-b99d-90481bbe2e4a",
+      "sample_mm": [
+        73.620595,
+        29.858195
+      ],
+      "nearest_via_uuid": "6fd5d473-6bbd-45ca-ae2c-f015cc128ab0",
+      "via_net": "/PCIE0_CLKREQ",
+      "via_center_mm": [
+        73.3734,
+        29.611
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199586522,
+      "distance_from_filled_ground_mm": 0.050913
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLKREQ",
+      "layer": "In4.Cu",
+      "track_uuid": "b4325992-5ca2-4f20-b4ae-d861f4a510ea",
+      "sample_mm": [
+        73.023875,
+        29.611
+      ],
+      "nearest_via_uuid": "6fd5d473-6bbd-45ca-ae2c-f015cc128ab0",
+      "via_net": "/PCIE0_CLKREQ",
+      "via_center_mm": [
+        73.3734,
+        29.611
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199525,
+      "distance_from_filled_ground_mm": 0.050975
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLKREQ",
+      "layer": "In4.Cu",
+      "track_uuid": "b4325992-5ca2-4f20-b4ae-d861f4a510ea",
+      "sample_mm": [
+        73.123739,
+        29.611
+      ],
+      "nearest_via_uuid": "6fd5d473-6bbd-45ca-ae2c-f015cc128ab0",
+      "via_net": "/PCIE0_CLKREQ",
+      "via_center_mm": [
+        73.3734,
+        29.611
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099661,
+      "distance_from_filled_ground_mm": 0.150839
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLKREQ",
+      "layer": "In2.Cu",
+      "track_uuid": "bb9a09d3-be50-4988-b452-d8b63f0d6349",
+      "sample_mm": [
+        36.930226,
+        7.543426
+      ],
+      "nearest_via_uuid": "9b458c53-f45f-441b-93aa-4182dd2abd34",
+      "via_net": "/PCIE0_CLKREQ",
+      "via_center_mm": [
+        36.755,
+        7.3682
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.097806986,
+      "distance_from_filled_ground_mm": 0.152693
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLKREQ",
+      "layer": "In2.Cu",
+      "track_uuid": "bb9a09d3-be50-4988-b452-d8b63f0d6349",
+      "sample_mm": [
+        37.000317,
+        7.613517
+      ],
+      "nearest_via_uuid": "9b458c53-f45f-441b-93aa-4182dd2abd34",
+      "via_net": "/PCIE0_CLKREQ",
+      "via_center_mm": [
+        36.755,
+        7.3682
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.196930628,
+      "distance_from_filled_ground_mm": 0.053569
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_N",
+      "layer": "In4.Cu",
+      "track_uuid": "1f7bb537-eb60-49f8-b761-cece49f357ae",
+      "sample_mm": [
+        81.6172,
+        30.1225
+      ],
+      "nearest_via_uuid": "e74d2eea-488f-423a-9392-3e4ad280a90b",
+      "via_net": "/PCIE0_CLK_N",
+      "via_center_mm": [
+        81.4887,
+        30.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.031726443,
+      "distance_from_filled_ground_mm": 0.218773
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_CLK_N",
+      "layer": "In4.Cu",
+      "track_uuid": "70771fb7-cad6-4a1b-bd57-f7eba7454e3a",
+      "sample_mm": [
+        81.6429,
+        30.048707
+      ],
+      "nearest_via_uuid": "e74d2eea-488f-423a-9392-3e4ad280a90b",
+      "via_net": "/PCIE0_CLK_N",
+      "via_center_mm": [
+        81.4887,
+        30.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.104362139,
+      "distance_from_filled_ground_mm": 0.148209
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_CLK_N",
+      "layer": "In4.Cu",
+      "track_uuid": "70771fb7-cad6-4a1b-bd57-f7eba7454e3a",
+      "sample_mm": [
+        81.6429,
+        29.95252
+      ],
+      "nearest_via_uuid": "e74d2eea-488f-423a-9392-3e4ad280a90b",
+      "via_net": "/PCIE0_CLK_N",
+      "via_center_mm": [
+        81.4887,
+        30.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.185958257,
+      "distance_from_filled_ground_mm": 0.064909
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_N",
+      "layer": "F.Cu",
+      "track_uuid": "7381cc23-fff9-4883-90a2-a4e7f5e00f80",
+      "sample_mm": [
+        41.619,
+        9.256738
+      ],
+      "nearest_via_uuid": "3b040708-6d07-424f-865f-59bf9364138a",
+      "via_net": "/PCIE0_CLK_N",
+      "via_center_mm": [
+        41.619,
+        8.9188
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.187938,
+      "distance_from_filled_ground_mm": 0.062562
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_N",
+      "layer": "F.Cu",
+      "track_uuid": "7381cc23-fff9-4883-90a2-a4e7f5e00f80",
+      "sample_mm": [
+        41.619,
+        9.160185
+      ],
+      "nearest_via_uuid": "3b040708-6d07-424f-865f-59bf9364138a",
+      "via_net": "/PCIE0_CLK_N",
+      "via_center_mm": [
+        41.619,
+        8.9188
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.091385,
+      "distance_from_filled_ground_mm": 0.159115
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_N",
+      "layer": "B.Cu",
+      "track_uuid": "a2f0044e-03c6-46ef-aa83-cc7b71ef013e",
+      "sample_mm": [
+        81.835012,
+        30.251
+      ],
+      "nearest_via_uuid": "e74d2eea-488f-423a-9392-3e4ad280a90b",
+      "via_net": "/PCIE0_CLK_N",
+      "via_center_mm": [
+        81.4887,
+        30.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.196312,
+      "distance_from_filled_ground_mm": 0.054188
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_N",
+      "layer": "B.Cu",
+      "track_uuid": "a2f0044e-03c6-46ef-aa83-cc7b71ef013e",
+      "sample_mm": [
+        81.736065,
+        30.251
+      ],
+      "nearest_via_uuid": "e74d2eea-488f-423a-9392-3e4ad280a90b",
+      "via_net": "/PCIE0_CLK_N",
+      "via_center_mm": [
+        81.4887,
+        30.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.097365,
+      "distance_from_filled_ground_mm": 0.153135
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_N",
+      "layer": "In4.Cu",
+      "track_uuid": "cf58458b-1c2c-4232-a7e3-ec46ead37841",
+      "sample_mm": [
+        41.862918,
+        9.162718
+      ],
+      "nearest_via_uuid": "3b040708-6d07-424f-865f-59bf9364138a",
+      "via_net": "/PCIE0_CLK_N",
+      "via_center_mm": [
+        41.619,
+        8.9188
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.194952144,
+      "distance_from_filled_ground_mm": 0.055548
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_N",
+      "layer": "In4.Cu",
+      "track_uuid": "cf58458b-1c2c-4232-a7e3-ec46ead37841",
+      "sample_mm": [
+        41.793227,
+        9.093027
+      ],
+      "nearest_via_uuid": "3b040708-6d07-424f-865f-59bf9364138a",
+      "via_net": "/PCIE0_CLK_N",
+      "via_center_mm": [
+        41.619,
+        8.9188
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.096394186,
+      "distance_from_filled_ground_mm": 0.154106
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "F.Cu",
+      "track_uuid": "138c689f-5811-4f12-8efa-7aca098f448b",
+      "sample_mm": [
+        53.540069,
+        28.1337
+      ],
+      "nearest_via_uuid": "450af4b7-f179-4ae0-bfe0-c4d588da5637",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        53.2907,
+        28.1337
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099369,
+      "distance_from_filled_ground_mm": 0.151131
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "F.Cu",
+      "track_uuid": "138c689f-5811-4f12-8efa-7aca098f448b",
+      "sample_mm": [
+        53.639816,
+        28.1337
+      ],
+      "nearest_via_uuid": "450af4b7-f179-4ae0-bfe0-c4d588da5637",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        53.2907,
+        28.1337
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199116,
+      "distance_from_filled_ground_mm": 0.051384
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "In5.Cu",
+      "track_uuid": "4fd83566-1fd7-4cba-b1e0-2db4995d0d9a",
+      "sample_mm": [
+        53.2907,
+        27.885028
+      ],
+      "nearest_via_uuid": "450af4b7-f179-4ae0-bfe0-c4d588da5637",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        53.2907,
+        28.1337
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098672,
+      "distance_from_filled_ground_mm": 0.151828
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "In5.Cu",
+      "track_uuid": "4fd83566-1fd7-4cba-b1e0-2db4995d0d9a",
+      "sample_mm": [
+        53.2907,
+        27.78556
+      ],
+      "nearest_via_uuid": "450af4b7-f179-4ae0-bfe0-c4d588da5637",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        53.2907,
+        28.1337
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.19814,
+      "distance_from_filled_ground_mm": 0.05236
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "F.Cu",
+      "track_uuid": "8bff86d2-be4d-4d7f-9704-cc3cbfc9cefc",
+      "sample_mm": [
+        41.044,
+        11.105615
+      ],
+      "nearest_via_uuid": "b6f35fe6-1ee4-4979-affb-a0368c718fda",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        41.1538,
+        11.4605
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.221482709,
+      "distance_from_filled_ground_mm": 0.029289
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "F.Cu",
+      "track_uuid": "9a998dda-f372-47c6-acd5-3f98df18dc3f",
+      "sample_mm": [
+        80.802412,
+        28.713612
+      ],
+      "nearest_via_uuid": "49d77253-10e5-4f34-83e6-9a4420f35d22",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        81.0412,
+        28.9524
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.187697228,
+      "distance_from_filled_ground_mm": 0.062803
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "F.Cu",
+      "track_uuid": "9a998dda-f372-47c6-acd5-3f98df18dc3f",
+      "sample_mm": [
+        80.870638,
+        28.781838
+      ],
+      "nearest_via_uuid": "49d77253-10e5-4f34-83e6-9a4420f35d22",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        81.0412,
+        28.9524
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.091211094,
+      "distance_from_filled_ground_mm": 0.159289
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "In5.Cu",
+      "track_uuid": "9faf37ac-ea97-4a33-a391-5bfa5f295380",
+      "sample_mm": [
+        41.466817,
+        11.4605
+      ],
+      "nearest_via_uuid": "b6f35fe6-1ee4-4979-affb-a0368c718fda",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        41.1538,
+        11.4605
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.163017,
+      "distance_from_filled_ground_mm": 0.087483
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "In5.Cu",
+      "track_uuid": "9faf37ac-ea97-4a33-a391-5bfa5f295380",
+      "sample_mm": [
+        41.377383,
+        11.4605
+      ],
+      "nearest_via_uuid": "b6f35fe6-1ee4-4979-affb-a0368c718fda",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        41.1538,
+        11.4605
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.073583,
+      "distance_from_filled_ground_mm": 0.176917
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "B.Cu",
+      "track_uuid": "ae892d37-b1cf-46ca-aacf-a2c03918b031",
+      "sample_mm": [
+        81.207783,
+        29.118983
+      ],
+      "nearest_via_uuid": "49d77253-10e5-4f34-83e6-9a4420f35d22",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        81.0412,
+        28.9524
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.085583938,
+      "distance_from_filled_ground_mm": 0.164916
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "B.Cu",
+      "track_uuid": "ae892d37-b1cf-46ca-aacf-a2c03918b031",
+      "sample_mm": [
+        81.274417,
+        29.185617
+      ],
+      "nearest_via_uuid": "49d77253-10e5-4f34-83e6-9a4420f35d22",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        81.0412,
+        28.9524
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.179818644,
+      "distance_from_filled_ground_mm": 0.070681
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "F.Cu",
+      "track_uuid": "e6b44910-6759-4b18-8d5e-1ddf1d27b61a",
+      "sample_mm": [
+        41.044,
+        11.2007
+      ],
+      "nearest_via_uuid": "b6f35fe6-1ee4-4979-affb-a0368c718fda",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        41.1538,
+        11.4605
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.132049783,
+      "distance_from_filled_ground_mm": 0.120607
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_CLK_P",
+      "layer": "F.Cu",
+      "track_uuid": "e6b44910-6759-4b18-8d5e-1ddf1d27b61a",
+      "sample_mm": [
+        41.044,
+        11.3007
+      ],
+      "nearest_via_uuid": "b6f35fe6-1ee4-4979-affb-a0368c718fda",
+      "via_net": "/PCIE0_CLK_P",
+      "via_center_mm": [
+        41.1538,
+        11.4605
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.043886771,
+      "distance_from_filled_ground_mm": 0.207209
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "B.Cu",
+      "track_uuid": "11b52320-40d4-4901-ac40-b7e9d0f258dc",
+      "sample_mm": [
+        76.4,
+        30.15
+      ],
+      "nearest_via_uuid": "a7f37b45-ad19-4232-ab66-617c1c585ca7",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        76.5,
+        30.05
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.041421356,
+      "distance_from_filled_ground_mm": 0.209078
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "B.Cu",
+      "track_uuid": "11b52320-40d4-4901-ac40-b7e9d0f258dc",
+      "sample_mm": [
+        76.333333,
+        30.216667
+      ],
+      "nearest_via_uuid": "a7f37b45-ad19-4232-ab66-617c1c585ca7",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        76.5,
+        30.05
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.135702732,
+      "distance_from_filled_ground_mm": 0.114796
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "In5.Cu",
+      "track_uuid": "1eaf2e65-255d-4ee9-8ddc-a5384a499d95",
+      "sample_mm": [
+        76.203947,
+        29.9
+      ],
+      "nearest_via_uuid": "a7f37b45-ad19-4232-ab66-617c1c585ca7",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        76.5,
+        30.05
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.231884587,
+      "distance_from_filled_ground_mm": 0.019111
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "In5.Cu",
+      "track_uuid": "1eaf2e65-255d-4ee9-8ddc-a5384a499d95",
+      "sample_mm": [
+        76.301316,
+        29.9
+      ],
+      "nearest_via_uuid": "a7f37b45-ad19-4232-ab66-617c1c585ca7",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        76.5,
+        30.05
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.148948452,
+      "distance_from_filled_ground_mm": 0.103435
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "In5.Cu",
+      "track_uuid": "209de27b-5c93-429b-8e39-186e8939985c",
+      "sample_mm": [
+        36.405224,
+        3.855224
+      ],
+      "nearest_via_uuid": "5495af03-156e-43a2-ae82-fab0955a709f",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        36.3,
+        3.75
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.048809208,
+      "distance_from_filled_ground_mm": 0.20169
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "In5.Cu",
+      "track_uuid": "209de27b-5c93-429b-8e39-186e8939985c",
+      "sample_mm": [
+        36.475373,
+        3.925373
+      ],
+      "nearest_via_uuid": "5495af03-156e-43a2-ae82-fab0955a709f",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        36.3,
+        3.75
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.148014875,
+      "distance_from_filled_ground_mm": 0.102484
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "In5.Cu",
+      "track_uuid": "209de27b-5c93-429b-8e39-186e8939985c",
+      "sample_mm": [
+        36.545522,
+        3.995522
+      ],
+      "nearest_via_uuid": "5495af03-156e-43a2-ae82-fab0955a709f",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        36.3,
+        3.75
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.247220542,
+      "distance_from_filled_ground_mm": 0.003278
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "F.Cu",
+      "track_uuid": "42948189-2bee-4125-bc57-b6b7ed9a34f6",
+      "sample_mm": [
+        36.275,
+        3.425
+      ],
+      "nearest_via_uuid": "5495af03-156e-43a2-ae82-fab0955a709f",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        36.3,
+        3.75
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.22596012,
+      "distance_from_filled_ground_mm": 0.030827
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "F.Cu",
+      "track_uuid": "7f4d9d9f-ae0a-4e2c-96c7-019de472150c",
+      "sample_mm": [
+        36.3,
+        3.5
+      ],
+      "nearest_via_uuid": "5495af03-156e-43a2-ae82-fab0955a709f",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        36.3,
+        3.75
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.15,
+      "distance_from_filled_ground_mm": 0.109862
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "F.Cu",
+      "track_uuid": "7f4d9d9f-ae0a-4e2c-96c7-019de472150c",
+      "sample_mm": [
+        36.3,
+        3.6
+      ],
+      "nearest_via_uuid": "5495af03-156e-43a2-ae82-fab0955a709f",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        36.3,
+        3.75
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.05,
+      "distance_from_filled_ground_mm": 0.205611
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "In5.Cu",
+      "track_uuid": "ace5b936-afd1-45e8-bcf7-2d2dfcfda139",
+      "sample_mm": [
+        76.375,
+        29.925
+      ],
+      "nearest_via_uuid": "a7f37b45-ad19-4232-ab66-617c1c585ca7",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        76.5,
+        30.05
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.076776695,
+      "distance_from_filled_ground_mm": 0.173723
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "In5.Cu",
+      "track_uuid": "ace5b936-afd1-45e8-bcf7-2d2dfcfda139",
+      "sample_mm": [
+        76.425,
+        29.975
+      ],
+      "nearest_via_uuid": "a7f37b45-ad19-4232-ab66-617c1c585ca7",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        76.5,
+        30.05
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.006066017,
+      "distance_from_filled_ground_mm": 0.244434
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_PERST",
+      "layer": "B.Cu",
+      "track_uuid": "e67dc4e5-5c46-46cc-b069-86dd1b5efb3b",
+      "sample_mm": [
+        76.3,
+        30.3
+      ],
+      "nearest_via_uuid": "a7f37b45-ad19-4232-ab66-617c1c585ca7",
+      "via_net": "/PCIE0_PERST",
+      "via_center_mm": [
+        76.5,
+        30.05
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.220156212,
+      "distance_from_filled_ground_mm": 0.032301
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "In2.Cu",
+      "track_uuid": "0f2706cc-ddba-466c-8b8d-1b72a1b3d4a4",
+      "sample_mm": [
+        51.206476,
+        3.5907
+      ],
+      "nearest_via_uuid": "a4f849e1-cb1a-4c83-9c5a-f61a265101ed",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        50.957,
+        3.5907
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099476,
+      "distance_from_filled_ground_mm": 0.151024
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "In2.Cu",
+      "track_uuid": "0f2706cc-ddba-466c-8b8d-1b72a1b3d4a4",
+      "sample_mm": [
+        51.306266,
+        3.5907
+      ],
+      "nearest_via_uuid": "a4f849e1-cb1a-4c83-9c5a-f61a265101ed",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        50.957,
+        3.5907
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199266,
+      "distance_from_filled_ground_mm": 0.051234
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "In2.Cu",
+      "track_uuid": "0f2706cc-ddba-466c-8b8d-1b72a1b3d4a4",
+      "sample_mm": [
+        71.364115,
+        3.5907
+      ],
+      "nearest_via_uuid": "881070a3-cf3e-4985-b5e2-a37527091238",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        71.681,
+        3.7579
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.208290306,
+      "distance_from_filled_ground_mm": 0.04247
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "In2.Cu",
+      "track_uuid": "0f2706cc-ddba-466c-8b8d-1b72a1b3d4a4",
+      "sample_mm": [
+        71.463905,
+        3.5907
+      ],
+      "nearest_via_uuid": "881070a3-cf3e-4985-b5e2-a37527091238",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        71.681,
+        3.7579
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.124018392,
+      "distance_from_filled_ground_mm": 0.128763
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "In2.Cu",
+      "track_uuid": "15f4f787-fc6b-4f6a-a7fc-351b7ca7b9a6",
+      "sample_mm": [
+        71.541667,
+        3.618567
+      ],
+      "nearest_via_uuid": "881070a3-cf3e-4985-b5e2-a37527091238",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        71.681,
+        3.7579
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.047046618,
+      "distance_from_filled_ground_mm": 0.203454
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "F.Cu",
+      "track_uuid": "1fc8d1d9-1e41-4e8f-8b60-e0dfc256576f",
+      "sample_mm": [
+        50.869,
+        3.263841
+      ],
+      "nearest_via_uuid": "a4f849e1-cb1a-4c83-9c5a-f61a265101ed",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        50.957,
+        3.5907
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.188497867,
+      "distance_from_filled_ground_mm": 0.062002
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "F.Cu",
+      "track_uuid": "1fc8d1d9-1e41-4e8f-8b60-e0dfc256576f",
+      "sample_mm": [
+        50.869,
+        3.359384
+      ],
+      "nearest_via_uuid": "a4f849e1-cb1a-4c83-9c5a-f61a265101ed",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        50.957,
+        3.5907
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.097489579,
+      "distance_from_filled_ground_mm": 0.15429
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "F.Cu",
+      "track_uuid": "1fc8d1d9-1e41-4e8f-8b60-e0dfc256576f",
+      "sample_mm": [
+        50.869,
+        3.454928
+      ],
+      "nearest_via_uuid": "a4f849e1-cb1a-4c83-9c5a-f61a265101ed",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        50.957,
+        3.5907
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.011796279,
+      "distance_from_filled_ground_mm": 0.238918
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "In5.Cu",
+      "track_uuid": "3b98f26f-18ac-4d98-8030-df52e7e8412a",
+      "sample_mm": [
+        71.681,
+        4.107826
+      ],
+      "nearest_via_uuid": "881070a3-cf3e-4985-b5e2-a37527091238",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        71.681,
+        3.7579
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199926,
+      "distance_from_filled_ground_mm": 0.050574
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "In5.Cu",
+      "track_uuid": "3b98f26f-18ac-4d98-8030-df52e7e8412a",
+      "sample_mm": [
+        71.681,
+        4.007847
+      ],
+      "nearest_via_uuid": "881070a3-cf3e-4985-b5e2-a37527091238",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        71.681,
+        3.7579
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099947,
+      "distance_from_filled_ground_mm": 0.150553
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "B.Cu",
+      "track_uuid": "a10a5bc4-740e-4b78-99a8-b5081fc8633d",
+      "sample_mm": [
+        83.915225,
+        33.020475
+      ],
+      "nearest_via_uuid": "18c36840-d9ae-4257-aa31-7c7fcf4c846d",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        84.0806,
+        32.6722
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.235544247,
+      "distance_from_filled_ground_mm": 0.016198
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "B.Cu",
+      "track_uuid": "a10a5bc4-740e-4b78-99a8-b5081fc8633d",
+      "sample_mm": [
+        83.981375,
+        32.954325
+      ],
+      "nearest_via_uuid": "18c36840-d9ae-4257-aa31-7c7fcf4c846d",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        84.0806,
+        32.6722
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.149065405,
+      "distance_from_filled_ground_mm": 0.102308
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "B.Cu",
+      "track_uuid": "a10a5bc4-740e-4b78-99a8-b5081fc8633d",
+      "sample_mm": [
+        84.047525,
+        32.888175
+      ],
+      "nearest_via_uuid": "18c36840-d9ae-4257-aa31-7c7fcf4c846d",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        84.0806,
+        32.6722
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.06849292,
+      "distance_from_filled_ground_mm": 0.183324
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "In5.Cu",
+      "track_uuid": "e5ec705d-1013-48e7-b3bc-d21f4d1ab812",
+      "sample_mm": [
+        84.0806,
+        32.425133
+      ],
+      "nearest_via_uuid": "18c36840-d9ae-4257-aa31-7c7fcf4c846d",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        84.0806,
+        32.6722
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.097067,
+      "distance_from_filled_ground_mm": 0.153433
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_N",
+      "layer": "In5.Cu",
+      "track_uuid": "e5ec705d-1013-48e7-b3bc-d21f4d1ab812",
+      "sample_mm": [
+        84.0806,
+        32.326306
+      ],
+      "nearest_via_uuid": "18c36840-d9ae-4257-aa31-7c7fcf4c846d",
+      "via_net": "/PCIE0_RX0_N",
+      "via_center_mm": [
+        84.0806,
+        32.6722
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.195894,
+      "distance_from_filled_ground_mm": 0.054606
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "In2.Cu",
+      "track_uuid": "2b7775f2-23a1-4184-a84b-1ac1094385a4",
+      "sample_mm": [
+        50.361857,
+        4.198257
+      ],
+      "nearest_via_uuid": "17cd4d77-1859-4a0e-98e7-c825a9b20652",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        50.1164,
+        3.9528
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.197128618,
+      "distance_from_filled_ground_mm": 0.053371
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "In2.Cu",
+      "track_uuid": "2b7775f2-23a1-4184-a84b-1ac1094385a4",
+      "sample_mm": [
+        50.291726,
+        4.128126
+      ],
+      "nearest_via_uuid": "17cd4d77-1859-4a0e-98e7-c825a9b20652",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        50.1164,
+        3.9528
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.097948407,
+      "distance_from_filled_ground_mm": 0.152551
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "B.Cu",
+      "track_uuid": "389c1938-83aa-43c2-ab1a-d63778ee0f7b",
+      "sample_mm": [
+        81.664675,
+        32.994425
+      ],
+      "nearest_via_uuid": "269aee0a-af6d-4b0a-8a1f-b73a788b459b",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        81.4908,
+        33.1683
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.095896383,
+      "distance_from_filled_ground_mm": 0.154603
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "B.Cu",
+      "track_uuid": "389c1938-83aa-43c2-ab1a-d63778ee0f7b",
+      "sample_mm": [
+        81.734225,
+        32.924875
+      ],
+      "nearest_via_uuid": "269aee0a-af6d-4b0a-8a1f-b73a788b459b",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        81.4908,
+        33.1683
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.194254936,
+      "distance_from_filled_ground_mm": 0.056245
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "In2.Cu",
+      "track_uuid": "58e41544-5301-4ef1-bd15-19435bba8d03",
+      "sample_mm": [
+        55.1658,
+        24.91774
+      ],
+      "nearest_via_uuid": "4f2238ea-e1fe-4699-9efc-87d522f74dfe",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        55.1658,
+        25.1672
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.09946,
+      "distance_from_filled_ground_mm": 0.15104
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "In2.Cu",
+      "track_uuid": "58e41544-5301-4ef1-bd15-19435bba8d03",
+      "sample_mm": [
+        55.1658,
+        24.817956
+      ],
+      "nearest_via_uuid": "4f2238ea-e1fe-4699-9efc-87d522f74dfe",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        55.1658,
+        25.1672
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199244,
+      "distance_from_filled_ground_mm": 0.051256
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "aa1c5020-7cba-4dda-bf5f-087c3c5c8d34",
+      "sample_mm": [
+        50.211125,
+        3.568075
+      ],
+      "nearest_via_uuid": "17cd4d77-1859-4a0e-98e7-c825a9b20652",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        50.1164,
+        3.9528
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.246214779,
+      "distance_from_filled_ground_mm": 0.004367
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "aa1c5020-7cba-4dda-bf5f-087c3c5c8d34",
+      "sample_mm": [
+        50.147975,
+        3.631225
+      ],
+      "nearest_via_uuid": "17cd4d77-1859-4a0e-98e7-c825a9b20652",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        50.1164,
+        3.9528
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.173121434,
+      "distance_from_filled_ground_mm": 0.078925
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "In4.Cu",
+      "track_uuid": "b684d215-da57-4557-b84b-1e6e730287c3",
+      "sample_mm": [
+        81.245152,
+        32.922652
+      ],
+      "nearest_via_uuid": "269aee0a-af6d-4b0a-8a1f-b73a788b459b",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        81.4908,
+        33.1683
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.197398733,
+      "distance_from_filled_ground_mm": 0.053102
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "In4.Cu",
+      "track_uuid": "b684d215-da57-4557-b84b-1e6e730287c3",
+      "sample_mm": [
+        81.315337,
+        32.992837
+      ],
+      "nearest_via_uuid": "269aee0a-af6d-4b0a-8a1f-b73a788b459b",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        81.4908,
+        33.1683
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098142154,
+      "distance_from_filled_ground_mm": 0.152358
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "In4.Cu",
+      "track_uuid": "de7fb5cd-dd1c-5c76-a2c3-3bf944ef2041",
+      "sample_mm": [
+        55.414766,
+        25.1672
+      ],
+      "nearest_via_uuid": "4f2238ea-e1fe-4699-9efc-87d522f74dfe",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        55.1658,
+        25.1672
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098966,
+      "distance_from_filled_ground_mm": 0.151534
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "In4.Cu",
+      "track_uuid": "de7fb5cd-dd1c-5c76-a2c3-3bf944ef2041",
+      "sample_mm": [
+        55.514352,
+        25.1672
+      ],
+      "nearest_via_uuid": "4f2238ea-e1fe-4699-9efc-87d522f74dfe",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        55.1658,
+        25.1672
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.198552,
+      "distance_from_filled_ground_mm": 0.051948
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "e2ff3067-8022-410f-9c45-3096e6dd703c",
+      "sample_mm": [
+        50.1164,
+        3.711133
+      ],
+      "nearest_via_uuid": "17cd4d77-1859-4a0e-98e7-c825a9b20652",
+      "via_net": "/PCIE0_RX0_P",
+      "via_center_mm": [
+        50.1164,
+        3.9528
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.091667,
+      "distance_from_filled_ground_mm": 0.158833
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In2.Cu",
+      "track_uuid": "1a013165-1280-4559-bed3-8fb6ec6ba619",
+      "sample_mm": [
+        83.676605,
+        36.017105
+      ],
+      "nearest_via_uuid": "2b36ebfb-e664-4dc7-80e2-aa9d66268fbe",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        83.9105,
+        36.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.180777481,
+      "distance_from_filled_ground_mm": 0.069723
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In2.Cu",
+      "track_uuid": "1a013165-1280-4559-bed3-8fb6ec6ba619",
+      "sample_mm": [
+        83.743432,
+        36.083932
+      ],
+      "nearest_via_uuid": "2b36ebfb-e664-4dc7-80e2-aa9d66268fbe",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        83.9105,
+        36.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.086269831,
+      "distance_from_filled_ground_mm": 0.164231
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "F.Cu",
+      "track_uuid": "1b9474cd-8e27-4249-b5ee-b17984685d54",
+      "sample_mm": [
+        49.37,
+        3.53
+      ],
+      "nearest_via_uuid": "91899bc8-2587-4533-a9b5-4d87988923fb",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        49.4,
+        3.72
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.092353841,
+      "distance_from_filled_ground_mm": 0.159209
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In4.Cu",
+      "track_uuid": "28bd62d8-bd15-4233-a6fa-a52389dff344",
+      "sample_mm": [
+        52.972778,
+        15.0068
+      ],
+      "nearest_via_uuid": "b07ba5ba-13f5-42b3-ba5d-e5f82cdbbe7a",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        52.7236,
+        15.0068
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099178,
+      "distance_from_filled_ground_mm": 0.151322
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In4.Cu",
+      "track_uuid": "28bd62d8-bd15-4233-a6fa-a52389dff344",
+      "sample_mm": [
+        53.07245,
+        15.0068
+      ],
+      "nearest_via_uuid": "b07ba5ba-13f5-42b3-ba5d-e5f82cdbbe7a",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        52.7236,
+        15.0068
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.19885,
+      "distance_from_filled_ground_mm": 0.05165
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In4.Cu",
+      "track_uuid": "28bd62d8-bd15-4233-a6fa-a52389dff344",
+      "sample_mm": [
+        72.20935,
+        15.0068
+      ],
+      "nearest_via_uuid": "2c014a89-cba7-4d9f-9e12-08e8cfa54cd9",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        72.5582,
+        15.0068
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.19885,
+      "distance_from_filled_ground_mm": 0.05165
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In4.Cu",
+      "track_uuid": "28bd62d8-bd15-4233-a6fa-a52389dff344",
+      "sample_mm": [
+        72.309022,
+        15.0068
+      ],
+      "nearest_via_uuid": "2c014a89-cba7-4d9f-9e12-08e8cfa54cd9",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        72.5582,
+        15.0068
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099178,
+      "distance_from_filled_ground_mm": 0.151322
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "F.Cu",
+      "track_uuid": "72de020a-935c-4fa1-91b8-a26e012938c8",
+      "sample_mm": [
+        49.34,
+        3.452
+      ],
+      "nearest_via_uuid": "91899bc8-2587-4533-a9b5-4d87988923fb",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        49.4,
+        3.72
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.174634302,
+      "distance_from_filled_ground_mm": 0.076102
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "7a98e568-7d20-400f-9fb3-3ac7c10a0f40",
+      "sample_mm": [
+        52.7236,
+        14.669881
+      ],
+      "nearest_via_uuid": "b07ba5ba-13f5-42b3-ba5d-e5f82cdbbe7a",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        52.7236,
+        15.0068
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.186919,
+      "distance_from_filled_ground_mm": 0.063581
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "7a98e568-7d20-400f-9fb3-3ac7c10a0f40",
+      "sample_mm": [
+        52.7236,
+        14.766144
+      ],
+      "nearest_via_uuid": "b07ba5ba-13f5-42b3-ba5d-e5f82cdbbe7a",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        52.7236,
+        15.0068
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.090656,
+      "distance_from_filled_ground_mm": 0.159844
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "F.Cu",
+      "track_uuid": "9b28eb6c-640b-4367-b3cb-a14febded314",
+      "sample_mm": [
+        49.4,
+        3.6
+      ],
+      "nearest_via_uuid": "91899bc8-2587-4533-a9b5-4d87988923fb",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        49.4,
+        3.72
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.02,
+      "distance_from_filled_ground_mm": 0.2305
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "9f3bcbde-1c0c-4f67-b474-53ebc375b7f5",
+      "sample_mm": [
+        49.3947,
+        3.825429
+      ],
+      "nearest_via_uuid": "91899bc8-2587-4533-a9b5-4d87988923fb",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        49.4,
+        3.72
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.005562134,
+      "distance_from_filled_ground_mm": 0.245071
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "9f3bcbde-1c0c-4f67-b474-53ebc375b7f5",
+      "sample_mm": [
+        49.3947,
+        3.925288
+      ],
+      "nearest_via_uuid": "91899bc8-2587-4533-a9b5-4d87988923fb",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        49.4,
+        3.72
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.105356405,
+      "distance_from_filled_ground_mm": 0.145212
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "9f3bcbde-1c0c-4f67-b474-53ebc375b7f5",
+      "sample_mm": [
+        49.3947,
+        4.025147
+      ],
+      "nearest_via_uuid": "91899bc8-2587-4533-a9b5-4d87988923fb",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        49.4,
+        3.72
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.205193024,
+      "distance_from_filled_ground_mm": 0.045354
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In2.Cu",
+      "track_uuid": "a34f08d6-74e6-4de8-b058-d365905ed40a",
+      "sample_mm": [
+        72.733981,
+        15.182581
+      ],
+      "nearest_via_uuid": "2c014a89-cba7-4d9f-9e12-08e8cfa54cd9",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        72.5582,
+        15.0068
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098591874,
+      "distance_from_filled_ground_mm": 0.151908
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In2.Cu",
+      "track_uuid": "a34f08d6-74e6-4de8-b058-d365905ed40a",
+      "sample_mm": [
+        72.804294,
+        15.252894
+      ],
+      "nearest_via_uuid": "2c014a89-cba7-4d9f-9e12-08e8cfa54cd9",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        72.5582,
+        15.0068
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.198029472,
+      "distance_from_filled_ground_mm": 0.05247
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "eabce94c-89dc-47bf-9b86-d270e66bad00",
+      "sample_mm": [
+        49.3947,
+        3.7504
+      ],
+      "nearest_via_uuid": "91899bc8-2587-4533-a9b5-4d87988923fb",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        49.4,
+        3.72
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": -0.069141452,
+      "distance_from_filled_ground_mm": 0.319764
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "B.Cu",
+      "track_uuid": "f7d342c6-fc2a-4194-a902-1e08501e1f4b",
+      "sample_mm": [
+        83.673938,
+        36.251
+      ],
+      "nearest_via_uuid": "2b36ebfb-e664-4dc7-80e2-aa9d66268fbe",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        83.9105,
+        36.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.086562,
+      "distance_from_filled_ground_mm": 0.163938
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_N",
+      "layer": "B.Cu",
+      "track_uuid": "f7d342c6-fc2a-4194-a902-1e08501e1f4b",
+      "sample_mm": [
+        83.579312,
+        36.251
+      ],
+      "nearest_via_uuid": "2b36ebfb-e664-4dc7-80e2-aa9d66268fbe",
+      "via_net": "/PCIE0_RX1_N",
+      "via_center_mm": [
+        83.9105,
+        36.251
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.181188,
+      "distance_from_filled_ground_mm": 0.069312
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_P",
+      "layer": "F.Cu",
+      "track_uuid": "402b4d92-c9d4-4b95-8b11-7ee13735ceab",
+      "sample_mm": [
+        48.825,
+        3.475
+      ],
+      "nearest_via_uuid": "b6c85d29-657a-4f33-8ac2-3bff51433f79",
+      "via_net": "/PCIE0_RX1_P",
+      "via_center_mm": [
+        48.7,
+        3.6
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.076776695,
+      "distance_from_filled_ground_mm": 0.173722
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_P",
+      "layer": "F.Cu",
+      "track_uuid": "402b4d92-c9d4-4b95-8b11-7ee13735ceab",
+      "sample_mm": [
+        48.775,
+        3.525
+      ],
+      "nearest_via_uuid": "b6c85d29-657a-4f33-8ac2-3bff51433f79",
+      "via_net": "/PCIE0_RX1_P",
+      "via_center_mm": [
+        48.7,
+        3.6
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.006066017,
+      "distance_from_filled_ground_mm": 0.244433
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_P",
+      "layer": "B.Cu",
+      "track_uuid": "49b10313-0172-4d4a-a1de-f82c7ecc5e46",
+      "sample_mm": [
+        48.775,
+        3.675
+      ],
+      "nearest_via_uuid": "b6c85d29-657a-4f33-8ac2-3bff51433f79",
+      "via_net": "/PCIE0_RX1_P",
+      "via_center_mm": [
+        48.7,
+        3.6
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.006066017,
+      "distance_from_filled_ground_mm": 0.248047
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX1_P",
+      "layer": "B.Cu",
+      "track_uuid": "49b10313-0172-4d4a-a1de-f82c7ecc5e46",
+      "sample_mm": [
+        48.825,
+        3.725
+      ],
+      "nearest_via_uuid": "b6c85d29-657a-4f33-8ac2-3bff51433f79",
+      "via_net": "/PCIE0_RX1_P",
+      "via_center_mm": [
+        48.7,
+        3.6
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.076776695,
+      "distance_from_filled_ground_mm": 0.178884
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX1_P",
+      "layer": "B.Cu",
+      "track_uuid": "94b0e034-88da-4d8d-bb7d-947bf1141dca",
+      "sample_mm": [
+        48.85,
+        3.7875
+      ],
+      "nearest_via_uuid": "b6c85d29-657a-4f33-8ac2-3bff51433f79",
+      "via_net": "/PCIE0_RX1_P",
+      "via_center_mm": [
+        48.7,
+        3.6
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.140117159,
+      "distance_from_filled_ground_mm": 0.113119
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX1_P",
+      "layer": "B.Cu",
+      "track_uuid": "94b0e034-88da-4d8d-bb7d-947bf1141dca",
+      "sample_mm": [
+        48.85,
+        3.8625
+      ],
+      "nearest_via_uuid": "b6c85d29-657a-4f33-8ac2-3bff51433f79",
+      "via_net": "/PCIE0_RX1_P",
+      "via_center_mm": [
+        48.7,
+        3.6
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.202334666,
+      "distance_from_filled_ground_mm": 0.048167
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX1_P",
+      "layer": "F.Cu",
+      "track_uuid": "b51ec08c-3054-4170-8a39-d52d81647b4e",
+      "sample_mm": [
+        48.85,
+        3.3
+      ],
+      "nearest_via_uuid": "b6c85d29-657a-4f33-8ac2-3bff51433f79",
+      "via_net": "/PCIE0_RX1_P",
+      "via_center_mm": [
+        48.7,
+        3.6
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.235410197,
+      "distance_from_filled_ground_mm": 0.015692
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX1_P",
+      "layer": "F.Cu",
+      "track_uuid": "b51ec08c-3054-4170-8a39-d52d81647b4e",
+      "sample_mm": [
+        48.85,
+        3.4
+      ],
+      "nearest_via_uuid": "b6c85d29-657a-4f33-8ac2-3bff51433f79",
+      "via_net": "/PCIE0_RX1_P",
+      "via_center_mm": [
+        48.7,
+        3.6
+      ],
+      "via_drill_mm": 0.2,
+      "distance_from_drill_edge_mm": 0.15,
+      "distance_from_filled_ground_mm": 0.102295
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "In2.Cu",
+      "track_uuid": "0f95510d-f5ae-41b9-991a-bca2a750973c",
+      "sample_mm": [
+        45.10925,
+        3.7706
+      ],
+      "nearest_via_uuid": "de59e0ec-e4fd-4104-9227-c0d5eb8b4659",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        44.8824,
+        3.7706
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.07685,
+      "distance_from_filled_ground_mm": 0.17365
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "In2.Cu",
+      "track_uuid": "0f95510d-f5ae-41b9-991a-bca2a750973c",
+      "sample_mm": [
+        45.19999,
+        3.7706
+      ],
+      "nearest_via_uuid": "de59e0ec-e4fd-4104-9227-c0d5eb8b4659",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        44.8824,
+        3.7706
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.16759,
+      "distance_from_filled_ground_mm": 0.08291
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "In4.Cu",
+      "track_uuid": "52c0f2ba-cf3c-4b6c-aa22-21852629deb0",
+      "sample_mm": [
+        84.022455,
+        39.146155
+      ],
+      "nearest_via_uuid": "5a225c4a-28c5-40cf-843c-96449218a99f",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        84.3961,
+        39.252
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.23834746,
+      "distance_from_filled_ground_mm": 0.012192
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "In4.Cu",
+      "track_uuid": "52c0f2ba-cf3c-4b6c-aa22-21852629deb0",
+      "sample_mm": [
+        84.093018,
+        39.216718
+      ],
+      "nearest_via_uuid": "5a225c4a-28c5-40cf-843c-96449218a99f",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        84.3961,
+        39.252
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.155128691,
+      "distance_from_filled_ground_mm": 0.097418
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "In2.Cu",
+      "track_uuid": "6d0bbe56-93ff-4068-a927-ab2f7fae559d",
+      "sample_mm": [
+        54.2418,
+        29.871348
+      ],
+      "nearest_via_uuid": "191b5ce8-a1ef-40bc-a134-35776f872c07",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        54.2418,
+        30.2199
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.198552,
+      "distance_from_filled_ground_mm": 0.051948
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "In2.Cu",
+      "track_uuid": "6d0bbe56-93ff-4068-a927-ab2f7fae559d",
+      "sample_mm": [
+        54.2418,
+        29.970934
+      ],
+      "nearest_via_uuid": "191b5ce8-a1ef-40bc-a134-35776f872c07",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        54.2418,
+        30.2199
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098966,
+      "distance_from_filled_ground_mm": 0.151534
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "F.Cu",
+      "track_uuid": "7e43a9f2-fb32-4a52-8e1a-52fb7c31a110",
+      "sample_mm": [
+        44.722275,
+        3.610475
+      ],
+      "nearest_via_uuid": "de59e0ec-e4fd-4104-9227-c0d5eb8b4659",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        44.8824,
+        3.7706
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.076450947,
+      "distance_from_filled_ground_mm": 0.17405
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "F.Cu",
+      "track_uuid": "7e43a9f2-fb32-4a52-8e1a-52fb7c31a110",
+      "sample_mm": [
+        44.658225,
+        3.546425
+      ],
+      "nearest_via_uuid": "de59e0ec-e4fd-4104-9227-c0d5eb8b4659",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        44.8824,
+        3.7706
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.167031325,
+      "distance_from_filled_ground_mm": 0.083469
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "In4.Cu",
+      "track_uuid": "9cc4312a-e3fa-404f-9168-b54355817710",
+      "sample_mm": [
+        84.172933,
+        39.252
+      ],
+      "nearest_via_uuid": "5a225c4a-28c5-40cf-843c-96449218a99f",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        84.3961,
+        39.252
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.073167,
+      "distance_from_filled_ground_mm": 0.177333
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "B.Cu",
+      "track_uuid": "b38da7a5-d049-47ec-bc22-9182a27b0ab2",
+      "sample_mm": [
+        84.157703,
+        39.252
+      ],
+      "nearest_via_uuid": "5a225c4a-28c5-40cf-843c-96449218a99f",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        84.3961,
+        39.252
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.088397,
+      "distance_from_filled_ground_mm": 0.162103
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "B.Cu",
+      "track_uuid": "b38da7a5-d049-47ec-bc22-9182a27b0ab2",
+      "sample_mm": [
+        84.062344,
+        39.252
+      ],
+      "nearest_via_uuid": "5a225c4a-28c5-40cf-843c-96449218a99f",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        84.3961,
+        39.252
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.183756,
+      "distance_from_filled_ground_mm": 0.066744
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "In4.Cu",
+      "track_uuid": "f684f5bb-2fef-45ff-82ed-a675c1fc0e4d",
+      "sample_mm": [
+        54.491255,
+        30.2199
+      ],
+      "nearest_via_uuid": "191b5ce8-a1ef-40bc-a134-35776f872c07",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        54.2418,
+        30.2199
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099455,
+      "distance_from_filled_ground_mm": 0.151045
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_N",
+      "layer": "In4.Cu",
+      "track_uuid": "f684f5bb-2fef-45ff-82ed-a675c1fc0e4d",
+      "sample_mm": [
+        54.591036,
+        30.2199
+      ],
+      "nearest_via_uuid": "191b5ce8-a1ef-40bc-a134-35776f872c07",
+      "via_net": "/PCIE0_RX2_N",
+      "via_center_mm": [
+        54.2418,
+        30.2199
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199236,
+      "distance_from_filled_ground_mm": 0.051264
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "In2.Cu",
+      "track_uuid": "0cd97d7a-1f37-4ae1-a893-a2e687cd19be",
+      "sample_mm": [
+        81.4926,
+        38.482958
+      ],
+      "nearest_via_uuid": "ac8ffda9-c34e-4e5f-9bbd-c3fefca797d6",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        81.4926,
+        38.8294
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.196442,
+      "distance_from_filled_ground_mm": 0.054058
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "In2.Cu",
+      "track_uuid": "0cd97d7a-1f37-4ae1-a893-a2e687cd19be",
+      "sample_mm": [
+        81.4926,
+        38.581942
+      ],
+      "nearest_via_uuid": "ac8ffda9-c34e-4e5f-9bbd-c3fefca797d6",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        81.4926,
+        38.8294
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.097458,
+      "distance_from_filled_ground_mm": 0.153042
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "In5.Cu",
+      "track_uuid": "21f18a68-cd9b-59a6-bbfc-6d597a6db641",
+      "sample_mm": [
+        71.0793,
+        13.105545
+      ],
+      "nearest_via_uuid": "00d446d0-86ff-49e6-819e-07ba63a2da6b",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        71.0793,
+        13.3534
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.097855,
+      "distance_from_filled_ground_mm": 0.152645
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "In5.Cu",
+      "track_uuid": "21f18a68-cd9b-59a6-bbfc-6d597a6db641",
+      "sample_mm": [
+        71.0793,
+        13.006403
+      ],
+      "nearest_via_uuid": "00d446d0-86ff-49e6-819e-07ba63a2da6b",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        71.0793,
+        13.3534
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.196997,
+      "distance_from_filled_ground_mm": 0.053503
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "In5.Cu",
+      "track_uuid": "21f18a68-cd9b-59a6-bbfc-6d597a6db641",
+      "sample_mm": [
+        71.0793,
+        6.363897
+      ],
+      "nearest_via_uuid": "0e3426bf-da63-558b-bdec-0535a50d8c33",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        71.0793,
+        6.0169
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.196997,
+      "distance_from_filled_ground_mm": 0.053503
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "In5.Cu",
+      "track_uuid": "21f18a68-cd9b-59a6-bbfc-6d597a6db641",
+      "sample_mm": [
+        71.0793,
+        6.264755
+      ],
+      "nearest_via_uuid": "0e3426bf-da63-558b-bdec-0535a50d8c33",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        71.0793,
+        6.0169
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.097855,
+      "distance_from_filled_ground_mm": 0.152645
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "B.Cu",
+      "track_uuid": "236e52a6-6d1e-4471-b582-e09f4c8d60a3",
+      "sample_mm": [
+        81.616346,
+        38.752
+      ],
+      "nearest_via_uuid": "ac8ffda9-c34e-4e5f-9bbd-c3fefca797d6",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        81.4926,
+        38.8294
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.004041675,
+      "distance_from_filled_ground_mm": 0.254633
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "B.Cu",
+      "track_uuid": "236e52a6-6d1e-4471-b582-e09f4c8d60a3",
+      "sample_mm": [
+        81.709038,
+        38.752
+      ],
+      "nearest_via_uuid": "ac8ffda9-c34e-4e5f-9bbd-c3fefca797d6",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        81.4926,
+        38.8294
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.079861193,
+      "distance_from_filled_ground_mm": 0.171404
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "B.Cu",
+      "track_uuid": "236e52a6-6d1e-4471-b582-e09f4c8d60a3",
+      "sample_mm": [
+        81.801731,
+        38.752
+      ],
+      "nearest_via_uuid": "ac8ffda9-c34e-4e5f-9bbd-c3fefca797d6",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        81.4926,
+        38.8294
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.168673399,
+      "distance_from_filled_ground_mm": 0.081869
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "In2.Cu",
+      "track_uuid": "2589b1a5-a3e5-4eaf-b0f9-6b6fdc3d7f26",
+      "sample_mm": [
+        71.0793,
+        13.60326
+      ],
+      "nearest_via_uuid": "00d446d0-86ff-49e6-819e-07ba63a2da6b",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        71.0793,
+        13.3534
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.09986,
+      "distance_from_filled_ground_mm": 0.15064
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "In2.Cu",
+      "track_uuid": "2589b1a5-a3e5-4eaf-b0f9-6b6fdc3d7f26",
+      "sample_mm": [
+        71.0793,
+        13.703203
+      ],
+      "nearest_via_uuid": "00d446d0-86ff-49e6-819e-07ba63a2da6b",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        71.0793,
+        13.3534
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199803,
+      "distance_from_filled_ground_mm": 0.050697
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "F.Cu",
+      "track_uuid": "77d8dfd2-bab6-4181-abb0-d1fe16f878ff",
+      "sample_mm": [
+        43.87,
+        4.523906
+      ],
+      "nearest_via_uuid": "f68fda28-9a36-4903-b46b-9289486a7321",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        44.0425,
+        4.8464
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.21573027,
+      "distance_from_filled_ground_mm": 0.034962
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "F.Cu",
+      "track_uuid": "77d8dfd2-bab6-4181-abb0-d1fe16f878ff",
+      "sample_mm": [
+        43.87,
+        4.623902
+      ],
+      "nearest_via_uuid": "f68fda28-9a36-4903-b46b-9289486a7321",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        44.0425,
+        4.8464
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.131534385,
+      "distance_from_filled_ground_mm": 0.121195
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "In4.Cu",
+      "track_uuid": "bc6bba61-866d-5d46-9824-312a0456abef",
+      "sample_mm": [
+        44.214632,
+        5.018532
+      ],
+      "nearest_via_uuid": "f68fda28-9a36-4903-b46b-9289486a7321",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        44.0425,
+        4.8464
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.093431409,
+      "distance_from_filled_ground_mm": 0.157068
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "In4.Cu",
+      "track_uuid": "bc6bba61-866d-5d46-9824-312a0456abef",
+      "sample_mm": [
+        44.283485,
+        5.087385
+      ],
+      "nearest_via_uuid": "f68fda28-9a36-4903-b46b-9289486a7321",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        44.0425,
+        4.8464
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.190804255,
+      "distance_from_filled_ground_mm": 0.059696
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "In4.Cu",
+      "track_uuid": "ccee64de-37ec-528e-addf-106c6be12d26",
+      "sample_mm": [
+        70.729755,
+        6.0169
+      ],
+      "nearest_via_uuid": "0e3426bf-da63-558b-bdec-0535a50d8c33",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        71.0793,
+        6.0169
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199545,
+      "distance_from_filled_ground_mm": 0.050955
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "In4.Cu",
+      "track_uuid": "ccee64de-37ec-528e-addf-106c6be12d26",
+      "sample_mm": [
+        70.829625,
+        6.0169
+      ],
+      "nearest_via_uuid": "0e3426bf-da63-558b-bdec-0535a50d8c33",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        71.0793,
+        6.0169
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099675,
+      "distance_from_filled_ground_mm": 0.150825
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX2_P",
+      "layer": "F.Cu",
+      "track_uuid": "f967d5f7-2314-4f55-a4f5-48a7dddbb0dc",
+      "sample_mm": [
+        43.89875,
+        4.70265
+      ],
+      "nearest_via_uuid": "f68fda28-9a36-4903-b46b-9289486a7321",
+      "via_net": "/PCIE0_RX2_P",
+      "via_center_mm": [
+        44.0425,
+        4.8464
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.0532932,
+      "distance_from_filled_ground_mm": 0.197207
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "F.Cu",
+      "track_uuid": "0784eb01-0df6-4af4-8d8d-1cc59725eb43",
+      "sample_mm": [
+        42.821583,
+        4.331517
+      ],
+      "nearest_via_uuid": "a9e35ef5-7377-4db5-90eb-5460f67160d2",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        42.5788,
+        4.5743
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.193347011,
+      "distance_from_filled_ground_mm": 0.057153
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "F.Cu",
+      "track_uuid": "0784eb01-0df6-4af4-8d8d-1cc59725eb43",
+      "sample_mm": [
+        42.752217,
+        4.400883
+      ],
+      "nearest_via_uuid": "a9e35ef5-7377-4db5-90eb-5460f67160d2",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        42.5788,
+        4.5743
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.095248673,
+      "distance_from_filled_ground_mm": 0.155251
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "In4.Cu",
+      "track_uuid": "4c10edaf-387a-47b3-bbb5-1225be331d81",
+      "sample_mm": [
+        42.7436,
+        4.4095
+      ],
+      "nearest_via_uuid": "a9e35ef5-7377-4db5-90eb-5460f67160d2",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        42.5788,
+        4.5743
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.083062395,
+      "distance_from_filled_ground_mm": 0.167437
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "In4.Cu",
+      "track_uuid": "4c10edaf-387a-47b3-bbb5-1225be331d81",
+      "sample_mm": [
+        42.80952,
+        4.34358
+      ],
+      "nearest_via_uuid": "a9e35ef5-7377-4db5-90eb-5460f67160d2",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        42.5788,
+        4.5743
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.176287353,
+      "distance_from_filled_ground_mm": 0.074212
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "B.Cu",
+      "track_uuid": "59e910b4-32a8-4c1a-9dbb-373c70acf1a1",
+      "sample_mm": [
+        81.873925,
+        42.253
+      ],
+      "nearest_via_uuid": "4db72ea2-27fc-4609-a004-6278f152e276",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        81.6368,
+        42.253
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.087125,
+      "distance_from_filled_ground_mm": 0.163375
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "B.Cu",
+      "track_uuid": "59e910b4-32a8-4c1a-9dbb-373c70acf1a1",
+      "sample_mm": [
+        81.968775,
+        42.253
+      ],
+      "nearest_via_uuid": "4db72ea2-27fc-4609-a004-6278f152e276",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        81.6368,
+        42.253
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.181975,
+      "distance_from_filled_ground_mm": 0.068525
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "In4.Cu",
+      "track_uuid": "68187789-1e76-4352-988b-651339a61e51",
+      "sample_mm": [
+        81.391236,
+        42.007436
+      ],
+      "nearest_via_uuid": "4db72ea2-27fc-4609-a004-6278f152e276",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        81.6368,
+        42.253
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.197279939,
+      "distance_from_filled_ground_mm": 0.053221
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "In4.Cu",
+      "track_uuid": "68187789-1e76-4352-988b-651339a61e51",
+      "sample_mm": [
+        81.461397,
+        42.077597
+      ],
+      "nearest_via_uuid": "4db72ea2-27fc-4609-a004-6278f152e276",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        81.6368,
+        42.253
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098057301,
+      "distance_from_filled_ground_mm": 0.152443
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "In4.Cu",
+      "track_uuid": "6a05ab47-c93c-4e4b-9449-6e6590788736",
+      "sample_mm": [
+        70.050784,
+        4.5744
+      ],
+      "nearest_via_uuid": "5d52f32d-cbb8-45c8-a72b-0de487a067fc",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        70.4005,
+        4.5744
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199716,
+      "distance_from_filled_ground_mm": 0.050784
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "In4.Cu",
+      "track_uuid": "6a05ab47-c93c-4e4b-9449-6e6590788736",
+      "sample_mm": [
+        70.150703,
+        4.5744
+      ],
+      "nearest_via_uuid": "5d52f32d-cbb8-45c8-a72b-0de487a067fc",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        70.4005,
+        4.5744
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099797,
+      "distance_from_filled_ground_mm": 0.150703
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "In2.Cu",
+      "track_uuid": "6ca899c7-6f82-4397-8835-cef2e788b748",
+      "sample_mm": [
+        73.532637,
+        30.867837
+      ],
+      "nearest_via_uuid": "1d1192dd-6e60-4d08-8cba-446ef86bda4b",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        73.7086,
+        31.0438
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098849261,
+      "distance_from_filled_ground_mm": 0.151651
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "In2.Cu",
+      "track_uuid": "6ca899c7-6f82-4397-8835-cef2e788b748",
+      "sample_mm": [
+        73.462252,
+        30.797452
+      ],
+      "nearest_via_uuid": "1d1192dd-6e60-4d08-8cba-446ef86bda4b",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        73.7086,
+        31.0438
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.198388683,
+      "distance_from_filled_ground_mm": 0.052112
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "In4.Cu",
+      "track_uuid": "9fcdcd49-c977-4e18-878d-275aef51ae51",
+      "sample_mm": [
+        73.7086,
+        31.292361
+      ],
+      "nearest_via_uuid": "1d1192dd-6e60-4d08-8cba-446ef86bda4b",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        73.7086,
+        31.0438
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098561,
+      "distance_from_filled_ground_mm": 0.151939
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "In4.Cu",
+      "track_uuid": "9fcdcd49-c977-4e18-878d-275aef51ae51",
+      "sample_mm": [
+        73.7086,
+        31.391785
+      ],
+      "nearest_via_uuid": "1d1192dd-6e60-4d08-8cba-446ef86bda4b",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        73.7086,
+        31.0438
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.197985,
+      "distance_from_filled_ground_mm": 0.052515
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "In2.Cu",
+      "track_uuid": "c8590515-b1b2-4be6-93de-4b35610d2ff4",
+      "sample_mm": [
+        70.4005,
+        4.923816
+      ],
+      "nearest_via_uuid": "5d52f32d-cbb8-45c8-a72b-0de487a067fc",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        70.4005,
+        4.5744
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199416,
+      "distance_from_filled_ground_mm": 0.051084
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_N",
+      "layer": "In2.Cu",
+      "track_uuid": "c8590515-b1b2-4be6-93de-4b35610d2ff4",
+      "sample_mm": [
+        70.4005,
+        4.823983
+      ],
+      "nearest_via_uuid": "5d52f32d-cbb8-45c8-a72b-0de487a067fc",
+      "via_net": "/PCIE0_RX3_N",
+      "via_center_mm": [
+        70.4005,
+        4.5744
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099583,
+      "distance_from_filled_ground_mm": 0.150917
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "In4.Cu",
+      "track_uuid": "099eecce-d5e4-4213-b531-9ad41ee70d2f",
+      "sample_mm": [
+        46.916895,
+        9.2633
+      ],
+      "nearest_via_uuid": "a1b5b43d-1862-4382-9939-ccc74082eed9",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        46.668,
+        9.2633
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098895,
+      "distance_from_filled_ground_mm": 0.151605
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "In4.Cu",
+      "track_uuid": "099eecce-d5e4-4213-b531-9ad41ee70d2f",
+      "sample_mm": [
+        47.016453,
+        9.2633
+      ],
+      "nearest_via_uuid": "a1b5b43d-1862-4382-9939-ccc74082eed9",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        46.668,
+        9.2633
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.198453,
+      "distance_from_filled_ground_mm": 0.052047
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "266870f6-724b-48c1-a44a-b07b5b20d20f",
+      "sample_mm": [
+        42.37,
+        3.169938
+      ],
+      "nearest_via_uuid": "109acb72-16d0-4748-85a0-159bac8c57ae",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        42.37,
+        3.5048
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.184862,
+      "distance_from_filled_ground_mm": 0.065638
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "266870f6-724b-48c1-a44a-b07b5b20d20f",
+      "sample_mm": [
+        42.37,
+        3.265612
+      ],
+      "nearest_via_uuid": "109acb72-16d0-4748-85a0-159bac8c57ae",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        42.37,
+        3.5048
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.089188,
+      "distance_from_filled_ground_mm": 0.161312
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "47aeb13f-5306-496d-993e-4848aa0eea4e",
+      "sample_mm": [
+        46.668,
+        8.93409
+      ],
+      "nearest_via_uuid": "a1b5b43d-1862-4382-9939-ccc74082eed9",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        46.668,
+        9.2633
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.17921,
+      "distance_from_filled_ground_mm": 0.07129
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "47aeb13f-5306-496d-993e-4848aa0eea4e",
+      "sample_mm": [
+        46.668,
+        9.02815
+      ],
+      "nearest_via_uuid": "a1b5b43d-1862-4382-9939-ccc74082eed9",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        46.668,
+        9.2633
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.08515,
+      "distance_from_filled_ground_mm": 0.16535
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "68b1d94c-03c2-4fcd-9f11-2b8aefcf25f1",
+      "sample_mm": [
+        67.587,
+        12.311164
+      ],
+      "nearest_via_uuid": "13eef188-346c-4ac2-8d3a-2432590f2c92",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        67.587,
+        11.9632
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.197964,
+      "distance_from_filled_ground_mm": 0.052536
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "68b1d94c-03c2-4fcd-9f11-2b8aefcf25f1",
+      "sample_mm": [
+        67.587,
+        12.211746
+      ],
+      "nearest_via_uuid": "13eef188-346c-4ac2-8d3a-2432590f2c92",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        67.587,
+        11.9632
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098546,
+      "distance_from_filled_ground_mm": 0.151954
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "6e511191-0333-4ffd-8c37-675e6942f331",
+      "sample_mm": [
+        83.838877,
+        41.718877
+      ],
+      "nearest_via_uuid": "f2450850-8a8f-4ef8-9ea6-0908ecd53c54",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        84.0094,
+        41.8894
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.091155939,
+      "distance_from_filled_ground_mm": 0.159345
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "6e511191-0333-4ffd-8c37-675e6942f331",
+      "sample_mm": [
+        83.770668,
+        41.650668
+      ],
+      "nearest_via_uuid": "f2450850-8a8f-4ef8-9ea6-0908ecd53c54",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        84.0094,
+        41.8894
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.187618032,
+      "distance_from_filled_ground_mm": 0.062883
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "B.Cu",
+      "track_uuid": "6f0f63c7-8422-4453-b618-d8865720faf6",
+      "sample_mm": [
+        83.822136,
+        41.752
+      ],
+      "nearest_via_uuid": "f2450850-8a8f-4ef8-9ea6-0908ecd53c54",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        84.0094,
+        41.8894
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.082264,
+      "distance_from_filled_ground_mm": 0.169625
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "B.Cu",
+      "track_uuid": "6f0f63c7-8422-4453-b618-d8865720faf6",
+      "sample_mm": [
+        83.722409,
+        41.752
+      ],
+      "nearest_via_uuid": "f2450850-8a8f-4ef8-9ea6-0908ecd53c54",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        84.0094,
+        41.8894
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.168186414,
+      "distance_from_filled_ground_mm": 0.083259
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "In4.Cu",
+      "track_uuid": "9b6dd3cc-a447-4112-8231-3ff4c319efc2",
+      "sample_mm": [
+        67.344701,
+        11.720901
+      ],
+      "nearest_via_uuid": "13eef188-346c-4ac2-8d3a-2432590f2c92",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        67.587,
+        11.9632
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.192662532,
+      "distance_from_filled_ground_mm": 0.057838
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "In4.Cu",
+      "track_uuid": "9b6dd3cc-a447-4112-8231-3ff4c319efc2",
+      "sample_mm": [
+        67.413929,
+        11.790129
+      ],
+      "nearest_via_uuid": "13eef188-346c-4ac2-8d3a-2432590f2c92",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        67.587,
+        11.9632
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.094759355,
+      "distance_from_filled_ground_mm": 0.155741
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "a818ec5e-d024-4d14-b553-3379ef9a151d",
+      "sample_mm": [
+        42.537312,
+        3.672112
+      ],
+      "nearest_via_uuid": "109acb72-16d0-4748-85a0-159bac8c57ae",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        42.37,
+        3.5048
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.0866149,
+      "distance_from_filled_ground_mm": 0.163885
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_RX3_P",
+      "layer": "In5.Cu",
+      "track_uuid": "a818ec5e-d024-4d14-b553-3379ef9a151d",
+      "sample_mm": [
+        42.604238,
+        3.739038
+      ],
+      "nearest_via_uuid": "109acb72-16d0-4748-85a0-159bac8c57ae",
+      "via_net": "/PCIE0_RX3_P",
+      "via_center_mm": [
+        42.37,
+        3.5048
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.181262556,
+      "distance_from_filled_ground_mm": 0.069237
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "F.Cu",
+      "track_uuid": "20b3a551-a2bd-4816-aab9-effe41fc4b0d",
+      "sample_mm": [
+        50.678867,
+        11.892967
+      ],
+      "nearest_via_uuid": "6f4b59e3-d464-4592-8e90-2d286621396e",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        50.7118,
+        11.9507
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.083534356,
+      "distance_from_filled_ground_mm": 0.334035
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "F.Cu",
+      "track_uuid": "20b3a551-a2bd-4816-aab9-effe41fc4b0d",
+      "sample_mm": [
+        50.613,
+        11.8271
+      ],
+      "nearest_via_uuid": "6f4b59e3-d464-4592-8e90-2d286621396e",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        50.7118,
+        11.9507
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.008235268,
+      "distance_from_filled_ground_mm": 0.24324
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "F.Cu",
+      "track_uuid": "20b3a551-a2bd-4816-aab9-effe41fc4b0d",
+      "sample_mm": [
+        50.547133,
+        11.761233
+      ],
+      "nearest_via_uuid": "6f4b59e3-d464-4592-8e90-2d286621396e",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        50.7118,
+        11.9507
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.101023833,
+      "distance_from_filled_ground_mm": 0.15009
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "F.Cu",
+      "track_uuid": "20b3a551-a2bd-4816-aab9-effe41fc4b0d",
+      "sample_mm": [
+        50.481267,
+        11.695367
+      ],
+      "nearest_via_uuid": "6f4b59e3-d464-4592-8e90-2d286621396e",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        50.7118,
+        11.9507
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.194006403,
+      "distance_from_filled_ground_mm": 0.056941
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "In2.Cu",
+      "track_uuid": "232f95e0-293d-4aa9-8873-b3dea24f6b45",
+      "sample_mm": [
+        50.95835,
+        12.19725
+      ],
+      "nearest_via_uuid": "6f4b59e3-d464-4592-8e90-2d286621396e",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        50.7118,
+        11.9507
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.198674354,
+      "distance_from_filled_ground_mm": 0.051825
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "In2.Cu",
+      "track_uuid": "232f95e0-293d-4aa9-8873-b3dea24f6b45",
+      "sample_mm": [
+        50.887907,
+        12.126807
+      ],
+      "nearest_via_uuid": "6f4b59e3-d464-4592-8e90-2d286621396e",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        50.7118,
+        11.9507
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099052908,
+      "distance_from_filled_ground_mm": 0.151447
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "In5.Cu",
+      "track_uuid": "802a0c51-8183-498b-88da-93cab16e53d1",
+      "sample_mm": [
+        51.2049,
+        28.737344
+      ],
+      "nearest_via_uuid": "33e66714-c24f-47fd-a766-e09d27070983",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        51.2049,
+        28.488
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099344,
+      "distance_from_filled_ground_mm": 0.151156
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "In5.Cu",
+      "track_uuid": "802a0c51-8183-498b-88da-93cab16e53d1",
+      "sample_mm": [
+        51.2049,
+        28.837081
+      ],
+      "nearest_via_uuid": "33e66714-c24f-47fd-a766-e09d27070983",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        51.2049,
+        28.488
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199081,
+      "distance_from_filled_ground_mm": 0.051419
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "F.Cu",
+      "track_uuid": "c49ba972-c928-4499-bca4-2b2bd0da1946",
+      "sample_mm": [
+        54.181367,
+        39.9997
+      ],
+      "nearest_via_uuid": "17a933ce-3772-43d4-8a8f-d1c204fa395e",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        53.9397,
+        39.9997
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.091667,
+      "distance_from_filled_ground_mm": 0.158833
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "F.Cu",
+      "track_uuid": "c49ba972-c928-4499-bca4-2b2bd0da1946",
+      "sample_mm": [
+        54.278033,
+        39.9997
+      ],
+      "nearest_via_uuid": "17a933ce-3772-43d4-8a8f-d1c204fa395e",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        53.9397,
+        39.9997
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.188333,
+      "distance_from_filled_ground_mm": 0.062167
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "In5.Cu",
+      "track_uuid": "cc468f60-f65d-4e74-b975-5560064ebb02",
+      "sample_mm": [
+        53.694269,
+        39.754269
+      ],
+      "nearest_via_uuid": "17a933ce-3772-43d4-8a8f-d1c204fa395e",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        53.9397,
+        39.9997
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.197091849,
+      "distance_from_filled_ground_mm": 0.053409
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "In5.Cu",
+      "track_uuid": "cc468f60-f65d-4e74-b975-5560064ebb02",
+      "sample_mm": [
+        53.764392,
+        39.824392
+      ],
+      "nearest_via_uuid": "17a933ce-3772-43d4-8a8f-d1c204fa395e",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        53.9397,
+        39.9997
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.097922951,
+      "distance_from_filled_ground_mm": 0.152578
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "In2.Cu",
+      "track_uuid": "ce24d147-4ebf-4c7e-aa54-67e5623f8d68",
+      "sample_mm": [
+        51.2049,
+        28.238866
+      ],
+      "nearest_via_uuid": "33e66714-c24f-47fd-a766-e09d27070983",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        51.2049,
+        28.488
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099134,
+      "distance_from_filled_ground_mm": 0.151366
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_N",
+      "layer": "In2.Cu",
+      "track_uuid": "ce24d147-4ebf-4c7e-aa54-67e5623f8d68",
+      "sample_mm": [
+        51.2049,
+        28.139213
+      ],
+      "nearest_via_uuid": "33e66714-c24f-47fd-a766-e09d27070983",
+      "via_net": "/PCIE0_TX0_N",
+      "via_center_mm": [
+        51.2049,
+        28.488
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.198787,
+      "distance_from_filled_ground_mm": 0.051713
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "9c3903bd-7f67-4aaf-818d-7e1f1b674433",
+      "sample_mm": [
+        49.62,
+        11.354391
+      ],
+      "nearest_via_uuid": "794b2dbc-4750-49e1-a5da-969204e7afc0",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        49.62,
+        11.6849
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.180509,
+      "distance_from_filled_ground_mm": 0.069991
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "9c3903bd-7f67-4aaf-818d-7e1f1b674433",
+      "sample_mm": [
+        49.62,
+        11.448822
+      ],
+      "nearest_via_uuid": "794b2dbc-4750-49e1-a5da-969204e7afc0",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        49.62,
+        11.6849
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.086078,
+      "distance_from_filled_ground_mm": 0.164422
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "B.Cu",
+      "track_uuid": "a27a8db0-7908-4399-99e0-972cff0d2539",
+      "sample_mm": [
+        50.082378,
+        13.784378
+      ],
+      "nearest_via_uuid": "9ad486dd-0d38-4f3d-b7e3-1cbba83ab166",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        50.0472,
+        13.6734
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.033580035,
+      "distance_from_filled_ground_mm": 0.284198
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "B.Cu",
+      "track_uuid": "a27a8db0-7908-4399-99e0-972cff0d2539",
+      "sample_mm": [
+        50.152735,
+        13.854735
+      ],
+      "nearest_via_uuid": "9ad486dd-0d38-4f3d-b7e3-1cbba83ab166",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        50.0472,
+        13.6734
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.059809481,
+      "distance_from_filled_ground_mm": 0.190692
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "B.Cu",
+      "track_uuid": "a27a8db0-7908-4399-99e0-972cff0d2539",
+      "sample_mm": [
+        50.223091,
+        13.925091
+      ],
+      "nearest_via_uuid": "9ad486dd-0d38-4f3d-b7e3-1cbba83ab166",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        50.0472,
+        13.6734
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.15706026,
+      "distance_from_filled_ground_mm": 0.094584
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "B.Cu",
+      "track_uuid": "a42070fd-f39d-481d-9f0c-0f60e82d0aea",
+      "sample_mm": [
+        56.52,
+        40.266791
+      ],
+      "nearest_via_uuid": "3c2765d2-eb23-4fb3-b368-cdeb0766b6cb",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        56.52,
+        40.6167
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199909,
+      "distance_from_filled_ground_mm": 0.050591
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "B.Cu",
+      "track_uuid": "a42070fd-f39d-481d-9f0c-0f60e82d0aea",
+      "sample_mm": [
+        56.52,
+        40.366765
+      ],
+      "nearest_via_uuid": "3c2765d2-eb23-4fb3-b368-cdeb0766b6cb",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        56.52,
+        40.6167
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099935,
+      "distance_from_filled_ground_mm": 0.150565
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "In2.Cu",
+      "track_uuid": "aedfa666-9efe-4d2d-830b-abc3cc29c60d",
+      "sample_mm": [
+        49.62,
+        12.026434
+      ],
+      "nearest_via_uuid": "794b2dbc-4750-49e1-a5da-969204e7afc0",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        49.62,
+        11.6849
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.191534,
+      "distance_from_filled_ground_mm": 0.058966
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "In2.Cu",
+      "track_uuid": "aedfa666-9efe-4d2d-830b-abc3cc29c60d",
+      "sample_mm": [
+        49.62,
+        11.928853
+      ],
+      "nearest_via_uuid": "794b2dbc-4750-49e1-a5da-969204e7afc0",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        49.62,
+        11.6849
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.093953,
+      "distance_from_filled_ground_mm": 0.156547
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "In2.Cu",
+      "track_uuid": "c8cff18f-8b53-414b-b347-fd5824551572",
+      "sample_mm": [
+        49.894629,
+        13.520829
+      ],
+      "nearest_via_uuid": "9ad486dd-0d38-4f3d-b7e3-1cbba83ab166",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        50.0472,
+        13.6734
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.065767977,
+      "distance_from_filled_ground_mm": 0.184733
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "In2.Cu",
+      "track_uuid": "c8cff18f-8b53-414b-b347-fd5824551572",
+      "sample_mm": [
+        49.8336,
+        13.4598
+      ],
+      "nearest_via_uuid": "9ad486dd-0d38-4f3d-b7e3-1cbba83ab166",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        50.0472,
+        13.6734
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.152076017,
+      "distance_from_filled_ground_mm": 0.098425
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "In2.Cu",
+      "track_uuid": "c8cff18f-8b53-414b-b347-fd5824551572",
+      "sample_mm": [
+        49.772571,
+        13.398771
+      ],
+      "nearest_via_uuid": "9ad486dd-0d38-4f3d-b7e3-1cbba83ab166",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        50.0472,
+        13.6734
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.238384056,
+      "distance_from_filled_ground_mm": 0.012116
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "eb20bc22-930a-4a37-bd14-865f4702d18c",
+      "sample_mm": [
+        56.52,
+        40.39645
+      ],
+      "nearest_via_uuid": "3c2765d2-eb23-4fb3-b368-cdeb0766b6cb",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        56.52,
+        40.6167
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.07025,
+      "distance_from_filled_ground_mm": 0.18025
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "eb20bc22-930a-4a37-bd14-865f4702d18c",
+      "sample_mm": [
+        56.52,
+        40.30835
+      ],
+      "nearest_via_uuid": "3c2765d2-eb23-4fb3-b368-cdeb0766b6cb",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        56.52,
+        40.6167
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.15835,
+      "distance_from_filled_ground_mm": 0.09215
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX0_P",
+      "layer": "F.Cu",
+      "track_uuid": "eb20bc22-930a-4a37-bd14-865f4702d18c",
+      "sample_mm": [
+        56.52,
+        40.22025
+      ],
+      "nearest_via_uuid": "3c2765d2-eb23-4fb3-b368-cdeb0766b6cb",
+      "via_net": "/PCIE0_TX0_P",
+      "via_center_mm": [
+        56.52,
+        40.6167
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.24645,
+      "distance_from_filled_ground_mm": 0.00405
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "23f2a9c3-b83c-45f2-8691-763cb62ada7e",
+      "sample_mm": [
+        47.5564,
+        11.80943
+      ],
+      "nearest_via_uuid": "35b71ad8-89a0-43c8-a108-1a86994ae7f7",
+      "via_net": "/PCIE0_TX1_N",
+      "via_center_mm": [
+        47.5564,
+        11.5671
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.09233,
+      "distance_from_filled_ground_mm": 0.15817
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "23f2a9c3-b83c-45f2-8691-763cb62ada7e",
+      "sample_mm": [
+        47.5564,
+        11.906361
+      ],
+      "nearest_via_uuid": "35b71ad8-89a0-43c8-a108-1a86994ae7f7",
+      "via_net": "/PCIE0_TX1_N",
+      "via_center_mm": [
+        47.5564,
+        11.5671
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.189261,
+      "distance_from_filled_ground_mm": 0.061239
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX1_N",
+      "layer": "F.Cu",
+      "track_uuid": "5f4c0d18-786e-4e73-9ff7-64a916affc55",
+      "sample_mm": [
+        47.819811,
+        11.3507
+      ],
+      "nearest_via_uuid": "35b71ad8-89a0-43c8-a108-1a86994ae7f7",
+      "via_net": "/PCIE0_TX1_N",
+      "via_center_mm": [
+        47.5564,
+        11.5671
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.190902207,
+      "distance_from_filled_ground_mm": 0.061222
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_N",
+      "layer": "F.Cu",
+      "track_uuid": "9c40b569-2b10-400a-93ff-522dc3997835",
+      "sample_mm": [
+        58.52,
+        39.595771
+      ],
+      "nearest_via_uuid": "cc764766-bdff-4474-911b-94b94b4f4613",
+      "via_net": "/PCIE0_TX1_N",
+      "via_center_mm": [
+        58.52,
+        39.3712
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.074571,
+      "distance_from_filled_ground_mm": 0.175929
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_N",
+      "layer": "F.Cu",
+      "track_uuid": "9c40b569-2b10-400a-93ff-522dc3997835",
+      "sample_mm": [
+        58.52,
+        39.6856
+      ],
+      "nearest_via_uuid": "cc764766-bdff-4474-911b-94b94b4f4613",
+      "via_net": "/PCIE0_TX1_N",
+      "via_center_mm": [
+        58.52,
+        39.3712
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.1644,
+      "distance_from_filled_ground_mm": 0.0861
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_N",
+      "layer": "F.Cu",
+      "track_uuid": "bac45efe-96d9-4d45-88ef-a47e2a25c794",
+      "sample_mm": [
+        47.74575,
+        11.37775
+      ],
+      "nearest_via_uuid": "35b71ad8-89a0-43c8-a108-1a86994ae7f7",
+      "via_net": "/PCIE0_TX1_N",
+      "via_center_mm": [
+        47.5564,
+        11.5671
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.117781338,
+      "distance_from_filled_ground_mm": 0.132718
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_N",
+      "layer": "F.Cu",
+      "track_uuid": "bac45efe-96d9-4d45-88ef-a47e2a25c794",
+      "sample_mm": [
+        47.69165,
+        11.43185
+      ],
+      "nearest_via_uuid": "35b71ad8-89a0-43c8-a108-1a86994ae7f7",
+      "via_net": "/PCIE0_TX1_N",
+      "via_center_mm": [
+        47.5564,
+        11.5671
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.041272384,
+      "distance_from_filled_ground_mm": 0.209227
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "c6b7db84-2ed1-45ad-98a9-6ca426e71655",
+      "sample_mm": [
+        58.52,
+        39.023376
+      ],
+      "nearest_via_uuid": "cc764766-bdff-4474-911b-94b94b4f4613",
+      "via_net": "/PCIE0_TX1_N",
+      "via_center_mm": [
+        58.52,
+        39.3712
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.197824,
+      "distance_from_filled_ground_mm": 0.052676
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_N",
+      "layer": "In5.Cu",
+      "track_uuid": "c6b7db84-2ed1-45ad-98a9-6ca426e71655",
+      "sample_mm": [
+        58.52,
+        39.122754
+      ],
+      "nearest_via_uuid": "cc764766-bdff-4474-911b-94b94b4f4613",
+      "via_net": "/PCIE0_TX1_N",
+      "via_center_mm": [
+        58.52,
+        39.3712
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098446,
+      "distance_from_filled_ground_mm": 0.152054
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_P",
+      "layer": "F.Cu",
+      "track_uuid": "3bc85712-1665-4845-8495-0536cfa9afcf",
+      "sample_mm": [
+        60.52,
+        39.593521
+      ],
+      "nearest_via_uuid": "b9845fea-b744-48b5-ad6d-98ce72df12dd",
+      "via_net": "/PCIE0_TX1_P",
+      "via_center_mm": [
+        60.52,
+        39.3677
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.075821,
+      "distance_from_filled_ground_mm": 0.174679
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_P",
+      "layer": "F.Cu",
+      "track_uuid": "3bc85712-1665-4845-8495-0536cfa9afcf",
+      "sample_mm": [
+        60.52,
+        39.68385
+      ],
+      "nearest_via_uuid": "b9845fea-b744-48b5-ad6d-98ce72df12dd",
+      "via_net": "/PCIE0_TX1_P",
+      "via_center_mm": [
+        60.52,
+        39.3677
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.16615,
+      "distance_from_filled_ground_mm": 0.08435
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_P",
+      "layer": "In2.Cu",
+      "track_uuid": "7e9cb983-4261-4b59-88d7-df334b6c96ba",
+      "sample_mm": [
+        60.343679,
+        39.191379
+      ],
+      "nearest_via_uuid": "b9845fea-b744-48b5-ad6d-98ce72df12dd",
+      "via_net": "/PCIE0_TX1_P",
+      "via_center_mm": [
+        60.52,
+        39.3677
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.09935555,
+      "distance_from_filled_ground_mm": 0.151145
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_P",
+      "layer": "In2.Cu",
+      "track_uuid": "7e9cb983-4261-4b59-88d7-df334b6c96ba",
+      "sample_mm": [
+        60.273151,
+        39.120851
+      ],
+      "nearest_via_uuid": "b9845fea-b744-48b5-ad6d-98ce72df12dd",
+      "via_net": "/PCIE0_TX1_P",
+      "via_center_mm": [
+        60.52,
+        39.3677
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199097204,
+      "distance_from_filled_ground_mm": 0.051403
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_P",
+      "layer": "In2.Cu",
+      "track_uuid": "ae91a2a7-14ce-4586-9350-10f3f4faa502",
+      "sample_mm": [
+        48.5302,
+        8.263254
+      ],
+      "nearest_via_uuid": "5ed81112-ce98-4713-8aae-2760f32ce35f",
+      "via_net": "/PCIE0_TX1_P",
+      "via_center_mm": [
+        48.5302,
+        7.9139
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199354,
+      "distance_from_filled_ground_mm": 0.051146
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_P",
+      "layer": "In2.Cu",
+      "track_uuid": "ae91a2a7-14ce-4586-9350-10f3f4faa502",
+      "sample_mm": [
+        48.5302,
+        8.163438
+      ],
+      "nearest_via_uuid": "5ed81112-ce98-4713-8aae-2760f32ce35f",
+      "via_net": "/PCIE0_TX1_P",
+      "via_center_mm": [
+        48.5302,
+        7.9139
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099538,
+      "distance_from_filled_ground_mm": 0.150963
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_P",
+      "layer": "F.Cu",
+      "track_uuid": "b59a14b7-3818-435c-a29e-a4c203a17535",
+      "sample_mm": [
+        48.290333,
+        8.153767
+      ],
+      "nearest_via_uuid": "5ed81112-ce98-4713-8aae-2760f32ce35f",
+      "via_net": "/PCIE0_TX1_P",
+      "via_center_mm": [
+        48.5302,
+        7.9139
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.189223165,
+      "distance_from_filled_ground_mm": 0.061277
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX1_P",
+      "layer": "F.Cu",
+      "track_uuid": "b59a14b7-3818-435c-a29e-a4c203a17535",
+      "sample_mm": [
+        48.358867,
+        8.085233
+      ],
+      "nearest_via_uuid": "5ed81112-ce98-4713-8aae-2760f32ce35f",
+      "via_net": "/PCIE0_TX1_P",
+      "via_center_mm": [
+        48.5302,
+        7.9139
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.092301452,
+      "distance_from_filled_ground_mm": 0.158198
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_N",
+      "layer": "F.Cu",
+      "track_uuid": "35cff432-f7d3-4818-9cf5-d3fa13ba4738",
+      "sample_mm": [
+        62.52,
+        39.587093
+      ],
+      "nearest_via_uuid": "3baed408-dabd-4446-9dae-b8e943936801",
+      "via_net": "/PCIE0_TX2_N",
+      "via_center_mm": [
+        62.52,
+        39.3577
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.079393,
+      "distance_from_filled_ground_mm": 0.171107
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_N",
+      "layer": "F.Cu",
+      "track_uuid": "35cff432-f7d3-4818-9cf5-d3fa13ba4738",
+      "sample_mm": [
+        62.52,
+        39.67885
+      ],
+      "nearest_via_uuid": "3baed408-dabd-4446-9dae-b8e943936801",
+      "via_net": "/PCIE0_TX2_N",
+      "via_center_mm": [
+        62.52,
+        39.3577
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.17115,
+      "distance_from_filled_ground_mm": 0.07935
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_N",
+      "layer": "F.Cu",
+      "track_uuid": "5b50ff4a-290b-403f-ba31-19e89ac4532f",
+      "sample_mm": [
+        45.268344,
+        8.931
+      ],
+      "nearest_via_uuid": "1c0ff583-3bbd-4044-ac14-b762d38f9031",
+      "via_net": "/PCIE0_TX2_N",
+      "via_center_mm": [
+        45.6176,
+        8.931
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199256,
+      "distance_from_filled_ground_mm": 0.051244
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_N",
+      "layer": "F.Cu",
+      "track_uuid": "5b50ff4a-290b-403f-ba31-19e89ac4532f",
+      "sample_mm": [
+        45.368131,
+        8.931
+      ],
+      "nearest_via_uuid": "1c0ff583-3bbd-4044-ac14-b762d38f9031",
+      "via_net": "/PCIE0_TX2_N",
+      "via_center_mm": [
+        45.6176,
+        8.931
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099469,
+      "distance_from_filled_ground_mm": 0.151031
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX2_N",
+      "layer": "B.Cu",
+      "track_uuid": "8072a816-7a99-4048-ba6c-143211617623",
+      "sample_mm": [
+        45.650988,
+        9.097088
+      ],
+      "nearest_via_uuid": "1c0ff583-3bbd-4044-ac14-b762d38f9031",
+      "via_net": "/PCIE0_TX2_N",
+      "via_center_mm": [
+        45.6176,
+        8.931
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.019410691,
+      "distance_from_filled_ground_mm": 0.23143
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX2_N",
+      "layer": "B.Cu",
+      "track_uuid": "8072a816-7a99-4048-ba6c-143211617623",
+      "sample_mm": [
+        45.717762,
+        9.163862
+      ],
+      "nearest_via_uuid": "1c0ff583-3bbd-4044-ac14-b762d38f9031",
+      "via_net": "/PCIE0_TX2_N",
+      "via_center_mm": [
+        45.6176,
+        8.931
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.103489916,
+      "distance_from_filled_ground_mm": 0.148754
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX2_N",
+      "layer": "B.Cu",
+      "track_uuid": "8072a816-7a99-4048-ba6c-143211617623",
+      "sample_mm": [
+        45.784538,
+        9.230638
+      ],
+      "nearest_via_uuid": "1c0ff583-3bbd-4044-ac14-b762d38f9031",
+      "via_net": "/PCIE0_TX2_N",
+      "via_center_mm": [
+        45.6176,
+        8.931
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.193003246,
+      "distance_from_filled_ground_mm": 0.057537
+    },
+    {
+      "reason": "outside_board_hole_clearance",
+      "net": "/PCIE0_TX2_N",
+      "layer": "B.Cu",
+      "track_uuid": "b79c1ff1-a78a-47c5-a533-20b26561188b",
+      "sample_mm": [
+        62.6504,
+        38.97826
+      ],
+      "nearest_via_uuid": "3baed408-dabd-4446-9dae-b8e943936801",
+      "via_net": "/PCIE0_TX2_N",
+      "via_center_mm": [
+        62.52,
+        39.3577
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.251221726,
+      "distance_from_filled_ground_mm": 0.000239
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX2_N",
+      "layer": "B.Cu",
+      "track_uuid": "b79c1ff1-a78a-47c5-a533-20b26561188b",
+      "sample_mm": [
+        62.6504,
+        39.077876
+      ],
+      "nearest_via_uuid": "3baed408-dabd-4446-9dae-b8e943936801",
+      "via_net": "/PCIE0_TX2_N",
+      "via_center_mm": [
+        62.52,
+        39.3577
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.158716101,
+      "distance_from_filled_ground_mm": 0.092965
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX2_N",
+      "layer": "B.Cu",
+      "track_uuid": "b79c1ff1-a78a-47c5-a533-20b26561188b",
+      "sample_mm": [
+        62.6504,
+        39.177492
+      ],
+      "nearest_via_uuid": "3baed408-dabd-4446-9dae-b8e943936801",
+      "via_net": "/PCIE0_TX2_N",
+      "via_center_mm": [
+        62.52,
+        39.3577
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.072438943,
+      "distance_from_filled_ground_mm": 0.179235
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "F.Cu",
+      "track_uuid": "064e12af-9299-4b83-918d-96678ab212de",
+      "sample_mm": [
+        44.2467,
+        8.126527
+      ],
+      "nearest_via_uuid": "48eee866-d3ec-4bd0-a6ba-5fd3df5271df",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        44.2467,
+        7.8853
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.091227,
+      "distance_from_filled_ground_mm": 0.159274
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "F.Cu",
+      "track_uuid": "064e12af-9299-4b83-918d-96678ab212de",
+      "sample_mm": [
+        44.2467,
+        8.223018
+      ],
+      "nearest_via_uuid": "48eee866-d3ec-4bd0-a6ba-5fd3df5271df",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        44.2467,
+        7.8853
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.187718,
+      "distance_from_filled_ground_mm": 0.062782
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "In4.Cu",
+      "track_uuid": "438fd8fd-f73b-41ad-ae53-94b4b7671a14",
+      "sample_mm": [
+        44.595124,
+        37.0674
+      ],
+      "nearest_via_uuid": "f934e316-5f25-445a-81d9-a2af0161fb3e",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        44.2467,
+        37.0674
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.198424,
+      "distance_from_filled_ground_mm": 0.052076
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "In4.Cu",
+      "track_uuid": "438fd8fd-f73b-41ad-ae53-94b4b7671a14",
+      "sample_mm": [
+        44.495574,
+        37.0674
+      ],
+      "nearest_via_uuid": "f934e316-5f25-445a-81d9-a2af0161fb3e",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        44.2467,
+        37.0674
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.098874,
+      "distance_from_filled_ground_mm": 0.151626
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "In2.Cu",
+      "track_uuid": "53320593-a5fe-4fa2-829e-8ddfb68e91c4",
+      "sample_mm": [
+        44.2467,
+        8.135147
+      ],
+      "nearest_via_uuid": "48eee866-d3ec-4bd0-a6ba-5fd3df5271df",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        44.2467,
+        7.8853
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099847,
+      "distance_from_filled_ground_mm": 0.150653
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "In2.Cu",
+      "track_uuid": "53320593-a5fe-4fa2-829e-8ddfb68e91c4",
+      "sample_mm": [
+        44.2467,
+        8.235085
+      ],
+      "nearest_via_uuid": "48eee866-d3ec-4bd0-a6ba-5fd3df5271df",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        44.2467,
+        7.8853
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199785,
+      "distance_from_filled_ground_mm": 0.050715
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "In2.Cu",
+      "track_uuid": "53320593-a5fe-4fa2-829e-8ddfb68e91c4",
+      "sample_mm": [
+        44.2467,
+        36.717615
+      ],
+      "nearest_via_uuid": "f934e316-5f25-445a-81d9-a2af0161fb3e",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        44.2467,
+        37.0674
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199785,
+      "distance_from_filled_ground_mm": 0.050715
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "In2.Cu",
+      "track_uuid": "53320593-a5fe-4fa2-829e-8ddfb68e91c4",
+      "sample_mm": [
+        44.2467,
+        36.817553
+      ],
+      "nearest_via_uuid": "f934e316-5f25-445a-81d9-a2af0161fb3e",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        44.2467,
+        37.0674
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099847,
+      "distance_from_filled_ground_mm": 0.150653
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "In4.Cu",
+      "track_uuid": "adc419d5-3667-4525-b383-95673932be86",
+      "sample_mm": [
+        63.646995,
+        39.046495
+      ],
+      "nearest_via_uuid": "536b99cf-f283-487d-8cfa-9eecae9ff287",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        63.8206,
+        39.2201
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.095514545,
+      "distance_from_filled_ground_mm": 0.154986
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "In4.Cu",
+      "track_uuid": "adc419d5-3667-4525-b383-95673932be86",
+      "sample_mm": [
+        63.577553,
+        38.977053
+      ],
+      "nearest_via_uuid": "536b99cf-f283-487d-8cfa-9eecae9ff287",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        63.8206,
+        39.2201
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.193720364,
+      "distance_from_filled_ground_mm": 0.05678
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "F.Cu",
+      "track_uuid": "c59a4bee-39f9-4ba5-b6bb-e2b3f56b883c",
+      "sample_mm": [
+        63.99545,
+        39.47545
+      ],
+      "nearest_via_uuid": "536b99cf-f283-487d-8cfa-9eecae9ff287",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        63.8206,
+        39.2201
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.159477212,
+      "distance_from_filled_ground_mm": 0.091935
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "F.Cu",
+      "track_uuid": "c59a4bee-39f9-4ba5-b6bb-e2b3f56b883c",
+      "sample_mm": [
+        63.92551,
+        39.40551
+      ],
+      "nearest_via_uuid": "536b99cf-f283-487d-8cfa-9eecae9ff287",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        63.8206,
+        39.2201
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.063032805,
+      "distance_from_filled_ground_mm": 0.187475
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX2_P",
+      "layer": "F.Cu",
+      "track_uuid": "c59a4bee-39f9-4ba5-b6bb-e2b3f56b883c",
+      "sample_mm": [
+        63.85557,
+        39.33557
+      ],
+      "nearest_via_uuid": "536b99cf-f283-487d-8cfa-9eecae9ff287",
+      "via_net": "/PCIE0_TX2_P",
+      "via_center_mm": [
+        63.8206,
+        39.2201
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.029350832,
+      "distance_from_filled_ground_mm": 0.279913
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "F.Cu",
+      "track_uuid": "244dc72e-7d60-4cec-a942-ce399a10555c",
+      "sample_mm": [
+        66.52,
+        39.63073
+      ],
+      "nearest_via_uuid": "d031ec1b-daf1-4463-a217-5af393978ce7",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        66.7236,
+        39.3861
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.168271577,
+      "distance_from_filled_ground_mm": 0.083553
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "F.Cu",
+      "track_uuid": "244dc72e-7d60-4cec-a942-ce399a10555c",
+      "sample_mm": [
+        66.52,
+        39.71279
+      ],
+      "nearest_via_uuid": "d031ec1b-daf1-4463-a217-5af393978ce7",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        66.7236,
+        39.3861
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.234940666,
+      "distance_from_filled_ground_mm": 0.015777
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "In4.Cu",
+      "track_uuid": "24f56ba6-05dc-4417-a18a-5e248cc4b508",
+      "sample_mm": [
+        66.220777,
+        8.6602
+      ],
+      "nearest_via_uuid": "45bd47c5-3292-4c5a-9c47-6a322736c150",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        66.5697,
+        8.6602
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.198923,
+      "distance_from_filled_ground_mm": 0.051577
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "In4.Cu",
+      "track_uuid": "24f56ba6-05dc-4417-a18a-5e248cc4b508",
+      "sample_mm": [
+        66.320469,
+        8.6602
+      ],
+      "nearest_via_uuid": "45bd47c5-3292-4c5a-9c47-6a322736c150",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        66.5697,
+        8.6602
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099231,
+      "distance_from_filled_ground_mm": 0.151269
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "In2.Cu",
+      "track_uuid": "40d35092-968c-4b54-833d-40a545ad13a9",
+      "sample_mm": [
+        66.59535,
+        39.25785
+      ],
+      "nearest_via_uuid": "d031ec1b-daf1-4463-a217-5af393978ce7",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        66.7236,
+        39.3861
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.031372889,
+      "distance_from_filled_ground_mm": 0.219127
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "F.Cu",
+      "track_uuid": "54d020b9-49b5-4f5c-8fb8-65b8f3390342",
+      "sample_mm": [
+        66.553933,
+        39.555767
+      ],
+      "nearest_via_uuid": "d031ec1b-daf1-4463-a217-5af393978ce7",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        66.7236,
+        39.3861
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.089945372,
+      "distance_from_filled_ground_mm": 0.160554
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "In4.Cu",
+      "track_uuid": "68b33df8-3520-481e-960f-26dedd5c091d",
+      "sample_mm": [
+        43.786986,
+        8.7841
+      ],
+      "nearest_via_uuid": "51f069ea-a21c-44d0-9791-59c9eb71c1a0",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        43.5582,
+        8.7841
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.078786,
+      "distance_from_filled_ground_mm": 0.171714
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "In4.Cu",
+      "track_uuid": "68b33df8-3520-481e-960f-26dedd5c091d",
+      "sample_mm": [
+        43.8785,
+        8.7841
+      ],
+      "nearest_via_uuid": "51f069ea-a21c-44d0-9791-59c9eb71c1a0",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        43.5582,
+        8.7841
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.1703,
+      "distance_from_filled_ground_mm": 0.0802
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "In2.Cu",
+      "track_uuid": "b3494289-4855-4e88-99fb-56fdc3065425",
+      "sample_mm": [
+        66.5697,
+        39.182246
+      ],
+      "nearest_via_uuid": "d031ec1b-daf1-4463-a217-5af393978ce7",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        66.7236,
+        39.3861
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.105424477,
+      "distance_from_filled_ground_mm": 0.147007
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "In2.Cu",
+      "track_uuid": "b3494289-4855-4e88-99fb-56fdc3065425",
+      "sample_mm": [
+        66.5697,
+        39.082337
+      ],
+      "nearest_via_uuid": "d031ec1b-daf1-4463-a217-5af393978ce7",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        66.7236,
+        39.3861
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.190524845,
+      "distance_from_filled_ground_mm": 0.060484
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "In2.Cu",
+      "track_uuid": "b3494289-4855-4e88-99fb-56fdc3065425",
+      "sample_mm": [
+        66.5697,
+        9.00988
+      ],
+      "nearest_via_uuid": "45bd47c5-3292-4c5a-9c47-6a322736c150",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        66.5697,
+        8.6602
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.19968,
+      "distance_from_filled_ground_mm": 0.05082
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "In2.Cu",
+      "track_uuid": "b3494289-4855-4e88-99fb-56fdc3065425",
+      "sample_mm": [
+        66.5697,
+        8.909971
+      ],
+      "nearest_via_uuid": "45bd47c5-3292-4c5a-9c47-6a322736c150",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        66.5697,
+        8.6602
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099771,
+      "distance_from_filled_ground_mm": 0.150729
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "F.Cu",
+      "track_uuid": "bbfa7eb1-c331-4d24-9106-b6e94c4f3a00",
+      "sample_mm": [
+        43.2765,
+        9.0658
+      ],
+      "nearest_via_uuid": "51f069ea-a21c-44d0-9791-59c9eb71c1a0",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        43.5582,
+        8.7841
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.248383961,
+      "distance_from_filled_ground_mm": 0.002116
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "F.Cu",
+      "track_uuid": "bbfa7eb1-c331-4d24-9106-b6e94c4f3a00",
+      "sample_mm": [
+        43.3391,
+        9.0032
+      ],
+      "nearest_via_uuid": "51f069ea-a21c-44d0-9791-59c9eb71c1a0",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        43.5582,
+        8.7841
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.159854192,
+      "distance_from_filled_ground_mm": 0.090646
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_N",
+      "layer": "F.Cu",
+      "track_uuid": "bbfa7eb1-c331-4d24-9106-b6e94c4f3a00",
+      "sample_mm": [
+        43.4017,
+        8.9406
+      ],
+      "nearest_via_uuid": "51f069ea-a21c-44d0-9791-59c9eb71c1a0",
+      "via_net": "/PCIE0_TX3_N",
+      "via_center_mm": [
+        43.5582,
+        8.7841
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.071324423,
+      "distance_from_filled_ground_mm": 0.179175
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "In2.Cu",
+      "track_uuid": "30d328aa-cd8a-475c-913e-ff5c696b2208",
+      "sample_mm": [
+        68.4725,
+        7.532896
+      ],
+      "nearest_via_uuid": "71e638f4-bf23-44b8-92dd-cf9254722e8f",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        68.4725,
+        7.2836
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099296,
+      "distance_from_filled_ground_mm": 0.151204
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "In2.Cu",
+      "track_uuid": "30d328aa-cd8a-475c-913e-ff5c696b2208",
+      "sample_mm": [
+        68.4725,
+        7.632615
+      ],
+      "nearest_via_uuid": "71e638f4-bf23-44b8-92dd-cf9254722e8f",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        68.4725,
+        7.2836
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199015,
+      "distance_from_filled_ground_mm": 0.051485
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "In2.Cu",
+      "track_uuid": "30d328aa-cd8a-475c-913e-ff5c696b2208",
+      "sample_mm": [
+        68.4725,
+        40.240585
+      ],
+      "nearest_via_uuid": "99f0deb8-0617-4def-b849-3e4f05e730a8",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        68.4963,
+        40.6134
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.223573907,
+      "distance_from_filled_ground_mm": 0.027685
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "In2.Cu",
+      "track_uuid": "30d328aa-cd8a-475c-913e-ff5c696b2208",
+      "sample_mm": [
+        68.4725,
+        40.340304
+      ],
+      "nearest_via_uuid": "99f0deb8-0617-4def-b849-3e4f05e730a8",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        68.4963,
+        40.6134
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.12413111,
+      "distance_from_filled_ground_mm": 0.127404
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "In2.Cu",
+      "track_uuid": "30d328aa-cd8a-475c-913e-ff5c696b2208",
+      "sample_mm": [
+        68.4725,
+        40.440022
+      ],
+      "nearest_via_uuid": "99f0deb8-0617-4def-b849-3e4f05e730a8",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        68.4963,
+        40.6134
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.025003917,
+      "distance_from_filled_ground_mm": 0.226869
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "In2.Cu",
+      "track_uuid": "30d328aa-cd8a-475c-913e-ff5c696b2208",
+      "sample_mm": [
+        68.4725,
+        40.539741
+      ],
+      "nearest_via_uuid": "99f0deb8-0617-4def-b849-3e4f05e730a8",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        68.4963,
+        40.6134
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.07259142,
+      "distance_from_filled_ground_mm": 0.323191
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "34eaf85e-7a41-43f7-bd0d-42688894a5ab",
+      "sample_mm": [
+        42.62,
+        8.9691
+      ],
+      "nearest_via_uuid": "71ab98b0-7d52-4066-a701-b407666f504b",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        42.6133,
+        8.8778
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.058454492,
+      "distance_from_filled_ground_mm": 0.3092
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "34eaf85e-7a41-43f7-bd0d-42688894a5ab",
+      "sample_mm": [
+        42.62,
+        8.9127
+      ],
+      "nearest_via_uuid": "71ab98b0-7d52-4066-a701-b407666f504b",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        42.6133,
+        8.8778
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.114462696,
+      "distance_from_filled_ground_mm": 0.365055
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "In4.Cu",
+      "track_uuid": "3b93b7d3-3e66-4954-a58c-ad23ef8cd8e4",
+      "sample_mm": [
+        68.122859,
+        7.2836
+      ],
+      "nearest_via_uuid": "71e638f4-bf23-44b8-92dd-cf9254722e8f",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        68.4725,
+        7.2836
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.199641,
+      "distance_from_filled_ground_mm": 0.050859
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "In4.Cu",
+      "track_uuid": "3b93b7d3-3e66-4954-a58c-ad23ef8cd8e4",
+      "sample_mm": [
+        68.222756,
+        7.2836
+      ],
+      "nearest_via_uuid": "71e638f4-bf23-44b8-92dd-cf9254722e8f",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        68.4725,
+        7.2836
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.099744,
+      "distance_from_filled_ground_mm": 0.150756
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "6da952bf-9763-4e61-96c9-52ca692cc33a",
+      "sample_mm": [
+        42.62,
+        9.242446
+      ],
+      "nearest_via_uuid": "71ab98b0-7d52-4066-a701-b407666f504b",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        42.6133,
+        8.8778
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.214707548,
+      "distance_from_filled_ground_mm": 0.035854
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "6da952bf-9763-4e61-96c9-52ca692cc33a",
+      "sample_mm": [
+        42.62,
+        9.144388
+      ],
+      "nearest_via_uuid": "71ab98b0-7d52-4066-a701-b407666f504b",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        42.6133,
+        8.8778
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.11667218,
+      "distance_from_filled_ground_mm": 0.133912
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "6da952bf-9763-4e61-96c9-52ca692cc33a",
+      "sample_mm": [
+        42.62,
+        9.046329
+      ],
+      "nearest_via_uuid": "71ab98b0-7d52-4066-a701-b407666f504b",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        42.6133,
+        8.8778
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.018662129,
+      "distance_from_filled_ground_mm": 0.231971
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "In4.Cu",
+      "track_uuid": "c7e08000-c109-4085-9da3-c52d3b5f84a4",
+      "sample_mm": [
+        42.647908,
+        8.633292
+      ],
+      "nearest_via_uuid": "71ab98b0-7d52-4066-a701-b407666f504b",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        42.6133,
+        8.8778
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.096945086,
+      "distance_from_filled_ground_mm": 0.155366
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "In4.Cu",
+      "track_uuid": "c7e08000-c109-4085-9da3-c52d3b5f84a4",
+      "sample_mm": [
+        42.717122,
+        8.564078
+      ],
+      "nearest_via_uuid": "71ab98b0-7d52-4066-a701-b407666f504b",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        42.6133,
+        8.8778
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.180454991,
+      "distance_from_filled_ground_mm": 0.070596
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "e92318f6-e1a6-42fd-9d7f-9bce1ae0b781",
+      "sample_mm": [
+        68.52,
+        40.245708
+      ],
+      "nearest_via_uuid": "99f0deb8-0617-4def-b849-3e4f05e730a8",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        68.4963,
+        40.6134
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.218455013,
+      "distance_from_filled_ground_mm": 0.032808
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "e92318f6-e1a6-42fd-9d7f-9bce1ae0b781",
+      "sample_mm": [
+        68.52,
+        40.343992
+      ],
+      "nearest_via_uuid": "99f0deb8-0617-4def-b849-3e4f05e730a8",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        68.4963,
+        40.6134
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.120448443,
+      "distance_from_filled_ground_mm": 0.131092
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "e92318f6-e1a6-42fd-9d7f-9bce1ae0b781",
+      "sample_mm": [
+        68.52,
+        40.442275
+      ],
+      "nearest_via_uuid": "99f0deb8-0617-4def-b849-3e4f05e730a8",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        68.4963,
+        40.6134
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.022758374,
+      "distance_from_filled_ground_mm": 0.229072
+    },
+    {
+      "reason": "same_net_other_segment_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "F.Cu",
+      "track_uuid": "e92318f6-e1a6-42fd-9d7f-9bce1ae0b781",
+      "sample_mm": [
+        68.52,
+        40.540558
+      ],
+      "nearest_via_uuid": "99f0deb8-0617-4def-b849-3e4f05e730a8",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        68.4963,
+        40.6134
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": -0.073399432,
+      "distance_from_filled_ground_mm": 0.324006
+    },
+    {
+      "reason": "same_net_endpoint_hole_clearance",
+      "net": "/PCIE0_TX3_P",
+      "layer": "In4.Cu",
+      "track_uuid": "eb0d9d7b-3131-4d1e-aa34-7483c656eccb",
+      "sample_mm": [
+        42.6133,
+        8.702883
+      ],
+      "nearest_via_uuid": "71ab98b0-7d52-4066-a701-b407666f504b",
+      "via_net": "/PCIE0_TX3_P",
+      "via_center_mm": [
+        42.6133,
+        8.8778
+      ],
+      "via_drill_mm": 0.3,
+      "distance_from_drill_edge_mm": 0.024917,
+      "distance_from_filled_ground_mm": 0.225583
+    }
+  ]
+}

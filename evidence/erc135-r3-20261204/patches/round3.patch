@@ -1,0 +1,8 @@
+--- a/carrier-clean-sheet.kicad_sch
++++ b/carrier-clean-sheet.kicad_sch
+@@ -15426,4 +15426,5 @@
+ 	(no_connect (at 193.0400 138.4300) (uuid "6c6ff5fd-0f6e-57b0-b689-8265590237f3"))
+ 	(no_connect (at 742.9500 64.7700) (uuid "d76b4a65-3956-59db-8772-aceefe1f2bf3"))
+ 	(no_connect (at 742.9500 62.2300) (uuid "07a3b3ba-0d13-54b0-a505-07c6b880c8a4"))
++	(no_connect (at 104.1400 133.3500) (uuid "b9836261-d1f7-535a-b704-48f2b1fa0668"))
+ )

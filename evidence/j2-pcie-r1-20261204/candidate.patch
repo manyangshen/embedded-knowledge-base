@@ -1,0 +1,11 @@
+--- carrier-clean-sheet.kicad_pcb
++++ carrier-clean-sheet.kicad_pcb
+@@ -51672,7 +51672,7 @@
+ 	(segment
+ 		(start 55.1658 25.1672)
+ 		(end 73.4897 25.1672)
+-		(width 0.2)
++		(width 0.08)
+ 		(layer "In4.Cu")
+ 		(net "/PCIE0_RX0_P")
+ 		(uuid "5e84c4a9-fc29-4b40-ae57-84a27308566b")

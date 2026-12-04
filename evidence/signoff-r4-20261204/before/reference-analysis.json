@@ -1,0 +1,113 @@
+{
+  "samples": 13101,
+  "uncovered": 7669,
+  "candidate_plane_layers": {
+    "In1.Cu": {
+      "filled_gnd_zones": 1,
+      "signal_track_segments": 28
+    },
+    "In3.Cu": {
+      "filled_gnd_zones": 1,
+      "signal_track_segments": 28
+    },
+    "In6.Cu": {
+      "filled_gnd_zones": 1,
+      "signal_track_segments": 18
+    }
+  },
+  "physical_copper_layers": 8,
+  "missing_sample_reasons": {
+    "other_ground_clearance_or_local_gap": 1497,
+    "within_same_net_through_via_drill_at_track_end": 286,
+    "no_adjacent_filled_ground_zone": 5886
+  },
+  "witnesses": {
+    "other_ground_clearance_or_local_gap": {
+      "net": "/PCIE0_TX0_N",
+      "track_uuid": "20b3a551-a2bd-4816-aab9-effe41fc4b0d",
+      "layer": "F.Cu",
+      "xy_mm": [
+        50.678867,
+        11.892967
+      ],
+      "neighbors": [
+        "In1.Cu"
+      ]
+    },
+    "within_same_net_through_via_drill_at_track_end": {
+      "net": "/PCIE0_TX0_N",
+      "track_uuid": "2e7e8be8-7a15-47bd-b328-8591da22e2ef",
+      "layer": "F.Cu",
+      "xy_mm": [
+        50.7118,
+        11.9383
+      ],
+      "neighbors": [
+        "In1.Cu"
+      ],
+      "via_uuid": "6f4b59e3-d464-4592-8e90-2d286621396e",
+      "via_mm": [
+        50.7118,
+        11.9507
+      ],
+      "via_drill_mm": 0.3
+    },
+    "no_adjacent_filled_ground_zone": {
+      "net": "/PCIE0_TX0_N",
+      "track_uuid": "232f95e0-293d-4aa9-8873-b3dea24f6b45",
+      "layer": "In3.Cu",
+      "xy_mm": [
+        51.169679,
+        12.408579
+      ],
+      "neighbors": [
+        "In2.Cu",
+        "In4.Cu"
+      ]
+    }
+  },
+  "missing_by_net": {
+    "/C_PCIE0_TX0_N": 62,
+    "/C_PCIE0_TX0_P": 139,
+    "/C_PCIE0_TX1_N": 37,
+    "/C_PCIE0_TX1_P": 50,
+    "/C_PCIE0_TX2_N": 64,
+    "/C_PCIE0_TX2_P": 214,
+    "/C_PCIE0_TX3_N": 189,
+    "/C_PCIE0_TX3_P": 134,
+    "/PCIE0_CLKREQ": 251,
+    "/PCIE0_CLK_N": 255,
+    "/PCIE0_CLK_P": 57,
+    "/PCIE0_PERST": 154,
+    "/PCIE0_RX0_N": 378,
+    "/PCIE0_RX0_P": 304,
+    "/PCIE0_RX1_N": 335,
+    "/PCIE0_RX1_P": 92,
+    "/PCIE0_RX2_N": 490,
+    "/PCIE0_RX2_P": 630,
+    "/PCIE0_RX3_N": 659,
+    "/PCIE0_RX3_P": 443,
+    "/PCIE0_TX0_N": 218,
+    "/PCIE0_TX0_P": 335,
+    "/PCIE0_TX1_N": 52,
+    "/PCIE0_TX1_P": 381,
+    "/PCIE0_TX2_N": 416,
+    "/PCIE0_TX2_P": 532,
+    "/PCIE0_TX3_N": 376,
+    "/PCIE0_TX3_P": 422
+  },
+  "specified_segments": {
+    "40006c60-ca43-4549-8f3f-74b2177af14e": {
+      "net": "/PCIE0_RX1_P",
+      "layer": "B.Cu",
+      "samples": 17,
+      "covered": 0
+    },
+    "6a05ab47-c93c-4e4b-9449-6e6590788736": {
+      "net": "/PCIE0_RX3_N",
+      "layer": "In6.Cu",
+      "samples": 258,
+      "covered": 0
+    }
+  }
+}

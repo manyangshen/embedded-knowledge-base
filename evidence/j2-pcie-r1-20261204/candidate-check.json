@@ -1,0 +1,237 @@
+{
+  "board": "carrier-clean-sheet.kicad_pcb",
+  "constraints": {
+    "project": "carrier-clean-sheet.kicad_pro",
+    "min_track_width_mm": 0.1,
+    "board_min_clearance_mm": 0.1,
+    "default_clearance_mm": 0.2,
+    "default_diff_pair_width_opt_mm": 0.2,
+    "default_diff_pair_gap_opt_mm": 0.25,
+    "default_diff_pair_via_gap_opt_mm": 0.25,
+    "rx0_specific_diff_pair_limits": null,
+    "rx0_skew_or_matched_length_limit_mm": null
+  },
+  "legs": {
+    "/PCIE0_RX0_P": {
+      "net": "/PCIE0_RX0_P",
+      "pads": [
+        {
+          "ref": "J15",
+          "pad": "133",
+          "uuid": "36491c10-7555-4683-b91c-900518ce7acb",
+          "layer": "F.Cu",
+          "at_mm": [
+            50.369,
+            1.974
+          ]
+        },
+        {
+          "ref": "J2",
+          "pad": "43",
+          "uuid": "68a34b11-ead9-459e-b1d7-f4ce487038f4",
+          "layer": "B.Cu",
+          "at_mm": [
+            82.775,
+            32.751
+          ]
+        }
+      ],
+      "expected_pad_mapping": true,
+      "pad_to_pad_connected": true,
+      "graph_components": 1,
+      "single_unbranched_path": true,
+      "segment_count": 9,
+      "widths_mm": [
+        0.08,
+        0.2
+      ],
+      "vias": [
+        {
+          "uuid": "17cd4d77-1859-4a0e-98e7-c825a9b20652",
+          "at_mm": [
+            50.1164,
+            3.9528
+          ],
+          "drill_mm": 0.3,
+          "span": [
+            "F.Cu",
+            "B.Cu"
+          ],
+          "contact_layers": [
+            "F.Cu",
+            "In3.Cu"
+          ],
+          "traversed_mm": 0.665
+        },
+        {
+          "uuid": "269aee0a-af6d-4b0a-8a1f-b73a788b459b",
+          "at_mm": [
+            81.4908,
+            33.1683
+          ],
+          "drill_mm": 0.3,
+          "span": [
+            "F.Cu",
+            "B.Cu"
+          ],
+          "contact_layers": [
+            "In4.Cu",
+            "B.Cu"
+          ],
+          "traversed_mm": 0.665
+        },
+        {
+          "uuid": "4f2238ea-e1fe-4699-9efc-87d522f74dfe",
+          "at_mm": [
+            55.1658,
+            25.1672
+          ],
+          "drill_mm": 0.3,
+          "span": [
+            "F.Cu",
+            "B.Cu"
+          ],
+          "contact_layers": [
+            "In3.Cu",
+            "In4.Cu"
+          ],
+          "traversed_mm": 0.235
+        }
+      ],
+      "all_segment_length_mm": 56.485576,
+      "pad_to_pad_planar_mm": 56.485576,
+      "pad_to_pad_via_mm": 1.565,
+      "pad_to_pad_with_vias_mm": 58.050576
+    },
+    "/PCIE0_RX0_N": {
+      "net": "/PCIE0_RX0_N",
+      "pads": [
+        {
+          "ref": "J15",
+          "pad": "131",
+          "uuid": "5fc79628-f1ca-4691-9f83-1b6658c94551",
+          "layer": "F.Cu",
+          "at_mm": [
+            50.869,
+            1.974
+          ]
+        },
+        {
+          "ref": "J2",
+          "pad": "41",
+          "uuid": "9f080845-7220-42ed-8c79-413422e48ed3",
+          "layer": "B.Cu",
+          "at_mm": [
+            82.775,
+            33.252
+          ]
+        }
+      ],
+      "expected_pad_mapping": true,
+      "pad_to_pad_connected": true,
+      "graph_components": 1,
+      "single_unbranched_path": true,
+      "segment_count": 10,
+      "widths_mm": [
+        0.2
+      ],
+      "vias": [
+        {
+          "uuid": "18c36840-d9ae-4257-aa31-7c7fcf4c846d",
+          "at_mm": [
+            84.0806,
+            32.6722
+          ],
+          "drill_mm": 0.3,
+          "span": [
+            "F.Cu",
+            "B.Cu"
+          ],
+          "contact_layers": [
+            "In3.Cu",
+            "B.Cu"
+          ],
+          "traversed_mm": 0.9
+        },
+        {
+          "uuid": "881070a3-cf3e-4985-b5e2-a37527091238",
+          "at_mm": [
+            71.681,
+            3.7579
+          ],
+          "drill_mm": 0.3,
+          "span": [
+            "F.Cu",
+            "B.Cu"
+          ],
+          "contact_layers": [
+            "In2.Cu",
+            "In3.Cu"
+          ],
+          "traversed_mm": 0.275
+        },
+        {
+          "uuid": "a4f849e1-cb1a-4c83-9c5a-f61a265101ed",
+          "at_mm": [
+            50.957,
+            3.5907
+          ],
+          "drill_mm": 0.3,
+          "span": [
+            "F.Cu",
+            "B.Cu"
+          ],
+          "contact_layers": [
+            "F.Cu",
+            "In2.Cu"
+          ],
+          "traversed_mm": 0.39
+        }
+      ],
+      "all_segment_length_mm": 58.149691,
+      "pad_to_pad_planar_mm": 58.149691,
+      "pad_to_pad_via_mm": 1.565,
+      "pad_to_pad_with_vias_mm": 59.714691
+    }
+  },
+  "min_opposite_track_edge_gap_by_layer": {
+    "F.Cu": {
+      "gap_mm": 0.3,
+      "p_uuid": "7f09f950-4345-48d7-8c76-98f548f8943f",
+      "n_uuid": "1fc8d1d9-1e41-4e8f-8b60-e0dfc256576f"
+    },
+    "B.Cu": {
+      "gap_mm": 0.301,
+      "p_uuid": "e2e3df68-77d6-46f9-8eac-a29fb6058055",
+      "n_uuid": "7b4eb134-7eb9-409a-b8b9-011dd6505736"
+    },
+    "In3.Cu": {
+      "gap_mm": 16.3152,
+      "p_uuid": "2b7775f2-23a1-4184-a84b-1ac1094385a4",
+      "n_uuid": "3b98f26f-18ac-4d98-8030-df52e7e8412a"
+    }
+  },
+  "track_clearance_minimum_mm": 0.2,
+  "planar_skew_abs_mm": 1.664115,
+  "with_vias_skew_abs_mm": 1.664115,
+  "skew_status": "no_confirmed_limit",
+  "status": "violation",
+  "violations": [
+    {
+      "rule": "board_min_track_width",
+      "net": "/PCIE0_RX0_P",
+      "minimum_mm": 0.1,
+      "uuid": "5e84c4a9-fc29-4b40-ae57-84a27308566b",
+      "layer": "In4.Cu",
+      "start_mm": [
+        55.1658,
+        25.1672
+      ],
+      "end_mm": [
+        73.4897,
+        25.1672
+      ],
+      "width_mm": 0.08
+    }
+  ]
+}

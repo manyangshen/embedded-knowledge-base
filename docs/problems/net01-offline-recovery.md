@@ -12,7 +12,7 @@ depth: 实践
 platforms: ["单线程 C 主机状态机及 Python 接收端"]
 versions: [{"component": "业务项目", "scope": "acc501d、866810a、421a925；知识库基线 71ede80"}]
 sources: [{"location": "examples/net01/evidence/stage3-tests.txt", "note": "主机 C 与 Python 接收端原始记录"}, {"location": "examples/net01/evidence/net01-before.txt", "note": "修复前主机记录"}, {"location": "examples/net01/evidence/net01-after.txt", "note": "修复后主机记录"}]
-verification_level: host-tested
+verification_level: host-compiled
 verification: {"status": "主机测试及接收端验证，未实板", "basis": "主机状态机和 Python 接收器；未验证无线链路与目标板"}
 updated: "2026-12-03"
 relations: []

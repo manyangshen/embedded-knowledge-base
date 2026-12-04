@@ -12,9 +12,9 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "08-工具链与调试/Git规范.md", "note": "原文定位；不代表独立验证证据"}]
-verification_level: pending
-verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
-updated: "2026-12-02"
+verification_level: simulated
+verification: {"status": "待复核", "basis": "evidence/pending5-r3-20261204/ekb-doc-000106.txt 记录用 Git 2.47.3 对两条既有历史提交执行文件范围走查；范围限纸面追溯案例"}
+updated: "2026-12-03"
 relations: []
 ---
 # Git规范
@@ -47,6 +47,8 @@ Git 记录源码历史并支持协作与可追溯发布。 换句话说，先明
 小步提交并说明动机，评审后合并，发布时记录标签和工具版本。
 
 纸面案例：纸面追溯：提交 A 修改驱动，提交 B 修改板级配置；使用 `git show --stat A` 和 `git show --stat B` 可核对各自文件范围。若构建记录只写分支名，分支后续移动后无法唯一确定源码，应记录完整提交 ID。
+
+在仓库根目录运行 `bash evidence/pending5-r3-20261204/ekb-doc-000106.sh`。用两笔既有提交分别演示固件源文件和板级配置的路径追溯，输出记录完整提交 ID，并核对各提交对这两条路径的改动范围。 [脚本](../evidence/pending5-r3-20261204/ekb-doc-000106.sh) · [原始输出](../evidence/pending5-r3-20261204/ekb-doc-000106.txt)
 
 ## 常见坑与排查
 

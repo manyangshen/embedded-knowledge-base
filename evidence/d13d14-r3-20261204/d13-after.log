@@ -1,0 +1,41 @@
+OpenSSL 3.5.7 9 Jun 2026
+$ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -noenc -sha256 -days 7 -subj /CN=test-ca -keyout test-ca.key -out test-ca.pem -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign
+-----
+openssl exit=0
+$ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -noenc -sha256 -days 7 -subj /CN=other-ca -keyout other-ca.key -out other-ca.pem -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign
+-----
+openssl exit=0
+$ openssl req -newkey ec -pkeyopt ec_paramgen_curve:P-256 -noenc -subj /CN=synthetic-server -keyout leaf.key -out leaf.csr
+-----
+openssl exit=0
+$ openssl x509 -req -in leaf.csr -CA test-ca.pem -CAkey test-ca.key -set_serial 1 -days 2 -sha256 -extfile leaf.ext -out leaf.pem
+Certificate request self-signature ok
+subject=CN=synthetic-server
+openssl exit=0
+$ openssl x509 -in leaf.pem -noout -issuer -subject -dates -ext subjectAltName
+issuer=CN=test-ca
+subject=CN=synthetic-server
+notBefore=Dec  3 18:53:39 2026 GMT
+notAfter=Dec  5 18:53:39 2026 GMT
+X509v3 Subject Alternative Name: 
+    DNS:gateway.example.test
+openssl exit=0
+Chain-only diagnostic against intended service other.example.test:
+$ openssl verify -trusted test-ca.pem -purpose sslserver leaf.pem
+leaf.pem: OK
+openssl exit=0
+$ openssl verify -trusted test-ca.pem -purpose sslserver -verify_hostname gateway.example.test leaf.pem
+leaf.pem: OK
+openssl exit=0
+$ openssl verify -trusted test-ca.pem -purpose sslserver -verify_hostname other.example.test leaf.pem
+CN=synthetic-server
+error 62 at 0 depth lookup: hostname mismatch
+error leaf.pem: verification failed
+openssl exit=2
+TLS handshake: expected_name=gateway.example.test, ca=test-ca.pem
+handshake completed: TLSv1.3
+TLS handshake: expected_name=other.example.test, ca=test-ca.pem
+verify_code=62: Hostname mismatch, certificate is not valid for 'other.example.test'.
+TLS handshake: expected_name=gateway.example.test, ca=other-ca.pem
+verify_code=20: unable to get local issuer certificate
+TLS handshakes: 3/3 matched

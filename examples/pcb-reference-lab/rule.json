@@ -1,0 +1,30 @@
+{
+  "id": "PCB-RETURN-001",
+  "title": "检查教学时钟线投影下的接地参考铜",
+  "physics_source": "Texas Instruments SPRAAR7J, High-Speed Interface Layout Guidelines, §2.4 (2023-02)",
+  "source_url": "https://www.ti.com/lit/pdf/spraar7",
+  "reference_scope": "本案以顶层走线和相邻的内层接地铜演示回流几何，覆盖情况只反映该局部条件。",
+  "project": {
+    "copper_layers": 8,
+    "signal_net": "CLK_DEMO",
+    "signal_layer": "F.Cu",
+    "reference_net": "GND",
+    "reference_layer": "In1.Cu",
+    "zone_name": "GND_REF",
+    "pad_end_exclusion_mm": 2.0
+  },
+  "verification": {
+    "tool": "check_reference.py",
+    "input": "原生 PCB 文件，运行前在内存中重新填充铜区",
+    "coverage": "F.Cu 同网等宽水平共线直线链，线段首尾严格相接且不重叠；仅唯一 In1.Cu 参考铜区；两端排除引出区。断线和不支持拓扑返回未知，须另做 DRC/连通性。",
+    "expected": "受检投影与缺铜区域的交集为空",
+    "physical_evidence": "尚无样板、阻抗或 EMC 测量",
+    "fixture_parameter_origin": "2.0 mm 是本例连接器焊盘区域的排除长度，由试件定义。"
+  },
+  "revalidate_when": [
+    "层叠或参考网改变",
+    "走线换层、分支或焊盘位置改变",
+    "重铺铜或板框调整",
+    "EDA 几何内核或源指南修订"
+  ]
+}
