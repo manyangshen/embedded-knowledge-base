@@ -53,3 +53,33 @@
 ## 产品落盘
 
 产品仓库在 `main` 上，起止 HEAD 均为 `1788fa55d97664eec6176f79e6aa9ae866259cd1`，原文件复跑前后 SHA-256 一致。候选补丁通过针对产品工作树的 `git apply --check`，并在临时目录应用后重跑。产品路径只读，候选还存在 ERC 和参考面阻塞，因此本轮没有产品提交。产品仓本轮未推送。[产品版本记录](../evidence/signoff-r4-20261204/product-commit.txt) · [挂载证据](../evidence/signoff-r4-20261204/product-existing/mount.txt) · [候选补丁](../evidence/signoff-r4-20261204/candidate.patch)
+
+## 冻结输入后实施结果（2026-12-04）
+
+原始第四轮报告与 Astra 复核保留作为基线。实际知识库基线为 `acef2d3ca148c1882e46d97785470267dd2a5b49`，查询 `acef2b3` 退出 128。Astra 已按实际提交复核 5 个 pending 提升及 PCB 阻塞。其链接问题也成立，旧提交把 9 个链接转为路径文字，其中 7 个原先检查失败。现将 9 处引用恢复为指向入仓产品快照的可点击链接。5 个模拟脚本复跑输出与原归档一致，原样运行链接检查得 0 失效、退出 0。 [提交查询](../evidence/signoff-r4-20261204/follow-up/frozen-input/revisions.log) · [链接复查](../evidence/signoff-r4-20261204/follow-up/frozen-input/check-links-restored.log) · [模拟复查](../evidence/signoff-r4-20261204/follow-up/frozen-input/pending-replay.log)
+
+产品候选已提交到本地 `main` 的 `39e33c16b6a942cf11fd4d9a3dff3144e648ab30`。产品仓未配置远端，SSH 推送失败，同名 GitHub 仓的只读探测返回 `Repository not found`。本轮在 P3767 和 M.2 接口落实有依据的 NC、常开恢复跳线和 PCIe 调长布线，并采用重新布线、过孔和覆铜调整后的中间候选。**整体签核仍未通过。** [冻结设计决策](design-decisions-r4-2026-12-04.md) · [产品提交](../evidence/signoff-r4-20261204/follow-up/frozen-input/product-commit.txt) · [推送日志](../evidence/signoff-r4-20261204/follow-up/frozen-input/product-push.log) · [落仓补丁](../evidence/signoff-r4-20261204/follow-up/frozen-input/product.patch.gz)
+
+| 检查 | 落仓候选结果 |
+| --- | --- |
+| 全严重度 ERC | 原 118 项中关闭 103 项、开放 15 项、豁免 0 项、新增 0 项。13 未连接、1 输入无驱动、1 电源输入无驱动。退出 5 |
+| 全严重度重填 DRC | 错误、警告、未连接、原理图一致性均为 0。退出 0 |
+| 原参考面筛查 | 417 段，跳过圆弧 0，未覆盖 605／13,524，基线 1,852／13,144。FAIL，退出 1 |
+| PCIe 平面长度差，mm | RX0 0、RX1 0、RX2 0.000001、RX3 0.000001、TX0 0.000001、TX1 0.000001、TX2 0、TX3 0.067861、CLK 0.000001。九对均 ≤0.15 |
+
+Astra 的 118 项基线仍可重放。此轮从归档的 90 项、605 个未覆盖点的候选继承已验证的走线与恢复跳线，再按厂商依据关闭 75 项。用户列出的七个差值与本次输入文件的逐焊盘路径测量略有出入，实际输入和最终值已入档。第一轮调长暴露了在无项目文件的临时路径保存会引入 KiCad 默认规则，以及 J2 NPTH 避让不足，已用原项目文件和补充 NPTH 几何约束修正。附加地铜试验未降低未覆盖点，未进入产品提交。原筛查保留全部钻孔采样，仍需改进实物回流。平面等长仅度量连续铜线路径，过孔时延、差分耦合、阻抗、回流与 SI/PI 仍未通过验收。 [逐项 ERC](../evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv) · [落仓版复跑](../evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/) · [原项目差分路径复核](../evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/route-audit.json)
+
+### 未决条目
+
+| ERC | 剩余工作或所缺证据 |
+| --- | --- |
+| 051、068、070 | USB0 GPIO00 VBUS 检测、D−/D+ 接口、ESD 与差分布线；需要落实设备端连接器和防反灌电路。JP1 已落图 |
+| 060、062 | UART0 TX/RX 接口、电平转换、IOFF、防反灌及接线 |
+| 081、082 | GPIO02/03 外引、电平转换、默认态、pinmux 及方向约定 |
+| 145、149、151 | SHUTDOWN_REQ# / POWER_EN / SYS_RESET# 监控和开漏复位电路，需监督器与掉电保持设计 |
+| 153 | 受保护 12 V 至 5 V SoM 完整电源树、去耦和启动瞬态 |
+| 157 | 受控 3.3 V SSD、浪涌、峰值电流及布线载流量 |
+| 161、163 | J2.68 SUSCLK 的振荡器、3.3 V 供电、阻尼和 SSD 电平确认 |
+| 164 | 实体输入负端及供电回流闭环，J2 GND 的电源输入无驱动仍开放 |
+
+SSD 完整料号、BSP、PCB 阻抗和回流、制造及实板验收均未闭合。落仓候选继续禁止制造、装配、上电及投板。
