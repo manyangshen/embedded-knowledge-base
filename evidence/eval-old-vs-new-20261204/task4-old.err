@@ -1,0 +1,998 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0
+--------
+workdir: /tmp/eval-old
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a23fe0-44c8-7ec3-bade-6b3012b19e79
+--------
+user
+用户原话：Linux I2C 设备偶发 timeout，dmesg 有 arbitration lost，同一总线还有 EEPROM。知识库路径：/tmp/eval-old。请只依据该知识库回答，输出：1) 先查什么；2) 引用知识库哪页/哪条（给出文件路径与条目）；3) 最小复现或测量命令；4) 如何区分至少两个可能根因；5) 证据边界（不得声称实板验证）。不要修改任何文件。
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+我会只读检索 `/tmp/eval-old`，核对相关条目和测量命令，再按你要求的五项整理。
+exec
+/bin/bash -lc "rg --files --hidden -g '"'!.git'"'" in /tmp/eval-old
+ succeeded in 0ms:
+.github/ISSUE_TEMPLATE/knowledge-clue.md
+.github/workflows/ci.yml
+.github/workflows/pages.yml
+.gitignore
+00-宝宝教学/C 语言最小够用集.md
+00-宝宝教学/README.md
+00-宝宝教学/什么是嵌入式.md
+00-宝宝教学/单片机是什么.md
+00-宝宝教学/开发环境搭建.md
+00-宝宝教学/点亮第一个LED.md
+00-宝宝教学/看懂数据手册的方法.md
+01-基础知识/Cortex-M汇编阅读与调用约定.md
+01-基础知识/C内存模型竞态与未定义行为.md
+01-基础知识/C语言进阶要点.md
+01-基础知识/README.md
+01-基础知识/传递函数与频响测量.md
+01-基础知识/嵌入式C++语言特性取舍.md
+01-基础知识/操作系统概念.md
+01-基础知识/数字电路.md
+01-基础知识/数据结构.md
+01-基础知识/模拟电路.md
+01-基础知识/环形缓冲与静态内存池设计.md
+01-基础知识/编译链接与启动流程.md
+01-基础知识/计算机组成原理.md
+01-基础知识/采样定理与混叠的工程应用.md
+02-进阶知识/BLE与WiFi无线选型及共存.md
+02-进阶知识/Bootloader与OTA.md
+02-进阶知识/CAN总线端到端设计与故障定位.md
+02-进阶知识/CAN总线详解.md
+02-进阶知识/EMC与ESD设计整改及验证.md
+02-进阶知识/FMEA与故障模式分析入门.md
+02-进阶知识/FOC电机控制入门.md
+02-进阶知识/FOC电机控制实验路径.md
+02-进阶知识/FPGA与MCU异构系统设计入门.md
+02-进阶知识/FreeRTOS.md
+02-进阶知识/GUI与LVGL.md
+02-进阶知识/IPC与同步原语选型.md
+02-进阶知识/Linux驱动.md
+02-进阶知识/MMU与MPU内存保护设计.md
+02-进阶知识/Modbus工业协议端到端实践.md
+02-进阶知识/PID整定与稳定性判据.md
+02-进阶知识/README.md
+02-进阶知识/RT-Thread.md
+02-进阶知识/RTOS任务设计与优先级分配.md
+02-进阶知识/STM32外设全解.md
+02-进阶知识/STM32实验包.md
+02-进阶知识/TCPIP与网络编程.md
+02-进阶知识/TinyML开发工作流.md
+02-进阶知识/USB协议与枚举.md
+02-进阶知识/USB枚举流程与跨层故障定位.md
+02-进阶知识/中断与DMA详解.md
+02-进阶知识/传感器标定方法与误差验证.md
+02-进阶知识/传感器融合.md
+02-进阶知识/信号处理.md
+02-进阶知识/信号完整性定量设计与测量.md
+02-进阶知识/可靠性与EMC.md
+02-进阶知识/固件加密与密钥管理.md
+02-进阶知识/复位电路与电平转换故障排查.md
+02-进阶知识/安全启动链设计.md
+02-进阶知识/安全相关容错设计与降级策略.md
+02-进阶知识/定点DSP运算与溢出处理.md
+02-进阶知识/嵌入式Linux驱动模型入门.md
+02-进阶知识/嵌入式日志系统设计.md
+02-进阶知识/掉电一致性设计与恢复.md
+02-进阶知识/控制算法.md
+02-进阶知识/文件系统.md
+02-进阶知识/时钟树与低功耗模式.md
+02-进阶知识/物联网安全接入与证书管理.md
+02-进阶知识/电机控制.md
+02-进阶知识/电源与低功耗.md
+02-进阶知识/电源完整性与去耦验证.md
+02-进阶知识/缓存一致性与处理器平台迁移.md
+02-进阶知识/视频基础与摄像头接口编码.md
+02-进阶知识/设备树编写与调试.md
+02-进阶知识/边缘AI部署与模型量化.md
+02-进阶知识/边缘计算架构与数据管道.md
+02-进阶知识/远程管理与设备影子.md
+02-进阶知识/通信协议.md
+02-进阶知识/配置管理与参数存储.md
+02-进阶知识/链接脚本与内存布局.md
+02-进阶知识/音频采集与处理链.md
+03-企业级项目全流程/PCB设计.md
+03-企业级项目全流程/PCB设计规范清单.md
+03-企业级项目全流程/README.md
+03-企业级项目全流程/功耗测量与长稳测试设计.md
+03-企业级项目全流程/医疗设备应用入口.md
+03-企业级项目全流程/原理图设计.md
+03-企业级项目全流程/固件开发.md
+03-企业级项目全流程/固件版本管理与发布流程.md
+03-企业级项目全流程/实时性预算与WCET估算.md
+03-企业级项目全流程/嵌入式性能剖析与长稳测试.md
+03-企业级项目全流程/嵌入式持续集成流水线.md
+03-企业级项目全流程/工业控制应用入口.md
+03-企业级项目全流程/开源案例拆解.md
+03-企业级项目全流程/打样焊接.md
+03-企业级项目全流程/故障注入方法与用例.md
+03-企业级项目全流程/方案选型.md
+03-企业级项目全流程/模板集.md
+03-企业级项目全流程/汽车电子应用入口.md
+03-企业级项目全流程/测试验证.md
+03-企业级项目全流程/版本发布量产追溯与现场维护.md
+03-企业级项目全流程/版本管理与文档.md
+03-企业级项目全流程/生产烧录校准与测试流程.md
+03-企业级项目全流程/硬件在环测试入门.md
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md
+03-企业级项目全流程/系统调试.md
+03-企业级项目全流程/能源与消费电子应用入口.md
+03-企业级项目全流程/量产交付.md
+03-企业级项目全流程/量产测试与产线烧录.md
+03-企业级项目全流程/需求分析.md
+04-面试题库/C语言.md
+04-面试题库/Linux.md
+04-面试题库/README.md
+04-面试题库/RTOS.md
+04-面试题库/STM32.md
+04-面试题库/模拟面试套题.md
+04-面试题库/硬件基础.md
+04-面试题库/通信协议.md
+04-面试题库/项目深挖.md
+04-面试题库/项目深挖模板.md
+04-面试题库/高频题速记卡.md
+05-问题速查/ADC读数跳变.md
+05-问题速查/CAN通信失败.md
+05-问题速查/DMA传输错误.md
+05-问题速查/Flash写入失败.md
+05-问题速查/HardFault.md
+05-问题速查/I2C无应答.md
+05-问题速查/OTA升级变砖.md
+05-问题速查/PWM无输出.md
+05-问题速查/README.md
+05-问题速查/USB枚举失败.md
+05-问题速查/下载失败.md
+05-问题速查/串口乱码.md
+05-问题速查/功耗异常.md
+05-问题速查/堆栈溢出.md
+05-问题速查/故障排查模板.md
+05-问题速查/晶振不起振.md
+05-问题速查/电源纹波大.md
+05-问题速查/症状索引.md
+05-问题速查/看门狗复位.md
+05-问题速查/程序跑飞.md
+06-开源项目索引/README.md
+06-开源项目索引/RTOS项目.md
+06-开源项目索引/完整项目.md
+06-开源项目索引/工具项目.md
+06-开源项目索引/驱动项目.md
+07-国产芯片/APM32.md
+07-国产芯片/README.md
+07-国产芯片/兆易GD32.md
+07-国产芯片/全志.md
+07-国产芯片/华大HC32.md
+07-国产芯片/博流BL616与BL808.md
+07-国产芯片/沁恒CH32.md
+07-国产芯片/灵动MM32.md
+07-国产芯片/玄铁T-Head.md
+07-国产芯片/瑞芯微.md
+07-国产芯片/芯源CW32.md
+07-国产芯片/雅特力AT32.md
+08-工具链与调试/GCC与Makefile.md
+08-工具链与调试/GDB.md
+08-工具链与调试/Git规范.md
+08-工具链与调试/HardFault定位实战.md
+08-工具链与调试/Keil.md
+08-工具链与调试/Map文件与符号分析.md
+08-工具链与调试/OpenOCD.md
+08-工具链与调试/PlatformIO.md
+08-工具链与调试/README.md
+08-工具链与调试/STM32CubeMX.md
+08-工具链与调试/串口工具.md
+08-工具链与调试/优化等级与代码尺寸取舍.md
+08-工具链与调试/可重现构建与CMake工程化.md
+08-工具链与调试/示波器.md
+08-工具链与调试/示波器与逻辑分析仪实战.md
+08-工具链与调试/示波器测量误差与探头接地.md
+08-工具链与调试/跨工具链ABI与兼容性.md
+08-工具链与调试/逻辑分析仪.md
+CONTRIBUTING.md
+LICENSE
+README.md
+assistant/README.md
+assistant/assistant.py
+assistant/examples/01-exact-qa/input.txt
+assistant/examples/01-exact-qa/output.txt
+assistant/examples/01-exact-qa/run-record.md
+assistant/examples/02-troubleshoot-serial/input.txt
+assistant/examples/02-troubleshoot-serial/output.txt
+assistant/examples/02-troubleshoot-serial/run-record.md
+assistant/examples/03-tool-stack/input.su
+assistant/examples/03-tool-stack/input.txt
+assistant/examples/03-tool-stack/output.txt
+assistant/examples/03-tool-stack/run-record.md
+assistant/examples/03-tool-stack/stack-report.txt
+assistant/tests/test_analyze.py
+assistant/tests/test_case_applicability.py
+assistant/tests/test_fault_ranking.py
+docs/batch-log-2026-12-03.md
+docs/coverage-matrix.md
+docs/coverage-report.md
+docs/decisions/repair-analysis.md
+docs/decisions/uart-buffer-budget.md
+docs/deep/boot-process-and-linker-script.md
+docs/deep/cache-coherency.md
+docs/deep/can-bus-deep.md
+docs/deep/hardfault-diagnosis.md
+docs/deep/i2c-spi-uart-timing.md
+docs/deep/interrupt-and-dma.md
+docs/deep/linux-driver-model.md
+docs/deep/low-power-design.md
+docs/deep/ota-power-loss-consistency.md
+docs/deep/rtos-scheduling-priority-inversion.md
+docs/diagnosis/README.md
+docs/diagnosis/device-random-reboot.md
+docs/diagnosis/hardfault-intermittent.md
+docs/diagnosis/i2c-nack-bus-hang.md
+docs/diagnosis/low-power-wake-peripheral.md
+docs/diagnosis/serial-byte-loss.md
+docs/diagnosis/stale-data-after-optimization.md
+docs/duplicate-examples-registry.md
+docs/id-registry.md
+docs/knowledge-model.md
+docs/next-coverage-gaps.md
+docs/problems/battery-standby-current.md
+docs/problems/dma-cache-stale-data.md
+docs/problems/dma_cache_sim.c
+docs/problems/global-init-before-main.md
+docs/problems/global-init-demo.c
+docs/problems/i2c-speedup-read-errors.md
+docs/problems/i2c-waveform-synthetic.csv
+docs/problems/i2c_rise_time.py
+docs/problems/linux-driver-no-dev-node.md
+docs/problems/linux_boot_log_diag.py
+docs/problems/net01-offline-recovery.md
+docs/problems/network-disconnect-send-fail.md
+docs/problems/network_layer_diag.py
+docs/problems/production-intermittent-fault.md
+docs/problems/rtos-priority-inversion.md
+docs/problems/rtos_priority_sim.c
+docs/problems/standby_current_budget.py
+docs/problems/uart-layer-loss.md
+docs/problems/uart_layer_diag.py
+docs/problems/zephyr-stm32-uart-dma-nocache.md
+docs/routes/README.md
+docs/routes/buildroot-qemu-linux.md
+docs/routes/circuit-and-signal.md
+docs/routes/program-and-hardware.md
+docs/routes/time-and-dataflow.md
+docs/source-check-2026-12-02.md
+docs/source-fix-2026-12-02.md
+docs/stage1-checklist.md
+docs/stage19-host-verification.md
+docs/stage2-checklist.md
+docs/stage3-checklist.md
+docs/verification-audit-2026-12-02.md
+eval/README.md
+eval/acceptance-answers-2026-12-03.md
+eval/acceptance-cases/case-1.md
+eval/acceptance-cases/case-2.md
+eval/acceptance-cases/case-3.md
+eval/acceptance-cases/case-4.md
+eval/acceptance-cases/case-5.md
+eval/acceptance-cases/case-6.md
+eval/count_coverage.py
+eval/count_verification_levels.py
+eval/holdout-corrected-results-2026-12-03.md
+eval/holdout-results-2026-12-02.md
+eval/holdout-v2-results-2026-12-02.md
+eval/holdout-v2/questions.md
+eval/holdout/questions-holdout.md
+eval/public/questions.md
+eval/results-2026-12-02.md
+eval/results-template.md
+eval/retrieval-run-2026-12-02.md
+eval/retrieval-stage6-2026-12-02.md
+eval/route-acceptance-2026-12-03.md
+eval/route-acceptance-config.json
+eval/route-regression-queries.md
+eval/route-regression-results-2026-12-03.md
+eval/run_holdout_corrected.py
+eval/run_holdout_eval.py
+eval/run_holdout_v2.py
+eval/run_retrieval_eval.py
+eval/run_route_acceptance.py
+eval/stage10-acceptance-2026-12-03.md
+eval/stage10-acceptance-answers-2026-12-03.md
+eval/stage10-acceptance-cases/case-1.md
+eval/stage10-acceptance-cases/case-2.md
+eval/stage10-acceptance-cases/case-3.md
+eval/stage10-acceptance-cases/case-4.md
+eval/stage10-retest-2026-12-03.md
+eval/stage10-retest-answers-2026-12-03.md
+eval/stage10-retest-cases/case-1.md
+eval/stage10-retest-cases/case-2.md
+eval/stage10-retest-cases/case-3.md
+eval/stage10-retest-cases/case-4.md
+eval/stage12-acceptance-2026-12-03.md
+eval/stage12-acceptance-answers-2026-12-03.md
+eval/stage12-acceptance-cases/case-1.md
+eval/stage12-acceptance-cases/case-2.md
+eval/stage12-acceptance-cases/case-3.md
+eval/stage12-acceptance-cases/case-4.md
+eval/stage12-retest-2026-12-03.md
+eval/stage12-retest-answers-2026-12-03.md
+eval/stage12-retest-cases/case-1.md
+eval/stage12-retest-cases/case-2.md
+eval/stage12-retest-cases/case-3.md
+eval/stage12-retest-cases/case-4.md
+eval/stage13-acceptance-2026-12-03.md
+eval/stage13-acceptance-answers-2026-12-03.md
+eval/stage13-acceptance-cases/case-1.md
+eval/stage13-acceptance-cases/case-2.md
+eval/stage13-acceptance-cases/case-3.md
+eval/stage13-acceptance-cases/case-4.md
+eval/stage17-batch2-reference-counts.md
+eval/stage17-batch2-route-results.md
+eval/stage17-field-problems.md
+eval/stage17-field-results.md
+eval/stage20-batch2-route-regression.md
+eval/stage20-final-problems.md
+eval/stage20-final-retest-problems.md
+eval/stage20-final-retest-results.md
+eval/test_route_acceptance.py
+eval/troubleshoot-skill-eval-2026-12-02.md
+examples/net01/README.md
+examples/net01/after/node.c
+examples/net01/after/node.h
+examples/net01/before/node.c
+examples/net01/before/node.h
+examples/net01/evidence/net01-after.txt
+examples/net01/evidence/net01-before.txt
+examples/net01/evidence/stage3-tests.txt
+examples/net01/receiver/receiver.py
+examples/net01/tests/e2e_source.c
+examples/net01/tests/net01_acceptance.c
+examples/net01/tests/test_receiver.py
+projects/README.md
+projects/connected-gateway-device/Makefile
+projects/connected-gateway-device/README.md
+projects/connected-gateway-device/build-record.md
+projects/connected-gateway-device/ota-persistence.md
+projects/connected-gateway-device/ota_persistence.py
+projects/connected-gateway-device/src/gateway.c
+projects/connected-gateway-device/src/gateway.h
+projects/connected-gateway-device/tests/main.c
+projects/connected-gateway-device/tests/test_ota_persistence.py
+projects/realtime-motor-control/Makefile
+projects/realtime-motor-control/README.md
+projects/realtime-motor-control/build-record.md
+projects/realtime-motor-control/src/control.c
+projects/realtime-motor-control/src/control.h
+projects/realtime-motor-control/tests/main.c
+projects/resource-constrained-sensor-node/Makefile
+projects/resource-constrained-sensor-node/README.md
+projects/resource-constrained-sensor-node/build-record.md
+projects/resource-constrained-sensor-node/src/node.c
+projects/resource-constrained-sensor-node/src/node.h
+projects/resource-constrained-sensor-node/tests/main.c
+projects/sensor-node-benchmark/.gitignore
+projects/sensor-node-benchmark/Makefile
+projects/sensor-node-benchmark/README.md
+projects/sensor-node-benchmark/build-record.md
+projects/sensor-node-benchmark/src/main.c
+research/README.md
+research/decisions.md
+research/landscape.md
+skills/README.md
+skills/analyze-boot-crash-log/SKILL.md
+skills/analyze-boot-crash-log/example.md
+skills/analyze-boot-crash-log/fault.py
+skills/analyze-boot-crash-log/kb-manifest.json
+skills/analyze-boot-crash-log/run-record.md
+skills/analyze-resources/SKILL.md
+skills/analyze-resources/example.md
+skills/analyze-resources/input.su
+skills/analyze-resources/kb-manifest.json
+skills/analyze-resources/run-record.md
+skills/analyze-resources/stack.py
+skills/build-peripheral-driver/SKILL.md
+skills/build-peripheral-driver/example.md
+skills/build-peripheral-driver/input.json
+skills/build-peripheral-driver/kb-manifest.json
+skills/build-peripheral-driver/run-record.md
+skills/build-peripheral-driver/test_timing.py
+skills/build-peripheral-driver/timing.py
+skills/compare-devices-protocols/SKILL.md
+skills/compare-devices-protocols/example.md
+skills/compare-devices-protocols/input.json
+skills/compare-devices-protocols/kb-manifest.json
+skills/compare-devices-protocols/run-record.md
+skills/compare-devices-protocols/score.py
+skills/debug-concurrency/SKILL.md
+skills/debug-concurrency/example.md
+skills/debug-concurrency/input.json
+skills/debug-concurrency/kb-manifest.json
+skills/debug-concurrency/rta.py
+skills/debug-concurrency/run-record.md
+skills/field-fault-lessons/SKILL.md
+skills/field-fault-lessons/example.md
+skills/field-fault-lessons/input.json
+skills/field-fault-lessons/kb-manifest.json
+skills/field-fault-lessons/lessons.py
+skills/field-fault-lessons/run-record.md
+skills/plan-tests/SKILL.md
+skills/plan-tests/example.md
+skills/plan-tests/input.json
+skills/plan-tests/kb-manifest.json
+skills/plan-tests/plan.py
+skills/plan-tests/run-record.md
+skills/read-datasheet-constraints/SKILL.md
+skills/read-datasheet-constraints/constraints.py
+skills/read-datasheet-constraints/example.md
+skills/read-datasheet-constraints/input.csv
+skills/read-datasheet-constraints/kb-manifest.json
+skills/read-datasheet-constraints/run-record.md
+skills/review-ota-rollback/SKILL.md
+skills/review-ota-rollback/example.md
+skills/review-ota-rollback/input.json
+skills/review-ota-rollback/kb-manifest.json
+skills/review-ota-rollback/ota.py
+skills/review-ota-rollback/run-record.md
+skills/review-protocol-boundaries/SKILL.md
+skills/review-protocol-boundaries/example.md
+skills/review-protocol-boundaries/input.json
+skills/review-protocol-boundaries/kb-manifest.json
+skills/review-protocol-boundaries/protocol.py
+skills/review-protocol-boundaries/run-record.md
+skills/teach-experiment/SKILL.md
+skills/teach-experiment/answers.json
+skills/teach-experiment/example.md
+skills/teach-experiment/kb-manifest.json
+skills/teach-experiment/questions.json
+skills/teach-experiment/quiz.py
+skills/teach-experiment/run-record.md
+skills/version-diff-migration/SKILL.md
+skills/version-diff-migration/diff.py
+skills/version-diff-migration/example.md
+skills/version-diff-migration/kb-manifest.json
+skills/version-diff-migration/new.conf
+skills/version-diff-migration/old.conf
+skills/version-diff-migration/run-record.md
+sources/D01.md
+sources/D02.md
+sources/D03.md
+sources/D04.md
+sources/D05.md
+sources/D06.md
+sources/D07.md
+sources/D08.md
+sources/D09.md
+sources/D10.md
+sources/D11.md
+sources/D12.md
+sources/D13.md
+sources/D14.md
+sources/README.md
+templates/project-onboarding/AGENTS.md.template
+templates/project-onboarding/README.md
+tools/add_metadata.py
+tools/build_site.py
+tools/check_links.py
+tools/data/repair-simpson.csv
+tools/repair_groups.py
+tools/tests/test_decision_tools.py
+tools/uart_buffer_budget.py
+tools/validate_skills.py
+tools/verify_stage19_examples.py
+workflows/README.md
+workflows/design-review.md
+workflows/field-intermittent-fault.md
+workflows/firmware-release.md
+workflows/learn-new-topic.md
+workflows/new-board-bringup.md
+workflows/production-test-traceability.md
+索引/README.md
+索引/全局索引.md
+索引/学习路线图.md
+索引/术语表.md
+索引/知识图谱.md
+索引/验收审计.md
+
+exec
+/bin/bash -lc "rg --files | rg -i 'i2c|eeprom|bus'" in /tmp/eval-old
+ succeeded in 0ms:
+02-进阶知识/Modbus工业协议端到端实践.md
+05-问题速查/I2C无应答.md
+docs/deep/can-bus-deep.md
+docs/deep/i2c-spi-uart-timing.md
+docs/diagnosis/i2c-nack-bus-hang.md
+docs/problems/i2c-speedup-read-errors.md
+docs/problems/i2c-waveform-synthetic.csv
+docs/problems/i2c_rise_time.py
+
+exec
+/bin/bash -lc "rg -ni 'arbitration lost|i2ctransfer|i2cdetect|ACK polling|仲裁丢失|EEPROM.*timeout|EEPROM.*写周期|i2c_stm32' -g '*.md'" in /tmp/eval-old
+ succeeded in 0ms:
+02-进阶知识/CAN总线端到端设计与故障定位.md:150:- 仲裁丢失：记录优先级关系，不能直接当成位错误。
+
+exec
+/bin/bash -lc 'nl -ba docs/problems/i2c-speedup-read-errors.md' in /tmp/eval-old
+exec
+/bin/bash -lc 'nl -ba docs/diagnosis/i2c-nack-bus-hang.md; nl -ba 05-问题速查/I2C无应答.md' in /tmp/eval-old
+ succeeded in 0ms:
+     1	---
+     2	id: ekb-doc-000190
+     3	title: I2C 提速后偶发读错
+     4	entity_type: doc
+     5	content_form: 操作指南
+     6	aliases: ["I2C 提速后读回错误", "I2C 高速读数异常"]
+     7	keywords: ["I2C", "总线", "传感器", "100kHz", "400kHz", "标准模式", "快速模式", "提速", "读错", "读回错误", "数据错误", "ACK", "第九位", "地址应答", "时序裕量"]
+     8	domain: ["通信协议"]
+     9	lifecycle: ["调试", "验证"]
+    10	user_tasks: ["区分提速后地址应答、数据错误与时序裕量不足"]
+    11	depth: 实践
+    12	platforms: ["单主机七位地址普通 I2C 总线"]
+    13	versions:
+    14	  - component: "I2C 规范"
+    15	    scope: "NXP UM10204 Rev. 7.0；器件版本未知"
+    16	sources:
+    17	  - location: "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+    18	    note: "Rev. 7.0 的应答、时序和上拉计算；具体器件另查手册"
+    19	  - location: "docs/problems/i2c-waveform-synthetic.csv"
+    20	    note: "合成波形，非硬件实测"
+    21	verification_level: simulated
+    22	verification:
+    23	  status: 待复核
+    24	  basis: "正文记录合成波形和上升时间脚本计算，未在目标板验证"
+    25	updated: "2026-12-03"
+    26	relations:
+    27	  - type: prerequisite
+    28	    target: ekb-doc-000183
+    29	    evidence: "从两根线读到应答及原理深入；理解事务与电气机制"
+    30	  - type: similar_problem
+    31	    target: ekb-fault-000005
+    32	    evidence: "地址无应答分支，需区分数据错误和时序裕量"
+    33	---
+    34	
+    35	# I2C 提速后偶发读错
+    36	
+    37	适用场景：同一块板和同一笔读取在低速正常、提速后偶尔读错或失败。先保存失败事务，不要把“提速后出现”直接当作根因。本文以单主机、七位地址、普通 I2C 为教学范围；合成波形与计算不是目标板实测。
+    38	
+    39	## 读者路径走查记录
+    40	
+    41	| 步骤：读者需要什么 | 现有页面在哪里给出 | 走查结果与下一步 |
+    42	| --- | --- | --- |
+    43	| 只知道两根线：线名、空闲、开漏和电压参考 | [零基础概念](../deep/i2c-spi-uart-timing.md#零基础概念)列出 SDA、SCL 与上拉；[通信原理概述](../../02-进阶知识/通信协议.md#原理细节)提及开漏和电容 | 仓库检索未发现独立的 I2C 入门页；这里的零基础概念是现有入门入口。看两线释放、高低电平与共地。 |
+    44	| 从波形识别事务与地址、ACK | 原零基础概念列出 START、地址、第九应答位及七位地址，但没有如何从波形开始数位 | **原第一个卡点**：不知道 START 后怎样数、谁在第九位拉低，也不能区分地址 NACK 和读末尾正常 NACK。已在[从两根线读到应答](../deep/i2c-spi-uart-timing.md#从两根线读到应答)补桥接；先用下方练习数位。 |
+    45	| 理解提速为何影响波形 | [原理深入](../deep/i2c-spi-uart-timing.md#原理深入)给出开漏、RC、上升时间以及时序边界 | 算 4.7 kΩ、100 pF，再按模式比较；测接收端，不能仅凭解码器判电气合格。 |
+    46	| 对照波形选下一项检查 | [无应答分支](../diagnosis/i2c-nack-bus-hang.md#分支决策表)按电气、地址、设备状态及驱动给出下一步 | 分清地址应答、已确认数据错误和电气裕量后，用本文[分支判据](#分支判据)选择检查；证据不足时先采集，分支可重叠。 |
+    47	| 核算频率与建立保持 | [时序工具](../../skills/build-peripheral-driver/SKILL.md#运行什么)及其 [timing.py](../../skills/build-peripheral-driver/timing.py)使用调用者给出的候选分频及建立、保持测量值 | 频率合格不代表上升沿合格；工具不计算上升沿，另用本文脚本估算，再按器件规格实测。 |
+    48	
+    49	## 核心解释
+    50	
+    51	先读[从两根线读到应答](../deep/i2c-spi-uart-timing.md#从两根线读到应答)，再读[上拉与上升时间原理](../deep/i2c-spi-uart-timing.md#原理深入)：开漏释放后电阻给总电容充电，边沿占用可用时间；提速后采样窗口缩短，原先可工作的边沿或建立保持时间可能不足。它只是可能机制，波形、实际门限和器件时序须共同核对。总线事务可能包含寄存器写入、重复 START 和读取，具体顺序按器件手册。
+    52	
+    53	## 证据材料：上升时间计算
+    54	
+    55	[计算脚本](i2c_rise_time.py)使用 Python 3 标准库，按 `tr = 0.8473 × Rp × Cb` 计算 30% 到 70% 的一阶 RC 上升时间；同时根据模式上限计算 `Rp_max = tr_max / (0.8473 × Cb)`。输入为**并联后的等效上拉电阻** kΩ 和包含引脚、走线、连接及探头的总电容 pF；上限分别为标准模式 1000 ns、快速模式 300 ns、快速模式+ 120 ns。模型只约束上升时间，不能单独决定电阻：还需按最弱器件的低电平灌电流及 VOL、电源电压和公差计算下限，并核对电容、各器件模式、时序及实际波形。若上下限无交集，不能直接换阻值了事。
+    56	
+    57	实际在仓库根目录运行，输入 Rp = 4.7 kΩ、Cb = 100 pF：
+    58	
+    59	```sh
+    60	python3 docs/problems/i2c_rise_time.py --rp-kohm 4.7 --cb-pf 100
+    61	```
+    62	
+    63	实际输出：
+    64	
+    65	```text
+    66	输入: Rp=4.7 kΩ, Cb=100 pF
+    67	估算上升时间: 398.23 ns
+    68	标准模式: 上升时间上限=1000 ns, 最大 Rp=11.802 kΩ, 估算不超限
+    69	快速模式: 上升时间上限=300 ns, 最大 Rp=3.541 kΩ, 估算超限
+    70	快速模式+: 上升时间上限=120 ns, 最大 Rp=1.416 kΩ, 估算超限
+    71	仅上升时间估算；仍须校核低电平灌电流、电平、其他时序与器件手册并实测。
+    72	```
+    73	
+    74	这是估算，快速模式超限提示检查，不证明某次读错由此造成。[电路与信号路线](../routes/circuit-and-signal.md#正向学习顺序)可补电压、门限、示波器读图与上拉的前置知识。
+    75	
+    76	## 证据材料：合成波形对照
+    77	
+    78	[波形数据 CSV](i2c-waveform-synthetic.csv)为**合成数据，非实测**：三组各自从 0 ns 起，25 ns 一点，列为组别、时间 ns、SCL 电压 V、SDA 电压 V；电源 3.3 V，SCL 名义周期 2500 ns，使用理想下降和一阶 RC 上升沿。地址为 `0x50` 读（线上 `0xA1`），只展示地址与应答，末尾 STOP；正常组和 NACK 组上升时间设为 180 ns，慢沿组为 500 ns。数据用于练习，未模拟噪声、器件门限、时钟拉伸或测量误差。按组画两条电压曲线，数从 START 之后的第 9 个 SCL 高电平；这些设定不证明真实故障。
+    79	
+    80	| 对照 | SDA/SCL 波形特征 | 地址第九时钟及下一步 |
+    81	| --- | --- | --- |
+    82	| 正常 `normal` | 上升较快，30%～70% 约 180 ns；各 SCL 高电平内 SDA 稳定 | SDA 低，地址 ACK；继续检查数据和实际设备的时序。 |
+    83	| 上升过慢 `slow_rise` | 上升较缓，30%～70% 约 500 ns，超过快速模式 300 ns 示例上限 | 地址仍 ACK；测接收端两线真实上升时间和建立保持，核对负载、上拉及灌电流。慢沿未必导致本次地址失败。 |
+    84	| 地址 NACK `address_nack` | 上升沿如正常组，地址第九时钟 SDA 高 | 目标未拉低应答；核对地址、供电、复位、就绪状态，并按[无应答路径](../diagnosis/i2c-nack-bus-hang.md#分支决策表)排查。 |
+    85	
+    86	实际测量需确认探头地、带宽、采样率与负载，在接收端按同一电压基准测 30%～70%；逻辑分析仪只能提供门限后的数字结果，不能单独测上升时间或证明裕量。
+    87	
+    88	### ACK 位指认练习
+    89	
+    90	以下为**合成位序列，非实测**；每个数字表示相应 SCL 高电平内稳定的 SDA，高位先传。`S` 为 START、`P` 为 STOP，括号前的数字是时钟序号：
+    91	
+    92	```text
+    93	S  1:1 2:0 3:1 4:0 5:0 6:0 7:0 8:1 9:0
+    94	   10:1 11:0 12:1 13:0 14:0 15:1 16:0 17:1 18:1  P
+    95	```
+    96	
+    97	找出两个应答时钟、地址和方向，判断是否有地址 NACK；第二个应答位由谁产生、是否一定是故障？
+    98	
+    99	<details>
+   100	<summary>展开答案</summary>
+   101	
+   102	第 1～7 位 `1010000` 是七位地址 `0x50`，第 8 位 1 是读；第 9 位 0 是从机给地址的 ACK，故没有地址 NACK。第 10～17 位是从机发送的 `0xA5`，第 18 位是主机作为接收方给的 NACK；这里是最后一个读字节后接 STOP 的正常结束。第九位应先确认事务阶段和方向，再结合该时钟高电平时 SDA 判读；不得把所有 NACK 都算成故障。
+   103	</details>
+   104	
+   105	## 分支判据
+   106	
+   107	三类分别是**事务结果、数据结果和电气条件**，可能同时存在；仅靠单个计数不能证明根因。每次保留同一失败事务的原始 SDA/SCL 波形、时间戳、目标引脚电压、速率、配置、供电、设备型号及日志，核对解码与原始波形。
+   108	
+   109	| 类别及特征 | 判据 | 下一项检查 |
+   110	| --- | --- | --- |
+   111	| 地址 NACK | 地址字段后的第九时钟 SDA 在有效高电平；日志在对应地址阶段报告 NACK，且排除解码门限不确定。读数据最后主机 NACK 不计入。 | 核对七位地址与 API 移位约定、方向、供电、复位及设备忙；若电平不清晰先测模拟波形。转[无应答排障](../diagnosis/i2c-nack-bus-hang.md#分支决策表)，按地址、电气及设备状态分支继续。 |
+   112	| 数据位错误 | 地址已 ACK；对照可独立确认的固定值/已写入并读回的测试数据，完成读取的实际位与预期不同；日志记录差异位及事务，波形与两端门限可辨时对比具体位。单纯 ACK 或解码值异常不能证明位错误，也不能排除寄存器、字节序或设备数据变化。 | 先核对命令、寄存器、重复 START、字节序、数据是否稳定；再同条件比较低速与高速原始波形、电源和采样窗口。 |
+   113	| 时序裕量不足 | 在接收端测得上升时间、SCL 高低时间、数据建立/保持或电平越过适用模式及**双方器件**限值，或考虑测量不确定度后无法证明满足；可与任一错误计数同时发生，也可能暂未报错。 | 找出超限或余量不足的项目；核算并联上拉、总电容和灌电流，检查时钟配置、线长及探头；单变量调整后复测。合格只说明所测条件满足，不证明所有边界合格。 |
+   114	
+   115	## 日志计数与统计
+   116	
+   117	先约定一次**尝试**从发起一次读取到成功、地址 NACK、超时或其他失败的终止；重试分别计数并记录原始事务 ID 与重试序号。每组先清零，记录实际尝试数 N、目标地址、速率、数据源与测试时长。以相同板卡、事务、供电、负载及测试次数分别测低速基线和目标速率，记录失败前后的原始波形。
+   118	
+   119	- **地址 NACK 数**：每次尝试中地址阶段首次确认 NACK 计 1；重复 START 后的地址阶段也标明阶段，每次尝试最多计一次，并另保留阶段事件数。排除主机结束读取的 NACK；超时导致未观察到应答时计超时而非推断 NACK。
+   120	- **数据位错误数**：只在地址 ACK、完整读回且有独立可信预期的数据上，按逐位异或中 1 的个数累计；同时记录有效比较位数、错误事务数和无法比较的次数。设备数据变化、缺字节或解码不确定不能凭猜测计为位错误。I2C 自身的 ACK 不校验数据正确性。
+   121	- **超时数**：每次尝试因预先设定的同一超时阈值而退出计 1，并记录等待阶段、实际耗时及 SDA/SCL；地址 NACK 后已终止的尝试不再记作超时。其他失败单列。数据位错误可与后续超时共存时应注明阶段，避免把三类计数简单相加当作失败数。
+   122	
+   123	示例调查触发阈值：每组 **10,000 次尝试**，任一地址 NACK、经确认的数据位错误或超时 **≥1** 即保存现场并调查；此阈值是本练习约定，不是协议合格限值。分别报告 NACK/尝试数、超时/尝试数、错误位/有效比较位数，以及错误事务/有效比较事务数。若 NACK 增长优先看地址阶段；NACK 为零而错误位增长优先看数据与事务；超时增长先看等待阶段及两线是否卡低。时序裕量不足需靠模拟测量判定，三个计数均为零也不能排除。10000 次零错误只说明本次未观察到故障；独立同分布假设下约 95% 置信单侧失败概率上界约为 3/N，实际相关或覆盖不足时不能套用。缺少有效比较位数或失败阶段时结论为未知。
+   124	
+   125	## 修复后验证
+   126	
+   127	1. 按证据只改一个因素，例如纠正地址或事务；若调整上拉，先确保所有器件灌电流、VOL、上拉电压及容差允许。记录修改前后配置与实际等效电阻。
+   128	2. 在原失败速率、事务和负载下重复同样 10,000 次并记录三类计数、有效位数及原始波形；复测低速基线，覆盖项目约定的最大总电容、供电和温度边界。测接收端两线的上升时间、电平以及双方规定的高低、建立保持等时序并考虑测量不确定度。
+   129	3. 本练习通过条件：预设比较数据均正确，地址 NACK 和超时均为零，相关测量在适用规格内且原失败条件已覆盖；如未复现、未具备可信预期、测量或覆盖不足，标记待验证。保留修改前后记录；合成数据和主机计算不能代替目标回归。
+   130	
+   131	## 来源
+   132	
+   133	[NXP UM10204，I2C-bus specification and user manual，Rev. 7.0，2021-10-01](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)，第 3 节描述事务与应答，第 6.1 节表 11 给总线时序限制，第 7.1 节给 30%～70% RC 近似与上拉计算；2026-12-02 在线复核版本及公式。模式和具体器件限制、特殊条件以该版本规范及实际器件手册为准。
+
+ succeeded in 0ms:
+     1	---
+     2	id: ekb-fault-000005
+     3	title: I2C 偶发 NACK/总线挂死诊断路径
+     4	entity_type: fault
+     5	content_form: 操作指南
+     6	aliases: ["I2C 偶发无应答", "I2C 总线挂死"]
+     7	keywords: ["I2C", "NACK", "上拉", "时钟拉伸", "总线恢复", "超时"]
+     8	domain: ["嵌入式开发", "通信协议"]
+     9	lifecycle: ["调试", "验证", "维护"]
+    10	user_tasks: ["定位 I2C 偶发无应答或挂死并验证恢复"]
+    11	depth: 实践
+    12	platforms: ["未知"]
+    13	versions: [{component: "目标硬件和软件", scope: "未知"}]
+    14	sources:
+    15	  - {location: "05-问题速查/I2C无应答.md", note: "无应答排查背景"}
+    16	  - {location: "02-进阶知识/通信协议.md", note: "总线电气及时序背景"}
+    17	verification_level: simulated
+    18	verification: {status: 待复核, basis: "虚构场景的 I2C 纸面走查见 eval/troubleshoot-skill-eval-2026-12-02.md；未进行实际故障或目标板修复回归，独立评审待完成"}
+    19	updated: "2026-12-02"
+    20	relations: [{"type": "used_by", "target": "ekb-workflow-000001", "evidence": "workflows/new-board-bringup.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000003", "evidence": "workflows/field-intermittent-fault.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000005", "evidence": "workflows/design-review.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000006", "evidence": "workflows/production-test-traceability.md#条件分支：该流程或任务明确引用本实体"}]
+    21	---
+    22	# I2C 偶发 NACK/总线挂死诊断路径
+    23	
+    24	## 现象与影响
+    25	
+    26	地址或数据阶段偶发 NACK，或 SDA/SCL 长时间处于低电平、驱动无法完成事务，可能导致传感器数据中断。先区分协议允许的 NACK、设备忙、物理线被拉低与软件状态机卡住；不能只靠解码结果判断电气质量。
+    27	
+    28	## 缺什么信息
+    29	
+    30	| 索取信息 | 用途 |
+    31	| --- | --- |
+    32	| 主从器件、板卡、手册、地址脚及供电时序 | 核对兼容性和地址 |
+    33	| 原理图、上拉阻值及电压、并联上拉、线长、总线电容 | 核对电气余量 |
+    34	| 总线速率、地址表示、事务序列、拉伸与超时配置 | 核对协议和驱动 |
+    35	| 故障阶段、SDA/SCL 原始波形、各端电源及复现率 | 区分 NACK 和物理挂死 |
+    36	| 多主机、其他从机及恢复操作对业务的影响 | 确定安全恢复条件 |
+    37	
+    38	## 分支决策表
+    39	
+    40	每次只改变一个因素；排除条件仅适用于实测范围，电气限值以各器件与所选速率手册为准。
+    41	
+    42	| 证据／现象 | 假设 | 下一步查什么 | 判据 | 排除条件 |
+    43	| --- | --- | --- | --- | --- |
+    44	| SDA/SCL 上升沿缓慢或低电平偏高 | 上拉阻值、总电容或灌电流余量不合适 | 在最远端测上升时间和高低电平，核算并联电阻及电容 | 实测超时序/电平限值或灌电流限制，调整后改善 | 最坏电容和负载下各端电平及时序满足规格 |
+    45	| 上电、掉电或电平转换时 NACK | 电平、供电或电源时序不兼容 | 同测各端供电、复位及总线，查转换器和反向供电 | 电源未就绪或电平越界与故障吻合 | 所有相关电源及电平在触发期间满足各端规格 |
+    46	| 地址阶段或特定事务 NACK | 地址格式、方向位、时序或事务顺序错误 | 对照 7/10 位地址、软件 API、读写位及波形和手册 | 实际地址或建立保持时序不符，修正后应答 | 失败事务的地址、顺序及时序均经波形核对正确 |
+    47	| 写入后短时 NACK 或 SCL 被从机拉低 | 从机忙或合法时钟拉伸 | 查忙时间、拉伸支持、最长等待和失败时刻 | 忙窗口或合法拉伸与故障吻合，按手册等待后成功 | 手册及波形证明未处于忙或拉伸状态 |
+    48	| 空闲时 SDA 低，或 SCL 持续低 | 从机状态未结束、短路或其他器件拉低 | 隔离拉低源，查多主机及可用恢复方法 | 找到拉低端；许可的总线清除或器件复位后恢复 | 确认线路空闲且问题只存在于软件状态 |
+    49	| 长线、电机动作或特定走线时出错 | 干扰、回流或信号完整性不足 | 同测最远端波形及干扰事件，查布线和接地 | 异常边沿/电平与事件同步，改善后对照下降 | 覆盖最坏环境且各端波形满足规格 |
+    50	| 线已空闲但驱动一直等待 | 驱动状态机缺少超时或错误清理 | 记录状态、标志、中断、计时源和返回值 | 捕获无界等待或清除遗漏，修复后有界退出 | 所有等待和错误路径在覆盖条件下均有界且可恢复 |
+    51	
+    52	## 可执行实验
+    53	
+    54	**输入**：记录主从型号、地址、供电、总线拓扑、速率、负载和允许中断条件，预先约定错误率及测试次数。**工具**：示波器、逻辑分析仪、调试器及低扰动日志；核对探头接地、电压范围和采样率。
+    55	
+    56	1. 保存配置，断电接线后建立基线；在主机和最远从机测 SDA/SCL 上升时间、电平及供电，记录失败事务地址、ACK 位、阶段和原始波形。
+    57	2. 依次检查地址表示、上下电、忙时间、时钟拉伸和驱动超时；在许可范围单独改变速率、上拉或负载，重复同量事务并统计 NACK 与超时。
+    58	3. 挂死时先停止事务并确认没有其他主机正在使用总线，检查 SCL/SDA 以及是否短路；仅在器件手册和系统允许时，释放 SDA 并用开漏方式释放/拉低 SCL，最多产生 9 个时钟，每次确认 SCL 实际升高并检查 SDA 是否释放，然后按协议生成 STOP，恢复引脚与控制器并检查总线空闲。不得主动驱动高电平；SCL 被持续拉低、线路短路或 SDA 未释放时停止，按手册复位或隔离故障器件，必要时断电恢复，并记录可能受影响的未完成事务。
+    59	4. 对照修复前后的波形、错误数和恢复结果；未观测到拉低源或关键波形时标记未知并增加测点。
+    60	
+    61	**产物**：原始波形、地址及状态日志、电源和上拉配置、恢复步骤及对照计数。**成功判据**：电气和时序满足手册，故障可解释，预设次数中事务正确且异常为零；故障注入时可在约定时间内报告并恢复或进入定义的失败状态。
+    62	
+    63	## 按分支修复
+    64	
+    65	根据电容、上升时间及灌电流范围选择上拉；修正电源、电平转换与时序；纠正地址、方向及事务；按手册处理忙和时钟拉伸；确定单主机及器件允许后实现有界总线清除与失败升级；改善走线、回流和干扰防护；为驱动等待、错误清理和恢复设置超时与可观测状态。
+    66	
+    67	## 修复后验证
+    68	
+    69	回归原始失败事务，覆盖最大线长、电容、速率、供电、温度、忙和拉伸边界；验证 SDA/SCL 卡低、恢复失败及正常重试，按预定次数和时长长稳。未满足约定覆盖不得判通过，恢复过程不能静默掩盖持续故障。
+    70	
+    71	## 关联文档与评测
+    72	
+    73	[I2C无应答](../../05-问题速查/I2C无应答.md)：检查供电、地址和上拉；[通信协议](../../02-进阶知识/通信协议.md)：核对开漏总线及时序；[示波器与逻辑分析仪实战](../../08-工具链与调试/示波器与逻辑分析仪实战.md)：采集电平和边沿；[数字电路](../../01-基础知识/数字电路.md)：理解上拉及电平。评测题：EV-P-012、EV-P-033（地址、上拉及波形）、EV-P-001（上拉基础）；建议新增总线挂死、九时钟恢复失败和驱动超时题。
+     1	---
+     2	id: "ekb-doc-000072"
+     3	title: "I2C无应答"
+     4	entity_type: "doc"
+     5	content_form: "操作指南"
+     6	aliases: ["I2C地址无应答"]
+     7	keywords: ["I2C无应答", "问题速查", "协议", "通信", "I2C", "故障"]
+     8	domain: ["嵌入式开发"]
+     9	lifecycle: ["调试", "维护"]
+    10	user_tasks: ["排查I2C无应答"]
+    11	depth: "实践"
+    12	platforms: ["通用"]
+    13	versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+    14	sources: [{"location": "05-问题速查/I2C无应答.md", "note": "原文定位；不代表独立验证证据"}]
+    15	verification_level: pending
+    16	verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+    17	updated: "2026-12-02"
+    18	relations: []
+    19	---
+    20	# I2C无应答
+    21	
+    22	本文帮助你理解并实践I2C无应答，并建立从原理到排查的思路。
+    23	
+    24	## 核心概念
+    25	
+    26	主机发出地址后未收到从机 ACK。 换句话说，先明确它要解决的问题和使用边界，再选择实现方法。可能是供电、上拉、地址格式、复位、时序或引脚复用错误。 术语与接口必须结合具体芯片、工具版本和系统约束理解，不能只凭名称推断兼容性。
+    27	
+    28	## 原理详解
+    29	
+    30	```text
+    31	需求与输入 → 配置与处理 → 输出或动作 → 测量反馈
+    32	                    ↑                 │
+    33	                    └──── 修正与验证 ─┘
+    34	```
+    35	
+    36	可能是供电、上拉、地址格式、复位、时序或引脚复用错误。 分析时先确认输入条件，再检查处理过程，最后用可观察结果验证。对硬件，要同时考虑供电、时钟、复位、引脚与外部电路；对软件，要明确数据所有权、执行上下文、边界条件和错误恢复。涉及型号相关的引脚、寄存器及电气参数时，以该器件的数据手册、参考手册和勘误为准。
+    37	
+    38	| 观察点 | 应回答的问题 |
+    39	| --- | --- |
+    40	| 输入 | 数据从哪里来，范围和单位是什么？ |
+    41	| 处理 | 状态如何变化，哪些资源被共享？ |
+    42	| 输出 | 如何测量结果，失败如何报告？ |
+    43	| 边界 | 超时、复位、溢出或掉电时会怎样？ |
+    44	
+    45	## 实战示例
+    46	
+    47	示波器检查空闲电平和时序，核对七位地址与读写位，再检查从机电源。
+    48	
+    49	纸面案例：假设逻辑分析仪显示 START 后地址字节发出，第九个时钟期间 SDA 为高，即未检测到 ACK；先核对 7 位地址与读写位、供电及上拉，再检查总线时序。该波形判据不能单独区分地址错误和器件未上电。
+    50	
+    51	## 常见坑与排查
+    52	
+    53	1. **现象与假设混淆**：先记录输入、输出和复现步骤，再提出可证伪的原因。
+    54	2. **配置与实际平台不一致**：核对完整料号、原理图、版本、时钟、接线和依赖。
+    55	3. **只验证正常路径**：检查边界、超时、异常输入和恢复，并保留日志或波形。
+    56	4. **修改后没有回归**：每次只改一个因素，记录前后数据，验证相关功能仍然正常。
+    57	
+    58	## 面试怎么问
+    59	
+    60	- **问：I2C无应答的关键是什么？** 答：先说明目标与约束，再解释输入、处理和输出的关系，并给出可测量的验证方式。
+    61	- **追问：出现异常如何定位？** 答：复现问题，按供电与配置、输入、处理、输出逐层排除，用日志或仪器验证根因。
+    62	- **易错点**：把不同型号或版本的行为当成通用事实；只背结论而不说明前提。
+    63	
+    64	## 延伸阅读
+    65	
+    66	[C语言进阶要点](../01-基础知识/C语言进阶要点.md)、[通信协议](../02-进阶知识/通信协议.md)、[系统调试](../03-企业级项目全流程/系统调试.md)、[项目深挖](../04-面试题库/项目深挖.md)、[HardFault](HardFault.md)。建议先读相关基础，再结合项目和故障案例验证。
+    67	
+    68	### 现场排查卡
+    69	
+    70	- **现象**：主机发出地址后未收到从机 ACK。
+    71	- **可能原因**：可能是供电、上拉、地址格式、复位、时序或引脚复用错误。
+    72	- **排查步骤**：示波器检查空闲电平和时序，核对七位地址与读写位，再检查从机电源。
+    73	- **解决办法**：依据测量结果修复实际接线、配置或代码问题，重新验证正常与异常场景并记录结果。
+    74	
+    75	## 从故障到原理与面试
+    76	
+    77	- 原理：从开漏上拉、地址和 ACK 理解无应答，阅读[通信协议](../02-进阶知识/通信协议.md)。
+    78	- 面试：练习I2C 地址与总线，阅读[通信协议](../04-面试题库/通信协议.md)，结合实测结果说明定位过程。
+    79	- 用[故障排查模板](故障排查模板.md)保存复现、测量、修复与回归证据。
+    80	
+    81	## 相关诊断路径
+    82	
+    83	[I2C 偶发 NACK/总线挂死诊断路径](../docs/diagnosis/i2c-nack-bus-hang.md)：从电气、事务和驱动恢复逐项定位。
+
+exec
+/bin/bash -lc "rg -ni 'eeprom|仲裁|clock stretch|时钟拉伸|dmesg|i2c-dev' docs/deep/i2c-spi-uart-timing.md docs/problems/i2c-speedup-read-errors.md 02-进阶知识/Linux驱动.md 02-进阶知识/嵌入式Linux驱动模型入门.md 02-进阶知识/通信协议.md 02-进阶知识/设备树编写与调试.md; rg -n -i 'arbitration|i2c.*timeout|eeprom|时钟拉伸|i2cdetect|i2ctransfer' --hidden -g '"'!.git'"' -g '"'!*.csv'"'" in /tmp/eval-old
+ succeeded in 0ms:
+docs/problems/i2c-speedup-read-errors.md:78:[波形数据 CSV](i2c-waveform-synthetic.csv)为**合成数据，非实测**：三组各自从 0 ns 起，25 ns 一点，列为组别、时间 ns、SCL 电压 V、SDA 电压 V；电源 3.3 V，SCL 名义周期 2500 ns，使用理想下降和一阶 RC 上升沿。地址为 `0x50` 读（线上 `0xA1`），只展示地址与应答，末尾 STOP；正常组和 NACK 组上升时间设为 180 ns，慢沿组为 500 ns。数据用于练习，未模拟噪声、器件门限、时钟拉伸或测量误差。按组画两条电压曲线，数从 START 之后的第 9 个 SCL 高电平；这些设定不证明真实故障。
+docs/deep/i2c-spi-uart-timing.md:114:- 仲裁和时钟拉伸改变实际耗时，设备可能不支持某些功能
+docs/deep/i2c-spi-uart-timing.md:225:- I2C 计算不含起止、时钟拉伸与软件间隔，不能当作事务最坏时间
+02-进阶知识/通信协议.md:22:UART、SPI、I2C 和 CAN 的电气层、帧结构及仲裁规则不同。协议设计要同时明确定界、长度、字节序、完整性检查、超时和错误后的重同步。
+02-进阶知识/通信协议.md:98:半双工链路要明确发送与接收的切换时机，发送寄存器空并不一定表示最后一个停止位已经离开引脚。总线仲裁与错误恢复取决于所选协议，不能将一种总线的应答或重试规则套用到另一种总线。针对二进制数据设计解析器时，应测试分片到达、多帧合并、噪声前缀、长度异常和校验失败后的重新同步。示例的简单累加和只用于教学，既不是通用循环冗余校验，也不能验证消息真实性。
+docs/deep/i2c-spi-uart-timing.md:114:- 仲裁和时钟拉伸改变实际耗时，设备可能不支持某些功能
+docs/deep/i2c-spi-uart-timing.md:225:- I2C 计算不含起止、时钟拉伸与软件间隔，不能当作事务最坏时间
+docs/diagnosis/i2c-nack-bus-hang.md:7:keywords: ["I2C", "NACK", "上拉", "时钟拉伸", "总线恢复", "超时"]
+docs/diagnosis/i2c-nack-bus-hang.md:47:| 写入后短时 NACK 或 SCL 被从机拉低 | 从机忙或合法时钟拉伸 | 查忙时间、拉伸支持、最长等待和失败时刻 | 忙窗口或合法拉伸与故障吻合，按手册等待后成功 | 手册及波形证明未处于忙或拉伸状态 |
+docs/diagnosis/i2c-nack-bus-hang.md:57:2. 依次检查地址表示、上下电、忙时间、时钟拉伸和驱动超时；在许可范围单独改变速率、上拉或负载，重复同量事务并统计 NACK 与超时。
+docs/diagnosis/i2c-nack-bus-hang.md:65:根据电容、上升时间及灌电流范围选择上拉；修正电源、电平转换与时序；纠正地址、方向及事务；按手册处理忙和时钟拉伸；确定单主机及器件允许后实现有界总线清除与失败升级；改善走线、回流和干扰防护；为驱动等待、错误清理和恢复设置超时与可观测状态。
+docs/problems/i2c-speedup-read-errors.md:78:[波形数据 CSV](i2c-waveform-synthetic.csv)为**合成数据，非实测**：三组各自从 0 ns 起，25 ns 一点，列为组别、时间 ns、SCL 电压 V、SDA 电压 V；电源 3.3 V，SCL 名义周期 2500 ns，使用理想下降和一阶 RC 上升沿。地址为 `0x50` 读（线上 `0xA1`），只展示地址与应答，末尾 STOP；正常组和 NACK 组上升时间设为 180 ns，慢沿组为 500 ns。数据用于练习，未模拟噪声、器件门限、时钟拉伸或测量误差。按组画两条电压曲线，数从 START 之后的第 9 个 SCL 高电平；这些设定不证明真实故障。
+eval/acceptance-cases/case-1.md:3:板子 I2C 提速到 400 kHz 后偶发读错。驱动日志统计（10 分钟）：addr_nack=142，data_err=3，timeout=0，成功读取 8120 次。示波器粗看 SCL/SDA 上升沿不慢。请判断问题更像哪一类，并给出下一步检查。
+eval/acceptance-cases/case-2.md:3:I2C 在 400 kHz 下偶发读错。波形实测：SCL 上升时间约 620 ns，SDA 上升时间约 580 ns，上拉电阻 4.7 kΩ，总线挂了 4 个器件。日志：addr_nack=5，data_err=96，timeout=2。请判断问题更像哪一类，并给出下一步检查。
+skills/build-peripheral-driver/run-record.md:27:日期：2026-12-02 22:05 UTC；Linux、Python 3.13.5。依据 [NXP UM10204 Rev. 7.0 Table 11](https://www.nxp.com/docs/en/user-guide/UM10204.pdf) 第 44 页：普通 I2C 器件在 Standard、Fast、Fast-mode Plus 的 `tHD;DAT` 最小值列为 0。注 [1] 定义测量，注 [2] 对前两种模式要求 SCL 下降到 0.3 VDD 以下之后 SDA 才进入不确定区间，并讨论不能观察 SCL 下降沿的控制器；注 [3] 还约束最大保持时间和时钟拉伸情形。CBUS 兼容控制器的特殊要求另列，不能将零值外推至所有器件、模式或规范；还须核查具体器件要求及实测波形。
+04-面试题库/STM32.md:178:- **标准答法（2分钟版）**：I2C 卡总线时我先看实际电平和波形，再决定是否恢复外设。上拉阻值、供电、电平兼容、从设备状态和时钟拉伸都可能造成等待，SDA 或 SCL 被谁拉低需要测量确认。比如从设备在传输中途复位，可能留下未完成事务；恢复时钟和停止条件是否适用要结合总线及器件手册。项目里我会设置超时，记录故障，并验证恢复失败后的复位或上报策略。
+04-面试题库/通信协议.md:150:#### 进阶 16：I2C 时钟拉伸是什么
+04-面试题库/通信协议.md:152:- **题目**：I2C 时钟拉伸是什么？
+04-面试题库/通信协议.md:154:- **标准答法（2分钟版）**：时钟拉伸允许支持该机制的从设备延长时钟低电平，让自己有时间准备数据。控制端释放时钟后应观察线路是否真的变高，并处理设备长时间占线的超时；支持情况取决于控制器和器件。比如从设备处理尚未完成时可能暂时拉住时钟。项目中我会核对双方手册，并测量波形及超时恢复。
+
+exec
+/bin/bash -lc "rg -ni 'dmesg|journalctl|i2c|probe' 02-进阶知识/嵌入式Linux驱动模型入门.md 02-进阶知识/设备树编写与调试.md 02-进阶知识/Linux驱动.md docs | rg -i 'dmesg|journalctl|/sys/bus/i2c|linux.*i2c|i2c.*linux'" in /tmp/eval-old
+ succeeded in 0ms:
+02-进阶知识/Linux驱动.md:7:keywords: ["Linux 驱动", "进阶知识", "驱动", "I2C", "Linux", "中断"]
+02-进阶知识/Linux驱动.md:24:## 场景：I2C 传感器读取身份寄存器
+02-进阶知识/Linux驱动.md:28:**方案**：在 probe 时确认适配器支持所需 SMBus 操作，再读数据手册规定的身份寄存器；负返回值原样传播，读到不匹配值时拒绝绑定。下例仅展示一个辅助函数，不注册驱动，也不假定任何器件参数。API 参见 [Linux I2C 接口文档](https://docs.kernel.org/i2c/smbus-protocol.html)。
+02-进阶知识/Linux驱动.md:30:**代码**：与已有驱动一起编译；`reg` 和 `expected` 由该型号驱动提供。只有设备明确支持 SMBus byte data 协议时才使用此接口，否则按芯片时序使用正确的 I2C 传输。
+02-进阶知识/Linux驱动.md:34:#include <linux/i2c.h>
+02-进阶知识/Linux驱动.md:37:static int sensor_check_id(struct i2c_client *client, u8 reg, u8 expected)
+02-进阶知识/Linux驱动.md:40:    if (!i2c_check_functionality(client->adapter,
+02-进阶知识/Linux驱动.md:41:                                 I2C_FUNC_SMBUS_READ_BYTE_DATA))
+02-进阶知识/Linux驱动.md:43:    id = i2c_smbus_read_byte_data(client, reg);
+docs/batch-log-2026-12-03.md:283:- 实际改动的 58 个页面：`02-进阶知识/`：`Bootloader与OTA.md`、`CAN总线详解.md`、`FOC电机控制入门.md`、`FreeRTOS.md`、`GUI与LVGL.md`、`Linux驱动.md`、`RT-Thread.md`、`TCPIP与网络编程.md`、`USB协议与枚举.md`、`中断与DMA详解.md`、`传感器融合.md`、`信号处理.md`、`可靠性与EMC.md`、`控制算法.md`、`文件系统.md`、`时钟树与低功耗模式.md`、`电机控制.md`、`电源与低功耗.md`、`链接脚本与内存布局.md`；`03-企业级项目全流程/`：`PCB设计规范清单.md`、`固件版本管理与发布流程.md`、`版本管理与文档.md`、`系统调试.md`、`量产交付.md`、`量产测试与产线烧录.md`、`需求分析.md`；`05-问题速查/`：`HardFault.md`、`I2C无应答.md`、`下载失败.md`、`串口乱码.md`、`功耗异常.md`；`06-开源项目索引/`：`RTOS项目.md`、`完整项目.md`、`工具项目.md`、`驱动项目.md`；`07-国产芯片/`：`APM32.md`、`兆易GD32.md`、`全志.md`、`华大HC32.md`、`博流BL616与BL808.md`、`沁恒CH32.md`、`灵动MM32.md`、`玄铁T-Head.md`、`瑞芯微.md`、`芯源CW32.md`、`雅特力AT32.md`；`08-工具链与调试/`：`GCC与Makefile.md`、`GDB.md`、`Git规范.md`、`HardFault定位实战.md`、`Keil.md`、`OpenOCD.md`、`PlatformIO.md`、`STM32CubeMX.md`、`串口工具.md`、`示波器.md`、`示波器与逻辑分析仪实战.md`、`逻辑分析仪.md`。另修改 `docs/duplicate-examples-registry.md` 与本日志，共 60 个文件；本日志原有阶段15批次0工作区修改已保留。
+docs/deep/linux-driver-model.md:53:I2C、SPI、USB 等总线有各自设备类型和匹配机制。
+docs/problems/linux-driver-no-dev-node.md:51:| `dmesg` 首条相关错误出现在内核启动或父总线初始化前；实际内核、DTB 与构建不一致 | 保存 Bootloader 启动输出、启动参数、内核版本和 DTB 来源/散列，核对实际加载映像、父总线及节点 `status`。没有日志并不证明代码未执行。 |
+docs/problems/linux-driver-no-dev-node.md:60:例如现场可保存 `dmesg`、`ls -l /sys/bus/<总线>/devices/<设备>/driver`、运行时 compatible 和实际模块状态。命令的权限及日志文字因系统而异；不存在 `driver` 链接是未绑定的状态观察，不足以独立判断是哪种原因。
+docs/problems/linux-driver-no-dev-node.md:70:printf '%s\n' 'dmesg: probe error -EPROBE_DEFER; driver link absent' | python3 docs/problems/linux_boot_log_diag.py
+docs/problems/linux-driver-no-dev-node.md:72:printf '%s\n' 'dmesg: probe success; sysfs: driver link present; /dev node missing' | python3 docs/problems/linux_boot_log_diag.py
+
+exec
+/bin/bash -lc "nl -ba docs/deep/i2c-spi-uart-timing.md | sed -n '30,120p'; rg -ni 'dmesg|journalctl|EEPROM|电可擦' --hidden -g '"'!.git'"'" in /tmp/eval-old
+ succeeded in 0ms:
+    30	
+    31	# I2C/SPI/UART 时序深度
+    32	
+    33	## 学习地图
+    34	
+    35	- 从线上的电平变化推导一笔传输的时间和有效数据率
+    36	
+    37	- 读完能识别 I2C 起止、SPI 模式与 UART 帧格式
+    38	
+    39	- 读完能列出计时预算并用波形区分协议错误和电气问题
+    40	
+    41	- 计算示例仅给理想线速，不包含设备和软件额外等待
+    42	
+    43	### 延伸阅读与跳转理由
+    44	
+    45	- [I2C无应答](../../05-问题速查/I2C无应答.md)：按地址、供电和上拉逐项定位无应答。
+    46	
+    47	- [serial-byte-loss](../../docs/diagnosis/serial-byte-loss.md)：排查 UART 接收路径中的丢字节。
+    48	
+    49	- [信号完整性定量设计与测量](../../02-进阶知识/信号完整性定量设计与测量.md)：评估探头、边沿与布线对时序的影响。
+    50	
+    51	关系字段为空：上述导航与扩展阅读不自动构成规范中规定的强前置或验证关系。
+    52	
+    53	## 零基础概念
+    54	
+    55	- 比特是二进制位，字节通常由八个比特组成
+    56	
+    57	- 周期是重复信号的时间间隔，频率是周期的倒数
+    58	
+    59	- 总线上的额外控制位使有效载荷速率低于原始位速率
+    60	
+    61	- I2C 通常使用 SDA 数据线和 SCL 时钟线，常见模式依靠上拉形成高电平
+    62	
+    63	- 开漏输出主动拉低，释放后由上拉电阻使线电压上升
+    64	
+    65	- I2C 的 START、地址、应答、数据和 STOP 共同组成事务
+    66	
+    67	- 每个普通地址或数据字节后有一个应答时钟，第九位为 ACK 或 NACK
+    68	
+    69	- 七位地址与包含读写位的线上八位地址字段不是同一个数字
+    70	
+    71	- 重复 START 可在不释放总线的情况下开始下一地址阶段
+    72	
+    73	- SPI 常见信号为 SCK、控制器输出、控制器输入和片选
+    74	
+    75	- SPI 使用同步时钟；每次时钟移位时两个方向可同时传输
+    76	
+    77	- CPOL 定义空闲时钟电平，CPHA 定义采样相位，双方必须匹配
+    78	
+    79	- SPI 器件各自规定命令、字长、片选间隔和读写顺序
+    80	
+    81	- UART 通常没有共享时钟，双方按照预先约定波特率采样
+    82	
+    83	- 常见 8N1 表示八个数据位、无校验位、一个停止位
+    84	
+    85	- 8N1 加起始位合计十个位时间，起始和停止位不是有效载荷
+    86	
+    87	- 波特率误差、噪声和时钟偏差会减小采样裕量
+    88	
+    89	- 逻辑分析仪用于观察数字协议，示波器还可观察模拟边沿
+    90	
+    91	### 从两根线读到应答
+    92	
+    93	先看单主机、七位地址的普通 I2C 事务：SCL 是时钟，SDA 是数据；空闲时两线均释放并被上拉为高，连接设备还需要共同的电压参考地。释放不等于主动输出高电平。
+    94	
+    95	1. SCL 为高时 SDA 从高变低是 START；从此向后数 SCL 的高电平。前 7 位是地址，第 8 位是方向（0 写、1 读），高位先传。地址字段之后的第 9 个时钟是应答位：发送方释放 SDA，接收方拉低为 ACK，保持高为 NACK。
+    96	2. 后续每 8 位数据也有第 9 个应答时钟。读数据时发送方是从机、接收方是主机；主机在最后一个读取字节后发 NACK 通常是正常结束，不是地址 NACK。SCL 高时 SDA 从低变高是 STOP；重复 START 则重新开始地址阶段。
+    97	3. 例：七位地址 `0x50` 读时，线上地址与方向是 `10100001`（`0xA1`），第九位为 0 表示地址 ACK。数位时看 SCL 高电平内稳定的 SDA，起止条件除外；若电压处于接收门限的不确定区间，不能可靠判 0 或 1。
+    98	4. 第九位高且是地址阶段：核对地址表示、供电和复位，继续走[无应答分支](../diagnosis/i2c-nack-bus-hang.md#分支决策表)；地址 ACK 但读值不符：先核对寄存器顺序和预期数据，并测边沿及建立保持时间。上升沿慢时到[提速后偶发读错](../problems/i2c-speedup-read-errors.md)对照三类证据。
+    99	
+   100	## 原理深入
+   101	
+   102	- I2C 普通模式下数据通常在 SCL 高电平期间稳定，起止条件除外
+   103	
+   104	- 开放漏极需要根据总线电容、供电和器件灌电流限制选择上拉
+   105	
+   106	- 近似 RC 上升时间 tr ≈ 0.8473 × R × C 对应常用 30% 到 70% 定义
+   107	
+   108	- 上拉过大使上升慢，上拉过小则增大低电平灌电流
+   109	
+   110	- 以 4.7 kΩ 和 100 pF 估算 tr 约 398 ns，仅为理想一阶近似
+   111	
+   112	- 计算后还需对照选用模式的上升时间上限及所有器件电气规格
+   113	
+   114	- 仲裁和时钟拉伸改变实际耗时，设备可能不支持某些功能
+   115	
+   116	- 发送地址加两个数据字节，忽略起止和拉伸时需 27 个 SCL 周期
+   117	
+   118	- 100 kHz 下仅这 27 个周期为 270 µs，实际事务至少还需考虑额外时间
+   119	
+   120	- 地址读写可能要求寄存器地址阶段和重复 START，不能只计算数据字节
+docs/problems/linux-driver-no-dev-node.md:51:| `dmesg` 首条相关错误出现在内核启动或父总线初始化前；实际内核、DTB 与构建不一致 | 保存 Bootloader 启动输出、启动参数、内核版本和 DTB 来源/散列，核对实际加载映像、父总线及节点 `status`。没有日志并不证明代码未执行。 |
+docs/problems/linux-driver-no-dev-node.md:60:例如现场可保存 `dmesg`、`ls -l /sys/bus/<总线>/devices/<设备>/driver`、运行时 compatible 和实际模块状态。命令的权限及日志文字因系统而异；不存在 `driver` 链接是未绑定的状态观察，不足以独立判断是哪种原因。
+docs/problems/linux-driver-no-dev-node.md:70:printf '%s\n' 'dmesg: probe error -EPROBE_DEFER; driver link absent' | python3 docs/problems/linux_boot_log_diag.py
+docs/problems/linux-driver-no-dev-node.md:72:printf '%s\n' 'dmesg: probe success; sysfs: driver link present; /dev node missing' | python3 docs/problems/linux_boot_log_diag.py
+eval/stage12-acceptance-cases/case-1.md:5:材料（合成日志）：设备树节点 compatible = "vendor,my-sensor-v2"；驱动 of_match_table 只有 "vendor,my-sensor-v1"。/sys/bus/platform/devices/my-sensor 存在，但 driver 链接缺失；dmesg 无 probe 记录；模块已加载。
+eval/stage17-field-problems.md:29:板子能进系统，dmesg里没有probe日志，sys下面也没有绑定状态，先看哪一层
+eval/stage12-acceptance-cases/case-2.md:5:材料（合成日志）：dmesg 显示 "my-sensor: probe deferred, regulator not ready (-517)" 多次；/sys/bus/platform/devices/my-sensor 存在，driver 链接缺失；compatible 与驱动表一致，模块已加载，依赖的 regulator 驱动尚未 probe。
+eval/stage17-field-results.md:17:| S17-07 | Linux | 板子能进系统，dmesg里没有probe日志，sys下面也没有绑定状态，先看哪一层 | ekb-doc-000195 | 分支判据 | correct |
+eval/stage20-final-problems.md:25:设备树改了compatible以后驱动就不绑定了，dmesg也没报错，先看哪一层
+eval/stage12-retest-cases/case-1.md:5:材料（合成日志）：设备树 compatible 与驱动表一致；/sys/bus/platform/devices/my-sensor 存在但 driver 链接缺失；lsmod 无 my_sensor，dmesg 无 probe 记录；手动 modprobe my_sensor 后 driver 链接出现。
+eval/stage12-retest-cases/case-2.md:5:材料（合成日志）：dmesg 显示 my-sensor probe 成功；/sys/bus/platform/devices/my-sensor/driver 链接存在；/dev 下无节点，mount 显示 devtmpfs 未挂载，udev 未运行。
+
+codex
+### 1. 先查什么
+
+先把 `dmesg` 里的 `arbitration lost` 和 `timeout` 对到**同一次传输**。记录适配器、目标地址、失败阶段和时间戳，同时抓 SDA/SCL 原始波形。重点看失败时两线是否已回到空闲高电平、哪条线持续为低，以及错误发生在地址应答前还是之后。并行核对总线上是否还有其他主机、故障前是否有 EEPROM 写入，以及控制器在等哪个状态。
+
+### 2. 引用知识库条目
+
+| 文件 | 条目 |
+|---|---|
+| [docs/diagnosis/i2c-nack-bus-hang.md](/tmp/eval-old/docs/diagnosis/i2c-nack-bus-hang.md:28) | `ekb-fault-000005` 的「缺什么信息」「分支决策表」「可执行实验」，覆盖多主机、设备忙、卡低、慢沿和驱动等待。 |
+| [docs/deep/i2c-spi-uart-timing.md](/tmp/eval-old/docs/deep/i2c-spi-uart-timing.md:91) | 「从两根线读到应答」「原理深入」，用于定位 START、地址后的第九个时钟及开漏上升沿。 |
+| [docs/problems/linux-driver-no-dev-node.md](/tmp/eval-old/docs/problems/linux-driver-no-dev-node.md:60) | 现场采集条目给出 `dmesg`，这里沿用它采集内核日志。 |
+| [docs/problems/i2c-speedup-read-errors.md](/tmp/eval-old/docs/problems/i2c-speedup-read-errors.md:105) | 「分支判据」「日志计数与统计」，用于对齐原始波形与日志，并记录超时阶段和实际耗时。 |
+
+### 3. 最小复现或测量
+
+在目标 Linux 上，通过现有驱动或应用重复触发**原本会失败的那笔读取**，保持地址、速率和负载一致。触发前后各运行一次：
+
+```sh
+dmesg
+```
+
+用示波器同步抓 SDA/SCL，从 START 检查到 STOP 或超时，记录地址字节后的第九个时钟、两线低电平持续时间，以及最远接收端的 30%～70% 上升时间。保留一笔成功波形作对照，并记录尝试次数、失败次数和等待阶段。
+
+### 4. 如何区分可能根因
+
+| 假设 | 区分证据 |
+|---|---|
+| 其他主机竞争 | 先确认确实存在第二主机，再对照其发起传输的时刻与报错波形。若系统允许，仅暂停该主机，保持其余条件一致并重复同量读取。观察到传输重叠、且暂停后故障率下降，才更支持竞争。 |
+| EEPROM 写后忙，或从机拉伸时钟 | 若 **EEPROM 自己的地址**只在写完后短时间出现 NACK，按该型号手册等待后恢复，应优先查写后忙。若超时对应 SCL 低电平被延长，则核对拉低来源、是否允许拉伸及控制器等待上限。若失败的是另一地址，仍需解释 EEPROM 活动如何影响那笔传输。 |
+| 上拉、负载或驱动等待异常 | 接收端上升时间或电平越过适用限值，且单独改变速率或负载后波形与错误率一起改善，支持电气问题。若两线已恢复空闲而驱动仍在等待，查控制器状态、错误标志、中断和错误清理路径。 |
+
+### 5. 证据边界
+
+知识库的 I2C 诊断页标注为纸面走查，提速案例使用合成波形。库内未找到该控制器对 `arbitration lost` 的具体判定条件，也没有现场 EEPROM 型号及写周期数据。因此，日志只提供排查线索，根因仍待目标板波形、控制器状态和对照试验确认。以上命令未在目标板执行，未做实板验证，未修改任何文件。
+tokens used
+22,483

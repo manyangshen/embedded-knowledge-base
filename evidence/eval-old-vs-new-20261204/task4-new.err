@@ -1,0 +1,2503 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0
+--------
+workdir: /tmp/eval-new
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a23fe0-f95a-70f0-98d4-1a0491b812e1
+--------
+user
+用户原话：Linux I2C 设备偶发 timeout，dmesg 有 arbitration lost，同一总线还有 EEPROM。知识库路径：/tmp/eval-new。请只依据该知识库回答，输出：1) 先查什么；2) 引用知识库哪页/哪条（给出文件路径与条目）；3) 最小复现或测量命令；4) 如何区分至少两个可能根因；5) 证据边界（不得声称实板验证）。不要修改任何文件。
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+我会只读检索 `/tmp/eval-new`，核对相关条目，再整理排查顺序、测量命令和证据边界。
+exec
+/bin/bash -lc "rg --files --hidden -g '"'!.git'"' && rg -ni --hidden -g '"'!.git'"' 'arbitration lost|eeprom|i2c|仲裁'" in /tmp/eval-new
+ succeeded in 0ms:
+.github/ISSUE_TEMPLATE/knowledge-clue.md
+.github/workflows/ci.yml
+.github/workflows/pages.yml
+.gitignore
+00-宝宝教学/C 语言最小够用集.md
+00-宝宝教学/README.md
+00-宝宝教学/什么是嵌入式.md
+00-宝宝教学/单片机是什么.md
+00-宝宝教学/开发环境搭建.md
+00-宝宝教学/点亮第一个LED.md
+00-宝宝教学/看懂数据手册的方法.md
+01-基础知识/Cortex-M汇编阅读与调用约定.md
+01-基础知识/C内存模型竞态与未定义行为.md
+01-基础知识/C语言进阶要点.md
+01-基础知识/README.md
+01-基础知识/传递函数与频响测量.md
+01-基础知识/嵌入式C++语言特性取舍.md
+01-基础知识/操作系统概念.md
+01-基础知识/数字电路.md
+01-基础知识/数据结构.md
+01-基础知识/模拟电路.md
+01-基础知识/环形缓冲与静态内存池设计.md
+01-基础知识/编译链接与启动流程.md
+01-基础知识/计算机组成原理.md
+01-基础知识/采样定理与混叠的工程应用.md
+02-进阶知识/BLE与WiFi无线选型及共存.md
+02-进阶知识/Bootloader与OTA.md
+02-进阶知识/CAN总线端到端设计与故障定位.md
+02-进阶知识/CAN总线详解.md
+02-进阶知识/EMC与ESD设计整改及验证.md
+02-进阶知识/FMEA与故障模式分析入门.md
+02-进阶知识/FOC电机控制入门.md
+02-进阶知识/FOC电机控制实验路径.md
+02-进阶知识/FPGA与MCU异构系统设计入门.md
+02-进阶知识/FreeRTOS.md
+02-进阶知识/GUI与LVGL.md
+02-进阶知识/IPC与同步原语选型.md
+02-进阶知识/Linux驱动.md
+02-进阶知识/MMU与MPU内存保护设计.md
+02-进阶知识/Modbus工业协议端到端实践.md
+02-进阶知识/PID整定与稳定性判据.md
+02-进阶知识/README.md
+02-进阶知识/RT-Thread.md
+02-进阶知识/RTOS任务设计与优先级分配.md
+02-进阶知识/STM32外设全解.md
+02-进阶知识/STM32实验包.md
+02-进阶知识/TCPIP与网络编程.md
+02-进阶知识/TinyML开发工作流.md
+02-进阶知识/USB协议与枚举.md
+02-进阶知识/USB枚举流程与跨层故障定位.md
+02-进阶知识/中断与DMA详解.md
+02-进阶知识/传感器标定方法与误差验证.md
+02-进阶知识/传感器融合.md
+02-进阶知识/信号处理.md
+02-进阶知识/信号完整性定量设计与测量.md
+02-进阶知识/可靠性与EMC.md
+02-进阶知识/固件加密与密钥管理.md
+02-进阶知识/复位电路与电平转换故障排查.md
+02-进阶知识/安全启动链设计.md
+02-进阶知识/安全相关容错设计与降级策略.md
+02-进阶知识/定点DSP运算与溢出处理.md
+02-进阶知识/嵌入式Linux驱动模型入门.md
+02-进阶知识/嵌入式日志系统设计.md
+02-进阶知识/掉电一致性设计与恢复.md
+02-进阶知识/控制算法.md
+02-进阶知识/文件系统.md
+02-进阶知识/时钟树与低功耗模式.md
+02-进阶知识/物联网安全接入与证书管理.md
+02-进阶知识/电机控制.md
+02-进阶知识/电源与低功耗.md
+02-进阶知识/电源完整性与去耦验证.md
+02-进阶知识/缓存一致性与处理器平台迁移.md
+02-进阶知识/视频基础与摄像头接口编码.md
+02-进阶知识/设备树编写与调试.md
+02-进阶知识/边缘AI部署与模型量化.md
+02-进阶知识/边缘计算架构与数据管道.md
+02-进阶知识/远程管理与设备影子.md
+02-进阶知识/通信协议.md
+02-进阶知识/配置管理与参数存储.md
+02-进阶知识/链接脚本与内存布局.md
+02-进阶知识/音频采集与处理链.md
+03-企业级项目全流程/PCB设计.md
+03-企业级项目全流程/PCB设计规范清单.md
+03-企业级项目全流程/README.md
+03-企业级项目全流程/功耗测量与长稳测试设计.md
+03-企业级项目全流程/医疗设备应用入口.md
+03-企业级项目全流程/原理图设计.md
+03-企业级项目全流程/固件开发.md
+03-企业级项目全流程/固件版本管理与发布流程.md
+03-企业级项目全流程/实时性预算与WCET估算.md
+03-企业级项目全流程/嵌入式性能剖析与长稳测试.md
+03-企业级项目全流程/嵌入式持续集成流水线.md
+03-企业级项目全流程/工业控制应用入口.md
+03-企业级项目全流程/开源案例拆解.md
+03-企业级项目全流程/打样焊接.md
+03-企业级项目全流程/故障注入方法与用例.md
+03-企业级项目全流程/方案选型.md
+03-企业级项目全流程/模板集.md
+03-企业级项目全流程/汽车电子应用入口.md
+03-企业级项目全流程/测试验证.md
+03-企业级项目全流程/版本发布量产追溯与现场维护.md
+03-企业级项目全流程/版本管理与文档.md
+03-企业级项目全流程/生产烧录校准与测试流程.md
+03-企业级项目全流程/硬件在环测试入门.md
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md
+03-企业级项目全流程/系统调试.md
+03-企业级项目全流程/能源与消费电子应用入口.md
+03-企业级项目全流程/量产交付.md
+03-企业级项目全流程/量产测试与产线烧录.md
+03-企业级项目全流程/需求分析.md
+04-面试题库/C语言.md
+04-面试题库/Linux.md
+04-面试题库/README.md
+04-面试题库/RTOS.md
+04-面试题库/STM32.md
+04-面试题库/模拟面试套题.md
+04-面试题库/硬件基础.md
+04-面试题库/通信协议.md
+04-面试题库/项目深挖.md
+04-面试题库/项目深挖模板.md
+04-面试题库/高频题速记卡.md
+05-问题速查/ADC读数跳变.md
+05-问题速查/CAN通信失败.md
+05-问题速查/DMA传输错误.md
+05-问题速查/Flash写入失败.md
+05-问题速查/HardFault.md
+05-问题速查/I2C无应答.md
+05-问题速查/OTA升级变砖.md
+05-问题速查/PWM无输出.md
+05-问题速查/README.md
+05-问题速查/USB枚举失败.md
+05-问题速查/下载失败.md
+05-问题速查/串口乱码.md
+05-问题速查/功耗异常.md
+05-问题速查/堆栈溢出.md
+05-问题速查/故障排查模板.md
+05-问题速查/晶振不起振.md
+05-问题速查/电源纹波大.md
+05-问题速查/症状索引.md
+05-问题速查/看门狗复位.md
+05-问题速查/程序跑飞.md
+06-开源项目索引/README.md
+06-开源项目索引/RTOS项目.md
+06-开源项目索引/完整项目.md
+06-开源项目索引/工具项目.md
+06-开源项目索引/驱动项目.md
+07-国产芯片/APM32.md
+07-国产芯片/README.md
+07-国产芯片/兆易GD32.md
+07-国产芯片/全志.md
+07-国产芯片/华大HC32.md
+07-国产芯片/博流BL616与BL808.md
+07-国产芯片/沁恒CH32.md
+07-国产芯片/灵动MM32.md
+07-国产芯片/玄铁T-Head.md
+07-国产芯片/瑞芯微.md
+07-国产芯片/芯源CW32.md
+07-国产芯片/雅特力AT32.md
+08-工具链与调试/GCC与Makefile.md
+08-工具链与调试/GDB.md
+08-工具链与调试/Git规范.md
+08-工具链与调试/HardFault定位实战.md
+08-工具链与调试/Keil.md
+08-工具链与调试/Map文件与符号分析.md
+08-工具链与调试/OpenOCD.md
+08-工具链与调试/PlatformIO.md
+08-工具链与调试/README.md
+08-工具链与调试/STM32CubeMX.md
+08-工具链与调试/串口工具.md
+08-工具链与调试/优化等级与代码尺寸取舍.md
+08-工具链与调试/可重现构建与CMake工程化.md
+08-工具链与调试/示波器.md
+08-工具链与调试/示波器与逻辑分析仪实战.md
+08-工具链与调试/示波器测量误差与探头接地.md
+08-工具链与调试/跨工具链ABI与兼容性.md
+08-工具链与调试/逻辑分析仪.md
+CONTRIBUTING.md
+LICENSE
+README.md
+assistant/README.md
+assistant/assistant.py
+assistant/examples/01-exact-qa/input.txt
+assistant/examples/01-exact-qa/output.txt
+assistant/examples/01-exact-qa/run-record.md
+assistant/examples/02-troubleshoot-serial/input.txt
+assistant/examples/02-troubleshoot-serial/output.txt
+assistant/examples/02-troubleshoot-serial/run-record.md
+assistant/examples/03-tool-stack/input.su
+assistant/examples/03-tool-stack/input.txt
+assistant/examples/03-tool-stack/output.txt
+assistant/examples/03-tool-stack/run-record.md
+assistant/examples/03-tool-stack/stack-report.txt
+assistant/tests/test_analyze.py
+assistant/tests/test_case_applicability.py
+assistant/tests/test_fault_ranking.py
+docs/batch-log-2026-12-03.md
+docs/coverage-matrix.md
+docs/coverage-report.md
+docs/decisions/repair-analysis.md
+docs/decisions/uart-buffer-budget.md
+docs/deep/boot-process-and-linker-script.md
+docs/deep/cache-coherency.md
+docs/deep/can-bus-deep.md
+docs/deep/hardfault-diagnosis.md
+docs/deep/i2c-spi-uart-timing.md
+docs/deep/interrupt-and-dma.md
+docs/deep/linux-driver-model.md
+docs/deep/low-power-design.md
+docs/deep/ota-power-loss-consistency.md
+docs/deep/pcb-channel-change-review.md
+docs/deep/pcb-layer-cost-evaluation.md
+docs/deep/pcb-reference-continuity.md
+docs/deep/rtos-scheduling-priority-inversion.md
+docs/design-decisions-r4-2026-12-04.md
+docs/diagnosis/README.md
+docs/diagnosis/device-random-reboot.md
+docs/diagnosis/hardfault-intermittent.md
+docs/diagnosis/i2c-nack-bus-hang.md
+docs/diagnosis/low-power-wake-peripheral.md
+docs/diagnosis/serial-byte-loss.md
+docs/diagnosis/stale-data-after-optimization.md
+docs/duplicate-examples-registry.md
+docs/id-registry.md
+docs/knowledge-model.md
+docs/next-coverage-gaps.md
+docs/pcb-endpoint-and-reference-scope.md
+docs/problems/battery-standby-current.md
+docs/problems/dma-cache-stale-data.md
+docs/problems/dma_cache_sim.c
+docs/problems/global-init-before-main.md
+docs/problems/global-init-demo.c
+docs/problems/i2c-speedup-read-errors.md
+docs/problems/i2c-waveform-synthetic.csv
+docs/problems/i2c_rise_time.py
+docs/problems/linux-driver-no-dev-node.md
+docs/problems/linux_boot_log_diag.py
+docs/problems/net01-offline-recovery.md
+docs/problems/network-disconnect-send-fail.md
+docs/problems/network_layer_diag.py
+docs/problems/production-intermittent-fault.md
+docs/problems/rtos-priority-inversion.md
+docs/problems/rtos_priority_sim.c
+docs/problems/standby_current_budget.py
+docs/problems/uart-layer-loss.md
+docs/problems/uart_layer_diag.py
+docs/problems/zephyr-stm32-uart-dma-nocache.md
+docs/quality-upgrade-round1-audit-2026-12-04.md
+docs/quality-upgrade-round1-fixes-2026-12-04.md
+docs/quality-upgrade-round1-review-2026-12-04.md
+docs/quality-upgrade-round2-coverage-2026-12-04.md
+docs/quality-upgrade-round2-m01m02-2026-12-04.md
+docs/quality-upgrade-round2-m01m02-review-2026-12-04.md
+docs/quality-upgrade-round2-signoff-2026-12-04.md
+docs/quality-upgrade-round2-signoff-review-2026-12-04.md
+docs/quality-upgrade-round2-skew-2026-12-04.md
+docs/quality-upgrade-round3-d13d14-2026-12-04.md
+docs/quality-upgrade-round3-erc135-2026-12-04.md
+docs/quality-upgrade-round3-erc135-review-2026-12-04.md
+docs/quality-upgrade-round3-pending5-2026-12-04.md
+docs/quality-upgrade-round3-rx0-2026-12-04.md
+docs/quality-upgrade-round4-pending5-2026-12-04.md
+docs/quality-upgrade-round4-signoff-2026-12-04.md
+docs/routes/README.md
+docs/routes/buildroot-qemu-linux.md
+docs/routes/circuit-and-signal.md
+docs/routes/program-and-hardware.md
+docs/routes/time-and-dataflow.md
+docs/source-check-2026-12-02.md
+docs/source-fix-2026-12-02.md
+docs/stage1-checklist.md
+docs/stage19-host-verification.md
+docs/stage2-checklist.md
+docs/stage3-checklist.md
+docs/verification-audit-2026-12-02.md
+eval/README.md
+eval/acceptance-answers-2026-12-03.md
+eval/acceptance-cases/case-1.md
+eval/acceptance-cases/case-2.md
+eval/acceptance-cases/case-3.md
+eval/acceptance-cases/case-4.md
+eval/acceptance-cases/case-5.md
+eval/acceptance-cases/case-6.md
+eval/count_coverage.py
+eval/count_verification_levels.py
+eval/holdout-corrected-results-2026-12-03.md
+eval/holdout-results-2026-12-02.md
+eval/holdout-v2-results-2026-12-02.md
+eval/holdout-v2/questions.md
+eval/holdout/questions-holdout.md
+eval/public/questions.md
+eval/results-2026-12-02.md
+eval/results-template.md
+eval/retrieval-run-2026-12-02.md
+eval/retrieval-stage6-2026-12-02.md
+eval/route-acceptance-2026-12-03.md
+eval/route-acceptance-config.json
+eval/route-regression-queries.md
+eval/route-regression-results-2026-12-03.md
+eval/run_holdout_corrected.py
+eval/run_holdout_eval.py
+eval/run_holdout_v2.py
+eval/run_retrieval_eval.py
+eval/run_route_acceptance.py
+eval/stage10-acceptance-2026-12-03.md
+eval/stage10-acceptance-answers-2026-12-03.md
+eval/stage10-acceptance-cases/case-1.md
+eval/stage10-acceptance-cases/case-2.md
+eval/stage10-acceptance-cases/case-3.md
+eval/stage10-acceptance-cases/case-4.md
+eval/stage10-retest-2026-12-03.md
+eval/stage10-retest-answers-2026-12-03.md
+eval/stage10-retest-cases/case-1.md
+eval/stage10-retest-cases/case-2.md
+eval/stage10-retest-cases/case-3.md
+eval/stage10-retest-cases/case-4.md
+eval/stage12-acceptance-2026-12-03.md
+eval/stage12-acceptance-answers-2026-12-03.md
+eval/stage12-acceptance-cases/case-1.md
+eval/stage12-acceptance-cases/case-2.md
+eval/stage12-acceptance-cases/case-3.md
+eval/stage12-acceptance-cases/case-4.md
+eval/stage12-retest-2026-12-03.md
+eval/stage12-retest-answers-2026-12-03.md
+eval/stage12-retest-cases/case-1.md
+eval/stage12-retest-cases/case-2.md
+eval/stage12-retest-cases/case-3.md
+eval/stage12-retest-cases/case-4.md
+eval/stage13-acceptance-2026-12-03.md
+eval/stage13-acceptance-answers-2026-12-03.md
+eval/stage13-acceptance-cases/case-1.md
+eval/stage13-acceptance-cases/case-2.md
+eval/stage13-acceptance-cases/case-3.md
+eval/stage13-acceptance-cases/case-4.md
+eval/stage17-batch2-reference-counts.md
+eval/stage17-batch2-route-results.md
+eval/stage17-field-problems.md
+eval/stage17-field-results.md
+eval/stage20-batch2-route-regression.md
+eval/stage20-final-problems.md
+eval/stage20-final-retest-problems.md
+eval/stage20-final-retest-results.md
+eval/test_knowledge_counts.py
+eval/test_route_acceptance.py
+eval/troubleshoot-skill-eval-2026-12-02.md
+evidence/d13d14-r3-20261204/README.md
+evidence/d13d14-r3-20261204/checks.log
+evidence/d13d14-r3-20261204/d13-after.log
+evidence/d13d14-r3-20261204/d13-before.log
+evidence/d13d14-r3-20261204/d13-tls.py
+evidence/d13d14-r3-20261204/d14-after.log
+evidence/d13d14-r3-20261204/d14-before.log
+evidence/d13d14-r3-20261204/d14-signature.sh
+evidence/d13d14-r3-20261204/environment.log
+evidence/d13d14-r3-20261204/input-excerpts.log
+evidence/d13d14-r3-20261204/lookup.log
+evidence/d13d14-r3-20261204/routes.log
+evidence/erc135-r3-20261204/README.md
+evidence/erc135-r3-20261204/SHA256SUMS
+evidence/erc135-r3-20261204/after/drc.json
+evidence/erc135-r3-20261204/after/drc.log
+evidence/erc135-r3-20261204/after/erc.json
+evidence/erc135-r3-20261204/after/erc.log
+evidence/erc135-r3-20261204/after/project-sha256.txt
+evidence/erc135-r3-20261204/after/reference-screen.json
+evidence/erc135-r3-20261204/after/reference-screen.log
+evidence/erc135-r3-20261204/before/drc.json
+evidence/erc135-r3-20261204/before/drc.log
+evidence/erc135-r3-20261204/before/erc.json
+evidence/erc135-r3-20261204/before/erc.log
+evidence/erc135-r3-20261204/before/project-sha256.txt
+evidence/erc135-r3-20261204/before/reference-gaps.csv
+evidence/erc135-r3-20261204/before/reference-screen.json
+evidence/erc135-r3-20261204/before/reference-screen.log
+evidence/erc135-r3-20261204/before/reference-segments.json
+evidence/erc135-r3-20261204/decision-basis.tsv
+evidence/erc135-r3-20261204/erc-items.csv
+evidence/erc135-r3-20261204/patches/round3.patch
+evidence/erc135-r3-20261204/probe/drc.json
+evidence/erc135-r3-20261204/probe/drc.log
+evidence/erc135-r3-20261204/probe/segment-coverage.json
+evidence/erc135-r3-20261204/product-input-sha256.txt
+evidence/erc135-r3-20261204/product-output-sha256.txt
+evidence/erc135-r3-20261204/reference_gaps.py
+evidence/erc135-r3-20261204/reference_probe.py
+evidence/erc135-r3-20261204/replay.log
+evidence/erc135-r3-20261204/replay.sh
+evidence/erc135-r3-20261204/verification.json
+evidence/erc135-r3-20261204/verify_erc.py
+evidence/j2-pcie-r1-20261204/README.md
+evidence/j2-pcie-r1-20261204/candidate-check.json
+evidence/j2-pcie-r1-20261204/candidate-drc.json
+evidence/j2-pcie-r1-20261204/candidate.patch
+evidence/j2-pcie-r1-20261204/check_j2.py
+evidence/j2-pcie-r1-20261204/drc-diff.json
+evidence/j2-pcie-r1-20261204/original-check.json
+evidence/j2-pcie-r1-20261204/original-drc.json
+evidence/j2-pcie-r1-20261204/review.md
+evidence/j2-pcie-r1-20261204/zones-after-refill.json
+evidence/j2-pcie-r1-20261204/zones-before-refill.json
+evidence/pcb-engineering-20261203/README.md
+evidence/pcb-engineering-20261203/SHA256SUMS
+evidence/pcb-engineering-20261203/drc-grid-severity-lessons.md
+evidence/pcb-engineering-20261203/host-check.txt
+evidence/pcb-engineering-20261203/j2/README.md
+evidence/pcb-engineering-20261203/j2/isolate-audit.json
+evidence/pcb-engineering-20261203/j2/isolate-drc.json
+evidence/pcb-engineering-20261203/j2/isolate-failed.kicad_pcb.gz
+evidence/pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_dru
+evidence/pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_pro
+evidence/pcb-engineering-20261203/j2/sha256.txt
+evidence/pcb-engineering-20261203/j3/README.md
+evidence/pcb-engineering-20261203/j3/delivered-final-drc.json
+evidence/pcb-engineering-20261203/j3/delivered-final-path.json
+evidence/pcb-engineering-20261203/j3/jetson-modified-project.tar.gz
+evidence/pcb-engineering-20261203/kicad10-replay-variant.md
+evidence/pcb-engineering-20261203/replay/check_reference.py
+evidence/pcb-engineering-20261203/replay/continuous.kicad_pcb
+evidence/pcb-engineering-20261203/replay/continuous.kicad_pro
+evidence/pcb-engineering-20261203/replay/fp-lib-table
+evidence/pcb-engineering-20261203/replay/plane-void.kicad_pcb
+evidence/pcb-engineering-20261203/replay/plane-void.kicad_pro
+evidence/pcb-engineering-20261203/replay/replay-output.txt
+evidence/pcb-engineering-20261203/replay/replay.py
+evidence/pcb-engineering-20261203/replay/reports/continuous.drc.json
+evidence/pcb-engineering-20261203/replay/reports/continuous.geometry.txt
+evidence/pcb-engineering-20261203/replay/reports/disconnected.drc.json
+evidence/pcb-engineering-20261203/replay/reports/disconnected.geometry.txt
+evidence/pcb-engineering-20261203/replay/reports/off-trace-void.drc.json
+evidence/pcb-engineering-20261203/replay/reports/off-trace-void.geometry.txt
+evidence/pcb-engineering-20261203/replay/reports/plane-void.drc.json
+evidence/pcb-engineering-20261203/replay/reports/plane-void.geometry.txt
+evidence/pcb-engineering-20261203/replay/rule.json
+evidence/pending5-r3-20261204/README.md
+evidence/pending5-r3-20261204/count-after.txt
+evidence/pending5-r3-20261204/count-before.txt
+evidence/pending5-r3-20261204/ekb-doc-000072.py
+evidence/pending5-r3-20261204/ekb-doc-000072.txt
+evidence/pending5-r3-20261204/ekb-doc-000104.sh
+evidence/pending5-r3-20261204/ekb-doc-000104.txt
+evidence/pending5-r3-20261204/ekb-doc-000106.sh
+evidence/pending5-r3-20261204/ekb-doc-000106.txt
+evidence/pending5-r3-20261204/ekb-doc-000113.py
+evidence/pending5-r3-20261204/ekb-doc-000113.txt
+evidence/pending5-r3-20261204/ekb-doc-000116.py
+evidence/pending5-r3-20261204/ekb-doc-000116.txt
+evidence/pending5-r3-20261204/environment.txt
+evidence/pending5-r3-20261204/eval-route-details.txt
+evidence/pending5-r3-20261204/eval-route.txt
+evidence/pending5-r3-20261204/eval-unittest.txt
+evidence/pending5-r3-20261204/level-delta.txt
+evidence/pending5-r3-20261204/links-after.txt
+evidence/pending5-r3-20261204/links-before.txt
+evidence/pending5-r3-20261204/pending-before.tsv
+projects/README.md
+projects/connected-gateway-device/Makefile
+projects/connected-gateway-device/README.md
+projects/connected-gateway-device/build-record.md
+projects/connected-gateway-device/ota-persistence.md
+projects/connected-gateway-device/ota_persistence.py
+projects/connected-gateway-device/src/gateway.c
+projects/connected-gateway-device/src/gateway.h
+projects/connected-gateway-device/tests/main.c
+projects/connected-gateway-device/tests/test_ota_persistence.py
+projects/realtime-motor-control/Makefile
+projects/realtime-motor-control/README.md
+projects/realtime-motor-control/build-record.md
+projects/realtime-motor-control/src/control.c
+projects/realtime-motor-control/src/control.h
+projects/realtime-motor-control/tests/main.c
+projects/resource-constrained-sensor-node/Makefile
+projects/resource-constrained-sensor-node/README.md
+projects/resource-constrained-sensor-node/build-record.md
+sources/D01.md
+sources/D02.md
+sources/D03.md
+sources/D04.md
+sources/D05.md
+projects/resource-constrained-sensor-node/src/node.c
+sources/D06.md
+sources/D07.md
+projects/resource-constrained-sensor-node/src/node.h
+sources/D08.md
+sources/D09.md
+sources/D10.md
+sources/D11.md
+sources/D12.md
+sources/D13.md
+sources/D14.md
+sources/README.md
+evidence/pending5-r4-20261204/README.md
+evidence/pending5-r4-20261204/count-after.txt
+evidence/pending5-r4-20261204/count-before.txt
+evidence/pending5-r4-20261204/ekb-doc-000067.py
+evidence/pending5-r4-20261204/ekb-doc-000067.txt
+evidence/pending5-r4-20261204/ekb-doc-000068.py
+projects/resource-constrained-sensor-node/tests/main.c
+evidence/pending5-r4-20261204/ekb-doc-000068.txt
+evidence/pending5-r4-20261204/ekb-doc-000074.py
+evidence/pending5-r4-20261204/ekb-doc-000074.txt
+evidence/pending5-r4-20261204/ekb-doc-000078.py
+evidence/pending5-r4-20261204/ekb-doc-000078.txt
+evidence/pending5-r4-20261204/ekb-doc-000083.py
+evidence/pending5-r4-20261204/ekb-doc-000083.txt
+evidence/pending5-r4-20261204/environment.txt
+evidence/pending5-r4-20261204/eval-route-details.txt
+evidence/pending5-r4-20261204/eval-route.txt
+evidence/pending5-r4-20261204/eval-unittest.txt
+evidence/pending5-r4-20261204/level-delta.txt
+evidence/pending5-r4-20261204/links-after.txt
+evidence/pending5-r4-20261204/links-before.txt
+evidence/pending5-r4-20261204/pending-before.tsv
+evidence/pending5-r4-20261204/signoff-sha256.txt
+evidence/pending5-r4-20261204/tools-unittest.txt
+templates/project-onboarding/AGENTS.md.template
+templates/project-onboarding/README.md
+projects/sensor-node-benchmark/.gitignore
+projects/sensor-node-benchmark/Makefile
+projects/sensor-node-benchmark/README.md
+projects/sensor-node-benchmark/build-record.md
+projects/sensor-node-benchmark/src/main.c
+evidence/product-signoff-r2-20261204/README.md
+evidence/product-signoff-r2-20261204/SHA256SUMS
+research/README.md
+tools/add_metadata.py
+research/decisions.md
+tools/build_site.py
+research/landscape.md
+evidence/product-signoff-r2-20261204/baseline/archived-report-compare.log
+evidence/product-signoff-r2-20261204/baseline/drc.json
+evidence/product-signoff-r2-20261204/baseline/drc.log
+evidence/product-signoff-r2-20261204/baseline/erc.json
+evidence/product-signoff-r2-20261204/baseline/erc.log
+evidence/product-signoff-r2-20261204/baseline/product-input-sha256.txt
+evidence/product-signoff-r2-20261204/baseline/product-readonly-verify.log
+tools/check_links.py
+evidence/product-signoff-r2-20261204/baseline/reference-screen.json
+evidence/product-signoff-r2-20261204/baseline/reference-screen.log
+tools/data/repair-simpson.csv
+tools/repair_groups.py
+skills/README.md
+tools/tests/test_decision_tools.py
+evidence/product-signoff-r2-20261204/candidate/drc.json
+tools/uart_buffer_budget.py
+evidence/product-signoff-r2-20261204/candidate/drc.log
+evidence/product-signoff-r2-20261204/candidate/erc.json
+tools/validate_skills.py
+evidence/product-signoff-r2-20261204/candidate/erc.log
+tools/verify_stage19_examples.py
+evidence/product-signoff-r2-20261204/candidate/netlist-compare.log
+evidence/product-signoff-r2-20261204/candidate/project-sha256.txt
+evidence/product-signoff-r2-20261204/candidate/reference-screen.json
+skills/analyze-boot-crash-log/SKILL.md
+evidence/product-signoff-r2-20261204/candidate/reference-screen.log
+skills/analyze-boot-crash-log/example.md
+evidence/product-signoff-r2-20261204/candidate/routing-inventory.json
+skills/analyze-boot-crash-log/fault.py
+evidence/product-signoff-r2-20261204/erc-groups.json
+evidence/product-signoff-r2-20261204/erc-items.csv
+evidence/product-signoff-r2-20261204/erc_inventory.py
+skills/analyze-boot-crash-log/kb-manifest.json
+skills/analyze-boot-crash-log/run-record.md
+workflows/README.md
+workflows/design-review.md
+workflows/field-intermittent-fault.md
+workflows/firmware-release.md
+workflows/learn-new-topic.md
+workflows/new-board-bringup.md
+workflows/production-test-traceability.md
+skills/analyze-resources/SKILL.md
+skills/analyze-resources/example.md
+skills/analyze-resources/input.su
+skills/analyze-resources/kb-manifest.json
+skills/analyze-resources/run-record.md
+skills/analyze-resources/stack.py
+索引/README.md
+skills/build-peripheral-driver/SKILL.md
+索引/全局索引.md
+skills/build-peripheral-driver/example.md
+索引/学习路线图.md
+skills/build-peripheral-driver/input.json
+索引/术语表.md
+skills/build-peripheral-driver/kb-manifest.json
+skills/build-peripheral-driver/run-record.md
+索引/知识图谱.md
+skills/build-peripheral-driver/test_timing.py
+索引/验收审计.md
+skills/build-peripheral-driver/timing.py
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir.log
+evidence/product-signoff-r2-20261204/mechanical/comparison.txt
+evidence/product-signoff-r2-20261204/mechanical/control-with-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/control-without-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/environment.txt
+evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json
+evidence/product-signoff-r2-20261204/mechanical/historical-input-verify.log
+evidence/product-signoff-r2-20261204/mechanical/historical-project-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/observed-global-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/original-command-excerpt.txt
+evidence/product-signoff-r2-20261204/mechanical/original-erc.json
+evidence/product-signoff-r2-20261204/mechanical/original-erc.log
+evidence/product-signoff-r2-20261204/mechanical/with-erc.json
+evidence/product-signoff-r2-20261204/mechanical/with.log
+evidence/product-signoff-r2-20261204/mechanical/without-erc.json
+evidence/product-signoff-r2-20261204/mechanical/without.log
+evidence/product-signoff-r2-20261204/patches/snapshot-candidate.patch
+evidence/product-signoff-r2-20261204/replay.log
+evidence/product-signoff-r2-20261204/replay.sh
+skills/compare-devices-protocols/SKILL.md
+skills/compare-devices-protocols/example.md
+skills/compare-devices-protocols/input.json
+skills/compare-devices-protocols/kb-manifest.json
+skills/compare-devices-protocols/run-record.md
+skills/compare-devices-protocols/score.py
+skills/review-ota-rollback/SKILL.md
+skills/review-ota-rollback/example.md
+skills/review-ota-rollback/input.json
+skills/review-ota-rollback/kb-manifest.json
+skills/review-ota-rollback/ota.py
+skills/review-ota-rollback/run-record.md
+skills/debug-concurrency/SKILL.md
+skills/debug-concurrency/example.md
+skills/debug-concurrency/input.json
+skills/debug-concurrency/kb-manifest.json
+skills/debug-concurrency/rta.py
+skills/debug-concurrency/run-record.md
+evidence/quality-upgrade-round2-coverage-20261204/after.log
+evidence/quality-upgrade-round2-coverage-20261204/before.log
+evidence/quality-upgrade-round2-coverage-20261204/coverage.log
+evidence/quality-upgrade-round2-coverage-20261204/environment.log
+evidence/quality-upgrade-round2-coverage-20261204/input-excerpts.log
+evidence/quality-upgrade-round2-coverage-20261204/link-check.log
+evidence/quality-upgrade-round2-coverage-20261204/lookup.log
+evidence/quality-upgrade-round2-coverage-20261204/replay.py
+skills/review-protocol-boundaries/SKILL.md
+skills/review-protocol-boundaries/example.md
+skills/review-protocol-boundaries/input.json
+skills/review-protocol-boundaries/kb-manifest.json
+skills/review-protocol-boundaries/protocol.py
+skills/review-protocol-boundaries/run-record.md
+skills/field-fault-lessons/SKILL.md
+skills/field-fault-lessons/example.md
+skills/field-fault-lessons/input.json
+skills/field-fault-lessons/kb-manifest.json
+skills/field-fault-lessons/lessons.py
+skills/field-fault-lessons/run-record.md
+skills/teach-experiment/SKILL.md
+skills/teach-experiment/answers.json
+skills/teach-experiment/example.md
+skills/teach-experiment/kb-manifest.json
+skills/teach-experiment/questions.json
+skills/teach-experiment/quiz.py
+skills/teach-experiment/run-record.md
+skills/plan-tests/SKILL.md
+skills/plan-tests/example.md
+skills/plan-tests/input.json
+skills/plan-tests/kb-manifest.json
+skills/plan-tests/plan.py
+skills/plan-tests/run-record.md
+skills/read-datasheet-constraints/SKILL.md
+skills/read-datasheet-constraints/constraints.py
+skills/read-datasheet-constraints/example.md
+skills/read-datasheet-constraints/input.csv
+skills/version-diff-migration/SKILL.md
+skills/read-datasheet-constraints/kb-manifest.json
+skills/version-diff-migration/diff.py
+skills/read-datasheet-constraints/run-record.md
+skills/version-diff-migration/example.md
+skills/version-diff-migration/kb-manifest.json
+skills/version-diff-migration/new.conf
+skills/version-diff-migration/old.conf
+skills/version-diff-migration/run-record.md
+evidence/reference-chain-20261203/real-rule.json
+evidence/reference-chain-20261203/repository-checks.log
+evidence/reference-chain-20261203/results.txt
+evidence/reference-chain-20261203/run.sh
+evidence/reference-chain-20261203/split30.kicad_pcb
+evidence/reference-chain-20261203/split24.kicad_pcb
+evidence/reference-chain-20261203/split30.kicad_pro
+evidence/reference-chain-20261203/split24.kicad_pro
+evidence/reference-chain-20261203/complete.kicad_pro
+evidence/reference-chain-20261203/fp-lib-table
+evidence/reference-chain-20261203/gap-drc.json
+evidence/reference-chain-20261203/gap.kicad_pcb
+evidence/reference-chain-20261203/gap.kicad_pro
+evidence/reference-chain-20261203/make_cases.py
+evidence/reference-chain-20261203/real-output.txt
+evidence/reference-chain-20261203/branch.kicad_pcb
+evidence/reference-chain-20261203/branch.kicad_pro
+evidence/reference-chain-20261203/check-before.py
+evidence/reference-chain-20261203/complete.kicad_pcb
+evidence/reference-chain-20261203/baseline-drc.json
+evidence/reference-chain-20261203/baseline-output.txt
+evidence/reference-chain-20261203/README.md
+evidence/step3-product-audit-h03-20261204/SHA256SUMS
+evidence/step3-product-audit-h03-20261204/drc.json
+evidence/step3-product-audit-h03-20261204/erc.json
+evidence/step3-product-audit-h03-20261204/input-sha256.txt
+evidence/rx0-tuning-r3-20261204/after-check.json
+evidence/rx0-tuning-r3-20261204/after-drc.json
+evidence/rx0-tuning-r3-20261204/after-drc.log
+evidence/rx0-tuning-r3-20261204/after-reference-screen.json
+evidence/rx0-tuning-r3-20261204/before-check.json
+evidence/rx0-tuning-r3-20261204/before-drc.json
+evidence/rx0-tuning-r3-20261204/before-drc.log
+evidence/rx0-tuning-r3-20261204/before-reference-screen.json
+evidence/rx0-tuning-r3-20261204/boards-after-refill-sha256.txt
+evidence/rx0-tuning-r3-20261204/boards-before-refill-sha256.txt
+evidence/rx0-tuning-r3-20261204/candidate.patch
+evidence/rx0-tuning-r3-20261204/compare_reference.py
+evidence/rx0-tuning-r3-20261204/drc-diff.json
+evidence/rx0-tuning-r3-20261204/exit-status.txt
+evidence/rx0-tuning-r3-20261204/geometry.json
+evidence/rx0-tuning-r3-20261204/product-input-sha256.txt
+evidence/rx0-tuning-r3-20261204/product-output-sha256.txt
+evidence/rx0-tuning-r3-20261204/reference-diff.json
+evidence/rx0-tuning-r3-20261204/replay.sh
+evidence/rx0-tuning-r3-20261204/skew.json
+evidence/rx0-tuning-r3-20261204/tune_rx0.py
+evidence/rx0-tuning-r3-20261204/zones-after-refill.json
+evidence/rx0-tuning-r3-20261204/zones-before-refill.json
+examples/net01/README.md
+examples/net01/after/node.c
+examples/net01/after/node.h
+examples/pcb-reference-lab/README.md
+examples/pcb-reference-lab/check_reference.py
+examples/pcb-reference-lab/fp-lib-table
+examples/pcb-reference-lab/moved-void.kicad_pcb
+examples/pcb-reference-lab/moved-void.kicad_pro
+examples/pcb-reference-lab/plane-void.drc.json
+examples/pcb-reference-lab/plane-void.geometry.txt
+examples/pcb-reference-lab/plane-void.kicad_pcb
+examples/pcb-reference-lab/plane-void.kicad_pro
+examples/pcb-reference-lab/rule.json
+examples/pcb-reference-lab/run-attempt.txt
+examples/pcb-reference-lab/variant.diff
+examples/net01/before/node.c
+examples/net01/before/node.h
+examples/net01/evidence/net01-after.txt
+examples/net01/evidence/net01-before.txt
+examples/net01/evidence/stage3-tests.txt
+examples/net01/tests/e2e_source.c
+examples/net01/tests/net01_acceptance.c
+examples/net01/tests/test_receiver.py
+examples/net01/receiver/receiver.py
+evidence/signoff-r4-20261204/README.md
+evidence/signoff-r4-20261204/SHA256SUMS
+evidence/signoff-r4-20261204/after/drc.json
+evidence/signoff-r4-20261204/after/drc.log
+evidence/signoff-r4-20261204/after/erc.json
+evidence/signoff-r4-20261204/after/erc.log
+evidence/signoff-r4-20261204/after/exit-status.txt
+evidence/signoff-r4-20261204/after/layer-moves.json
+evidence/signoff-r4-20261204/after/project-sha256.txt
+evidence/signoff-r4-20261204/after/reference-analysis.json
+evidence/signoff-r4-20261204/after/reference-screen.json
+evidence/signoff-r4-20261204/after/route-graft.json
+evidence/signoff-r4-20261204/after/rx0-check.json
+evidence/signoff-r4-20261204/analyze-reference.py
+evidence/signoff-r4-20261204/apply_nc.py
+evidence/signoff-r4-20261204/audit-pcie.py
+evidence/signoff-r4-20261204/before/drc.json
+evidence/signoff-r4-20261204/before/drc.log
+evidence/signoff-r4-20261204/before/erc.json
+evidence/signoff-r4-20261204/before/erc.log
+evidence/signoff-r4-20261204/before/exit-status.txt
+evidence/signoff-r4-20261204/before/project-sha256.txt
+evidence/signoff-r4-20261204/before/reference-analysis.json
+evidence/signoff-r4-20261204/before/reference-screen.json
+evidence/signoff-r4-20261204/before/rx0-check.json
+evidence/signoff-r4-20261204/candidate.patch
+evidence/signoff-r4-20261204/erc-decisions.csv
+evidence/signoff-r4-20261204/erc-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/after/drc.json
+evidence/signoff-r4-20261204/follow-up/after/drc.log
+evidence/signoff-r4-20261204/follow-up/after/erc.json
+evidence/signoff-r4-20261204/follow-up/after/erc.log
+evidence/signoff-r4-20261204/follow-up/after/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/after/geometry-audit.json
+evidence/signoff-r4-20261204/follow-up/after/product-head.txt
+evidence/signoff-r4-20261204/follow-up/after/product-mount.txt
+evidence/signoff-r4-20261204/follow-up/after/product-status.txt
+evidence/signoff-r4-20261204/follow-up/after/project-sha256.txt
+evidence/signoff-r4-20261204/follow-up/after/reference-screen-legacy.json
+evidence/signoff-r4-20261204/follow-up/after/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/after/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/audit_geometry.py
+evidence/signoff-r4-20261204/follow-up/before/drc.json
+evidence/signoff-r4-20261204/follow-up/before/drc.log
+evidence/signoff-r4-20261204/follow-up/before/erc.json
+evidence/signoff-r4-20261204/follow-up/before/erc.log
+evidence/signoff-r4-20261204/follow-up/before/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/before/project-sha256.txt
+evidence/signoff-r4-20261204/follow-up/before/reference-screen-legacy.json
+evidence/signoff-r4-20261204/follow-up/before/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/before/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/candidate.patch
+evidence/signoff-r4-20261204/follow-up/erc-decisions.csv
+evidence/signoff-r4-20261204/follow-up/erc-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/erc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/erc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/changes.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/changes.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/tune.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/erc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/erc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/pin-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/erc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/erc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/tool-versions.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/README.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/add_ground_pour.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/apply_terminations.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/archive-sha256.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/check-links-restored.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/check-links.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv
+evidence/signoff-r4-20261204/follow-up/frozen-input/input-route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/patch-check.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/pending-replay.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-baseline.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-commit.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/evidence/step3-baseline-adoption-20261203/README.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/evidence/step3-baseline-adoption-20261203/reference_screen.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/requirements/v5-frozen-design-input.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-push.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/product.patch.gz
+evidence/signoff-r4-20261204/follow-up/frozen-input/public-sources-sha256.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/revisions.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/tune_pairs.py
+evidence/signoff-r4-20261204/follow-up/reference_screen.py
+evidence/signoff-r4-20261204/follow-up/replay.sh
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/drc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/drc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/reference-analysis.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/reference-screen.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/drc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/drc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/reference-analysis.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/reference-screen.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/git-apply-check.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/pcie-route-audit.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/replay-exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/replay.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/tool-versions.log
+evidence/signoff-r4-20261204/follow-up/verify_decisions.py
+evidence/signoff-r4-20261204/island-probe/drc.json
+evidence/signoff-r4-20261204/island-probe/drc.log
+evidence/signoff-r4-20261204/island-probe/exit-status.txt
+evidence/signoff-r4-20261204/island-probe/reference-screen.json
+evidence/signoff-r4-20261204/patches.log
+evidence/signoff-r4-20261204/pcie-route-audit.json
+evidence/signoff-r4-20261204/product-commit.txt
+evidence/signoff-r4-20261204/product-existing/after-sha256.txt
+evidence/signoff-r4-20261204/product-existing/before-sha256.txt
+evidence/signoff-r4-20261204/product-existing/drc-refill.json
+evidence/signoff-r4-20261204/product-existing/drc-refill.log
+evidence/signoff-r4-20261204/product-existing/erc.json
+evidence/signoff-r4-20261204/product-existing/erc.log
+evidence/signoff-r4-20261204/product-existing/exit-status.txt
+evidence/signoff-r4-20261204/product-existing/git-status.txt
+evidence/signoff-r4-20261204/product-existing/mount.txt
+evidence/signoff-r4-20261204/product-existing/reference-screen.json
+evidence/signoff-r4-20261204/product-tracked-sha256.txt
+evidence/signoff-r4-20261204/replay.log
+evidence/signoff-r4-20261204/replay.sh
+evidence/signoff-r4-20261204/verify-decisions.py
+01-基础知识/计算机组成原理.md:85:地址、数据和控制信息通过互连传递；一次访问可能受仲裁、等待状态及外设响应时间影响。内存映射外设将设备控制接口放在地址空间中，但寄存器读写可能有副作用，例如读取清除状态或者写一清除标志。具体行为必须查参考手册，不能假设读改写对所有寄存器安全。多个执行上下文或直接内存访问设备共享数据时，还要考虑缓存一致性和内存屏障，具体步骤由架构与平台文档决定。
+02-进阶知识/CAN总线端到端设计与故障定位.md:18:relations: [{"type": "same_mechanism", "target": "ekb-doc-000188", "evidence": "02-进阶知识/CAN总线端到端设计与故障定位.md#原理与边界 与 docs/deep/can-bus-deep.md#零基础概念：经典 CAN 显隐性位仲裁、终端和 ACK；CAN FD 须另查数据阶段规则。"}]
+02-进阶知识/CAN总线端到端设计与故障定位.md:34:- CAN 控制器负责成帧、仲裁、错误检测及状态机。
+02-进阶知识/CAN总线端到端设计与故障定位.md:36:- 显性位会覆盖隐性位，仲裁失败的发送者退让而非破坏帧。
+02-进阶知识/CAN总线端到端设计与故障定位.md:66:- 评估最坏仲裁延迟、错误重发与总线占用的任务期限。
+02-进阶知识/CAN总线端到端设计与故障定位.md:79:- 仅重载下丢失时区分总线仲裁拥塞、接收溢出与应用处理阻塞。
+02-进阶知识/CAN总线端到端设计与故障定位.md:96:- 应用层超时阈值应覆盖预期仲裁延迟及规定重传。
+02-进阶知识/CAN总线端到端设计与故障定位.md:116:- **仲裁**：较高优先级报文可能延迟较低优先级报文。
+02-进阶知识/CAN总线端到端设计与故障定位.md:117:- **仲裁**：应用 deadline 需考虑最坏总线占用和重传。
+02-进阶知识/CAN总线端到端设计与故障定位.md:132:- **诊断**：仅高负载下失败时查仲裁延迟和接收溢出。
+02-进阶知识/CAN总线端到端设计与故障定位.md:150:- 仲裁丢失：记录优先级关系，不能直接当成位错误。
+02-进阶知识/CAN总线端到端设计与故障定位.md:166:- [CAN总线详解](CAN总线详解.md)：复习 CAN 帧和仲裁机制。
+02-进阶知识/CAN总线详解.md:18:relations: [{"type": "same_mechanism", "target": "ekb-doc-000144", "evidence": "本页“核心概念”与 02-进阶知识/CAN总线端到端设计与故障定位.md#原理与边界 均讨论CAN 仲裁及总线；适用边界见各自正文"}]
+02-进阶知识/CAN总线详解.md:24:CAN 是多节点共享总线，节点根据报文标识符进行非破坏性仲裁。控制器负责帧和错误处理，收发器负责电气接口；应用还需定义标识符、数据编码、周期和故障策略。
+02-进阶知识/CAN总线详解.md:31:同一总线上的节点需要兼容的位时序与物理层设计。终端电阻、支线长度、共模范围及隔离需求取决于所用收发器、拓扑和适用标准。经典 CAN 与 CAN FD 的帧格式和数据阶段能力不同，不能仅凭控制器名称判断互操作性。仲裁优先级由实际仲裁位决定，扩展帧与标准帧比较时还需考虑帧格式位。
+02-进阶知识/CAN总线详解.md:37:设计报文数据库时，应明确每个标识符的发送者、发送周期、字节序、缩放、偏移、无效值以及超时后的处理。接收端需要校验长度与数据范围，不能把收到任意帧当成有效业务状态。错误帧、重传和仲裁会占用总线时间，因此负载估算要包含最坏情况下的开销和突发，而不是仅将有效数据字节相加。总线关闭后的恢复策略需兼顾控制器能力和系统安全要求；自动恢复并不意味着故障根因消失。测试应覆盖单节点、缺失确认、负载增加和断线恢复等情形。
+02-进阶知识/CAN总线详解.md:43:以下程序只演示同为标准数据帧时标识符数值较小者优先，未模拟完整仲裁与电气层。
+02-进阶知识/Linux驱动.md:7:keywords: ["Linux 驱动", "进阶知识", "驱动", "I2C", "Linux", "中断"]
+02-进阶知识/Linux驱动.md:24:## 场景：I2C 传感器读取身份寄存器
+02-进阶知识/Linux驱动.md:28:**方案**：在 probe 时确认适配器支持所需 SMBus 操作，再读数据手册规定的身份寄存器；负返回值原样传播，读到不匹配值时拒绝绑定。下例仅展示一个辅助函数，不注册驱动，也不假定任何器件参数。API 参见 [Linux I2C 接口文档](https://docs.kernel.org/i2c/smbus-protocol.html)。
+02-进阶知识/Linux驱动.md:30:**代码**：与已有驱动一起编译；`reg` 和 `expected` 由该型号驱动提供。只有设备明确支持 SMBus byte data 协议时才使用此接口，否则按芯片时序使用正确的 I2C 传输。
+02-进阶知识/Linux驱动.md:34:#include <linux/i2c.h>
+02-进阶知识/Linux驱动.md:37:static int sensor_check_id(struct i2c_client *client, u8 reg, u8 expected)
+02-进阶知识/Linux驱动.md:40:    if (!i2c_check_functionality(client->adapter,
+02-进阶知识/Linux驱动.md:41:                                 I2C_FUNC_SMBUS_READ_BYTE_DATA))
+02-进阶知识/Linux驱动.md:43:    id = i2c_smbus_read_byte_data(client, reg);
+02-进阶知识/README.md:22:场景实践：[FreeRTOS 串口队列](FreeRTOS.md)、[Linux I2C 身份检查](Linux驱动.md)、[串口帧解析](通信协议.md)、[双槽试运行](Bootloader与OTA.md)；平台片段与主机模型的验证边界见各文。
+02-进阶知识/STM32实验包.md:26:1. 用 STM32CubeIDE 新建 STM32 Project，精确选择 STM32F103C8Tx（C8T6），固件包选 STM32CubeF1；生成默认 HAL 工程。编译器、启动文件、链接脚本、CMSIS、HAL 和 `stm32f1xx_hal_conf.h` 由工程提供；不要另建裸 C 工程。HAL 配置中启用 GPIO、RCC、CORTEX、FLASH，以及各实验使用的 TIM、ADC、UART、I2C 模块，并确保对应 HAL 驱动源文件（含需要的扩展模块）参与构建。保留默认 HAL MSP 文件，外设引脚和时钟由下列代码配置。
+02-进阶知识/STM32实验包.md:263:## 实验 6：I2C 传感器读取
+02-进阶知识/STM32实验包.md:267:**接线**：BMP280 模块使用与 3.3 V I/O 兼容的供电和电平；PB6→SCL、PB7→SDA、共地。两线各需上拉至 3.3 V；先核对模块是否已有上拉，电阻按总线电容和器件手册选择。CSB 接高以选择 I2C，SDO 接 GND 选 7 位地址 0x76；引脚以模块原理图为准。PA9（USART1 TX）→ USB 转 TTL RX，PA10（USART1 RX）← USB 转 TTL TX，GND 共地；终端 9600、8N1、无流控。
+02-进阶知识/STM32实验包.md:303:    GPIO_InitTypeDef g = {0}; I2C_HandleTypeDef bus = {0};
+02-进阶知识/STM32实验包.md:306:    HAL_Init(); uart_init(); __HAL_RCC_GPIOB_CLK_ENABLE(); __HAL_RCC_I2C1_CLK_ENABLE();
+02-进阶知识/STM32实验包.md:309:    bus.Instance = I2C1; bus.Init.ClockSpeed = 100000; bus.Init.DutyCycle = I2C_DUTYCYCLE_2;
+02-进阶知识/STM32实验包.md:310:    bus.Init.OwnAddress1 = 0; bus.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+02-进阶知识/STM32实验包.md:311:    bus.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE; bus.Init.OwnAddress2 = 0;
+02-进阶知识/STM32实验包.md:312:    bus.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE; bus.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+02-进阶知识/STM32实验包.md:313:    if (HAL_I2C_Init(&bus) != HAL_OK) Error_Handler();
+02-进阶知识/STM32实验包.md:315:    if (HAL_I2C_Mem_Read(&bus, addr, 0xD0, I2C_MEMADD_SIZE_8BIT, &id, 1, 100) != HAL_OK) Error_Handler();
+02-进阶知识/STM32实验包.md:317:    if (HAL_I2C_Mem_Write(&bus, addr, 0xF4, I2C_MEMADD_SIZE_8BIT, &config, 1, 100) != HAL_OK) Error_Handler();
+02-进阶知识/STM32实验包.md:320:        if (HAL_I2C_Mem_Read(&bus, addr, 0xFA, I2C_MEMADD_SIZE_8BIT, raw, 3, 100) != HAL_OK) Error_Handler();
+02-进阶知识/STM32实验包.md:334:传感器寄存器、地址和补偿公式见 [Bosch BMP280 数据手册](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf)。I2C HAL 参数使用左移一位的地址；上面读取的是 BMP280 温度原始寄存器而非 BME280 的完整环境数据。
+02-进阶知识/中断与DMA详解.md:24:中断把异步事件转成处理器可响应的控制流；DMA 在外设请求和总线仲裁下搬运数据。二者协作可以让 CPU 只在半缓冲或整缓冲完成时处理一批数据，但 DMA 本身并不理解应用帧。
+02-进阶知识/通信协议.md:22:UART、SPI、I2C 和 CAN 的电气层、帧结构及仲裁规则不同。协议设计要同时明确定界、长度、字节序、完整性检查、超时和错误后的重同步。
+02-进阶知识/通信协议.md:69:I2C 初学者可从[两根线读到应答](../docs/deep/i2c-spi-uart-timing.md#从两根线读到应答)开始，按 SCL 数出地址和第九个应答时钟。
+02-进阶知识/通信协议.md:98:半双工链路要明确发送与接收的切换时机，发送寄存器空并不一定表示最后一个停止位已经离开引脚。总线仲裁与错误恢复取决于所选协议，不能将一种总线的应答或重试规则套用到另一种总线。针对二进制数据设计解析器时，应测试分片到达、多帧合并、噪声前缀、长度异常和校验失败后的重新同步。示例的简单累加和只用于教学，既不是通用循环冗余校验，也不能验证消息真实性。
+03-企业级项目全流程/实时性预算与WCET估算.md:67:- 列出输出驱动排队、总线仲裁及硬件生效延迟。
+03-企业级项目全流程/汽车电子应用入口.md:69:控制响应延迟时分解发送周期、调度、总线仲裁与输出处理。
+03-企业级项目全流程/汽车电子应用入口.md:109:检查：估算高负载及仲裁延迟。
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md:7:keywords: ["端到端示例项目：智能环境监测仪", "企业级项目全流程", "测试", "I2C", "传感器", "电源"]
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md:44:| 温湿度 | SHT31-DIS，数字 I2C，可减少模拟调理 | 对比其他传感器须核对精度、供货、校准和封装；[数据手册](https://admin.sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf)规定接口、电气与误差 |
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md:48:接口约定：I2C1 PB6=SCL、PB7=SDA，SHT31 ADDR 接低，7 位地址 `0x44`；HAL F1 地址参数采用 `0x44 << 1`，不能把读写位重复移位。USART1 PA9=TX、PA10=RX，115200、8N1；USB-UART RX 接 PA9、TX 接 PA10、GND 共地，仅接收时可不接 PA10。不要接 RS-232 电压。SHT31 的 VDD 接 3.3V、GND 接地；I2C 上拉至 3.3V，两线各一个，初始设计值 4.7 kΩ，确认模块上是否已有上拉，按总线电容、时序及灌电流校核。ADDR、复位等脚按器件手册和实际模块原理图接好，不悬空。信号和供电耐压以各器件手册为准。
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md:56:PCB 将去耦靠近电源脚并缩短回路，连续地参考面，I2C 走线短且避开强干扰；传感器远离稳压器和 MCU 发热源，外壳保证空气交换并避免冷凝和污染，具体布局遵照传感器安装指南。审查封装方向、丝印、制造约束和测试点；执行 ERC/DRC 并人工复核。首板先断电测供电对地阻值及焊接，限流上电测 3.3V 与纹波，再接调试器。没有实际原理图、Gerber 或 DRC 报告时，该阶段仍为待完成。
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md:61:SysTick 计时 → 2 s 调度 → SHT31 I2C 驱动（超时、CRC）
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md:66:模块分工：`board` 管时钟/GPIO/I2C/UART；`sht31` 管命令、读取、CRC 与单位换算；`app` 管周期、超时和恢复；`report` 管协议与版本。单循环按无符号时间差调度，I2C 操作设置有限超时；失败输出 ERR，下一周期重试，成功且 CRC 正确才标 OK。避免在中断中阻塞；电源掉电与总线卡死需分别测试，若卡死恢复依赖重新初始化或硬件复位，要实现并验证其条件。
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md:68:使用[点灯教程](../00-宝宝教学/点亮第一个LED.md)同一 IDE、固件包和 SWD 配置建立新工程；CubeMX 另启用 I2C1、USART1，选择与接线一致的引脚及时钟。实现以上模块并保存 `.ioc`、源文件和构建脚本；Build 后记录编译器版本、Git commit、配置、ELF/HEX 的 SHA-256 和构建日志。接好板卡电源、SWD 与 UART，使用 IDE Debug 下载并校验，复位后用串口工具以 115200 8N1 观察。固件实现尚未提供，以上是实现与复现要求，不能将 LED 程序当作本项目固件。
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md:81:异常单要关联需求、版本及证据，修复后重新执行失败项和受影响项。接口故障可沿[I2C 无应答](../05-问题速查/I2C无应答.md)排查，按[故障模板](../05-问题速查/故障排查模板.md)记录。
+04-面试题库/STM32.md:174:#### 进阶 19：I2C 总线卡住如何排查
+04-面试题库/STM32.md:176:- **题目**：I2C 总线卡住如何排查？
+04-面试题库/STM32.md:178:- **标准答法（2分钟版）**：I2C 卡总线时我先看实际电平和波形，再决定是否恢复外设。上拉阻值、供电、电平兼容、从设备状态和时钟拉伸都可能造成等待，SDA 或 SCL 被谁拉低需要测量确认。比如从设备在传输中途复位，可能留下未完成事务；恢复时钟和停止条件是否适用要结合总线及器件手册。项目里我会设置超时，记录故障，并验证恢复失败后的复位或上报策略。
+04-面试题库/模拟面试套题.md:35:   - **追问**：I2C 为什么使用开漏？
+04-面试题库/模拟面试套题.md:76:5. **题目**：I2C 地址和 ACK 如何工作？
+04-面试题库/模拟面试套题.md:84:7. **题目**：CAN 仲裁为何不会破坏优先级较高的帧？
+04-面试题库/模拟面试套题.md:86:   - **评分要点**：解释显隐位逐位仲裁；说明错误计数、状态监控与依控制器策略恢复。
+04-面试题库/通信协议.md:18:relations: [{"type": "same_mechanism", "target": "ekb-doc-000188", "evidence": "04-面试题库/通信协议.md#基础 与 docs/deep/can-bus-deep.md#零基础概念：经典 CAN 利用显性位覆盖隐性位进行逐位仲裁；帧格式影响比较。"}]
+04-面试题库/通信协议.md:22:重点考察时序、帧格式、总线仲裁与故障定位。准备时比较具体协议的电气层和协议层，用抓包或波形解释异常。
+04-面试题库/通信协议.md:44:#### 基础 03：I2C 如何寻址和应答
+04-面试题库/通信协议.md:46:- **题目**：I2C 如何寻址和应答？
+04-面试题库/通信协议.md:52:#### 基础 04：CAN 的仲裁如何工作
+04-面试题库/通信协议.md:54:- **题目**：CAN 的仲裁如何工作？
+04-面试题库/通信协议.md:55:- **标准答法（30秒版）**：节点逐位比较发送和总线状态，发送隐性位却观察到显性位的节点退出仲裁；需按协议帧类型理解优先级。
+04-面试题库/通信协议.md:56:- **标准答法（2分钟版）**：CAN 仲裁让多个节点竞争总线时保留优先级更高的帧，而且不需要冲突后全部重发。节点发送时同时监测总线，发送隐性位却读到显性位的节点退出仲裁；具体比较还受帧格式影响。比如两个节点同时发送不同标识符，会在第一个不同的仲裁位分出先后。项目中我会结合实际帧格式分析优先级和最坏等待时间。
+04-面试题库/通信协议.md:57:- **追问链**：第一层：为什么仲裁不会破坏获胜帧？→ 第二层：标识符相同时会发生什么？
+04-面试题库/通信协议.md:58:- **易错点**：简单认为所有帧仅由数字标识符决定仲裁。
+04-面试题库/通信协议.md:150:#### 进阶 16：I2C 时钟拉伸是什么
+04-面试题库/通信协议.md:152:- **题目**：I2C 时钟拉伸是什么？
+04-面试题库/通信协议.md:211:- **标准答法（30秒版）**：将帧开销、仲裁、重传、缓冲和处理时间计入模型，再以代表性负载测量分布。
+04-面试题库/通信协议.md:212:- **标准答法（2分钟版）**：吞吐和延迟需要把协议开销及竞争一起计算，不能只用标称速率相除。帧头、校验、仲裁、重传、排队和处理都消耗时间，突发负载还会拉长尾延迟。比如总线平均利用率不高，但高优先级报文集中到达仍可能推迟低优先级报文。项目中我会先建立保守预算，再用代表性负载测量分布。
+04-面试题库/通信协议.md:259:- **标准答法（30秒版）**：统计各帧最坏长度、周期、突发和仲裁重传，计算保守负载并在目标拓扑测量。
+04-面试题库/通信协议.md:260:- **标准答法（2分钟版）**：总线负载要按最坏帧长、发送周期、突发、仲裁和重传综合估算。平均利用率只是起点，高优先级流量可能增加低优先级消息的最坏响应时间，错误重传也会占用带宽。比如多个周期消息同时释放时会形成短时拥塞。项目中我会分析关键报文期限，并在目标拓扑和代表性故障条件下测量。
+04-面试题库/高频题速记卡.md:60:26. **I2C 为什么需要上拉？** 常见 I2C 总线使用开漏输出，释放总线后的高电平由上拉网络建立。
+04-面试题库/高频题速记卡.md:61:27. **I2C 无应答先查什么？** 查供电、地、地址及读写格式，再看时钟数据波形、上拉和复位状态。
+04-面试题库/高频题速记卡.md:63:29. **CAN 如何仲裁？** 节点逐位监测总线，发送隐性位却读到显性位的节点退出仲裁，保留获胜帧。
+05-问题速查/CAN通信失败.md:48:- 原理：从仲裁、ACK 和位时序理解总线故障，阅读[CAN总线详解](../02-进阶知识/CAN总线详解.md)。
+05-问题速查/I2C无应答.md:3:title: "I2C无应答"
+05-问题速查/I2C无应答.md:6:aliases: ["I2C地址无应答"]
+05-问题速查/I2C无应答.md:7:keywords: ["I2C无应答", "问题速查", "协议", "通信", "I2C", "故障"]
+05-问题速查/I2C无应答.md:10:user_tasks: ["排查I2C无应答"]
+05-问题速查/I2C无应答.md:14:sources: [{"location": "05-问题速查/I2C无应答.md", "note": "原文定位；不代表独立验证证据"}]
+05-问题速查/I2C无应答.md:20:# I2C无应答
+05-问题速查/I2C无应答.md:22:本文帮助你理解并实践I2C无应答，并建立从原理到排查的思路。
+05-问题速查/I2C无应答.md:62:- **问：I2C无应答的关键是什么？** 答：先说明目标与约束，再解释输入、处理和输出的关系，并给出可测量的验证方式。
+05-问题速查/I2C无应答.md:80:- 面试：练习I2C 地址与总线，阅读[通信协议](../04-面试题库/通信协议.md)，结合实测结果说明定位过程。
+05-问题速查/I2C无应答.md:85:[I2C 偶发 NACK/总线挂死诊断路径](../docs/diagnosis/i2c-nack-bus-hang.md)：从电气、事务和驱动恢复逐项定位。
+05-问题速查/README.md:41:- [I2C无应答](I2C%E6%97%A0%E5%BA%94%E7%AD%94.md): I2C无应答的概念、实践或查阅入口。
+05-问题速查/README.md:60:- [I2C无应答](I2C无应答.md)
+05-问题速查/症状索引.md:32:| 失败 | I2C 不应答：[I2C无应答](I2C无应答.md)；CAN 无法通信：[CAN通信失败](CAN通信失败.md) | [通信协议](../02-进阶知识/通信协议.md)、[CAN总线详解](../02-进阶知识/CAN总线详解.md) |
+README.md:40:4. 第 4 周：[STM32 外设](02-进阶知识/STM32外设全解.md)和[通信协议](02-进阶知识/通信协议.md)；理解 GPIO、定时器及 I2C。
+eval/acceptance-answers-2026-12-03.md:3:## 案例一：I2C 地址应答
+eval/acceptance-answers-2026-12-03.md:5:- **检索原句**：I2C 400 kHz 偶发读错，地址 NACK 多而数据错误少，上升沿不慢，如何判断并检查？
+eval/acceptance-answers-2026-12-03.md:8:  2. ekb-doc-000190 / I2C 提速后偶发读错
+eval/acceptance-answers-2026-12-03.md:9:  3. ekb-doc-000072 / I2C无应答
+eval/acceptance-answers-2026-12-03.md:11:  5. ekb-doc-000021 / 场景：I2C 传感器读取身份寄存器
+eval/acceptance-answers-2026-12-03.md:12:- **找到的小节**：ekb-doc-000190 / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`（打开返回文档后定位）。
+eval/acceptance-answers-2026-12-03.md:16:## 案例二：I2C 时序裕量
+eval/acceptance-answers-2026-12-03.md:18:- **检索原句**：I2C 400 kHz 上升时间约 600 ns，4.7 千欧上拉，数据错误多，如何判断并检查？
+eval/acceptance-answers-2026-12-03.md:21:  2. ekb-doc-000072 / I2C无应答
+eval/acceptance-answers-2026-12-03.md:25:- **找到的小节**：ekb-doc-000190 / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`（打开返回文档后定位）。
+eval/test_route_acceptance.py:51:        name = 'I2C 提速读错'
+eval/acceptance-cases/case-1.md:1:# I2C 案例一
+eval/acceptance-cases/case-1.md:3:板子 I2C 提速到 400 kHz 后偶发读错。驱动日志统计（10 分钟）：addr_nack=142，data_err=3，timeout=0，成功读取 8120 次。示波器粗看 SCL/SDA 上升沿不慢。请判断问题更像哪一类，并给出下一步检查。
+eval/acceptance-cases/case-2.md:1:# I2C 案例二
+eval/acceptance-cases/case-2.md:3:I2C 在 400 kHz 下偶发读错。波形实测：SCL 上升时间约 620 ns，SDA 上升时间约 580 ns，上拉电阻 4.7 kΩ，总线挂了 4 个器件。日志：addr_nack=5，data_err=96，timeout=2。请判断问题更像哪一类，并给出下一步检查。
+eval/troubleshoot-skill-eval-2026-12-02.md:32:## 纸面走查二：I2C 偶发 NACK 与总线挂死
+eval/troubleshoot-skill-eval-2026-12-02.md:34:依据：[I2C 诊断路径](../docs/diagnosis/i2c-nack-bus-hang.md)。**虚构场景**：单主机与多个从机的 I2C 总线在写事务被中断后偶发超时，空闲时 SDA 低、SCL 高；地址阶段先前也偶发 NACK。主机日志与波形有时间戳，允许的业务中断条件尚待确认。下列逐步新增证据均为假设，不代表实测。
+eval/troubleshoot-skill-eval-2026-12-02.md:52:| 建外设驱动并验证时序 | `python3 skills/build-peripheral-driver/timing.py skills/build-peripheral-driver/input.json` | 0 | I2C 100000 Hz、建立/保持合格；SPI 2000000 Hz、建立不合格；UART 分频 69、误差 +0.644% 合格。 | 成功 |
+eval/public/questions.md:18:| EV-P-012 | D06 | 报错 | I2C 发地址后没有 ACK，要先量哪里？ | `ekb-doc-000072` + `05-问题速查/I2C无应答.md` | 指出地址、供电、上拉和总线波形的检查 | 进阶 |
+eval/public/questions.md:39:| EV-P-033 | D05/D06 | 现象 | I2C 线加长后地址偶尔没 ACK，该看什么波形？ | `ekb-doc-000072` + `05-问题速查/I2C无应答.md` | 测 SDA/SCL 上升沿和电平并核对上拉及地址 | 进阶 |
+eval/stage17-batch2-reference-counts.md:14:| 8 | `05-问题速查/I2C无应答.md` | 56 | 12 | 44 |
+eval/stage17-batch2-reference-counts.md:16:| 10 | `docs/deep/i2c-spi-uart-timing.md` | 52 | 20 | 32 |
+eval/stage17-batch2-reference-counts.md:18:| 12 | `docs/diagnosis/i2c-nack-bus-hang.md` | 45 | 17 | 28 |
+eval/stage17-batch2-reference-counts.md:40:| 34 | `docs/problems/i2c-speedup-read-errors.md` | 25 | 4 | 21 |
+eval/results-2026-12-02.md:83:| HardFault、I2C 纸面走查 | 2/2 所选路径指引明确 | 各 5 个走查步骤；耗时未记录；介入 0 | 虚构情境和假设证据；非实际故障或硬件结果 |
+eval/results-2026-12-02.md:94:- 串口演示首轮信息清单及末轮边界不完整；补齐后 4 轮复验退出 0。HardFault 和 I2C 纸面路径未发现需修改的分支，证据均为假设。详见[修复记录](troubleshoot-skill-eval-2026-12-02.md#后续修复与复验2026-12-02)。
+eval/results-2026-12-02.md:107:| [i2c-spi-uart-timing.md](../docs/deep/i2c-spi-uart-timing.md) | `gcc -std=c11 -Wall -Wextra -Werror -O2 /tmp/ekb-stage2/bus.c -o /tmp/ekb-stage2/bus`（0） | `/tmp/ekb-stage2/bus`（0） | `I2C=270.0 us SPI=24.0 us UART_8N1=86.81 us` |
+assistant/assistant.py:200:        if 'i2c' not in terms:
+assistant/assistant.py:201:            terms.append('i2c')
+assistant/assistant.py:202:            expanded.add('i2c')
+eval/stage17-batch2-route-results.md:22:## 第 1 题：I2C 提速读错
+eval/stage17-batch2-route-results.md:24:实际查询原句：I2C 原来读得好好的，一加快就读错，应该先看哪里？
+eval/stage17-batch2-route-results.md:30:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage17-batch2-route-results.md:31:2. `ekb-doc-000072` / 面试怎么问 / `05-问题速查/I2C无应答.md`
+eval/stage17-batch2-route-results.md:32:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage17-batch2-route-results.md:33:4. `ekb-fault-000005` / 关联文档与评测 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage17-batch2-route-results.md:36:## 第 2 题：I2C 提速读错
+eval/stage17-batch2-route-results.md:38:实际查询原句：I2C 调到 400kHz 后经常出现 NACK，读到的数据也不对，怎么查？
+eval/stage17-batch2-route-results.md:44:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage17-batch2-route-results.md:45:2. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage17-batch2-route-results.md:46:3. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/stage17-batch2-route-results.md:47:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage17-batch2-route-results.md:50:## 第 3 题：I2C 提速读错
+eval/stage17-batch2-route-results.md:58:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage17-batch2-route-results.md:59:2. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/stage17-batch2-route-results.md:60:3. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage17-batch2-route-results.md:61:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage17-batch2-route-results.md:64:## 第 4 题：I2C 提速读错
+eval/stage17-batch2-route-results.md:72:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage17-batch2-route-results.md:73:2. `ekb-doc-000072` / 现场排查卡 / `05-问题速查/I2C无应答.md`
+eval/stage17-batch2-route-results.md:74:3. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage17-batch2-route-results.md:75:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage17-batch2-route-results.md:144:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage17-batch2-route-results.md:159:4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/stage17-batch2-route-results.md:356:5. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage17-batch2-route-results.md:369:4. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage17-batch2-route-results.md:439:4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/stage17-batch2-route-results.md:444:实际查询原句：I2C 原来读得好好的，一加快就读错，应该先看哪里？
+eval/stage17-batch2-route-results.md:448:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage17-batch2-route-results.md:449:2. `ekb-doc-000072` / 面试怎么问 / `05-问题速查/I2C无应答.md`
+eval/stage17-batch2-route-results.md:450:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage17-batch2-route-results.md:451:4. `ekb-fault-000005` / 关联文档与评测 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage17-batch2-route-results.md:455:- 答案摘录：问：I2C无应答的关键是什么？答：先说明目标与约束，再解释输入、处理和输出的关系，并给出可测量的验证方式。
+eval/stage17-batch2-route-results.md:457:- 答案摘录：I2C无应答：检查供电、地址和上拉；通信协议：核对开漏总线及时序；
+eval/stage17-batch2-route-results.md:458:- 答案摘录：仍有主要缺口：板级电源、复位、串口/I2C 波形及同故障回归；真实 Flash 掉电、信任链和回滚；
+eval/stage17-batch2-route-results.md:462:实际查询原句：没有示波器，怎么判断I2C波形对不对
+eval/stage17-batch2-route-results.md:464:CLI 断言：**通过**。首位 ekb-doc-000190 / 日志计数与统计 / docs/problems/i2c-speedup-read-errors.md。
+eval/stage17-batch2-route-results.md:466:1. `ekb-doc-000190` / 日志计数与统计 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage17-batch2-route-results.md:467:2. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/stage17-batch2-route-results.md:468:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage17-batch2-route-results.md:469:4. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage17-batch2-route-results.md:474:- 答案摘录：I2C 地址无 ACK：先确认供电、共地、七位地址和读写位约定
+eval/retrieval-run-2026-12-02.md:26:| EV-P-012 | I2C 发地址后没有 ACK，要先量哪里？ | ekb-doc-000072 | ekb-fault-000005、ekb-doc-000072、ekb-doc-000183、未登记 ID、ekb-doc-000021 | ekb-doc-000072 | 否 | 是 | 0.105 | 正常 |
+eval/retrieval-run-2026-12-02.md:47:| EV-P-033 | I2C 线加长后地址偶尔没 ACK，该看什么波形？ | ekb-doc-000072 | ekb-fault-000005、ekb-doc-000072、ekb-doc-000183、未登记 ID、未登记 ID | ekb-doc-000072 | 否 | 是 | 0.109 | 正常 |
+eval/retrieval-run-2026-12-02.md:76:| EV-P-012 | I2C 发地址后没有 ACK，要先量哪里？ | ekb-doc-000072 | ekb-doc-000190、ekb-doc-000072、ekb-fault-000005、ekb-doc-000183、ekb-doc-000068 | ekb-doc-000072 | 否 | 是 | 0.246 | 正常 |
+eval/retrieval-run-2026-12-02.md:97:| EV-P-033 | I2C 线加长后地址偶尔没 ACK，该看什么波形？ | ekb-doc-000072 | ekb-doc-000190、ekb-doc-000072、ekb-fault-000005、ekb-doc-000183、ekb-doc-000068 | ekb-doc-000072 | 否 | 是 | 0.256 | 正常 |
+eval/retrieval-run-2026-12-02.md:129:| EV-P-012 | 排序靠后：I2C 诊断路径比期望速查文档更靠前。 | 第 2。 |
+eval/retrieval-run-2026-12-02.md:140:| EV-P-033 | 排序靠后：更专门的 I2C 诊断路径高于期望速查文档。 | 第 2。 |
+eval/retrieval-run-2026-12-02.md:176:| EV-P-012 | fault-000005 因 I2C 及含 I2C 的两个别名获得多次加分，超过相同主题的 000072。 | 1 |
+eval/retrieval-run-2026-12-02.md:219:| EV-P-012 | I2C 发地址后没有 ACK，要先量哪里？ | ekb-doc-000072 | ekb-doc-000072、ekb-fault-000005、ekb-doc-000183、ekb-doc-000068、ekb-doc-000021 | ekb-doc-000072 | 是 | 是 | 0.121 | 正常 |
+eval/retrieval-run-2026-12-02.md:240:| EV-P-033 | I2C 线加长后地址偶尔没 ACK，该看什么波形？ | ekb-doc-000072 | ekb-doc-000072、ekb-fault-000005、ekb-doc-000183、ekb-doc-000084、未登记 ID | ekb-doc-000072 | 是 | 是 | 0.125 | 正常 |
+assistant/examples/01-exact-qa/output.txt:34:3. I2C/SPI/UART 时序深度
+assistant/examples/01-exact-qa/output.txt:38:   引用：ekb-doc-000183 / 延伸阅读与跳转理由 / docs/deep/i2c-spi-uart-timing.md
+eval/route-acceptance-config.json:2:  "I2C 提速读错": [
+eval/route-regression-queries.md:3:## I2C 提速读错
+eval/route-regression-queries.md:5:- I2C 原来读得好好的，一加快就读错，应该先看哪里？
+eval/route-regression-queries.md:6:- I2C 调到 400kHz 后经常出现 NACK，读到的数据也不对，怎么查？
+eval/route-regression-queries.md:66:- I2C 原来读得好好的，一加快就读错，应该先看哪里？
+eval/route-regression-queries.md:70:- 没有示波器，怎么判断I2C波形对不对
+eval/stage20-batch2-route-regression.md:22:## 第 1 题：I2C 提速读错
+eval/stage20-batch2-route-regression.md:24:实际查询原句：I2C 原来读得好好的，一加快就读错，应该先看哪里？
+eval/stage20-batch2-route-regression.md:30:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage20-batch2-route-regression.md:31:2. `ekb-doc-000072` / 面试怎么问 / `05-问题速查/I2C无应答.md`
+eval/stage20-batch2-route-regression.md:32:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage20-batch2-route-regression.md:33:4. `ekb-fault-000005` / 关联文档与评测 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage20-batch2-route-regression.md:36:## 第 2 题：I2C 提速读错
+eval/stage20-batch2-route-regression.md:38:实际查询原句：I2C 调到 400kHz 后经常出现 NACK，读到的数据也不对，怎么查？
+eval/stage20-batch2-route-regression.md:44:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage20-batch2-route-regression.md:45:2. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage20-batch2-route-regression.md:46:3. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/stage20-batch2-route-regression.md:47:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage20-batch2-route-regression.md:50:## 第 3 题：I2C 提速读错
+eval/stage20-batch2-route-regression.md:58:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage20-batch2-route-regression.md:59:2. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/stage20-batch2-route-regression.md:60:3. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage20-batch2-route-regression.md:61:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage20-batch2-route-regression.md:64:## 第 4 题：I2C 提速读错
+eval/stage20-batch2-route-regression.md:72:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage20-batch2-route-regression.md:73:2. `ekb-doc-000072` / 现场排查卡 / `05-问题速查/I2C无应答.md`
+eval/stage20-batch2-route-regression.md:74:3. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage20-batch2-route-regression.md:75:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage20-batch2-route-regression.md:144:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage20-batch2-route-regression.md:159:4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/stage20-batch2-route-regression.md:356:5. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage20-batch2-route-regression.md:369:4. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage20-batch2-route-regression.md:439:4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/stage20-batch2-route-regression.md:444:实际查询原句：I2C 原来读得好好的，一加快就读错，应该先看哪里？
+eval/stage20-batch2-route-regression.md:448:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage20-batch2-route-regression.md:449:2. `ekb-doc-000072` / 面试怎么问 / `05-问题速查/I2C无应答.md`
+eval/stage20-batch2-route-regression.md:450:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage20-batch2-route-regression.md:451:4. `ekb-fault-000005` / 关联文档与评测 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage20-batch2-route-regression.md:455:- 答案摘录：问：I2C无应答的关键是什么？答：先说明目标与约束，再解释输入、处理和输出的关系，并给出可测量的验证方式。
+eval/stage20-batch2-route-regression.md:457:- 答案摘录：I2C无应答：检查供电、地址和上拉；通信协议：核对开漏总线及时序；
+eval/stage20-batch2-route-regression.md:458:- 答案摘录：仍有主要缺口：板级电源、复位、串口/I2C 波形及同故障回归；真实 Flash 掉电、信任链和回滚；
+eval/stage20-batch2-route-regression.md:462:实际查询原句：没有示波器，怎么判断I2C波形对不对
+eval/stage20-batch2-route-regression.md:464:CLI 断言：**通过**。首位 ekb-doc-000190 / 日志计数与统计 / docs/problems/i2c-speedup-read-errors.md。
+eval/stage20-batch2-route-regression.md:466:1. `ekb-doc-000190` / 日志计数与统计 / `docs/problems/i2c-speedup-read-errors.md`
+eval/stage20-batch2-route-regression.md:467:2. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/stage20-batch2-route-regression.md:468:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/stage20-batch2-route-regression.md:469:4. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/stage20-batch2-route-regression.md:474:- 答案摘录：I2C 地址无 ACK：先确认供电、共地、七位地址和读写位约定
+eval/route-regression-results-2026-12-03.md:24:## 第 1 题：I2C 提速读错
+eval/route-regression-results-2026-12-03.md:26:实际查询原句：I2C 原来读得好好的，一加快就读错，应该先看哪里？
+eval/route-regression-results-2026-12-03.md:32:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/route-regression-results-2026-12-03.md:33:2. `ekb-doc-000072` / 面试怎么问 / `05-问题速查/I2C无应答.md`
+eval/route-regression-results-2026-12-03.md:34:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/route-regression-results-2026-12-03.md:35:4. `ekb-fault-000005` / 关联文档与评测 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/route-regression-results-2026-12-03.md:38:## 第 2 题：I2C 提速读错
+eval/route-regression-results-2026-12-03.md:40:实际查询原句：I2C 调到 400kHz 后经常出现 NACK，读到的数据也不对，怎么查？
+eval/route-regression-results-2026-12-03.md:46:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/route-regression-results-2026-12-03.md:47:2. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/route-regression-results-2026-12-03.md:48:3. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/route-regression-results-2026-12-03.md:49:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/route-regression-results-2026-12-03.md:52:## 第 3 题：I2C 提速读错
+eval/route-regression-results-2026-12-03.md:60:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/route-regression-results-2026-12-03.md:61:2. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/route-regression-results-2026-12-03.md:62:3. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/route-regression-results-2026-12-03.md:63:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/route-regression-results-2026-12-03.md:66:## 第 4 题：I2C 提速读错
+eval/route-regression-results-2026-12-03.md:74:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/route-regression-results-2026-12-03.md:75:2. `ekb-doc-000072` / 现场排查卡 / `05-问题速查/I2C无应答.md`
+eval/route-regression-results-2026-12-03.md:76:3. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/route-regression-results-2026-12-03.md:77:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/route-regression-results-2026-12-03.md:146:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/route-regression-results-2026-12-03.md:161:4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/route-regression-results-2026-12-03.md:358:5. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/route-regression-results-2026-12-03.md:371:4. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/route-regression-results-2026-12-03.md:441:4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/route-regression-results-2026-12-03.md:446:实际查询原句：I2C 原来读得好好的，一加快就读错，应该先看哪里？
+eval/route-regression-results-2026-12-03.md:450:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+eval/route-regression-results-2026-12-03.md:451:2. `ekb-doc-000072` / 面试怎么问 / `05-问题速查/I2C无应答.md`
+eval/route-regression-results-2026-12-03.md:452:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/route-regression-results-2026-12-03.md:453:4. `ekb-fault-000005` / 关联文档与评测 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/route-regression-results-2026-12-03.md:457:- 答案摘录：问：I2C无应答的关键是什么？答：先说明目标与约束，再解释输入、处理和输出的关系，并给出可测量的验证方式。
+eval/route-regression-results-2026-12-03.md:459:- 答案摘录：I2C无应答：检查供电、地址和上拉；通信协议：核对开漏总线及时序；
+eval/route-regression-results-2026-12-03.md:460:- 答案摘录：仍有主要缺口：板级电源、复位、串口/I2C 波形及同故障回归；真实 Flash 掉电、信任链和回滚；
+eval/route-regression-results-2026-12-03.md:464:实际查询原句：没有示波器，怎么判断I2C波形对不对
+eval/route-regression-results-2026-12-03.md:466:CLI 断言：**通过**。首位 ekb-doc-000190 / 日志计数与统计 / docs/problems/i2c-speedup-read-errors.md。
+eval/route-regression-results-2026-12-03.md:468:1. `ekb-doc-000190` / 日志计数与统计 / `docs/problems/i2c-speedup-read-errors.md`
+eval/route-regression-results-2026-12-03.md:469:2. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+eval/route-regression-results-2026-12-03.md:470:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+eval/route-regression-results-2026-12-03.md:471:4. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+eval/route-regression-results-2026-12-03.md:476:- 答案摘录：I2C 地址无 ACK：先确认供电、共地、七位地址和读写位约定
+eval/route-regression-results-2026-12-03.md:537:4. `ekb-doc-000183` / 原理深入 / `docs/deep/i2c-spi-uart-timing.md`
+assistant/tests/test_fault_ranking.py:42:            ('I2C 换了较长的线缆后数据不对，短线正常如何排查',
+assistant/tests/test_fault_ranking.py:43:             'docs/problems/i2c-speedup-read-errors.md'),
+assistant/tests/test_fault_ranking.py:44:            ('I2C 短线读取正常，长线读数异常，怎么查',
+assistant/tests/test_fault_ranking.py:45:             'docs/problems/i2c-speedup-read-errors.md'),
+evidence/d13d14-r3-20261204/input-excerpts.log:39:    22	| 02-进阶知识（56） | L03，I2C 开漏、RC 单位与速率判断 | SPI、CAN、其他专题及器件勘误逐页核查 | 有效上拉、总线电容、器件灌电流与接收端波形 |
+docs/quality-upgrade-round3-erc135-2026-12-04.md:37:| ERC-126，J15.213 CAM_I2C_SCL | DG v1.5 第 59–60 页相机连接图标作 3.3 V 相机 I²C 时钟，第 77 页表 14-1 允许未用 I²C 悬空。若确认相机及其他 3.3 V I²C 均不用，标 NC 并失去该总线用途。若复用，成对实现 SCL/SDA 并验证上拉、电源域和负载。 |
+docs/quality-upgrade-round3-erc135-2026-12-04.md:38:| ERC-128，J15.215 CAM_I2C_SDA | 同一连接图标作相机 I²C 数据，适用同一未用规则。选择 NC 须与 SCL 同步。若复用，保留双向数据通道，并与 SCL 一并核对目标器件和掉电状态。 |
+docs/batch-log-2026-12-03.md:18:- 下一批任务：批次1 三条先修路线（Codex 进行中）完成后记录改动与测试；随后批次2 优先 I2C 打通。
+docs/batch-log-2026-12-03.md:27:- 下一批任务：批次2 优先 I2C 打通（沿两根线到按波形选下一项检查，修第一个卡点）。
+docs/batch-log-2026-12-03.md:29:## 批次2：I2C 优先打通
+docs/batch-log-2026-12-03.md:32:- 实际改动文件：docs/problems/i2c-speedup-read-errors.md、docs/problems/i2c_rise_time.py、docs/problems/i2c-waveform-synthetic.csv、docs/deep/i2c-spi-uart-timing.md（桥接小节）、02-进阶知识/通信协议.md（入口链接）、docs/batch-log-2026-12-03.md。
+docs/batch-log-2026-12-03.md:33:- 四处现有内容：I2C 入门为时序深度页零基础概念小节（仓库无独立 I2C 入门教程）；通信原理为 02-进阶知识/通信协议.md；无应答排障为 docs/diagnosis/i2c-nack-bus-hang.md；时序工具为 skills/build-peripheral-driver/timing.py 与 docs/deep/i2c-spi-uart-timing.md。
+docs/batch-log-2026-12-03.md:35:- 测试命令与结果：`python3 docs/problems/i2c_rise_time.py` 实际运行（4.7 kΩ、100 pF 上升时间 398.23 ns；标准/快速/快速+ 最大上拉 11.802/3.541/1.416 kΩ）；`python3 tools/check_links.py` 失效链接 0；合成数据地址、应答位与 STOP 条件已检查。
+docs/batch-log-2026-12-03.md:75:- 负责人验收失败证据：原句“总线从100k提到400k以后传感器偶尔读回错数，先看哪一拍”原前三依次为传感器融合、开源案例拆解、I2C NACK 诊断的“现象与影响”，未命中要求的小节；阶段8公开回归原九题为正确小节 2、命中文章但错小节 5、未命中 2；配置未接受三篇问题页的小节，且问题页缺统一检索元数据。
+docs/batch-log-2026-12-03.md:76:- 修复文件：`assistant/assistant.py`、`docs/problems/i2c-speedup-read-errors.md`、`docs/problems/global-init-before-main.md`、`docs/problems/uart-layer-loss.md`、`eval/route-acceptance-config.json`、`eval/route-regression-queries.md`、`eval/run_route_acceptance.py`、`eval/route-regression-results-2026-12-03.md`、本日志。补齐知识模型字段及前置/相关关系；状态优先读 `verification.status`，兼容旧 `verification_status`；问题页参与诊断排序，依据标题及正文匹配优先分支判据等小节，扩展速率、读错与应答位说法。检索索引排除批次日志以防验收问句污染排序；链接检查使用原 `tools/check_links.py` 复跑。
+docs/batch-log-2026-12-03.md:77:- 回归配置保留原答案并接受三个问题页实际存在的小节：I2C 的“分支判据”（含时序裕量）及“日志计数与统计”，全局变量的“复位到 main”（含拷贝清零与 C++ 边界）及“分支判据与修复后验证”，串口的“分层观测”和“分支判据”；时序深度页的“从两根线读到应答”亦可接受。新增负责人原句；检索子进程只接收每道用户原句，答案配置仅在返回后判定。
+docs/batch-log-2026-12-03.md:83:- 证据边界：I2C 波形和串口计数为合成证据，脚本在主机运行；全局变量为 GCC 主机编译运行证据；本阶段检索回归亦为主机证据，未读取保留集、未以其调参；无实板证据，三页均待复核。
+docs/batch-log-2026-12-03.md:84:- 下一批任务：在获授权的目标板和实际器件版本上采集 I2C 波形、串口分层计数及启动初始化证据；独立评估未见过的检索问法和其他主题，按实际结果修订，不将公开回归通过外推为全部检索场景通过。
+docs/batch-log-2026-12-03.md:276:- CLI 现状：否定问法示例首位已为 I2C 问题页但示波器教程仍居第二，需通用否定约束；`.su` 问法首位为 Map 文档，栈分析 Skill 居第二且显示无元数据（sidecar 未被检索读取）。
+docs/batch-log-2026-12-03.md:283:- 实际改动的 58 个页面：`02-进阶知识/`：`Bootloader与OTA.md`、`CAN总线详解.md`、`FOC电机控制入门.md`、`FreeRTOS.md`、`GUI与LVGL.md`、`Linux驱动.md`、`RT-Thread.md`、`TCPIP与网络编程.md`、`USB协议与枚举.md`、`中断与DMA详解.md`、`传感器融合.md`、`信号处理.md`、`可靠性与EMC.md`、`控制算法.md`、`文件系统.md`、`时钟树与低功耗模式.md`、`电机控制.md`、`电源与低功耗.md`、`链接脚本与内存布局.md`；`03-企业级项目全流程/`：`PCB设计规范清单.md`、`固件版本管理与发布流程.md`、`版本管理与文档.md`、`系统调试.md`、`量产交付.md`、`量产测试与产线烧录.md`、`需求分析.md`；`05-问题速查/`：`HardFault.md`、`I2C无应答.md`、`下载失败.md`、`串口乱码.md`、`功耗异常.md`；`06-开源项目索引/`：`RTOS项目.md`、`完整项目.md`、`工具项目.md`、`驱动项目.md`；`07-国产芯片/`：`APM32.md`、`兆易GD32.md`、`全志.md`、`华大HC32.md`、`博流BL616与BL808.md`、`沁恒CH32.md`、`灵动MM32.md`、`玄铁T-Head.md`、`瑞芯微.md`、`芯源CW32.md`、`雅特力AT32.md`；`08-工具链与调试/`：`GCC与Makefile.md`、`GDB.md`、`Git规范.md`、`HardFault定位实战.md`、`Keil.md`、`OpenOCD.md`、`PlatformIO.md`、`STM32CubeMX.md`、`串口工具.md`、`示波器.md`、`示波器与逻辑分析仪实战.md`、`逻辑分析仪.md`。另修改 `docs/duplicate-examples-registry.md` 与本日志，共 60 个文件；本日志原有阶段15批次0工作区修改已保留。
+docs/batch-log-2026-12-03.md:296:  - “I2C 原来读得好好的，一加快就读错，应该先看哪里？”首位为 `ekb-doc-000190`《I2C 提速后偶发读错》“分支判据”。摘录：“仅靠单个计数不能证明根因。每次保留同一失败事务的原始 SDA/SCL 波形、时间戳、目标引脚电压、速率、配置、供电、设备型号及日志，核对解码与原始波形。”
+docs/batch-log-2026-12-03.md:297:  - “没有示波器，怎么判断I2C波形对不对”首位为同一问题页的“日志计数与统计”。摘录：“超时数：每次尝试因预先设定的同一超时阈值而退出计 1，并记录等待阶段、实际耗时及 SDA/SCL；地址 NACK 后已终止的尝试不再记作超时。”日志可缩小排查范围，不能据此证明模拟波形和时序裕量合格。
+docs/batch-log-2026-12-03.md:359:- 基准项目：`make test` 退出码 0；三类故障（串口丢字节、I2C 读错、队列满）注入与恢复均有输出记录，每个故障链接对应知识小节与诊断工具。
+docs/batch-log-2026-12-03.md:370:- 下一批任务：批次1 I2C 零下限核查、元数据补齐、验证等级提升。
+docs/batch-log-2026-12-03.md:374:- I2C：对照 NXP UM10204 Rev. 7.0 Table 11，修复保持时间下限为 0 的输入误拒；零下限时提示核查表注、器件要求及波形。4 个边界测试通过，实际输入及输出见 [运行记录](../skills/build-peripheral-driver/run-record.md#阶段-19i2c-零保持时间下限)。
+docs/batch-log-2026-12-03.md:382:- I2C 零下限结论：原实现误拒 tHD;DAT=0；已修复为接受 0 并结合表注/器件要求提示，新增验证用例运行通过（4 tests OK）。
+docs/quality-upgrade-round3-erc135-review-2026-12-04.md:40:| ERC-126，J15.213 CAM_I2C_SCL，单端点、未连接 | DG 第 10 章将其定义为带模块侧 3.3 V 上拉的相机 I²C 时钟，表 14-1 允许未用 I²C 悬空。确认相机与其他 I²C 外设均不使用本总线后，两脚可一并标 NC。 | 用作相机或其他兼容外设的时钟，需与 SDA 成对连接，并核对已有上拉、负载和供电域。 |
+docs/quality-upgrade-round3-erc135-review-2026-12-04.md:41:| ERC-128，J15.215 CAM_I2C_SDA，单端点、未连接 | 同一总线的双向开漏数据脚，适用同一条款。选择 NC 同时放弃该总线的数据通道。 | 保留双向 SDA，并与 SCL 一同核对目标器件、电平及掉电状态。 |
+docs/quality-upgrade-round3-erc135-review-2026-12-04.md:54:| ERC-102，J15.185 I2C0_SCL | 单端点，未连接 | 表 14-1 允许未用 I²C 悬空。尚缺 I2C0 连同 SDA 是否留给外设的决定。 |
+docs/quality-upgrade-round3-pending5-2026-12-04.md:17:| `ekb-doc-000072` [I2C无应答](../05-问题速查/I2C无应答.md#实战示例) | 原案例给出 START 后第九拍 SDA 的判据，可用合成数字采样重放。 | `simulated` | 地址字节 `0xA0` 解码为 `0x50` 写操作。第九拍为高时报 NACK，为低时报 ACK，采样截断时报不完整。实际总线和故障根因待目标验证。 [原始输出](../evidence/pending5-r3-20261204/ekb-doc-000072.txt) |
+docs/coverage-matrix.md:13:本次采用保守分级：已有方案、主机示例、症状清单或待执行实验不等于目标板实测；例如智能环境监测仪明确无完整固件且测试未执行，I2C 无应答的主机示例不访问总线。登记表中的目录、导航和审计页照常归属并计入文件数，但不作为技术正文证据；项目索引、面试和速记材料可提供线索，不单独证明可执行任务。覆盖率使用定性判断，不以 123 篇为领域需求分母，也不把篇数当作完成度百分比。
+docs/coverage-matrix.md:28:定位示例：D06 × 维护 × 排障 × 进阶 × I2C 目标平台及版本未知 × 操作指南/诊断路径候选/待复核，指向 I2C 无应答；它仅有初步排查建议，原问题速查仅有初步建议；阶段 2 已增加 [I2C 分支路径](diagnosis/i2c-nack-bus-hang.md)，目标总线验证仍缺。寻找空格时，先列项目实际需要的组合并确定平台版本，再从正文和证据筛选；无匹配标“无篇”，仅概述标“深度不足”，有症状无可判定分支标“缺诊断路径”，无可追溯实测标“缺验证实验”。未纳入需求的理论组合标“不适用/未评估”，不要把整个笛卡尔积当作应写清单。
+docs/coverage-matrix.md:47:| D06 外设总线与通信 | 16 | 22 | 21 | M2：有入门及局部实践，覆盖不均 | [CAN总线详解](../02-进阶知识/CAN总线详解.md)、[通信协议](../02-进阶知识/通信协议.md)、[I2C无应答](../05-问题速查/I2C无应答.md) |
+docs/coverage-matrix.md:67:| D05 板级硬件与信号完整性 | M2 | 4 篇涉及 SI、EMC/ESD、电源及复位；无本域专属深度文档，重启与 I2C 新路径涉及供电和电气观测；板级实测与完整复位诊断仍缺。 |
+docs/coverage-matrix.md:68:| D06 外设总线与通信 | M3 | 4 篇含 CAN、Modbus、无线及 USB；[CAN 深度](deep/can-bus-deep.md)、[串行时序深度](deep/i2c-spi-uart-timing.md)及[I2C 路径](diagnosis/i2c-nack-bus-hang.md)支持限定 CAN 网络的设计与分层排查，目标波形与回归仍缺。 |
+docs/coverage-matrix.md:89:| D06 外设总线与通信 | M3 | [串口路径](diagnosis/serial-byte-loss.md)、[I2C 路径](diagnosis/i2c-nack-bus-hang.md)与[协议边界检查](../skills/review-protocol-boundaries/run-record.md)补充分析；CLI 串口案例为模拟，缺目标故障修复回归。 |
+docs/coverage-matrix.md:110:| D06 外设、总线、工业协议、网络、无线；按电气层→驱动→应用→故障组织 | 电平与时序如何贯通驱动和帧；选型、编码、总线排障 | 电路、C、中断 | I²C-bus 规范、USB 规范、CAN 控制器手册、协议组织标准 | 部分补：工业、无线、CAN 和 USB 专题及 I2C 分支已补；多协议目标波形及回归仍缺。 |
+docs/coverage-matrix.md:126:| P0 | D05/D06 × 集成/维护 × 排障：补充电源、时钟和 CAN 的专用诊断，并验证已有 I2C 分支从电气层到驱动的观测 | 部分缺诊断路径、缺验证实验 |
+docs/coverage-matrix.md:213:| ekb-doc-000072 | [I2C无应答](../05-问题速查/I2C无应答.md) | **D06** | 进阶 | 故障线索/诊断候选；待复核；`simulated`（[合成采样重放](../evidence/pending5-r3-20261204/ekb-doc-000072.txt)） |
+docs/coverage-matrix.md:280:1. D05/D06：在明确板卡与总线上采集电源、复位和 I2C/CAN 波形，补目标诊断回归证据。
+docs/coverage-matrix.md:290:- **P0：D05/D06、D04**：选择具体板卡，按串口/I2C 或 HardFault 路径记录故障、判别测量、修复、相同条件回归和压力数据，形成可追溯闭环。
+docs/coverage-matrix.md:422:| ekb-doc-000183 | [I2C/SPI/UART 时序深度](deep/i2c-spi-uart-timing.md) | D06 | 通信外设的时序 |
+docs/coverage-matrix.md:429:| ekb-doc-000190 | [I2C 提速后偶发读错](problems/i2c-speedup-read-errors.md) | D06 | I2C 应答、读数与总线时序的分层诊断 |
+docs/coverage-matrix.md:444:| ekb-fault-000005 | [I2C 偶发 NACK/总线挂死诊断路径](diagnosis/i2c-nack-bus-hang.md) | D06 | I2C 应答与总线状态诊断 |
+evidence/signoff-r4-20261204/apply_nc.py:15:I2C = (f'{DG} pp.66–67 §12.1、p.76 表 13-2、p.77 表 14-1；{V5}:5–7',
+evidence/signoff-r4-20261204/apply_nc.py:17:I2C2 = (f'{DG} p.12 §4.5、p.67 图 12-1、p.77 表 14-1；{V5}:5–7',
+evidence/signoff-r4-20261204/apply_nc.py:18:        '省略参考板 ID EEPROM 及此总线的扩展外设，按未用 I²C 规则将两脚一并悬空。')
+evidence/signoff-r4-20261204/apply_nc.py:28:    ((126, 128), CAM), ((156,), LED), ((102, 104, 106, 108), I2C),
+evidence/signoff-r4-20261204/apply_nc.py:29:    ((144, 146), I2C2), ((63, 65), UART_FLOW), ((118, 120), UART1), ((148, 150), UART2), ((147,), RTC),
+docs/coverage-report.md:54:仍有主要缺口：板级电源、复位、串口/I2C 波形及同故障回归；真实 Flash 掉电、信任链和回滚；并发调度、功耗、长稳及 CI/HIL/产线闭环；传感器和电机目标实验；具体行业标准适用性、真实联网/边缘 AI 与威胁建模和密钥管理。OTA Skill 样例仍指出写入中断状态缺恢复路径，须先补设计再做目标验证。具体优先级见[覆盖矩阵](coverage-matrix.md#阶段-3-缺口状态与下一阶段建议)。
+docs/coverage-report.md:65:| `simulated` | 3 | 串口、HardFault 和 I2C 诊断路径有[模拟演示或纸面走查记录](../eval/troubleshoot-skill-eval-2026-12-02.md)，无实际故障修复回归。 |
+docs/coverage-report.md:86:[三条先修路线](routes/README.md)连接正向学习、现象反查、已有页面和概念桥接：[电路与信号](routes/circuit-and-signal.md)、[程序与硬件](routes/program-and-hardware.md)、[时间与数据流](routes/time-and-dataflow.md)分别对应波形测量、启动初始化和数据的时间及流转。三个问题条目把相关原理、证据和下一步检查接起来：[I2C 提速后偶发读错](problems/i2c-speedup-read-errors.md)、[全局变量在 main() 前如何初始化](problems/global-init-before-main.md)、[串口连续接收时数据丢在哪一层](problems/uart-layer-loss.md)。
+docs/coverage-report.md:100:相较阶段 6，新增全局变量问题为 `host-compiled`，I2C 和串口问题为 `simulated`。这些层级只描述相应的主机或合成证据；**当前无硬件验证证据**，不能据此宣称目标板或整篇内容已验证。
+docs/coverage-report.md:273:| [ekb-doc-000072 I2C无应答](../05-问题速查/I2C无应答.md) | 参见[核心概念](../05-问题速查/I2C无应答.md#核心概念)。列出的是待排查假设；症状相似或普通关联阅读不能单独证明相同根因或故障因果。 |
+evidence/signoff-r4-20261204/before/erc.json:818:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/signoff-r4-20261204/before/erc.json:833:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/signoff-r4-20261204/before/erc.json:848:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/signoff-r4-20261204/before/erc.json:863:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/signoff-r4-20261204/before/erc.json:878:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/signoff-r4-20261204/before/erc.json:893:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/signoff-r4-20261204/before/erc.json:1298:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/signoff-r4-20261204/before/erc.json:1313:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+docs/quality-upgrade-round4-signoff-2026-12-04.md:34:- **另外 13 项关闭。** 最小版省略 I²C0/1/2 外设和 ID EEPROM，保留 UART0 TX/RX，省略 UART0 硬件流控及 UART1/2。数据流控依赖源端与 ACK 协议，待接口实现。RTC 后备电源按 DG 表 6-1 的可选功能处理，冻结的恢复验收使用 ID、长度和 CRC，省略断电走时。[ERC 逐项决策](../evidence/signoff-r4-20261204/erc-decisions.csv) · V5 冻结输入（产品仓 `requirements/v5-frozen-design-input.md`） · V6 产品工作契约（产品仓 `requirements/v6-product-contract.md`）
+evidence/erc135-r3-20261204/after/erc.json:818:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/erc135-r3-20261204/after/erc.json:833:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/erc135-r3-20261204/after/erc.json:848:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/erc135-r3-20261204/after/erc.json:863:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/erc135-r3-20261204/after/erc.json:878:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/erc135-r3-20261204/after/erc.json:893:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/erc135-r3-20261204/after/erc.json:1298:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/erc135-r3-20261204/after/erc.json:1313:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+docs/routes/circuit-and-signal.md:12:6. **开漏总线释放后电压缓慢上升，过慢时可能通信失败** → 学[I2C 上拉与上升时间](../deep/i2c-spi-uart-timing.md#原理深入) → 纸算 4.7 kΩ、100 pF 的 30% 至 70% 上升时间，并按实际器件和总线模式查允许值；有安全测量条件再在接收端观测 → 一阶估算约 398 ns，是否合格须比较实际限值并实测 → 卡点：上拉过大上升慢，过小可能超出灌电流能力，不能随意改阻值。
+docs/routes/circuit-and-signal.md:22:| I2C 无应答：空闲时 SDA、SCL 实际电压及释放后的上升时间如何？ | 线一直低或升不上门限 → [上拉和开漏](../deep/i2c-spi-uart-timing.md#原理深入) → 查供电、短路、拉低方及负载；电平与边沿满足规格 → [故障案例](../deep/i2c-spi-uart-timing.md#常见故障案例与定位) → 查地址、复位及事务时序。 |
+docs/routes/circuit-and-signal.md:36:| ekb-doc-000183 | [docs/deep/i2c-spi-uart-timing.md：I2C/SPI/UART 时序深度](../deep/i2c-spi-uart-timing.md#原理深入) | 原理深入、常见故障案例与定位 | 总线上拉与排查 | 电平、时间 |
+docs/deep/can-bus-deep.md:7:keywords: ["CAN", "仲裁", "位时序", "CRC", "总线关闭"]
+docs/deep/can-bus-deep.md:35:本篇从一位怎样传输讲到仲裁、错误处理和可测量的定位路径。
+docs/deep/can-bus-deep.md:49:显性位可覆盖隐性位，因此多个节点能够同时参加逐位仲裁。
+docs/deep/can-bus-deep.md:51:帧标识符既参与仲裁，也常用于表达消息类别。
+docs/deep/can-bus-deep.md:55:同一格式下，较小的数值标识符通常具有更高仲裁优先级。
+docs/deep/can-bus-deep.md:57:标准帧与扩展帧混合时仲裁还涉及 SRR 和 IDE，不能只比较整数大小。
+docs/deep/can-bus-deep.md:71:节点发送隐性位却读到显性位时失去仲裁，转为接收而不破坏胜出帧。
+docs/deep/can-bus-deep.md:75:同 ID 的两个节点不应同时发送不同内容，否则仲裁后可能发生位错误。
+docs/deep/can-bus-deep.md:77:经典 CAN 帧包含起始、仲裁、控制、数据、CRC、ACK 和结束等字段。
+docs/routes/time-and-dataflow.md:7:1. **同一个信号会反复变化，事件有先后和间隔** → 学[串行时序零基础概念](../deep/i2c-spi-uart-timing.md#零基础概念)和[时间线桥接](#画时间线) → 画出 0、10、20 ms 三次采样及 3、13、23 ms 的对应处理完成 → 相邻采样周期为 10 ms，每次采样到完成的延迟为 3 ms → 卡点：周期、延迟、截止时间和超时不是同一个量。
+docs/routes/time-and-dataflow.md:12:6. **外设持续收字节，软件处理不及时就可能溢出** → 学[串行时序原理](../deep/i2c-spi-uart-timing.md#原理深入)及[串口丢字节分支](../diagnosis/serial-byte-loss.md#分支决策表) → 计算 115200 baud、8N1 理想每字节时间，画接收、暂存和取走的路径 → 约 86.8 µs/字节，实际服务窗口仍取决于 FIFO、阈值与已有占用 → 卡点：波特率不是有效字节率；计算值不等于目标板实测。
+docs/routes/time-and-dataflow.md:30:| 串口偶尔丢字节：保存外设溢出标志和软件队列满计数，观测与丢失的时间关系 | 硬件溢出增加 → [串口与服务间隔](../deep/i2c-spi-uart-timing.md#原理深入) → 测最坏服务延迟及 FIFO 余量；软件满计数增加 → [队列故障](../../01-基础知识/环形缓冲与静态内存池设计.md#常见故障与排查) → 测生产、消费和突发；均未增加 → [丢字节分支](../diagnosis/serial-byte-loss.md#分支决策表) → 检查线路、帧错误及计数覆盖范围。 |
+docs/routes/time-and-dataflow.md:34:| 周期输出不均匀：同时记录触发时刻和处理完成时刻 | 触发已不均匀 → [时序原理](../deep/i2c-spi-uart-timing.md#零基础概念) → 查时钟与触发源；触发均匀而完成抖动 → [实时性预算](../../03-企业级项目全流程/实时性预算与WCET估算.md#原理与边界) → 分解等待、执行和中断干扰。 |
+docs/routes/time-and-dataflow.md:46:| ekb-doc-000183 | [docs/deep/i2c-spi-uart-timing.md：I2C/SPI/UART 时序深度](../deep/i2c-spi-uart-timing.md#零基础概念) | 零基础概念、原理深入 | 周期、协议开销、字节时间 | 时间、比特 |
+evidence/signoff-r4-20261204/erc-decisions.csv:85:ERC-102,pin_not_connected,error,J15,185,I2C0_SCL,dc5b1fee-8a48-4339-8a79-ef38548d240a,193.04,72.39,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 pp.66–67 §12.1、p.76 表 13-2、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,最小功能集未分配 I²C 扩展/外设，按模块未用 I²C 规则将同一总线两脚一并悬空。,原理图加 NC；单端点网 unconnected-(J15C-I2C0_SCL-Pad185) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/erc-decisions.csv:87:ERC-104,pin_not_connected,error,J15,187,I2C0_SDA,cf550a30-c09d-432d-a6a0-dae666784656,193.04,74.93,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 pp.66–67 §12.1、p.76 表 13-2、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,最小功能集未分配 I²C 扩展/外设，按模块未用 I²C 规则将同一总线两脚一并悬空。,原理图加 NC；单端点网 unconnected-(J15C-I2C0_SDA-Pad187) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/erc-decisions.csv:89:ERC-106,pin_not_connected,error,J15,189,I2C1_SCL,6da89dcf-641e-475c-9ed4-2f6cacb99903,193.04,80.01,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 pp.66–67 §12.1、p.76 表 13-2、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,最小功能集未分配 I²C 扩展/外设，按模块未用 I²C 规则将同一总线两脚一并悬空。,原理图加 NC；单端点网 unconnected-(J15C-I2C1_SCL-Pad189) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/erc-decisions.csv:91:ERC-108,pin_not_connected,error,J15,191,I2C1_SDA,c668cee8-76de-4e91-842f-6ec09e605f6d,193.04,82.55,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 pp.66–67 §12.1、p.76 表 13-2、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,最小功能集未分配 I²C 扩展/外设，按模块未用 I²C 规则将同一总线两脚一并悬空。,原理图加 NC；单端点网 unconnected-(J15C-I2C1_SDA-Pad191) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/erc-decisions.csv:105:ERC-126,pin_not_connected,error,J15,213,CAM_I2C_SCL,2e12b584-be15-471a-a422-f077a3961b93,276.86,121.92,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 p.60 §10、p.67 图 12-1、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,最小功能集省略摄像头和相机总线复用。该脚是模块侧上拉的 3.3 V I²C，两腿一并悬空。,原理图加 NC；单端点网 unconnected-(J15B-CAM_I2C_SCL-Pad213) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/erc-decisions.csv:107:ERC-128,pin_not_connected,error,J15,215,CAM_I2C_SDA,fc86100d-b34a-4352-94fe-a30d448c29a1,276.86,124.46,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 p.60 §10、p.67 图 12-1、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,最小功能集省略摄像头和相机总线复用。该脚是模块侧上拉的 3.3 V I²C，两腿一并悬空。,原理图加 NC；单端点网 unconnected-(J15B-CAM_I2C_SDA-Pad215) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/erc-decisions.csv:118:ERC-144,pin_not_connected,error,J15,232,I2C2_SCL,583fad6a-1bcd-4d3e-9870-ea3aacc5441d,193.04,86.36,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 p.12 §4.5、p.67 图 12-1、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,省略参考板 ID EEPROM 及此总线的扩展外设，按未用 I²C 规则将两脚一并悬空。,原理图加 NC；单端点网 unconnected-(J15C-I2C2_SCL-Pad232) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/erc-decisions.csv:120:ERC-146,pin_not_connected,error,J15,234,I2C2_SDA,74013ca8-332a-4819-95fc-9946ab4d0314,193.04,88.9,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 p.12 §4.5、p.67 图 12-1、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,省略参考板 ID EEPROM 及此总线的扩展外设，按未用 I²C 规则将两脚一并悬空。,原理图加 NC；单端点网 unconnected-(J15C-I2C2_SDA-Pad234) 导出 +no_connect,,该对象诊断消失
+evidence/erc135-r3-20261204/before/erc.json:833:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/erc135-r3-20261204/before/erc.json:848:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/erc135-r3-20261204/before/erc.json:863:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/erc135-r3-20261204/before/erc.json:878:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/erc135-r3-20261204/before/erc.json:893:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/erc135-r3-20261204/before/erc.json:908:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/erc135-r3-20261204/before/erc.json:1313:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/erc135-r3-20261204/before/erc.json:1328:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+docs/deep/i2c-spi-uart-timing.md:3:title: "I2C/SPI/UART 时序深度"
+docs/deep/i2c-spi-uart-timing.md:7:keywords: ["I2C", "SPI", "UART", "波特率", "时序"]
+docs/deep/i2c-spi-uart-timing.md:10:user_tasks: ["分析I2C/SPI/UART 时序原理与工程取舍", "设计故障定位和验证实验"]
+docs/deep/i2c-spi-uart-timing.md:21:  - location: "docs/deep/i2c-spi-uart-timing.md"
+docs/deep/i2c-spi-uart-timing.md:26:  basis: "主机 GCC 14.2.0 示例编译运行记录见 docs/deep/i2c-spi-uart-timing.md 的验证实验及 eval/results-2026-12-02.md；仅覆盖主机固定示例，目标硬件、目标工具链和独立评审仍待验证"
+docs/deep/i2c-spi-uart-timing.md:31:# I2C/SPI/UART 时序深度
+docs/deep/i2c-spi-uart-timing.md:37:- 读完能识别 I2C 起止、SPI 模式与 UART 帧格式
+docs/deep/i2c-spi-uart-timing.md:45:- [I2C无应答](../../05-问题速查/I2C无应答.md)：按地址、供电和上拉逐项定位无应答。
+docs/deep/i2c-spi-uart-timing.md:61:- I2C 通常使用 SDA 数据线和 SCL 时钟线，常见模式依靠上拉形成高电平
+docs/deep/i2c-spi-uart-timing.md:65:- I2C 的 START、地址、应答、数据和 STOP 共同组成事务
+docs/deep/i2c-spi-uart-timing.md:93:先看单主机、七位地址的普通 I2C 事务：SCL 是时钟，SDA 是数据；空闲时两线均释放并被上拉为高，连接设备还需要共同的电压参考地。释放不等于主动输出高电平。
+docs/deep/i2c-spi-uart-timing.md:98:4. 第九位高且是地址阶段：核对地址表示、供电和复位，继续走[无应答分支](../diagnosis/i2c-nack-bus-hang.md#分支决策表)；地址 ACK 但读值不符：先核对寄存器顺序和预期数据，并测边沿及建立保持时间。上升沿慢时到[提速后偶发读错](../problems/i2c-speedup-read-errors.md)对照三类证据。
+docs/deep/i2c-spi-uart-timing.md:102:- I2C 普通模式下数据通常在 SCL 高电平期间稳定，起止条件除外
+docs/deep/i2c-spi-uart-timing.md:114:- 仲裁和时钟拉伸改变实际耗时，设备可能不支持某些功能
+docs/deep/i2c-spi-uart-timing.md:154:- I2C 异常恢复脉冲数和时序应遵循具体器件及控制器文档
+docs/deep/i2c-spi-uart-timing.md:160:| I2C | 少引脚、可寻址多器件 | 上拉与电容限制边沿，协议开销较大 | 低速板级配置和传感器 |
+docs/deep/i2c-spi-uart-timing.md:177:    const double i2c_hz = 100000, spi_hz = 1000000, baud = 115200;
+docs/deep/i2c-spi-uart-timing.md:178:    /* I2C 地址+2 字节，每字节含 ACK；不含起止和拉伸。 */
+docs/deep/i2c-spi-uart-timing.md:179:    double i2c_us = 27.0 / i2c_hz * 1e6;
+docs/deep/i2c-spi-uart-timing.md:182:    printf("I2C=%.1f us SPI=%.1f us UART_8N1=%.2f us\n",
+docs/deep/i2c-spi-uart-timing.md:183:           i2c_us, spi_us, uart_us);
+docs/deep/i2c-spi-uart-timing.md:184:    return (i2c_us > 269.9 && i2c_us < 270.1 && spi_us == 24.0 &&
+docs/deep/i2c-spi-uart-timing.md:191:- I2C 地址无 ACK：先确认供电、共地、七位地址和读写位约定
+docs/deep/i2c-spi-uart-timing.md:217:- 主机实验输入：I2C 100 kHz、SPI 1 MHz、UART 115200 baud
+docs/deep/i2c-spi-uart-timing.md:219:- 工具：GCC 与终端；示例计算 I2C 三字节、SPI 24 位和 UART 一帧
+docs/deep/i2c-spi-uart-timing.md:225:- I2C 计算不含起止、时钟拉伸与软件间隔，不能当作事务最坏时间
+docs/deep/i2c-spi-uart-timing.md:237:- 在器件引脚测 I2C 上升时间、SPI 采样边沿与 UART 位周期
+docs/deep/i2c-spi-uart-timing.md:255:I2C=270.0 us SPI=24.0 us UART_8N1=86.81 us
+docs/deep/linux-driver-model.md:53:I2C、SPI、USB 等总线有各自设备类型和匹配机制。
+docs/source-check-2026-12-02.md:23:| https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/other/18306/1/UM10204_I2CSpec.pdf?inline=true | 200 | HEAD | 可达 |
+docs/diagnosis/README.md:7:- [I2C 偶发 NACK/总线挂死诊断路径](i2c-nack-bus-hang.md)：区分电气、协议、设备状态和驱动恢复。
+docs/stage19-host-verification.md:141:- `ekb-doc-000072` [I2C无应答](../05-问题速查/I2C无应答.md)
+docs/diagnosis/i2c-nack-bus-hang.md:3:title: I2C 偶发 NACK/总线挂死诊断路径
+docs/diagnosis/i2c-nack-bus-hang.md:6:aliases: ["I2C 偶发无应答", "I2C 总线挂死"]
+docs/diagnosis/i2c-nack-bus-hang.md:7:keywords: ["I2C", "NACK", "上拉", "时钟拉伸", "总线恢复", "超时"]
+docs/diagnosis/i2c-nack-bus-hang.md:10:user_tasks: ["定位 I2C 偶发无应答或挂死并验证恢复"]
+docs/diagnosis/i2c-nack-bus-hang.md:15:  - {location: "05-问题速查/I2C无应答.md", note: "无应答排查背景"}
+docs/diagnosis/i2c-nack-bus-hang.md:18:verification: {status: 待复核, basis: "虚构场景的 I2C 纸面走查见 eval/troubleshoot-skill-eval-2026-12-02.md；未进行实际故障或目标板修复回归，独立评审待完成"}
+docs/diagnosis/i2c-nack-bus-hang.md:22:# I2C 偶发 NACK/总线挂死诊断路径
+docs/diagnosis/i2c-nack-bus-hang.md:73:[I2C无应答](../../05-问题速查/I2C无应答.md)：检查供电、地址和上拉；[通信协议](../../02-进阶知识/通信协议.md)：核对开漏总线及时序；[示波器与逻辑分析仪实战](../../08-工具链与调试/示波器与逻辑分析仪实战.md)：采集电平和边沿；[数字电路](../../01-基础知识/数字电路.md)：理解上拉及电平。评测题：EV-P-012、EV-P-033（地址、上拉及波形）、EV-P-001（上拉基础）；建议新增总线挂死、九时钟恢复失败和驱动超时题。
+docs/stage2-checklist.md:30:- [I2C/SPI/UART 时序深度](deep/i2c-spi-uart-timing.md)：D06，`ekb-doc-000183`。
+docs/stage2-checklist.md:44:- [I2C 偶发 NACK/总线挂死诊断路径](diagnosis/i2c-nack-bus-hang.md)：D06、D05，`ekb-fault-000005`。
+docs/verification-audit-2026-12-02.md:10:| ekb-doc-000183 | 待复核 | 待复核 | `docs/deep/i2c-spi-uart-timing.md` 的验证实验；`eval/results-2026-12-02.md`；主机示例，非目标硬件验证 |
+docs/verification-audit-2026-12-02.md:19:| ekb-fault-000005 | 待复核 | 待复核 | `eval/troubleshoot-skill-eval-2026-12-02.md`；虚构场景的 I2C 纸面走查，非实际故障修复回归 |
+docs/duplicate-examples-registry.md:70:| `05-问题速查/I2C无应答.md` | 实战示例：与已处置页面重复的 `check_range` 范围检查代码及套话 | 阶段15批次1：替换范围检查及套话为主题相关纸面案例与判据。 |
+docs/id-registry.md:78:| ekb-doc-000072 | 05-问题速查/I2C无应答.md | I2C无应答 |
+docs/id-registry.md:189:| ekb-doc-000183 | docs/deep/i2c-spi-uart-timing.md | I2C/SPI/UART 时序深度 |
+docs/id-registry.md:200:| ekb-fault-000005 | docs/diagnosis/i2c-nack-bus-hang.md | I2C 偶发 NACK/总线挂死诊断路径 |
+docs/id-registry.md:220:| ekb-doc-000190 | docs/problems/i2c-speedup-read-errors.md | I2C 提速后偶发读错 |
+docs/knowledge-model.md:14:| 故障 | 带复现条件的症状及其诊断路径；症状不等于根因 | I2C 地址阶段无 ACK |
+docs/knowledge-model.md:169:### 示例 2：I2C 故障
+docs/knowledge-model.md:171:原文：[05-问题速查/I2C无应答.md](../05-问题速查/I2C无应答.md)。原文主机 C 示例不访问 I2C 硬件，不能作为诊断已验证的证据。
+docs/knowledge-model.md:176:title: "I2C 无应答"
+docs/knowledge-model.md:179:aliases: ["I2C 地址阶段无 ACK"]
+docs/knowledge-model.md:180:keywords: ["I2C", "ACK", "上拉", "地址", "示波器"]
+docs/knowledge-model.md:190:  - location: "05-问题速查/I2C无应答.md"
+docs/knowledge-model.md:195:  basis: "现有示例仅为主机范围检查，未提供实际 I2C 波形或目标板实验记录"
+docs/next-coverage-gaps.md:7:| 1 通信 | H / M-H / H：丢包与超时常见，计数和抓包较易获取，错判可能掩盖数据丢失 | UART ORE 与队列溢出如何分层；I2C NACK 发生在哪一拍 | 帧时序、缓冲与中断、上拉和采样 | [Zephyr](https://github.com/zephyrproject-rtos/zephyr)、[sigrok](https://sigrok.org/wiki/Main_Page) | 含原错、反例和逐层计数的案例；题集要求指出缺失层及可复现实验 |
+evidence/erc135-r3-20261204/decision-basis.tsv:18:102,104,106,108	I2C0/1 外设分配	DG §12.1/表 13-2 明确模块侧总线及上拉。同一总线两腿均未分配，外设选型和供电域未定。	DG v1.5 pp.66–68 §12.1 表 12-1/12-3、p.76 表 13-2、p.77 表 14-1；V5:5–7	为该总线指定外设并配对连接 SCL/SDA	增加扩展能力，须核上拉、负载、地址与掉电反灌	冻结该总线未用，按表 14-1 标 NC	无该 I2C 扩展，保留对已确认外设接口的设计资源
+evidence/erc135-r3-20261204/decision-basis.tsv:23:126,128	条件性 NC，CAM_I2C 两腿	DG §10 相机连接图逐脚给出 213/215 是相机 3.3 V I²C；表 14-1 允许未用 I2C 悬空。复用为其他外设尚未批准。	DG v1.5 pp.59–60 第 10 章、p.77 表 14-1；R2-REVIEW §4；V5:5–7	产品确认相机和通用 3.3 V I2C 均不用后，两脚标 NC	无该相机或外部 I2C 功能；这两条 ERC 可闭合	复用作相机或其它 3.3 V I2C，成对连接并核上拉、负载和供电域	保留总线功能，增加外设/配置；两条应通过实际接线关闭
+evidence/erc135-r3-20261204/decision-basis.tsv:26:144,146	I2C2 外设及 EEPROM 策略	DG §4.5 不推荐照搬开发板 ID EEPROM，并保留 I2C2 外设可能性。现有文档没分配外设给此总线。	DG v1.5 p.12 §4.5、pp.66–68 §12.1、p.77 表 14-1；V5:5–7	分配合适的 I2C2 外设，核对模块 1.8 V 上拉及保留地址	保留扩展能力，须验证电压、负载和地址	确认 I2C2 无外设用途后，两腿按表 14-1 标 NC	省略总线和 EEPROM，失去该总线扩展功能
+docs/problems/i2c-speedup-read-errors.md:3:title: I2C 提速后偶发读错
+docs/problems/i2c-speedup-read-errors.md:6:aliases: ["I2C 提速后读回错误", "I2C 高速读数异常"]
+docs/problems/i2c-speedup-read-errors.md:7:keywords: ["I2C", "总线", "传感器", "100kHz", "400kHz", "标准模式", "快速模式", "提速", "读错", "读回错误", "数据错误", "ACK", "第九位", "地址应答", "时序裕量"]
+docs/problems/i2c-speedup-read-errors.md:12:platforms: ["单主机七位地址普通 I2C 总线"]
+docs/problems/i2c-speedup-read-errors.md:14:  - component: "I2C 规范"
+docs/problems/i2c-speedup-read-errors.md:19:  - location: "docs/problems/i2c-waveform-synthetic.csv"
+docs/problems/i2c-speedup-read-errors.md:35:# I2C 提速后偶发读错
+docs/problems/i2c-speedup-read-errors.md:37:适用场景：同一块板和同一笔读取在低速正常、提速后偶尔读错或失败。先保存失败事务，不要把“提速后出现”直接当作根因。本文以单主机、七位地址、普通 I2C 为教学范围；合成波形与计算不是目标板实测。
+docs/problems/i2c-speedup-read-errors.md:43:| 只知道两根线：线名、空闲、开漏和电压参考 | [零基础概念](../deep/i2c-spi-uart-timing.md#零基础概念)列出 SDA、SCL 与上拉；[通信原理概述](../../02-进阶知识/通信协议.md#原理细节)提及开漏和电容 | 仓库检索未发现独立的 I2C 入门页；这里的零基础概念是现有入门入口。看两线释放、高低电平与共地。 |
+docs/problems/i2c-speedup-read-errors.md:44:| 从波形识别事务与地址、ACK | 原零基础概念列出 START、地址、第九应答位及七位地址，但没有如何从波形开始数位 | **原第一个卡点**：不知道 START 后怎样数、谁在第九位拉低，也不能区分地址 NACK 和读末尾正常 NACK。已在[从两根线读到应答](../deep/i2c-spi-uart-timing.md#从两根线读到应答)补桥接；先用下方练习数位。 |
+docs/problems/i2c-speedup-read-errors.md:45:| 理解提速为何影响波形 | [原理深入](../deep/i2c-spi-uart-timing.md#原理深入)给出开漏、RC、上升时间以及时序边界 | 算 4.7 kΩ、100 pF，再按模式比较；测接收端，不能仅凭解码器判电气合格。 |
+docs/problems/i2c-speedup-read-errors.md:46:| 对照波形选下一项检查 | [无应答分支](../diagnosis/i2c-nack-bus-hang.md#分支决策表)按电气、地址、设备状态及驱动给出下一步 | 分清地址应答、已确认数据错误和电气裕量后，用本文[分支判据](#分支判据)选择检查；证据不足时先采集，分支可重叠。 |
+docs/problems/i2c-speedup-read-errors.md:51:先读[从两根线读到应答](../deep/i2c-spi-uart-timing.md#从两根线读到应答)，再读[上拉与上升时间原理](../deep/i2c-spi-uart-timing.md#原理深入)：开漏释放后电阻给总电容充电，边沿占用可用时间；提速后采样窗口缩短，原先可工作的边沿或建立保持时间可能不足。它只是可能机制，波形、实际门限和器件时序须共同核对。总线事务可能包含寄存器写入、重复 START 和读取，具体顺序按器件手册。
+docs/problems/i2c-speedup-read-errors.md:55:[计算脚本](i2c_rise_time.py)使用 Python 3 标准库，按 `tr = 0.8473 × Rp × Cb` 计算 30% 到 70% 的一阶 RC 上升时间；同时根据模式上限计算 `Rp_max = tr_max / (0.8473 × Cb)`。输入为**并联后的等效上拉电阻** kΩ 和包含引脚、走线、连接及探头的总电容 pF；上限分别为标准模式 1000 ns、快速模式 300 ns、快速模式+ 120 ns。模型只约束上升时间，不能单独决定电阻：还需按最弱器件的低电平灌电流及 VOL、电源电压和公差计算下限，并核对电容、各器件模式、时序及实际波形。若上下限无交集，不能直接换阻值了事。
+docs/problems/i2c-speedup-read-errors.md:60:python3 docs/problems/i2c_rise_time.py --rp-kohm 4.7 --cb-pf 100
+docs/problems/i2c-speedup-read-errors.md:78:[波形数据 CSV](i2c-waveform-synthetic.csv)为**合成数据，非实测**：三组各自从 0 ns 起，25 ns 一点，列为组别、时间 ns、SCL 电压 V、SDA 电压 V；电源 3.3 V，SCL 名义周期 2500 ns，使用理想下降和一阶 RC 上升沿。地址为 `0x50` 读（线上 `0xA1`），只展示地址与应答，末尾 STOP；正常组和 NACK 组上升时间设为 180 ns，慢沿组为 500 ns。数据用于练习，未模拟噪声、器件门限、时钟拉伸或测量误差。按组画两条电压曲线，数从 START 之后的第 9 个 SCL 高电平；这些设定不证明真实故障。
+docs/problems/i2c-speedup-read-errors.md:84:| 地址 NACK `address_nack` | 上升沿如正常组，地址第九时钟 SDA 高 | 目标未拉低应答；核对地址、供电、复位、就绪状态，并按[无应答路径](../diagnosis/i2c-nack-bus-hang.md#分支决策表)排查。 |
+docs/problems/i2c-speedup-read-errors.md:111:| 地址 NACK | 地址字段后的第九时钟 SDA 在有效高电平；日志在对应地址阶段报告 NACK，且排除解码门限不确定。读数据最后主机 NACK 不计入。 | 核对七位地址与 API 移位约定、方向、供电、复位及设备忙；若电平不清晰先测模拟波形。转[无应答排障](../diagnosis/i2c-nack-bus-hang.md#分支决策表)，按地址、电气及设备状态分支继续。 |
+docs/problems/i2c-speedup-read-errors.md:120:- **数据位错误数**：只在地址 ACK、完整读回且有独立可信预期的数据上，按逐位异或中 1 的个数累计；同时记录有效比较位数、错误事务数和无法比较的次数。设备数据变化、缺字节或解码不确定不能凭猜测计为位错误。I2C 自身的 ACK 不校验数据正确性。
+docs/problems/i2c-speedup-read-errors.md:133:[NXP UM10204，I2C-bus specification and user manual，Rev. 7.0，2021-10-01](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)，第 3 节描述事务与应答，第 6.1 节表 11 给总线时序限制，第 7.1 节给 30%～70% RC 近似与上拉计算；2026-12-02 在线复核版本及公式。模式和具体器件限制、特殊条件以该版本规范及实际器件手册为准。
+docs/problems/i2c_rise_time.py:2:"""按一阶 RC 模型估算 I2C 30% 至 70% 上升时间。"""
+evidence/erc135-r3-20261204/erc-items.csv:85:ERC-102,pin_not_connected,error,J15,185,I2C0_SCL,dc5b1fee-8a48-4339-8a79-ef38548d240a,193.04,72.39,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",需产品决策,仍为 error,I2C0/1 外设分配,DG §12.1/表 13-2 明确模块侧总线及上拉。同一总线两腿均未分配，外设选型和供电域未定。,DG v1.5 pp.66–68 §12.1 表 12-1/12-3、p.76 表 13-2、p.77 表 14-1；V5:5–7,,为该总线指定外设并配对连接 SCL/SDA,增加扩展能力，须核上拉、负载、地址与掉电反灌,冻结该总线未用，按表 14-1 标 NC,无该 I2C 扩展，保留对已确认外设接口的设计资源
+evidence/erc135-r3-20261204/erc-items.csv:87:ERC-104,pin_not_connected,error,J15,187,I2C0_SDA,cf550a30-c09d-432d-a6a0-dae666784656,193.04,74.93,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",需产品决策,仍为 error,I2C0/1 外设分配,DG §12.1/表 13-2 明确模块侧总线及上拉。同一总线两腿均未分配，外设选型和供电域未定。,DG v1.5 pp.66–68 §12.1 表 12-1/12-3、p.76 表 13-2、p.77 表 14-1；V5:5–7,,为该总线指定外设并配对连接 SCL/SDA,增加扩展能力，须核上拉、负载、地址与掉电反灌,冻结该总线未用，按表 14-1 标 NC,无该 I2C 扩展，保留对已确认外设接口的设计资源
+evidence/erc135-r3-20261204/erc-items.csv:89:ERC-106,pin_not_connected,error,J15,189,I2C1_SCL,6da89dcf-641e-475c-9ed4-2f6cacb99903,193.04,80.01,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",需产品决策,仍为 error,I2C0/1 外设分配,DG §12.1/表 13-2 明确模块侧总线及上拉。同一总线两腿均未分配，外设选型和供电域未定。,DG v1.5 pp.66–68 §12.1 表 12-1/12-3、p.76 表 13-2、p.77 表 14-1；V5:5–7,,为该总线指定外设并配对连接 SCL/SDA,增加扩展能力，须核上拉、负载、地址与掉电反灌,冻结该总线未用，按表 14-1 标 NC,无该 I2C 扩展，保留对已确认外设接口的设计资源
+evidence/erc135-r3-20261204/erc-items.csv:91:ERC-108,pin_not_connected,error,J15,191,I2C1_SDA,c668cee8-76de-4e91-842f-6ec09e605f6d,193.04,82.55,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",需产品决策,仍为 error,I2C0/1 外设分配,DG §12.1/表 13-2 明确模块侧总线及上拉。同一总线两腿均未分配，外设选型和供电域未定。,DG v1.5 pp.66–68 §12.1 表 12-1/12-3、p.76 表 13-2、p.77 表 14-1；V5:5–7,,为该总线指定外设并配对连接 SCL/SDA,增加扩展能力，须核上拉、负载、地址与掉电反灌,冻结该总线未用，按表 14-1 标 NC,无该 I2C 扩展，保留对已确认外设接口的设计资源
+evidence/erc135-r3-20261204/erc-items.csv:105:ERC-126,pin_not_connected,error,J15,213,CAM_I2C_SCL,2e12b584-be15-471a-a422-f077a3961b93,276.86,121.92,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",需产品决策,仍为 error,条件性 NC，CAM_I2C 两腿,DG §10 相机连接图逐脚给出 213/215 是相机 3.3 V I²C；表 14-1 允许未用 I2C 悬空。复用为其他外设尚未批准。,DG v1.5 pp.59–60 第 10 章、p.77 表 14-1；R2-REVIEW §4；V5:5–7,,产品确认相机和通用 3.3 V I2C 均不用后，两脚标 NC,无该相机或外部 I2C 功能；这两条 ERC 可闭合,复用作相机或其它 3.3 V I2C，成对连接并核上拉、负载和供电域,保留总线功能，增加外设/配置；两条应通过实际接线关闭
+evidence/erc135-r3-20261204/erc-items.csv:107:ERC-128,pin_not_connected,error,J15,215,CAM_I2C_SDA,fc86100d-b34a-4352-94fe-a30d448c29a1,276.86,124.46,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",需产品决策,仍为 error,条件性 NC，CAM_I2C 两腿,DG §10 相机连接图逐脚给出 213/215 是相机 3.3 V I²C；表 14-1 允许未用 I2C 悬空。复用为其他外设尚未批准。,DG v1.5 pp.59–60 第 10 章、p.77 表 14-1；R2-REVIEW §4；V5:5–7,,产品确认相机和通用 3.3 V I2C 均不用后，两脚标 NC,无该相机或外部 I2C 功能；这两条 ERC 可闭合,复用作相机或其它 3.3 V I2C，成对连接并核上拉、负载和供电域,保留总线功能，增加外设/配置；两条应通过实际接线关闭
+evidence/erc135-r3-20261204/erc-items.csv:119:ERC-144,pin_not_connected,error,J15,232,I2C2_SCL,583fad6a-1bcd-4d3e-9870-ea3aacc5441d,193.04,86.36,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",需产品决策,仍为 error,I2C2 外设及 EEPROM 策略,DG §4.5 不推荐照搬开发板 ID EEPROM，并保留 I2C2 外设可能性。现有文档没分配外设给此总线。,DG v1.5 p.12 §4.5、pp.66–68 §12.1、p.77 表 14-1；V5:5–7,,分配合适的 I2C2 外设，核对模块 1.8 V 上拉及保留地址,保留扩展能力，须验证电压、负载和地址,确认 I2C2 无外设用途后，两腿按表 14-1 标 NC,省略总线和 EEPROM，失去该总线扩展功能
+evidence/erc135-r3-20261204/erc-items.csv:121:ERC-146,pin_not_connected,error,J15,234,I2C2_SDA,74013ca8-332a-4819-95fc-9946ab4d0314,193.04,88.9,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",需产品决策,仍为 error,I2C2 外设及 EEPROM 策略,DG §4.5 不推荐照搬开发板 ID EEPROM，并保留 I2C2 外设可能性。现有文档没分配外设给此总线。,DG v1.5 p.12 §4.5、pp.66–68 §12.1、p.77 表 14-1；V5:5–7,,分配合适的 I2C2 外设，核对模块 1.8 V 上拉及保留地址,保留扩展能力，须验证电压、负载和地址,确认 I2C2 无外设用途后，两腿按表 14-1 标 NC,省略总线和 EEPROM，失去该总线扩展功能
+docs/quality-upgrade-round1-audit-2026-12-04.md:22:| 02-进阶知识（56） | L03，I2C 开漏、RC 单位与速率判断。**三轮状态：D13 已补一条主机 TLS 1.3 服务身份验证链路，目标联网与业务授权待补。D14 已补一条主机验签与版本门槛链路，目标启动链、可信计数器和实板验证待补。** [三轮记录](quality-upgrade-round3-d13d14-2026-12-04.md) | SPI、CAN、其他专题及器件勘误逐页核查 | 有效上拉、总线电容、器件灌电流与接收端波形 |
+docs/quality-upgrade-round1-audit-2026-12-04.md:100:### L03 · I2C 提速到上升时间预算
+docs/quality-upgrade-round1-audit-2026-12-04.md:102:`02-进阶知识/通信协议.md:67–69` 连接开漏与第九时钟，`docs/problems/i2c-speedup-read-errors.md:53–74` 给出 30%–70% 的 RC 定义、假定电容与限制，算法在 `docs/problems/i2c_rise_time.py:22–27`。运行 `python3 docs/problems/i2c_rise_time.py --rp-kohm 4.7 --cb-pf 100`，退出 0，得到 **398.23 ns**；标准、快速、快速+的最大上拉依次为 11.802、3.541、1.416 kΩ。该输入在快速模式的 300 ns 上限之外。实际换阻前仍需核算灌电流下限及测量接收端波形。
+docs/quality-upgrade-round1-audit-2026-12-04.md:133:### L06 · I2C 无应答到波形分支
+docs/quality-upgrade-round1-audit-2026-12-04.md:135:`05-问题速查/I2C无应答.md:47–49,81–83` 可到 `docs/diagnosis/i2c-nack-bus-hang.md:38–47`。原始输入 `docs/problems/i2c-waveform-synthetic.csv:1–4` 已标合成，判据见 `docs/problems/i2c-speedup-read-errors.md:76–86`。在 3.3 V 练习数据上，取 SCL 首次跨过 70% 的采样点，以 1.65 V 判读 SDA，仅解码地址和第九位：
+docs/quality-upgrade-round1-audit-2026-12-04.md:141:with open('docs/problems/i2c-waveform-synthetic.csv') as f:
+evidence/step3-product-audit-h03-20261204/drc.json:433:                    "description": "Pad 189 [unconnected-(J15C-I2C1_SCL-Pad189)] of J15 on F.Cu",
+evidence/step3-product-audit-h03-20261204/drc.json:441:                    "description": "Pad 191 [unconnected-(J15C-I2C1_SDA-Pad191)] of J15 on F.Cu",
+evidence/step3-product-audit-h03-20261204/erc.json:833:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/step3-product-audit-h03-20261204/erc.json:848:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/step3-product-audit-h03-20261204/erc.json:863:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/step3-product-audit-h03-20261204/erc.json:878:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/step3-product-audit-h03-20261204/erc.json:893:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/step3-product-audit-h03-20261204/erc.json:908:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/step3-product-audit-h03-20261204/erc.json:1643:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/step3-product-audit-h03-20261204/erc.json:1658:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+docs/quality-upgrade-round2-m01m02-review-2026-12-04.md:181:| 000190 | D06 外设总线与通信 | “提速后采样窗口缩短” · [I2C 提速，第 51 行](problems/i2c-speedup-read-errors.md) | 用上升时间和采样窗口判断 I2C 事务读错，符合 D06。 |
+docs/quality-upgrade-round2-signoff-review-2026-12-04.md:69:| ERC-126 J15.213 CAM_I2C_SCL、ERC-128 J15.215 CAM_I2C_SDA | 两行均以 §14.2“专用 SFIO”待查 | DG v1.5 第 60 页相机连接图逐针标为相机 I²C 时钟和数据，表 14-1 明列 I2C。候选已声明不分配摄像头控制，若也不复用于其他 3.3 V I²C 外设，可据 §14.1 逐针标 NC。两行所引的未用端接类别有误。 |
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1085:        <pin num="185" name="I2C0_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1087:        <pin num="187" name="I2C0_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1089:        <pin num="189" name="I2C1_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1091:        <pin num="191" name="I2C1_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1113:        <pin num="213" name="CAM_I2C_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1115:        <pin num="215" name="CAM_I2C_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1132:        <pin num="232" name="I2C2_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1134:        <pin num="234" name="I2C2_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1529:    <net code="73" name="unconnected-(J15B-CAM_I2C_SCL-Pad213)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1530:      <node ref="J15" pin="213" pinfunction="CAM_I2C_SCL_213" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1532:    <net code="74" name="unconnected-(J15B-CAM_I2C_SDA-Pad215)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1533:      <node ref="J15" pin="215" pinfunction="CAM_I2C_SDA_215" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1631:    <net code="107" name="unconnected-(J15C-I2C0_SCL-Pad185)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1632:      <node ref="J15" pin="185" pinfunction="I2C0_SCL_185" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1634:    <net code="108" name="unconnected-(J15C-I2C0_SDA-Pad187)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1635:      <node ref="J15" pin="187" pinfunction="I2C0_SDA_187" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1637:    <net code="109" name="unconnected-(J15C-I2C1_SCL-Pad189)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1638:      <node ref="J15" pin="189" pinfunction="I2C1_SCL_189" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1640:    <net code="110" name="unconnected-(J15C-I2C1_SDA-Pad191)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1641:      <node ref="J15" pin="191" pinfunction="I2C1_SDA_191" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1643:    <net code="111" name="unconnected-(J15C-I2C2_SCL-Pad232)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1644:      <node ref="J15" pin="232" pinfunction="I2C2_SCL_232" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1646:    <net code="112" name="unconnected-(J15C-I2C2_SDA-Pad234)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1647:      <node ref="J15" pin="234" pinfunction="I2C2_SDA_234" pintype="passive+no_connect"/>
+skills/build-peripheral-driver/SKILL.md:3:description: "当需要设计 I2C、SPI 或 UART 驱动并核算目标时序时使用。"
+skills/build-peripheral-driver/SKILL.md:10:当需要设计 I2C、SPI 或 UART 驱动并核算目标时序时使用。 当输入不完整或超出以下模型时，先补齐信息，不将脚本结果外推。
+skills/build-peripheral-driver/SKILL.md:14:- ekb-doc-000183：[ I2C/SPI/UART 时序深度 ](../../docs/deep/i2c-spi-uart-timing.md)；核对其适用范围及待复核状态。
+skills/build-peripheral-driver/SKILL.md:45:I2C/SPI 从候选中选不超过目标频率的最快值；分别判断输入的建立和保持时间不低于下限。I2C 保持时间下限可输入 0；即使比较结果合格，仍须结合 UM10204 对适用模式的表注、具体器件要求和实测波形核验。UART 选绝对频率误差最小的候选并比较允许百分比。分频为有效除数而非寄存器原值；计算不涵盖 I2C 高低电平、上升沿、SPI 模式、线延迟或两端时钟误差，须按双方手册另行核验。
+projects/README.md:7:| [传感器节点故障注入基准](sensor-node-benchmark/README.md) | 主机教学模型 | 复现串口丢字节、I2C 读错与队列满并验证恢复 | 确定性模拟、FIFO、帧检查 | 三类开关和恢复断言，见运行记录 |
+skills/build-peripheral-driver/example.md:8:{"i2c":{"clock_hz":8000000,"target_hz":100000,"divisors":[40,80,160],"setup_ns":300,"min_setup_ns":250,"hold_ns":100,"min_hold_ns":80},"spi":{"clock_hz":8000000,"target_hz":2000000,"divisors":[2,4,8],"setup_ns":40,"min_setup_ns":50,"hold_ns":30,"min_hold_ns":20},"uart":{"clock_hz":8000000,"target_hz":115200,"divisors":[68,69,70],"max_error_percent":2}}
+skills/build-peripheral-driver/example.md:13:I2C 为 100000 Hz 且两项时间合格；SPI 为 2000000 Hz，建立时间不合格；UART 使用分频 69，误差约 +0.644%，合格。 命令退出码为 0 表示输入已处理；该样例不证明实际硬件或完整任务通过。
+skills/build-peripheral-driver/input.json:1:{"i2c":{"clock_hz":8000000,"target_hz":100000,"divisors":[40,80,160],"setup_ns":300,"min_setup_ns":250,"hold_ns":100,"min_hold_ns":80},"spi":{"clock_hz":8000000,"target_hz":2000000,"divisors":[2,4,8],"setup_ns":40,"min_setup_ns":50,"hold_ns":30,"min_hold_ns":20},"uart":{"clock_hz":8000000,"target_hz":115200,"divisors":[68,69,70],"max_error_percent":2}}
+skills/build-peripheral-driver/kb-manifest.json:34:      "location": "docs/deep/i2c-spi-uart-timing.md",
+skills/build-peripheral-driver/run-record.md:14:I2C: 分频=80, 频率=100000.000 Hz，频率合格
+skills/build-peripheral-driver/run-record.md:25:## 阶段 19：I2C 零保持时间下限
+skills/build-peripheral-driver/run-record.md:27:日期：2026-12-02 22:05 UTC；Linux、Python 3.13.5。依据 [NXP UM10204 Rev. 7.0 Table 11](https://www.nxp.com/docs/en/user-guide/UM10204.pdf) 第 44 页：普通 I2C 器件在 Standard、Fast、Fast-mode Plus 的 `tHD;DAT` 最小值列为 0。注 [1] 定义测量，注 [2] 对前两种模式要求 SCL 下降到 0.3 VDD 以下之后 SDA 才进入不确定区间，并讨论不能观察 SCL 下降沿的控制器；注 [3] 还约束最大保持时间和时钟拉伸情形。CBUS 兼容控制器的特殊要求另列，不能将零值外推至所有器件、模式或规范；还须核查具体器件要求及实测波形。
+skills/build-peripheral-driver/run-record.md:29:以 `input.json` 为基础，仅将 `i2c.min_hold_ns` 和 `i2c.hold_ns` 设为 0，在 `/tmp/ekb-i2c-zero.json` 执行：
+skills/build-peripheral-driver/run-record.md:32:$ python3 skills/build-peripheral-driver/timing.py /tmp/ekb-i2c-zero.json
+skills/build-peripheral-driver/run-record.md:33:I2C: 分频=80, 频率=100000.000 Hz，频率合格
+skills/build-peripheral-driver/run-record.md:46:test_i2c_zero_hold_limit_and_measurement (__main__.TimingTest.test_i2c_zero_hold_limit_and_measurement) ... ok
+skills/build-peripheral-driver/test_timing.py:23:    def test_i2c_zero_hold_limit_and_measurement(self):
+skills/build-peripheral-driver/test_timing.py:25:        data['i2c'].update(min_hold_ns=0, hold_ns=0)
+skills/build-peripheral-driver/test_timing.py:33:        data['i2c'].update(min_hold_ns=80, hold_ns=79)
+skills/build-peripheral-driver/test_timing.py:42:                data['i2c']['min_hold_ns'] = value
+skills/build-peripheral-driver/test_timing.py:46:        for bus, key in (('i2c', 'min_setup_ns'), ('spi', 'min_hold_ns')):
+skills/build-peripheral-driver/timing.py:15:    for bus in ('i2c', 'spi', 'uart'):
+skills/build-peripheral-driver/timing.py:42:                if bus == 'i2c' and field == 'hold':
+skills/build-peripheral-driver/timing.py:44:                        raise ValueError('I2C 保持时间下限必须为非负有限数')
+skills/build-peripheral-driver/timing.py:48:                if bus == 'i2c' and field == 'hold' and limit == 0:
+evidence/pending5-r3-20261204/README.md:23:| `ekb-doc-000072` | [I2C 重放](ekb-doc-000072.py) | [stdout/stderr](ekb-doc-000072.txt) |
+evidence/pending5-r3-20261204/ekb-doc-000072.py:1:"""Replay ideal I2C address-phase samples using the paper example's ACK criterion."""
+projects/sensor-node-benchmark/Makefile:13:	$(BIN) i2c-error
+projects/sensor-node-benchmark/README.md:3:这是确定性的主机 C 教学模型：传感器采样 → 两项 FIFO → 串口帧接收。它不连接真实 I2C、UART 或传感器，不测吞吐、时序、功耗或物理故障率。源码与断言在 [src/main.c](src/main.c)，实际构建、各开关及恢复输出在[运行记录](build-record.md)。
+projects/sensor-node-benchmark/README.md:13:./build/sensor-node-benchmark i2c-error
+projects/sensor-node-benchmark/README.md:22:| `i2c-error`：模拟读取值单比特出错，值与反码不匹配，拒绝入队 | 去掉注入，读取 42 并入队、出队和发送有效帧 | [I2C 分支判据](../../docs/problems/i2c-speedup-read-errors.md#分支判据)、[上升时间计算工具](../../docs/problems/i2c-speedup-read-errors.md#证据材料上升时间计算)、[逻辑分析仪](../../08-工具链与调试/逻辑分析仪.md) |
+projects/sensor-node-benchmark/README.md:25:串口帧为标记、数值、反码；接收函数按长度及反码检查。I2C 反码是本模型假设，不能假定真实传感器提供这种校验；反码也不能检测所有错误。UART 恢复是测试驱动显式重发，不是自动重试协议；队列恢复是测试驱动模拟消费，不是并发调度或真实链路发送。脚本和仪器作为进一步定位的工具，不是此模型的自动诊断结果。实际产品须根据器件协议、波形、采集端及应用计数器确认故障层次并做同条件回归。
+projects/sensor-node-benchmark/build-record.md:13:$ ./build/sensor-node-benchmark i2c-error
+projects/sensor-node-benchmark/build-record.md:14:fault=i2c-error sensor=invalid enqueued=0
+projects/sensor-node-benchmark/build-record.md:15:recovery=i2c-error sensor=valid sample=42 frame=valid
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1085:        <pin num="185" name="I2C0_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1087:        <pin num="187" name="I2C0_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1089:        <pin num="189" name="I2C1_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1091:        <pin num="191" name="I2C1_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1113:        <pin num="213" name="CAM_I2C_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1115:        <pin num="215" name="CAM_I2C_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1132:        <pin num="232" name="I2C2_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1134:        <pin num="234" name="I2C2_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1529:    <net code="73" name="unconnected-(J15B-CAM_I2C_SCL-Pad213)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1530:      <node ref="J15" pin="213" pinfunction="CAM_I2C_SCL_213" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1532:    <net code="74" name="unconnected-(J15B-CAM_I2C_SDA-Pad215)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1533:      <node ref="J15" pin="215" pinfunction="CAM_I2C_SDA_215" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1631:    <net code="107" name="unconnected-(J15C-I2C0_SCL-Pad185)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1632:      <node ref="J15" pin="185" pinfunction="I2C0_SCL_185" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1634:    <net code="108" name="unconnected-(J15C-I2C0_SDA-Pad187)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1635:      <node ref="J15" pin="187" pinfunction="I2C0_SDA_187" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1637:    <net code="109" name="unconnected-(J15C-I2C1_SCL-Pad189)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1638:      <node ref="J15" pin="189" pinfunction="I2C1_SCL_189" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1640:    <net code="110" name="unconnected-(J15C-I2C1_SDA-Pad191)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1641:      <node ref="J15" pin="191" pinfunction="I2C1_SDA_191" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1643:    <net code="111" name="unconnected-(J15C-I2C2_SCL-Pad232)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1644:      <node ref="J15" pin="232" pinfunction="I2C2_SCL_232" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1646:    <net code="112" name="unconnected-(J15C-I2C2_SDA-Pad234)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1647:      <node ref="J15" pin="234" pinfunction="I2C2_SDA_234" pintype="passive+no_connect"/>
+evidence/pending5-r3-20261204/eval-route-details.txt:25:## 第 1 题：I2C 提速读错
+evidence/pending5-r3-20261204/eval-route-details.txt:27:实际查询原句：I2C 原来读得好好的，一加快就读错，应该先看哪里？
+evidence/pending5-r3-20261204/eval-route-details.txt:33:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:34:2. `ekb-doc-000072` / 面试怎么问 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:35:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:36:4. `ekb-fault-000005` / 关联文档与评测 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:39:## 第 2 题：I2C 提速读错
+evidence/pending5-r3-20261204/eval-route-details.txt:41:实际查询原句：I2C 调到 400kHz 后经常出现 NACK，读到的数据也不对，怎么查？
+evidence/pending5-r3-20261204/eval-route-details.txt:47:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:48:2. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:49:3. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:50:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:53:## 第 3 题：I2C 提速读错
+evidence/pending5-r3-20261204/eval-route-details.txt:61:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:62:2. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:63:3. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:64:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:67:## 第 4 题：I2C 提速读错
+evidence/pending5-r3-20261204/eval-route-details.txt:75:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:76:2. `ekb-doc-000072` / 现场排查卡 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:77:3. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:78:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:148:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:162:4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:359:5. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:372:4. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:442:4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:447:实际查询原句：I2C 原来读得好好的，一加快就读错，应该先看哪里？
+evidence/pending5-r3-20261204/eval-route-details.txt:451:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:452:2. `ekb-doc-000072` / 面试怎么问 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:453:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:454:4. `ekb-fault-000005` / 关联文档与评测 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:458:- 答案摘录：问：I2C无应答的关键是什么？答：先说明目标与约束，再解释输入、处理和输出的关系，并给出可测量的验证方式。
+evidence/pending5-r3-20261204/eval-route-details.txt:460:- 答案摘录：I2C无应答：检查供电、地址和上拉；通信协议：核对开漏总线及时序；
+evidence/pending5-r3-20261204/eval-route-details.txt:461:- 答案摘录：仍有主要缺口：板级电源、复位、串口/I2C 波形及同故障回归；真实 Flash 掉电、信任链和回滚；
+evidence/pending5-r3-20261204/eval-route-details.txt:465:实际查询原句：没有示波器，怎么判断I2C波形对不对
+evidence/pending5-r3-20261204/eval-route-details.txt:467:CLI 断言：**通过**。首位 ekb-doc-000190 / 日志计数与统计 / docs/problems/i2c-speedup-read-errors.md。
+evidence/pending5-r3-20261204/eval-route-details.txt:469:1. `ekb-doc-000190` / 日志计数与统计 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:470:2. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:471:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:472:4. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:477:- 答案摘录：I2C 地址无 ACK：先确认供电、共地、七位地址和读写位约定
+evidence/pending5-r3-20261204/eval-route-details.txt:509:3. `未登记 ID` / L06 · I2C 无应答到波形分支 / `docs/quality-upgrade-round1-audit-2026-12-04.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:538:4. `ekb-doc-000183` / 原理深入 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r3-20261204/eval-route-details.txt:580:4. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+projects/sensor-node-benchmark/src/main.c:4:/* Deterministic, single-threaded model: no physical UART or I2C. */
+projects/sensor-node-benchmark/src/main.c:49:    } else if (!strcmp(mode, "i2c-error")) {
+projects/sensor-node-benchmark/src/main.c:51:        printf("fault=i2c-error sensor=invalid enqueued=%u\n", q.count);
+projects/sensor-node-benchmark/src/main.c:54:        printf("recovery=i2c-error sensor=valid sample=%d frame=valid\n", value);
+projects/sensor-node-benchmark/src/main.c:69:        fprintf(stderr, "usage: sensor-node-benchmark {none|uart-loss|i2c-error|queue-full}\n");
+projects/sensor-node-benchmark/src/main.c:75:    if (argc != 2) { fprintf(stderr, "usage: %s {none|uart-loss|i2c-error|queue-full}\n", argv[0]); return 2; }
+evidence/pending5-r3-20261204/pending-before.tsv:42:ekb-doc-000072	05-问题速查/I2C无应答.md
+research/README.md:9:- 先查看仓库根目录、README、工具目录，抽样阅读入门点灯、I2C 故障、中断与 DMA、知识图谱四篇，确认原有读者入口、复用关系和信息混合现状；查看链接检查脚本并在写作前运行，结果为 `失效链接: 0`。
+research/landscape.md:19:[点灯教程](../00-宝宝教学/点亮第一个LED.md)有具体工具、接线、构建和失败现象，适合保留完整教学闭环；其前提和“未实测”应保留。[I2C 无应答](../05-问题速查/I2C无应答.md)提供症状入口，但示例是主机范围检查，并非硬件 I2C 验证，后续可增加有可观察结果的分支，而不把示例输出当硬件证据。[中断与 DMA](../02-进阶知识/中断与DMA详解.md)混合机制、模拟、排故和面试，优先识别权威机制位置与链接，是否拆分以维护成本和读者意图判断。[知识图谱](../索引/知识图谱.md)已有阅读和故障链，可作为关系迁移的输入，但箭头含义需显式化。
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1085:        <pin num="185" name="I2C0_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1087:        <pin num="187" name="I2C0_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1089:        <pin num="189" name="I2C1_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1091:        <pin num="191" name="I2C1_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1113:        <pin num="213" name="CAM_I2C_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1115:        <pin num="215" name="CAM_I2C_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1132:        <pin num="232" name="I2C2_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1134:        <pin num="234" name="I2C2_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1529:    <net code="73" name="unconnected-(J15B-CAM_I2C_SCL-Pad213)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1530:      <node ref="J15" pin="213" pinfunction="CAM_I2C_SCL_213" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1532:    <net code="74" name="unconnected-(J15B-CAM_I2C_SDA-Pad215)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1533:      <node ref="J15" pin="215" pinfunction="CAM_I2C_SDA_215" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1631:    <net code="107" name="unconnected-(J15C-I2C0_SCL-Pad185)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1632:      <node ref="J15" pin="185" pinfunction="I2C0_SCL_185" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1634:    <net code="108" name="unconnected-(J15C-I2C0_SDA-Pad187)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1635:      <node ref="J15" pin="187" pinfunction="I2C0_SDA_187" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1637:    <net code="109" name="unconnected-(J15C-I2C1_SCL-Pad189)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1638:      <node ref="J15" pin="189" pinfunction="I2C1_SCL_189" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1640:    <net code="110" name="unconnected-(J15C-I2C1_SDA-Pad191)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1641:      <node ref="J15" pin="191" pinfunction="I2C1_SDA_191" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1643:    <net code="111" name="unconnected-(J15C-I2C2_SCL-Pad232)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1644:      <node ref="J15" pin="232" pinfunction="I2C2_SCL_232" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1646:    <net code="112" name="unconnected-(J15C-I2C2_SDA-Pad234)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1647:      <node ref="J15" pin="234" pinfunction="I2C2_SDA_234" pintype="passive+no_connect"/>
+evidence/pending5-r4-20261204/eval-route-details.txt:25:## 第 1 题：I2C 提速读错
+evidence/pending5-r4-20261204/eval-route-details.txt:27:实际查询原句：I2C 原来读得好好的，一加快就读错，应该先看哪里？
+evidence/pending5-r4-20261204/eval-route-details.txt:33:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:34:2. `ekb-doc-000072` / 面试怎么问 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:35:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:36:4. `ekb-fault-000005` / 关联文档与评测 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:39:## 第 2 题：I2C 提速读错
+evidence/pending5-r4-20261204/eval-route-details.txt:41:实际查询原句：I2C 调到 400kHz 后经常出现 NACK，读到的数据也不对，怎么查？
+evidence/pending5-r4-20261204/eval-route-details.txt:47:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:48:2. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:49:3. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:50:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:53:## 第 3 题：I2C 提速读错
+evidence/pending5-r4-20261204/eval-route-details.txt:61:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:62:2. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:63:3. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:64:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:67:## 第 4 题：I2C 提速读错
+evidence/pending5-r4-20261204/eval-route-details.txt:75:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:76:2. `ekb-doc-000072` / 现场排查卡 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:77:3. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:78:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:148:4. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:162:4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:359:5. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:372:4. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:442:4. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:447:实际查询原句：I2C 原来读得好好的，一加快就读错，应该先看哪里？
+evidence/pending5-r4-20261204/eval-route-details.txt:451:1. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:452:2. `ekb-doc-000072` / 面试怎么问 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:453:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:454:4. `ekb-fault-000005` / 关联文档与评测 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:458:- 答案摘录：问：I2C无应答的关键是什么？答：先说明目标与约束，再解释输入、处理和输出的关系，并给出可测量的验证方式。
+evidence/pending5-r4-20261204/eval-route-details.txt:460:- 答案摘录：I2C无应答：检查供电、地址和上拉；通信协议：核对开漏总线及时序；
+evidence/pending5-r4-20261204/eval-route-details.txt:461:- 答案摘录：仍有主要缺口：板级电源、复位、串口/I2C 波形及同故障回归；真实 Flash 掉电、信任链和回滚；
+evidence/pending5-r4-20261204/eval-route-details.txt:465:实际查询原句：没有示波器，怎么判断I2C波形对不对
+evidence/pending5-r4-20261204/eval-route-details.txt:467:CLI 断言：**通过**。首位 ekb-doc-000190 / 日志计数与统计 / docs/problems/i2c-speedup-read-errors.md。
+evidence/pending5-r4-20261204/eval-route-details.txt:469:1. `ekb-doc-000190` / 日志计数与统计 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:470:2. `ekb-doc-000072` / 常见坑与排查 / `05-问题速查/I2C无应答.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:471:3. `ekb-doc-000183` / 常见故障案例与定位 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:472:4. `ekb-fault-000005` / 分支决策表 / `docs/diagnosis/i2c-nack-bus-hang.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:477:- 答案摘录：I2C 地址无 ACK：先确认供电、共地、七位地址和读写位约定
+evidence/pending5-r4-20261204/eval-route-details.txt:509:3. `未登记 ID` / L06 · I2C 无应答到波形分支 / `docs/quality-upgrade-round1-audit-2026-12-04.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:538:4. `ekb-doc-000183` / 原理深入 / `docs/deep/i2c-spi-uart-timing.md`
+evidence/pending5-r4-20261204/eval-route-details.txt:580:4. `ekb-doc-000190` / 分支判据 / `docs/problems/i2c-speedup-read-errors.md`
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1085:        <pin num="185" name="I2C0_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1087:        <pin num="187" name="I2C0_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1089:        <pin num="189" name="I2C1_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1091:        <pin num="191" name="I2C1_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1113:        <pin num="213" name="CAM_I2C_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1115:        <pin num="215" name="CAM_I2C_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1132:        <pin num="232" name="I2C2_SCL" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1134:        <pin num="234" name="I2C2_SDA" type="passive"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1529:    <net code="73" name="unconnected-(J15B-CAM_I2C_SCL-Pad213)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1530:      <node ref="J15" pin="213" pinfunction="CAM_I2C_SCL_213" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1532:    <net code="74" name="unconnected-(J15B-CAM_I2C_SDA-Pad215)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1533:      <node ref="J15" pin="215" pinfunction="CAM_I2C_SDA_215" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1631:    <net code="107" name="unconnected-(J15C-I2C0_SCL-Pad185)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1632:      <node ref="J15" pin="185" pinfunction="I2C0_SCL_185" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1634:    <net code="108" name="unconnected-(J15C-I2C0_SDA-Pad187)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1635:      <node ref="J15" pin="187" pinfunction="I2C0_SDA_187" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1637:    <net code="109" name="unconnected-(J15C-I2C1_SCL-Pad189)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1638:      <node ref="J15" pin="189" pinfunction="I2C1_SCL_189" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1640:    <net code="110" name="unconnected-(J15C-I2C1_SDA-Pad191)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1641:      <node ref="J15" pin="191" pinfunction="I2C1_SDA_191" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1643:    <net code="111" name="unconnected-(J15C-I2C2_SCL-Pad232)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1644:      <node ref="J15" pin="232" pinfunction="I2C2_SCL_232" pintype="passive+no_connect"/>
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1646:    <net code="112" name="unconnected-(J15C-I2C2_SDA-Pad234)" class="Default">
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1647:      <node ref="J15" pin="234" pinfunction="I2C2_SDA_234" pintype="passive+no_connect"/>
+sources/D06.md:13:- **出处**：[原始来源](https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/other/18306/1/UM10204_I2CSpec.pdf?inline=true)。
+sources/D06.md:71:- **关键章节**：I2C、SPI、UART 与 CAN 接口（按主题定位，章节编号待核对）。
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:818:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:833:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:848:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:863:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:878:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:893:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:1298:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:1313:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/baseline/erc.json:833:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/baseline/erc.json:848:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/baseline/erc.json:863:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/baseline/erc.json:878:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/baseline/erc.json:893:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/baseline/erc.json:908:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/baseline/erc.json:1643:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/baseline/erc.json:1658:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/erc_inventory.py:72:    if "USB" in function or pin == 214 or function.startswith(("UART", "~{UART", "GPIO", "Fan", "I2C")):
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:85:ERC-102,pin_not_connected,error,J15,185,I2C0_SCL,dc5b1fee-8a48-4339-8a79-ef38548d240a,193.04,72.39,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 pp.66–67 §12.1、p.76 表 13-2、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,最小功能集未分配 I²C 扩展/外设，按模块未用 I²C 规则将同一总线两脚一并悬空。,原理图加 NC；单端点网 unconnected-(J15C-I2C0_SCL-Pad185) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:87:ERC-104,pin_not_connected,error,J15,187,I2C0_SDA,cf550a30-c09d-432d-a6a0-dae666784656,193.04,74.93,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 pp.66–67 §12.1、p.76 表 13-2、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,最小功能集未分配 I²C 扩展/外设，按模块未用 I²C 规则将同一总线两脚一并悬空。,原理图加 NC；单端点网 unconnected-(J15C-I2C0_SDA-Pad187) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:89:ERC-106,pin_not_connected,error,J15,189,I2C1_SCL,6da89dcf-641e-475c-9ed4-2f6cacb99903,193.04,80.01,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 pp.66–67 §12.1、p.76 表 13-2、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,最小功能集未分配 I²C 扩展/外设，按模块未用 I²C 规则将同一总线两脚一并悬空。,原理图加 NC；单端点网 unconnected-(J15C-I2C1_SCL-Pad189) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:91:ERC-108,pin_not_connected,error,J15,191,I2C1_SDA,c668cee8-76de-4e91-842f-6ec09e605f6d,193.04,82.55,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 pp.66–67 §12.1、p.76 表 13-2、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,最小功能集未分配 I²C 扩展/外设，按模块未用 I²C 规则将同一总线两脚一并悬空。,原理图加 NC；单端点网 unconnected-(J15C-I2C1_SDA-Pad191) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:105:ERC-126,pin_not_connected,error,J15,213,CAM_I2C_SCL,2e12b584-be15-471a-a422-f077a3961b93,276.86,121.92,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 p.60 §10、p.67 图 12-1、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,最小功能集省略摄像头和相机总线复用。该脚是模块侧上拉的 3.3 V I²C，两腿一并悬空。,原理图加 NC；单端点网 unconnected-(J15B-CAM_I2C_SCL-Pad213) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:107:ERC-128,pin_not_connected,error,J15,215,CAM_I2C_SDA,fc86100d-b34a-4352-94fe-a30d448c29a1,276.86,124.46,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 p.60 §10、p.67 图 12-1、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,最小功能集省略摄像头和相机总线复用。该脚是模块侧上拉的 3.3 V I²C，两腿一并悬空。,原理图加 NC；单端点网 unconnected-(J15B-CAM_I2C_SDA-Pad215) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:118:ERC-144,pin_not_connected,error,J15,232,I2C2_SCL,583fad6a-1bcd-4d3e-9870-ea3aacc5441d,193.04,86.36,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 p.12 §4.5、p.67 图 12-1、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,省略参考板 ID EEPROM 及此总线的扩展外设，按未用 I²C 规则将两脚一并悬空。,原理图加 NC；单端点网 unconnected-(J15C-I2C2_SCL-Pad232) 导出 +no_connect,,该对象诊断消失
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:120:ERC-146,pin_not_connected,error,J15,234,I2C2_SDA,74013ca8-332a-4819-95fc-9946ab4d0314,193.04,88.9,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",关闭,NVIDIA DG-10931-001 v1.5 p.12 §4.5、p.67 图 12-1、p.77 表 14-1；产品 requirements/v5-frozen-design-input.md:5–7,省略参考板 ID EEPROM 及此总线的扩展外设，按未用 I²C 规则将两脚一并悬空。,原理图加 NC；单端点网 unconnected-(J15C-I2C2_SDA-Pad234) 导出 +no_connect,,该对象诊断消失
+tools/add_metadata.py:24:         'I2C', 'SPI', 'UART', 'CAN', 'USB', 'ADC', 'PWM', 'Flash', 'OTA',
+evidence/product-signoff-r2-20261204/candidate/erc.json:833:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/candidate/erc.json:848:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/candidate/erc.json:863:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/candidate/erc.json:878:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/candidate/erc.json:893:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/candidate/erc.json:908:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/candidate/erc.json:1313:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/candidate/erc.json:1328:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:833:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:848:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:863:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:878:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:893:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:908:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:1643:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:1658:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/erc-items.csv:103:ERC-102,pin_not_connected,error,J15,185,I2C0_SCL,dc5b1fee-8a48-4339-8a79-ef38548d240a,193.04,72.39,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",未关闭,冻结范围含 USB 调试、UART/GPIO；待确定实际管脚分配、电压域、启动/恢复和复用,产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+evidence/product-signoff-r2-20261204/erc-items.csv:105:ERC-104,pin_not_connected,error,J15,187,I2C0_SDA,cf550a30-c09d-432d-a6a0-dae666784656,193.04,74.93,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",未关闭,冻结范围含 USB 调试、UART/GPIO；待确定实际管脚分配、电压域、启动/恢复和复用,产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+evidence/product-signoff-r2-20261204/erc-items.csv:107:ERC-106,pin_not_connected,error,J15,189,I2C1_SCL,6da89dcf-641e-475c-9ed4-2f6cacb99903,193.04,80.01,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",未关闭,冻结范围含 USB 调试、UART/GPIO；待确定实际管脚分配、电压域、启动/恢复和复用,产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+evidence/product-signoff-r2-20261204/erc-items.csv:109:ERC-108,pin_not_connected,error,J15,191,I2C1_SDA,c668cee8-76de-4e91-842f-6ec09e605f6d,193.04,82.55,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",未关闭,冻结范围含 USB 调试、UART/GPIO；待确定实际管脚分配、电压域、启动/恢复和复用,产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+evidence/product-signoff-r2-20261204/erc-items.csv:127:ERC-126,pin_not_connected,error,J15,213,CAM_I2C_SCL,2e12b584-be15-471a-a422-f077a3961b93,276.86,121.92,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",未关闭,接口未实施，待确认实际型号、pinmux 和未用端接。专用 SFIO 按设计检查表逐针核实,DG-10931-001 v1.5 §14.2；产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+evidence/product-signoff-r2-20261204/erc-items.csv:129:ERC-128,pin_not_connected,error,J15,215,CAM_I2C_SDA,fc86100d-b34a-4352-94fe-a30d448c29a1,276.86,124.46,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",未关闭,接口未实施，待确认实际型号、pinmux 和未用端接。专用 SFIO 按设计检查表逐针核实,DG-10931-001 v1.5 §14.2；产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+evidence/product-signoff-r2-20261204/erc-items.csv:145:ERC-144,pin_not_connected,error,J15,232,I2C2_SCL,583fad6a-1bcd-4d3e-9870-ea3aacc5441d,193.04,86.36,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",未关闭,冻结范围含 USB 调试、UART/GPIO；待确定实际管脚分配、电压域、启动/恢复和复用,产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+evidence/product-signoff-r2-20261204/erc-items.csv:147:ERC-146,pin_not_connected,error,J15,234,I2C2_SDA,74013ca8-332a-4819-95fc-9946ab4d0314,193.04,88.9,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",未关闭,冻结范围含 USB 调试、UART/GPIO；待确定实际管脚分配、电压域、启动/恢复和复用,产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:833:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:848:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:863:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:878:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:893:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:908:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:1643:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:1658:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+workflows/design-review.md:53:硬约束不满足回步骤 2 修改或换型；实时性/恢复模型不适用时补充目标实验，不能以脚本通过替代。若原型出现 I2C 失效，转[I2C 偶发 NACK/总线挂死诊断](../docs/diagnosis/i2c-nack-bus-hang.md)区分电气和协议，再回步骤 4。未解决阻断项则决议为待修改，不进入定案；评审范围变化回步骤 1。
+evidence/signoff-r4-20261204/product-existing/erc.json:833:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/signoff-r4-20261204/product-existing/erc.json:848:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/signoff-r4-20261204/product-existing/erc.json:863:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/signoff-r4-20261204/product-existing/erc.json:878:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/signoff-r4-20261204/product-existing/erc.json:893:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/signoff-r4-20261204/product-existing/erc.json:908:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/signoff-r4-20261204/product-existing/erc.json:1643:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/signoff-r4-20261204/product-existing/erc.json:1658:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+workflows/field-intermittent-fault.md:53:复位源或电源异常转[设备随机重启诊断](../docs/diagnosis/device-random-reboot.md)；有有效异常现场转[HardFault 偶发诊断](../docs/diagnosis/hardfault-intermittent.md)；总线 NACK 或挂死转[I2C 诊断](../docs/diagnosis/i2c-nack-bus-hang.md)；串口缺字节转[串口丢字节诊断](../docs/diagnosis/serial-byte-loss.md)。各路径用于按证据缩小假设，完成后返回步骤 4。预定窗口无复现时不排除故障，调整采集方案并记录观察窗口；无法补证则暂停。
+evidence/product-signoff-r2-20261204/mechanical/original-erc.json:833:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/original-erc.json:848:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/original-erc.json:863:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/original-erc.json:878:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/original-erc.json:893:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/original-erc.json:908:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/original-erc.json:1643:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/original-erc.json:1658:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+workflows/new-board-bringup.md:33:| 4，依赖 1；目标测试依赖 3 | 构建最小外设验证，适用 I2C/SPI/UART 时调用[建外设驱动并验证时序](../skills/build-peripheral-driver/SKILL.md)；执行下述 7。 | 04-构建日志.txt、代码版本、04-功能记录.csv 和波形 | 构建无错误；目标功能、频率、建立/保持等在双方手册及预设范围内；工具输出不代替实测。 |
+workflows/new-board-bringup.md:54:步骤 2 超限或短路：断电，检查供电和焊接，修复后从步骤 2 全量复测；识别或烧录失败：查[下载失败](../05-问题速查/下载失败.md)，保留日志后从步骤 3 重试；启动异常且有有效现场：转[HardFault 偶发诊断](../docs/diagnosis/hardfault-intermittent.md)查堆栈与有效性；I2C 不通转[I2C 偶发 NACK/总线挂死](../docs/diagnosis/i2c-nack-bus-hang.md)区分电气及协议，再回步骤 4、5。无故障现场时先采集，不猜根因。
+workflows/production-test-traceability.md:54:ID 重复、固件哈希不符或仪器过期：停止对应工位并隔离受影响产品；单件失败按返修规程处理后回步骤 3 的受影响测试并补全规定回归；同类异常跨件重复时暂停批次，转[设备随机重启诊断](../docs/diagnosis/device-random-reboot.md)处理重启症状，或转[I2C 偶发 NACK/总线挂死诊断](../docs/diagnosis/i2c-nack-bus-hang.md)处理总线异常。诊断完成后返回步骤 4 并评估既有批次影响。追溯断链先修复记录和复查，不得放行。
+evidence/product-signoff-r2-20261204/mechanical/with-erc.json:833:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/with-erc.json:848:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/with-erc.json:863:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/with-erc.json:878:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/with-erc.json:893:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/with-erc.json:908:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/with-erc.json:1643:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/with-erc.json:1658:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/without-erc.json:833:                            "description": "Symbol J15 Pin 185 [I2C0_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/without-erc.json:848:                            "description": "Symbol J15 Pin 187 [I2C0_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/without-erc.json:863:                            "description": "Symbol J15 Pin 189 [I2C1_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/without-erc.json:878:                            "description": "Symbol J15 Pin 191 [I2C1_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/without-erc.json:893:                            "description": "Symbol J15 Pin 232 [I2C2_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/without-erc.json:908:                            "description": "Symbol J15 Pin 234 [I2C2_SDA, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/without-erc.json:1643:                            "description": "Symbol J15 Pin 213 [CAM_I2C_SCL, Passive, Line]",
+evidence/product-signoff-r2-20261204/mechanical/without-erc.json:1658:                            "description": "Symbol J15 Pin 215 [CAM_I2C_SDA, Passive, Line]",
+索引/全局索引.md:127:- [I2C无应答](../05-问题速查/I2C无应答.md)
+索引/全局索引.md:298:- [I2C/SPI/UART 时序深度](../docs/deep/i2c-spi-uart-timing.md)：D06，`ekb-doc-000183`。
+索引/全局索引.md:310:- [I2C 偶发 NACK/总线挂死诊断路径](../docs/diagnosis/i2c-nack-bus-hang.md)：D06、D05，`ekb-fault-000005`。
+索引/全局索引.md:376:- [I2C 提速后偶发读错](../docs/problems/i2c-speedup-read-errors.md)：波形和事务证据，`ekb-doc-000190`。
+索引/知识图谱.md:34:| [I2C 无应答](../05-问题速查/I2C无应答.md)：测供电、上拉、地址与 ACK | [通信协议](../02-进阶知识/通信协议.md)：开漏、地址和应答 | [通信协议题](../04-面试题库/通信协议.md)：I2C 与 SPI 的差别 |
+索引/知识图谱.md:40:例如 I2C 故障先记录 ACK 的波形和地址，再解释开漏上拉及地址格式，最后用自己的测试证据回答协议差异和定位过程；没有实测时不要把推测作为经历。更多主题见[全局索引](全局索引.md)和[问题速查](../05-问题速查/README.md)。
+evidence/reference-chain-20261203/repository-checks.log:57:build/sensor-node-benchmark i2c-error
+evidence/reference-chain-20261203/repository-checks.log:58:fault=i2c-error sensor=invalid enqueued=0
+evidence/reference-chain-20261203/repository-checks.log:59:recovery=i2c-error sensor=valid sample=42 frame=valid
+
+exec
+/bin/bash -lc "rg -ni -g '*.md' -g '*.yaml' -g '*.yml' -g '*.json' -g '"'!evidence/**'"' -g '"'!projects/**'"' 'arbitration lost|仲裁丢失|仲裁失败|i2ctransfer|i2cdetect|ACK polling'" in /tmp/eval-new
+ succeeded in 0ms:
+02-进阶知识/CAN总线端到端设计与故障定位.md:36:- 显性位会覆盖隐性位，仲裁失败的发送者退让而非破坏帧。
+02-进阶知识/CAN总线端到端设计与故障定位.md:150:- 仲裁丢失：记录优先级关系，不能直接当成位错误。
+
+exec
+/bin/bash -lc 'nl -ba docs/diagnosis/i2c-nack-bus-hang.md && nl -ba docs/problems/i2c-speedup-read-errors.md && nl -ba docs/deep/i2c-spi-uart-timing.md' in /tmp/eval-new
+ succeeded in 0ms:
+     1	---
+     2	id: ekb-fault-000005
+     3	title: I2C 偶发 NACK/总线挂死诊断路径
+     4	entity_type: fault
+     5	content_form: 操作指南
+     6	aliases: ["I2C 偶发无应答", "I2C 总线挂死"]
+     7	keywords: ["I2C", "NACK", "上拉", "时钟拉伸", "总线恢复", "超时"]
+     8	domain: ["嵌入式开发", "通信协议"]
+     9	lifecycle: ["调试", "验证", "维护"]
+    10	user_tasks: ["定位 I2C 偶发无应答或挂死并验证恢复"]
+    11	depth: 实践
+    12	platforms: ["未知"]
+    13	versions: [{component: "目标硬件和软件", scope: "未知"}]
+    14	sources:
+    15	  - {location: "05-问题速查/I2C无应答.md", note: "无应答排查背景"}
+    16	  - {location: "02-进阶知识/通信协议.md", note: "总线电气及时序背景"}
+    17	verification_level: simulated
+    18	verification: {status: 待复核, basis: "虚构场景的 I2C 纸面走查见 eval/troubleshoot-skill-eval-2026-12-02.md；未进行实际故障或目标板修复回归，独立评审待完成"}
+    19	updated: "2026-12-02"
+    20	relations: [{"type": "used_by", "target": "ekb-workflow-000001", "evidence": "workflows/new-board-bringup.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000003", "evidence": "workflows/field-intermittent-fault.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000005", "evidence": "workflows/design-review.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000006", "evidence": "workflows/production-test-traceability.md#条件分支：该流程或任务明确引用本实体"}]
+    21	---
+    22	# I2C 偶发 NACK/总线挂死诊断路径
+    23	
+    24	## 现象与影响
+    25	
+    26	地址或数据阶段偶发 NACK，或 SDA/SCL 长时间处于低电平、驱动无法完成事务，可能导致传感器数据中断。先区分协议允许的 NACK、设备忙、物理线被拉低与软件状态机卡住；不能只靠解码结果判断电气质量。
+    27	
+    28	## 缺什么信息
+    29	
+    30	| 索取信息 | 用途 |
+    31	| --- | --- |
+    32	| 主从器件、板卡、手册、地址脚及供电时序 | 核对兼容性和地址 |
+    33	| 原理图、上拉阻值及电压、并联上拉、线长、总线电容 | 核对电气余量 |
+    34	| 总线速率、地址表示、事务序列、拉伸与超时配置 | 核对协议和驱动 |
+    35	| 故障阶段、SDA/SCL 原始波形、各端电源及复现率 | 区分 NACK 和物理挂死 |
+    36	| 多主机、其他从机及恢复操作对业务的影响 | 确定安全恢复条件 |
+    37	
+    38	## 分支决策表
+    39	
+    40	每次只改变一个因素；排除条件仅适用于实测范围，电气限值以各器件与所选速率手册为准。
+    41	
+    42	| 证据／现象 | 假设 | 下一步查什么 | 判据 | 排除条件 |
+    43	| --- | --- | --- | --- | --- |
+    44	| SDA/SCL 上升沿缓慢或低电平偏高 | 上拉阻值、总电容或灌电流余量不合适 | 在最远端测上升时间和高低电平，核算并联电阻及电容 | 实测超时序/电平限值或灌电流限制，调整后改善 | 最坏电容和负载下各端电平及时序满足规格 |
+    45	| 上电、掉电或电平转换时 NACK | 电平、供电或电源时序不兼容 | 同测各端供电、复位及总线，查转换器和反向供电 | 电源未就绪或电平越界与故障吻合 | 所有相关电源及电平在触发期间满足各端规格 |
+    46	| 地址阶段或特定事务 NACK | 地址格式、方向位、时序或事务顺序错误 | 对照 7/10 位地址、软件 API、读写位及波形和手册 | 实际地址或建立保持时序不符，修正后应答 | 失败事务的地址、顺序及时序均经波形核对正确 |
+    47	| 写入后短时 NACK 或 SCL 被从机拉低 | 从机忙或合法时钟拉伸 | 查忙时间、拉伸支持、最长等待和失败时刻 | 忙窗口或合法拉伸与故障吻合，按手册等待后成功 | 手册及波形证明未处于忙或拉伸状态 |
+    48	| 空闲时 SDA 低，或 SCL 持续低 | 从机状态未结束、短路或其他器件拉低 | 隔离拉低源，查多主机及可用恢复方法 | 找到拉低端；许可的总线清除或器件复位后恢复 | 确认线路空闲且问题只存在于软件状态 |
+    49	| 长线、电机动作或特定走线时出错 | 干扰、回流或信号完整性不足 | 同测最远端波形及干扰事件，查布线和接地 | 异常边沿/电平与事件同步，改善后对照下降 | 覆盖最坏环境且各端波形满足规格 |
+    50	| 线已空闲但驱动一直等待 | 驱动状态机缺少超时或错误清理 | 记录状态、标志、中断、计时源和返回值 | 捕获无界等待或清除遗漏，修复后有界退出 | 所有等待和错误路径在覆盖条件下均有界且可恢复 |
+    51	
+    52	## 可执行实验
+    53	
+    54	**输入**：记录主从型号、地址、供电、总线拓扑、速率、负载和允许中断条件，预先约定错误率及测试次数。**工具**：示波器、逻辑分析仪、调试器及低扰动日志；核对探头接地、电压范围和采样率。
+    55	
+    56	1. 保存配置，断电接线后建立基线；在主机和最远从机测 SDA/SCL 上升时间、电平及供电，记录失败事务地址、ACK 位、阶段和原始波形。
+    57	2. 依次检查地址表示、上下电、忙时间、时钟拉伸和驱动超时；在许可范围单独改变速率、上拉或负载，重复同量事务并统计 NACK 与超时。
+    58	3. 挂死时先停止事务并确认没有其他主机正在使用总线，检查 SCL/SDA 以及是否短路；仅在器件手册和系统允许时，释放 SDA 并用开漏方式释放/拉低 SCL，最多产生 9 个时钟，每次确认 SCL 实际升高并检查 SDA 是否释放，然后按协议生成 STOP，恢复引脚与控制器并检查总线空闲。不得主动驱动高电平；SCL 被持续拉低、线路短路或 SDA 未释放时停止，按手册复位或隔离故障器件，必要时断电恢复，并记录可能受影响的未完成事务。
+    59	4. 对照修复前后的波形、错误数和恢复结果；未观测到拉低源或关键波形时标记未知并增加测点。
+    60	
+    61	**产物**：原始波形、地址及状态日志、电源和上拉配置、恢复步骤及对照计数。**成功判据**：电气和时序满足手册，故障可解释，预设次数中事务正确且异常为零；故障注入时可在约定时间内报告并恢复或进入定义的失败状态。
+    62	
+    63	## 按分支修复
+    64	
+    65	根据电容、上升时间及灌电流范围选择上拉；修正电源、电平转换与时序；纠正地址、方向及事务；按手册处理忙和时钟拉伸；确定单主机及器件允许后实现有界总线清除与失败升级；改善走线、回流和干扰防护；为驱动等待、错误清理和恢复设置超时与可观测状态。
+    66	
+    67	## 修复后验证
+    68	
+    69	回归原始失败事务，覆盖最大线长、电容、速率、供电、温度、忙和拉伸边界；验证 SDA/SCL 卡低、恢复失败及正常重试，按预定次数和时长长稳。未满足约定覆盖不得判通过，恢复过程不能静默掩盖持续故障。
+    70	
+    71	## 关联文档与评测
+    72	
+    73	[I2C无应答](../../05-问题速查/I2C无应答.md)：检查供电、地址和上拉；[通信协议](../../02-进阶知识/通信协议.md)：核对开漏总线及时序；[示波器与逻辑分析仪实战](../../08-工具链与调试/示波器与逻辑分析仪实战.md)：采集电平和边沿；[数字电路](../../01-基础知识/数字电路.md)：理解上拉及电平。评测题：EV-P-012、EV-P-033（地址、上拉及波形）、EV-P-001（上拉基础）；建议新增总线挂死、九时钟恢复失败和驱动超时题。
+     1	---
+     2	id: ekb-doc-000190
+     3	title: I2C 提速后偶发读错
+     4	entity_type: doc
+     5	content_form: 操作指南
+     6	aliases: ["I2C 提速后读回错误", "I2C 高速读数异常"]
+     7	keywords: ["I2C", "总线", "传感器", "100kHz", "400kHz", "标准模式", "快速模式", "提速", "读错", "读回错误", "数据错误", "ACK", "第九位", "地址应答", "时序裕量"]
+     8	domain: ["通信协议"]
+     9	lifecycle: ["调试", "验证"]
+    10	user_tasks: ["区分提速后地址应答、数据错误与时序裕量不足"]
+    11	depth: 实践
+    12	platforms: ["单主机七位地址普通 I2C 总线"]
+    13	versions:
+    14	  - component: "I2C 规范"
+    15	    scope: "NXP UM10204 Rev. 7.0；器件版本未知"
+    16	sources:
+    17	  - location: "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+    18	    note: "Rev. 7.0 的应答、时序和上拉计算；具体器件另查手册"
+    19	  - location: "docs/problems/i2c-waveform-synthetic.csv"
+    20	    note: "合成波形，非硬件实测"
+    21	verification_level: simulated
+    22	verification:
+    23	  status: 待复核
+    24	  basis: "正文记录合成波形和上升时间脚本计算，未在目标板验证"
+    25	updated: "2026-12-03"
+    26	relations:
+    27	  - type: prerequisite
+    28	    target: ekb-doc-000183
+    29	    evidence: "从两根线读到应答及原理深入；理解事务与电气机制"
+    30	  - type: similar_problem
+    31	    target: ekb-fault-000005
+    32	    evidence: "地址无应答分支，需区分数据错误和时序裕量"
+    33	---
+    34	
+    35	# I2C 提速后偶发读错
+    36	
+    37	适用场景：同一块板和同一笔读取在低速正常、提速后偶尔读错或失败。先保存失败事务，不要把“提速后出现”直接当作根因。本文以单主机、七位地址、普通 I2C 为教学范围；合成波形与计算不是目标板实测。
+    38	
+    39	## 读者路径走查记录
+    40	
+    41	| 步骤：读者需要什么 | 现有页面在哪里给出 | 走查结果与下一步 |
+    42	| --- | --- | --- |
+    43	| 只知道两根线：线名、空闲、开漏和电压参考 | [零基础概念](../deep/i2c-spi-uart-timing.md#零基础概念)列出 SDA、SCL 与上拉；[通信原理概述](../../02-进阶知识/通信协议.md#原理细节)提及开漏和电容 | 仓库检索未发现独立的 I2C 入门页；这里的零基础概念是现有入门入口。看两线释放、高低电平与共地。 |
+    44	| 从波形识别事务与地址、ACK | 原零基础概念列出 START、地址、第九应答位及七位地址，但没有如何从波形开始数位 | **原第一个卡点**：不知道 START 后怎样数、谁在第九位拉低，也不能区分地址 NACK 和读末尾正常 NACK。已在[从两根线读到应答](../deep/i2c-spi-uart-timing.md#从两根线读到应答)补桥接；先用下方练习数位。 |
+    45	| 理解提速为何影响波形 | [原理深入](../deep/i2c-spi-uart-timing.md#原理深入)给出开漏、RC、上升时间以及时序边界 | 算 4.7 kΩ、100 pF，再按模式比较；测接收端，不能仅凭解码器判电气合格。 |
+    46	| 对照波形选下一项检查 | [无应答分支](../diagnosis/i2c-nack-bus-hang.md#分支决策表)按电气、地址、设备状态及驱动给出下一步 | 分清地址应答、已确认数据错误和电气裕量后，用本文[分支判据](#分支判据)选择检查；证据不足时先采集，分支可重叠。 |
+    47	| 核算频率与建立保持 | [时序工具](../../skills/build-peripheral-driver/SKILL.md#运行什么)及其 [timing.py](../../skills/build-peripheral-driver/timing.py)使用调用者给出的候选分频及建立、保持测量值 | 频率合格不代表上升沿合格；工具不计算上升沿，另用本文脚本估算，再按器件规格实测。 |
+    48	
+    49	## 核心解释
+    50	
+    51	先读[从两根线读到应答](../deep/i2c-spi-uart-timing.md#从两根线读到应答)，再读[上拉与上升时间原理](../deep/i2c-spi-uart-timing.md#原理深入)：开漏释放后电阻给总电容充电，边沿占用可用时间；提速后采样窗口缩短，原先可工作的边沿或建立保持时间可能不足。它只是可能机制，波形、实际门限和器件时序须共同核对。总线事务可能包含寄存器写入、重复 START 和读取，具体顺序按器件手册。
+    52	
+    53	## 证据材料：上升时间计算
+    54	
+    55	[计算脚本](i2c_rise_time.py)使用 Python 3 标准库，按 `tr = 0.8473 × Rp × Cb` 计算 30% 到 70% 的一阶 RC 上升时间；同时根据模式上限计算 `Rp_max = tr_max / (0.8473 × Cb)`。输入为**并联后的等效上拉电阻** kΩ 和包含引脚、走线、连接及探头的总电容 pF；上限分别为标准模式 1000 ns、快速模式 300 ns、快速模式+ 120 ns。模型只约束上升时间，不能单独决定电阻：还需按最弱器件的低电平灌电流及 VOL、电源电压和公差计算下限，并核对电容、各器件模式、时序及实际波形。若上下限无交集，不能直接换阻值了事。
+    56	
+    57	实际在仓库根目录运行，输入 Rp = 4.7 kΩ、Cb = 100 pF：
+    58	
+    59	```sh
+    60	python3 docs/problems/i2c_rise_time.py --rp-kohm 4.7 --cb-pf 100
+    61	```
+    62	
+    63	实际输出：
+    64	
+    65	```text
+    66	输入: Rp=4.7 kΩ, Cb=100 pF
+    67	估算上升时间: 398.23 ns
+    68	标准模式: 上升时间上限=1000 ns, 最大 Rp=11.802 kΩ, 估算不超限
+    69	快速模式: 上升时间上限=300 ns, 最大 Rp=3.541 kΩ, 估算超限
+    70	快速模式+: 上升时间上限=120 ns, 最大 Rp=1.416 kΩ, 估算超限
+    71	仅上升时间估算；仍须校核低电平灌电流、电平、其他时序与器件手册并实测。
+    72	```
+    73	
+    74	这是估算，快速模式超限提示检查，不证明某次读错由此造成。[电路与信号路线](../routes/circuit-and-signal.md#正向学习顺序)可补电压、门限、示波器读图与上拉的前置知识。
+    75	
+    76	## 证据材料：合成波形对照
+    77	
+    78	[波形数据 CSV](i2c-waveform-synthetic.csv)为**合成数据，非实测**：三组各自从 0 ns 起，25 ns 一点，列为组别、时间 ns、SCL 电压 V、SDA 电压 V；电源 3.3 V，SCL 名义周期 2500 ns，使用理想下降和一阶 RC 上升沿。地址为 `0x50` 读（线上 `0xA1`），只展示地址与应答，末尾 STOP；正常组和 NACK 组上升时间设为 180 ns，慢沿组为 500 ns。数据用于练习，未模拟噪声、器件门限、时钟拉伸或测量误差。按组画两条电压曲线，数从 START 之后的第 9 个 SCL 高电平；这些设定不证明真实故障。
+    79	
+    80	| 对照 | SDA/SCL 波形特征 | 地址第九时钟及下一步 |
+    81	| --- | --- | --- |
+    82	| 正常 `normal` | 上升较快，30%～70% 约 180 ns；各 SCL 高电平内 SDA 稳定 | SDA 低，地址 ACK；继续检查数据和实际设备的时序。 |
+    83	| 上升过慢 `slow_rise` | 上升较缓，30%～70% 约 500 ns，超过快速模式 300 ns 示例上限 | 地址仍 ACK；测接收端两线真实上升时间和建立保持，核对负载、上拉及灌电流。慢沿未必导致本次地址失败。 |
+    84	| 地址 NACK `address_nack` | 上升沿如正常组，地址第九时钟 SDA 高 | 目标未拉低应答；核对地址、供电、复位、就绪状态，并按[无应答路径](../diagnosis/i2c-nack-bus-hang.md#分支决策表)排查。 |
+    85	
+    86	实际测量需确认探头地、带宽、采样率与负载，在接收端按同一电压基准测 30%～70%；逻辑分析仪只能提供门限后的数字结果，不能单独测上升时间或证明裕量。
+    87	
+    88	### ACK 位指认练习
+    89	
+    90	以下为**合成位序列，非实测**；每个数字表示相应 SCL 高电平内稳定的 SDA，高位先传。`S` 为 START、`P` 为 STOP，括号前的数字是时钟序号：
+    91	
+    92	```text
+    93	S  1:1 2:0 3:1 4:0 5:0 6:0 7:0 8:1 9:0
+    94	   10:1 11:0 12:1 13:0 14:0 15:1 16:0 17:1 18:1  P
+    95	```
+    96	
+    97	找出两个应答时钟、地址和方向，判断是否有地址 NACK；第二个应答位由谁产生、是否一定是故障？
+    98	
+    99	<details>
+   100	<summary>展开答案</summary>
+   101	
+   102	第 1～7 位 `1010000` 是七位地址 `0x50`，第 8 位 1 是读；第 9 位 0 是从机给地址的 ACK，故没有地址 NACK。第 10～17 位是从机发送的 `0xA5`，第 18 位是主机作为接收方给的 NACK；这里是最后一个读字节后接 STOP 的正常结束。第九位应先确认事务阶段和方向，再结合该时钟高电平时 SDA 判读；不得把所有 NACK 都算成故障。
+   103	</details>
+   104	
+   105	## 分支判据
+   106	
+   107	三类分别是**事务结果、数据结果和电气条件**，可能同时存在；仅靠单个计数不能证明根因。每次保留同一失败事务的原始 SDA/SCL 波形、时间戳、目标引脚电压、速率、配置、供电、设备型号及日志，核对解码与原始波形。
+   108	
+   109	| 类别及特征 | 判据 | 下一项检查 |
+   110	| --- | --- | --- |
+   111	| 地址 NACK | 地址字段后的第九时钟 SDA 在有效高电平；日志在对应地址阶段报告 NACK，且排除解码门限不确定。读数据最后主机 NACK 不计入。 | 核对七位地址与 API 移位约定、方向、供电、复位及设备忙；若电平不清晰先测模拟波形。转[无应答排障](../diagnosis/i2c-nack-bus-hang.md#分支决策表)，按地址、电气及设备状态分支继续。 |
+   112	| 数据位错误 | 地址已 ACK；对照可独立确认的固定值/已写入并读回的测试数据，完成读取的实际位与预期不同；日志记录差异位及事务，波形与两端门限可辨时对比具体位。单纯 ACK 或解码值异常不能证明位错误，也不能排除寄存器、字节序或设备数据变化。 | 先核对命令、寄存器、重复 START、字节序、数据是否稳定；再同条件比较低速与高速原始波形、电源和采样窗口。 |
+   113	| 时序裕量不足 | 在接收端测得上升时间、SCL 高低时间、数据建立/保持或电平越过适用模式及**双方器件**限值，或考虑测量不确定度后无法证明满足；可与任一错误计数同时发生，也可能暂未报错。 | 找出超限或余量不足的项目；核算并联上拉、总电容和灌电流，检查时钟配置、线长及探头；单变量调整后复测。合格只说明所测条件满足，不证明所有边界合格。 |
+   114	
+   115	## 日志计数与统计
+   116	
+   117	先约定一次**尝试**从发起一次读取到成功、地址 NACK、超时或其他失败的终止；重试分别计数并记录原始事务 ID 与重试序号。每组先清零，记录实际尝试数 N、目标地址、速率、数据源与测试时长。以相同板卡、事务、供电、负载及测试次数分别测低速基线和目标速率，记录失败前后的原始波形。
+   118	
+   119	- **地址 NACK 数**：每次尝试中地址阶段首次确认 NACK 计 1；重复 START 后的地址阶段也标明阶段，每次尝试最多计一次，并另保留阶段事件数。排除主机结束读取的 NACK；超时导致未观察到应答时计超时而非推断 NACK。
+   120	- **数据位错误数**：只在地址 ACK、完整读回且有独立可信预期的数据上，按逐位异或中 1 的个数累计；同时记录有效比较位数、错误事务数和无法比较的次数。设备数据变化、缺字节或解码不确定不能凭猜测计为位错误。I2C 自身的 ACK 不校验数据正确性。
+   121	- **超时数**：每次尝试因预先设定的同一超时阈值而退出计 1，并记录等待阶段、实际耗时及 SDA/SCL；地址 NACK 后已终止的尝试不再记作超时。其他失败单列。数据位错误可与后续超时共存时应注明阶段，避免把三类计数简单相加当作失败数。
+   122	
+   123	示例调查触发阈值：每组 **10,000 次尝试**，任一地址 NACK、经确认的数据位错误或超时 **≥1** 即保存现场并调查；此阈值是本练习约定，不是协议合格限值。分别报告 NACK/尝试数、超时/尝试数、错误位/有效比较位数，以及错误事务/有效比较事务数。若 NACK 增长优先看地址阶段；NACK 为零而错误位增长优先看数据与事务；超时增长先看等待阶段及两线是否卡低。时序裕量不足需靠模拟测量判定，三个计数均为零也不能排除。10000 次零错误只说明本次未观察到故障；独立同分布假设下约 95% 置信单侧失败概率上界约为 3/N，实际相关或覆盖不足时不能套用。缺少有效比较位数或失败阶段时结论为未知。
+   124	
+   125	## 修复后验证
+   126	
+   127	1. 按证据只改一个因素，例如纠正地址或事务；若调整上拉，先确保所有器件灌电流、VOL、上拉电压及容差允许。记录修改前后配置与实际等效电阻。
+   128	2. 在原失败速率、事务和负载下重复同样 10,000 次并记录三类计数、有效位数及原始波形；复测低速基线，覆盖项目约定的最大总电容、供电和温度边界。测接收端两线的上升时间、电平以及双方规定的高低、建立保持等时序并考虑测量不确定度。
+   129	3. 本练习通过条件：预设比较数据均正确，地址 NACK 和超时均为零，相关测量在适用规格内且原失败条件已覆盖；如未复现、未具备可信预期、测量或覆盖不足，标记待验证。保留修改前后记录；合成数据和主机计算不能代替目标回归。
+   130	
+   131	## 来源
+   132	
+   133	[NXP UM10204，I2C-bus specification and user manual，Rev. 7.0，2021-10-01](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)，第 3 节描述事务与应答，第 6.1 节表 11 给总线时序限制，第 7.1 节给 30%～70% RC 近似与上拉计算；2026-12-02 在线复核版本及公式。模式和具体器件限制、特殊条件以该版本规范及实际器件手册为准。
+     1	---
+     2	id: ekb-doc-000183
+     3	title: "I2C/SPI/UART 时序深度"
+     4	entity_type: doc
+     5	content_form: 教程
+     6	aliases: ["串行总线时序"]
+     7	keywords: ["I2C", "SPI", "UART", "波特率", "时序"]
+     8	domain: ["通信协议"]
+     9	lifecycle: ["学习", "设计", "开发", "调试", "验证"]
+    10	user_tasks: ["分析I2C/SPI/UART 时序原理与工程取舍", "设计故障定位和验证实验"]
+    11	depth: 深入
+    12	platforms: ["未知"]
+    13	versions:
+    14	  - component: "目标硬件与固件"
+    15	    scope: "未知"
+    16	  - component: "主机 GCC"
+    17	    scope: "Debian 14.2.0-19，版本 14.2.0"
+    18	sources:
+    19	  - location: "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+    20	    note: "NXP UM10204 I²C 规范与用户手册第 7 版；适用边界见正文来源"
+    21	  - location: "docs/deep/i2c-spi-uart-timing.md"
+    22	    note: "本文主机示例、实验方案和记录"
+    23	verification_level: host-compiled
+    24	verification:
+    25	  status: 待复核
+    26	  basis: "主机 GCC 14.2.0 示例编译运行记录见 docs/deep/i2c-spi-uart-timing.md 的验证实验及 eval/results-2026-12-02.md；仅覆盖主机固定示例，目标硬件、目标工具链和独立评审仍待验证"
+    27	updated: "2026-12-02"
+    28	relations: [{"type": "used_by", "target": "ekb-skill-000003", "evidence": "skills/build-peripheral-driver/SKILL.md#先读什么：引用本知识文档作为任务前阅读"}]
+    29	---
+    30	
+    31	# I2C/SPI/UART 时序深度
+    32	
+    33	## 学习地图
+    34	
+    35	- 从线上的电平变化推导一笔传输的时间和有效数据率
+    36	
+    37	- 读完能识别 I2C 起止、SPI 模式与 UART 帧格式
+    38	
+    39	- 读完能列出计时预算并用波形区分协议错误和电气问题
+    40	
+    41	- 计算示例仅给理想线速，不包含设备和软件额外等待
+    42	
+    43	### 延伸阅读与跳转理由
+    44	
+    45	- [I2C无应答](../../05-问题速查/I2C无应答.md)：按地址、供电和上拉逐项定位无应答。
+    46	
+    47	- [serial-byte-loss](../../docs/diagnosis/serial-byte-loss.md)：排查 UART 接收路径中的丢字节。
+    48	
+    49	- [信号完整性定量设计与测量](../../02-进阶知识/信号完整性定量设计与测量.md)：评估探头、边沿与布线对时序的影响。
+    50	
+    51	关系字段为空：上述导航与扩展阅读不自动构成规范中规定的强前置或验证关系。
+    52	
+    53	## 零基础概念
+    54	
+    55	- 比特是二进制位，字节通常由八个比特组成
+    56	
+    57	- 周期是重复信号的时间间隔，频率是周期的倒数
+    58	
+    59	- 总线上的额外控制位使有效载荷速率低于原始位速率
+    60	
+    61	- I2C 通常使用 SDA 数据线和 SCL 时钟线，常见模式依靠上拉形成高电平
+    62	
+    63	- 开漏输出主动拉低，释放后由上拉电阻使线电压上升
+    64	
+    65	- I2C 的 START、地址、应答、数据和 STOP 共同组成事务
+    66	
+    67	- 每个普通地址或数据字节后有一个应答时钟，第九位为 ACK 或 NACK
+    68	
+    69	- 七位地址与包含读写位的线上八位地址字段不是同一个数字
+    70	
+    71	- 重复 START 可在不释放总线的情况下开始下一地址阶段
+    72	
+    73	- SPI 常见信号为 SCK、控制器输出、控制器输入和片选
+    74	
+    75	- SPI 使用同步时钟；每次时钟移位时两个方向可同时传输
+    76	
+    77	- CPOL 定义空闲时钟电平，CPHA 定义采样相位，双方必须匹配
+    78	
+    79	- SPI 器件各自规定命令、字长、片选间隔和读写顺序
+    80	
+    81	- UART 通常没有共享时钟，双方按照预先约定波特率采样
+    82	
+    83	- 常见 8N1 表示八个数据位、无校验位、一个停止位
+    84	
+    85	- 8N1 加起始位合计十个位时间，起始和停止位不是有效载荷
+    86	
+    87	- 波特率误差、噪声和时钟偏差会减小采样裕量
+    88	
+    89	- 逻辑分析仪用于观察数字协议，示波器还可观察模拟边沿
+    90	
+    91	### 从两根线读到应答
+    92	
+    93	先看单主机、七位地址的普通 I2C 事务：SCL 是时钟，SDA 是数据；空闲时两线均释放并被上拉为高，连接设备还需要共同的电压参考地。释放不等于主动输出高电平。
+    94	
+    95	1. SCL 为高时 SDA 从高变低是 START；从此向后数 SCL 的高电平。前 7 位是地址，第 8 位是方向（0 写、1 读），高位先传。地址字段之后的第 9 个时钟是应答位：发送方释放 SDA，接收方拉低为 ACK，保持高为 NACK。
+    96	2. 后续每 8 位数据也有第 9 个应答时钟。读数据时发送方是从机、接收方是主机；主机在最后一个读取字节后发 NACK 通常是正常结束，不是地址 NACK。SCL 高时 SDA 从低变高是 STOP；重复 START 则重新开始地址阶段。
+    97	3. 例：七位地址 `0x50` 读时，线上地址与方向是 `10100001`（`0xA1`），第九位为 0 表示地址 ACK。数位时看 SCL 高电平内稳定的 SDA，起止条件除外；若电压处于接收门限的不确定区间，不能可靠判 0 或 1。
+    98	4. 第九位高且是地址阶段：核对地址表示、供电和复位，继续走[无应答分支](../diagnosis/i2c-nack-bus-hang.md#分支决策表)；地址 ACK 但读值不符：先核对寄存器顺序和预期数据，并测边沿及建立保持时间。上升沿慢时到[提速后偶发读错](../problems/i2c-speedup-read-errors.md)对照三类证据。
+    99	
+   100	## 原理深入
+   101	
+   102	- I2C 普通模式下数据通常在 SCL 高电平期间稳定，起止条件除外
+   103	
+   104	- 开放漏极需要根据总线电容、供电和器件灌电流限制选择上拉
+   105	
+   106	- 近似 RC 上升时间 tr ≈ 0.8473 × R × C 对应常用 30% 到 70% 定义
+   107	
+   108	- 上拉过大使上升慢，上拉过小则增大低电平灌电流
+   109	
+   110	- 以 4.7 kΩ 和 100 pF 估算 tr 约 398 ns，仅为理想一阶近似
+   111	
+   112	- 计算后还需对照选用模式的上升时间上限及所有器件电气规格
+   113	
+   114	- 仲裁和时钟拉伸改变实际耗时，设备可能不支持某些功能
+   115	
+   116	- 发送地址加两个数据字节，忽略起止和拉伸时需 27 个 SCL 周期
+   117	
+   118	- 100 kHz 下仅这 27 个周期为 270 µs，实际事务至少还需考虑额外时间
+   119	
+   120	- 地址读写可能要求寄存器地址阶段和重复 START，不能只计算数据字节
+   121	
+   122	- SPI 片选有效后需要满足器件规定的建立时间才能发第一个时钟
+   123	
+   124	- CPOL=0 时空闲为低，CPOL=1 时空闲为高
+   125	
+   126	- CPHA=0 在第一个有效边沿采样，CPHA=1 在第二个有效边沿采样
+   127	
+   128	- 有效边沿是离开空闲电平的边沿，并非固定上升沿
+   129	
+   130	- SPI 模式还需匹配位序、数据字长和片选有效电平
+   131	
+   132	- 以 1 MHz 传 24 位理想用时 24 µs，不含片选延时与字间间隙
+   133	
+   134	- SPI 读操作通常需要发送命令或虚拟数据来产生时钟
+   135	
+   136	- 控制器 FIFO、DMA 和软件切换片选可能制造额外间隙
+   137	
+   138	- UART 115200 baud 的位时间约 8.68 µs，8N1 一帧约 86.81 µs
+   139	
+   140	- UART 最大理想有效字节率为 baud 除以每帧位数
+   141	
+   142	- 两端实际波特率来自时钟及分频，必须比较双方误差和容忍范围
+   143	
+   144	- 停止位过短或采样偏移可能引起帧错误；不能仅靠测量平均波特率排除
+   145	
+   146	- 串口 FIFO 深度和中断延迟共同决定允许的服务间隔
+   147	
+   148	- 总线频率不等于应用采样率，软件排队和设备内部转换还会增加延时
+   149	
+   150	- 数字解码正确不保证电压、建立保持时间和过冲均满足规格
+   151	
+   152	- 上拉电压、输入阈值和共地也必须与每个器件兼容
+   153	
+   154	- I2C 异常恢复脉冲数和时序应遵循具体器件及控制器文档
+   155	
+   156	## 工程取舍
+   157	
+   158	| 方案 | 优点 | 代价或风险 | 适用条件 |
+   159	| --- | --- | --- | --- |
+   160	| I2C | 少引脚、可寻址多器件 | 上拉与电容限制边沿，协议开销较大 | 低速板级配置和传感器 |
+   161	| SPI | 高吞吐、全双工灵活 | 片选和引脚多，协议由器件定义 | 高速短距离外设 |
+   162	| UART | 异步、点对点接线简单 | 帧开销、时钟误差和流控需管理 | 调试口或模块通信 |
+   163	| 软件模拟总线 | 引脚选择灵活 | 时序受中断与软件执行影响 | 低速且已验证时序裕量 |
+   164	
+   165	表中的选择要结合目标芯片手册、资源预算和实测结果；不存在适用于所有项目的唯一最优方案。
+   166	
+   167	## 可运行代码示例
+   168	
+   169	下面是完整的主机 C11 程序；代码仅演示文中说明的模型，不访问目标硬件。
+   170	
+   171	将代码保存为下方命令中的文件路径；必要时先执行 `mkdir -p /tmp/ekb-stage2`。
+   172	
+   173	```c
+   174	#include <stdio.h>
+   175	#include <stdlib.h>
+   176	int main(void) {
+   177	    const double i2c_hz = 100000, spi_hz = 1000000, baud = 115200;
+   178	    /* I2C 地址+2 字节，每字节含 ACK；不含起止和拉伸。 */
+   179	    double i2c_us = 27.0 / i2c_hz * 1e6;
+   180	    double spi_us = 24.0 / spi_hz * 1e6;
+   181	    double uart_us = 10.0 / baud * 1e6; /* 8N1 一帧 */
+   182	    printf("I2C=%.1f us SPI=%.1f us UART_8N1=%.2f us\n",
+   183	           i2c_us, spi_us, uart_us);
+   184	    return (i2c_us > 269.9 && i2c_us < 270.1 && spi_us == 24.0 &&
+   185	            uart_us > 86.80 && uart_us < 86.81) ? EXIT_SUCCESS : EXIT_FAILURE;
+   186	}
+   187	```
+   188	
+   189	## 常见故障案例与定位
+   190	
+   191	- I2C 地址无 ACK：先确认供电、共地、七位地址和读写位约定
+   192	
+   193	- 测量 SDA 与 SCL 的高低电平和上升时间，再检查设备复位和使能
+   194	
+   195	- 地址 ACK 但数据错误：核对寄存器地址宽度、重复 START 和字节顺序
+   196	
+   197	- SCL 长期为低：区分设备拉伸、短路与控制器配置，不能立即强制驱动高
+   198	
+   199	- SPI 返回全 0 或全 1：检查片选、MISO 驱动、供电和空闲电平
+   200	
+   201	- SPI 数据按位错位：核对 CPOL、CPHA、首位建立和采样边沿
+   202	
+   203	- SPI 偶发错误：降低速率对照，测量片选建立保持和边沿完整性
+   204	
+   205	- UART 乱码：核对两端时钟、波特率、位数、校验、停止位与地线
+   206	
+   207	- UART 丢字节：读取溢出标志，分析 FIFO 服务延迟与流控
+   208	
+   209	- 协议解码器设置错误也会产生假象，先对照原始波形
+   210	
+   211	- 只改一个变量并保存前后波形，避免把多个因素同时改变
+   212	
+   213	- 修复后在最大电容、温度和速率边界按项目要求回归
+   214	
+   215	## 验证实验
+   216	
+   217	- 主机实验输入：I2C 100 kHz、SPI 1 MHz、UART 115200 baud
+   218	
+   219	- 工具：GCC 与终端；示例计算 I2C 三字节、SPI 24 位和 UART 一帧
+   220	
+   221	- 保存代码到 /tmp/ekb-stage2/bus.c 并执行下方命令
+   222	
+   223	- 成功判据：分别约 270.0 µs、24.0 µs、86.81 µs，退出码为 0
+   224	
+   225	- I2C 计算不含起止、时钟拉伸与软件间隔，不能当作事务最坏时间
+   226	
+   227	- SPI 结果不含片选和设备等待；UART 结果不含帧间空闲
+   228	
+   229	- 负向方案：将速率设为另一已知值，手算后比较结果
+   230	
+   231	- 负向方案尚未执行；实际运行仅覆盖固定输入
+   232	
+   233	- 目标实验方案：准备对应开发板、器件、示波器与逻辑分析仪
+   234	
+   235	- 记录探头接地位置、电压、线长、电容估计、采样率及设备型号
+   236	
+   237	- 在器件引脚测 I2C 上升时间、SPI 采样边沿与 UART 位周期
+   238	
+   239	- 对照实际手册规定的阈值、建立保持和允许误差，保存原始波形
+   240	
+   241	- 目标硬件实验未执行；协议计算不证明实际波形合规
+   242	
+   243	### 已执行的主机编译与运行
+   244	
+   245	环境：Linux 主机，`gcc (Debian 14.2.0-19) 14.2.0`；核查与运行日期：2026-12-02。
+   246	
+   247	```sh
+   248	gcc -std=c11 -Wall -Wextra -Werror -O2 /tmp/ekb-stage2/bus.c -o /tmp/ekb-stage2/bus
+   249	/tmp/ekb-stage2/bus
+   250	```
+   251	
+   252	实际标准输出：
+   253	
+   254	```text
+   255	I2C=270.0 us SPI=24.0 us UART_8N1=86.81 us
+   256	```
+   257	
+   258	编译与运行均成功，程序退出码为 0；结果只覆盖示例输入和此主机环境。
+   259	
+   260	## 来源
+   261	
+   262	- [NXP UM10204 I²C 规范与用户手册第 7 版](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)：用于理解本篇相关机制；在线核查日期 2026-12-02。具体设备参数仍以对应型号和修订版手册为准。
+   263	
+   264	- [Linux 内核 SPI 概述](https://docs.kernel.org/spi/spi-summary.html)：SPI 信号与模式背景；在线核查日期 2026-12-02。
+   265	
+   266	- [Linux 串口驱动接口](https://docs.kernel.org/driver-api/serial/driver.html)：用于了解串口驱动和中断处理范围；在线核查日期 2026-12-02。
+   267	
+   268	规格及应用说明不能替代所用器件的数据手册、参考手册、勘误和实际系统验证。
+
+exec
+/bin/bash -lc "rg -n 'dmesg|/sys/bus/i2c|i2c@|/proc/interrupts' '02-进阶知识/Linux驱动.md' '02-进阶知识/设备树编写与调试.md' docs/deep/linux-driver-model.md docs/problems/ skills -g '*.md' && nl -ba docs/problems/i2c_rise_time.py" in /tmp/eval-new
+ succeeded in 0ms:
+docs/deep/linux-driver-model.md:131:访问 `/proc/interrupts` 可辅助确认中断计数，但计数增加不证明数据正确。
+docs/problems/linux-driver-no-dev-node.md:51:| `dmesg` 首条相关错误出现在内核启动或父总线初始化前；实际内核、DTB 与构建不一致 | 保存 Bootloader 启动输出、启动参数、内核版本和 DTB 来源/散列，核对实际加载映像、父总线及节点 `status`。没有日志并不证明代码未执行。 |
+docs/problems/linux-driver-no-dev-node.md:60:例如现场可保存 `dmesg`、`ls -l /sys/bus/<总线>/devices/<设备>/driver`、运行时 compatible 和实际模块状态。命令的权限及日志文字因系统而异；不存在 `driver` 链接是未绑定的状态观察，不足以独立判断是哪种原因。
+docs/problems/linux-driver-no-dev-node.md:70:printf '%s\n' 'dmesg: probe error -EPROBE_DEFER; driver link absent' | python3 docs/problems/linux_boot_log_diag.py
+docs/problems/linux-driver-no-dev-node.md:72:printf '%s\n' 'dmesg: probe success; sysfs: driver link present; /dev node missing' | python3 docs/problems/linux_boot_log_diag.py
+     1	#!/usr/bin/env python3
+     2	"""按一阶 RC 模型估算 I2C 30% 至 70% 上升时间。"""
+     3	import argparse
+     4	import math
+     5	
+     6	
+     7	def positive(value):
+     8	    try:
+     9	        number = float(value)
+    10	    except ValueError:
+    11	        raise argparse.ArgumentTypeError('必须是正的有限数') from None
+    12	    if not math.isfinite(number) or number <= 0:
+    13	        raise argparse.ArgumentTypeError('必须是正的有限数')
+    14	    return number
+    15	
+    16	
+    17	def main():
+    18	    parser = argparse.ArgumentParser(description=__doc__)
+    19	    parser.add_argument('--rp-kohm', type=positive, required=True, help='等效上拉电阻，kΩ')
+    20	    parser.add_argument('--cb-pf', type=positive, required=True, help='总线总电容，pF')
+    21	    args = parser.parse_args()
+    22	    rise_ns = 0.8473 * args.rp_kohm * args.cb_pf
+    23	    print(f'输入: Rp={args.rp_kohm:g} kΩ, Cb={args.cb_pf:g} pF')
+    24	    print(f'估算上升时间: {rise_ns:.2f} ns')
+    25	    for name, limit in (('标准模式', 1000), ('快速模式', 300), ('快速模式+', 120)):
+    26	        max_rp = limit / (0.8473 * args.cb_pf)
+    27	        print(f'{name}: 上升时间上限={limit} ns, 最大 Rp={max_rp:.3f} kΩ, 估算{ "不超限" if rise_ns <= limit else "超限" }')
+    28	    print('仅上升时间估算；仍须校核低电平灌电流、电平、其他时序与器件手册并实测。')
+    29	
+    30	
+    31	if __name__ == '__main__':
+    32	    main()
+
+exec
+/bin/bash -lc "rg -ni --hidden -g '"'!.git'"' -g '"'!evidence/**'"' -g '"'!*.kicad*'"' 'arbitration[ _-]+lo(st|ss)|I2C[-_ ]?tools|i2ctransfer|i2cdetect|i2cget|i2cset|EEPROM|多主机' docs 05-* 02-* skills eval 08-*" in /tmp/eval-new
+ succeeded in 0ms:
+docs/quality-upgrade-round4-signoff-2026-12-04.md:34:- **另外 13 项关闭。** 最小版省略 I²C0/1/2 外设和 ID EEPROM，保留 UART0 TX/RX，省略 UART0 硬件流控及 UART1/2。数据流控依赖源端与 ACK 协议，待接口实现。RTC 后备电源按 DG 表 6-1 的可选功能处理，冻结的恢复验收使用 ID、长度和 CRC，省略断电走时。[ERC 逐项决策](../evidence/signoff-r4-20261204/erc-decisions.csv) · V5 冻结输入（产品仓 `requirements/v5-frozen-design-input.md`） · V6 产品工作契约（产品仓 `requirements/v6-product-contract.md`）
+docs/diagnosis/i2c-nack-bus-hang.md:36:| 多主机、其他从机及恢复操作对业务的影响 | 确定安全恢复条件 |
+docs/diagnosis/i2c-nack-bus-hang.md:48:| 空闲时 SDA 低，或 SCL 持续低 | 从机状态未结束、短路或其他器件拉低 | 隔离拉低源，查多主机及可用恢复方法 | 找到拉低端；许可的总线清除或器件复位后恢复 | 确认线路空闲且问题只存在于软件状态 |
+
+exec
+/bin/bash -lc "rg -ni --hidden -g '"'!.git'"' -g '"'!*.kicad*'"' 'arbitration lost|i2ctransfer|i2cdetect|ACK polling|写周期|主机发送.*1|多主仲裁' | head -100; nl -ba '05-问题速查/I2C无应答.md' | sed -n '20,150p'; nl -ba docs/problems/linux-driver-no-dev-node.md | sed -n '46,64p'; python3 -B docs/problems/i2c_rise_time.py --rp-kohm 4.7 --cb-pf 100" in /tmp/eval-new
+ succeeded in 0ms:
+    20	# I2C无应答
+    21	
+    22	本文帮助你理解并实践I2C无应答，并建立从原理到排查的思路。
+    23	
+    24	## 核心概念
+    25	
+    26	主机发出地址后未收到从机 ACK。 换句话说，先明确它要解决的问题和使用边界，再选择实现方法。可能是供电、上拉、地址格式、复位、时序或引脚复用错误。 术语与接口必须结合具体芯片、工具版本和系统约束理解，不能只凭名称推断兼容性。
+    27	
+    28	## 原理详解
+    29	
+    30	```text
+    31	需求与输入 → 配置与处理 → 输出或动作 → 测量反馈
+    32	                    ↑                 │
+    33	                    └──── 修正与验证 ─┘
+    34	```
+    35	
+    36	可能是供电、上拉、地址格式、复位、时序或引脚复用错误。 分析时先确认输入条件，再检查处理过程，最后用可观察结果验证。对硬件，要同时考虑供电、时钟、复位、引脚与外部电路；对软件，要明确数据所有权、执行上下文、边界条件和错误恢复。涉及型号相关的引脚、寄存器及电气参数时，以该器件的数据手册、参考手册和勘误为准。
+    37	
+    38	| 观察点 | 应回答的问题 |
+    39	| --- | --- |
+    40	| 输入 | 数据从哪里来，范围和单位是什么？ |
+    41	| 处理 | 状态如何变化，哪些资源被共享？ |
+    42	| 输出 | 如何测量结果，失败如何报告？ |
+    43	| 边界 | 超时、复位、溢出或掉电时会怎样？ |
+    44	
+    45	## 实战示例
+    46	
+    47	示波器检查空闲电平和时序，核对七位地址与读写位，再检查从机电源。
+    48	
+    49	纸面案例：假设逻辑分析仪显示 START 后地址字节发出，第九个时钟期间 SDA 为高，即未检测到 ACK；先核对 7 位地址与读写位、供电及上拉，再检查总线时序。该波形判据不能单独区分地址错误和器件未上电。
+    50	
+    51	运行 `python3 evidence/pending5-r3-20261204/ekb-doc-000072.py` 可重放此案例。合成输入 `0xA0` 解码为七位地址 `0x50`、写操作；第九拍高电平判为 NACK，低电平对照判为 ACK，缺少第九拍判为采样不完整。实际总线和器件根因待验证。 [脚本](../evidence/pending5-r3-20261204/ekb-doc-000072.py) · [原始输出](../evidence/pending5-r3-20261204/ekb-doc-000072.txt)
+    52	
+    53	## 常见坑与排查
+    54	
+    55	1. **现象与假设混淆**：先记录输入、输出和复现步骤，再提出可证伪的原因。
+    56	2. **配置与实际平台不一致**：核对完整料号、原理图、版本、时钟、接线和依赖。
+    57	3. **只验证正常路径**：检查边界、超时、异常输入和恢复，并保留日志或波形。
+    58	4. **修改后没有回归**：每次只改一个因素，记录前后数据，验证相关功能仍然正常。
+    59	
+    60	## 面试怎么问
+    61	
+    62	- **问：I2C无应答的关键是什么？** 答：先说明目标与约束，再解释输入、处理和输出的关系，并给出可测量的验证方式。
+    63	- **追问：出现异常如何定位？** 答：复现问题，按供电与配置、输入、处理、输出逐层排除，用日志或仪器验证根因。
+    64	- **易错点**：把不同型号或版本的行为当成通用事实；只背结论而不说明前提。
+    65	
+    66	## 延伸阅读
+    67	
+    68	[C语言进阶要点](../01-基础知识/C语言进阶要点.md)、[通信协议](../02-进阶知识/通信协议.md)、[系统调试](../03-企业级项目全流程/系统调试.md)、[项目深挖](../04-面试题库/项目深挖.md)、[HardFault](HardFault.md)。建议先读相关基础，再结合项目和故障案例验证。
+    69	
+    70	### 现场排查卡
+    71	
+    72	- **现象**：主机发出地址后未收到从机 ACK。
+    73	- **可能原因**：可能是供电、上拉、地址格式、复位、时序或引脚复用错误。
+    74	- **排查步骤**：示波器检查空闲电平和时序，核对七位地址与读写位，再检查从机电源。
+    75	- **解决办法**：依据测量结果修复实际接线、配置或代码问题，重新验证正常与异常场景并记录结果。
+    76	
+    77	## 从故障到原理与面试
+    78	
+    79	- 原理：从开漏上拉、地址和 ACK 理解无应答，阅读[通信协议](../02-进阶知识/通信协议.md)。
+    80	- 面试：练习I2C 地址与总线，阅读[通信协议](../04-面试题库/通信协议.md)，结合实测结果说明定位过程。
+    81	- 用[故障排查模板](故障排查模板.md)保存复现、测量、修复与回归证据。
+    82	
+    83	## 相关诊断路径
+    84	
+    85	[I2C 偶发 NACK/总线挂死诊断路径](../docs/diagnosis/i2c-nack-bus-hang.md)：从电气、事务和驱动恢复逐项定位。
+    46	
+    47	probe推迟（probe deferred、`-EPROBE_DEFER` 或 `-517`）、regulator未就绪和其他依赖未就绪都应沿供应者与资源引用检查；设备节点不出来或 driver链接缺失时也要先区分未绑定与节点创建问题。
+    48	
+    49	| 观察及判据 | 下一步 |
+    50	| --- | --- |
+    51	| `dmesg` 首条相关错误出现在内核启动或父总线初始化前；实际内核、DTB 与构建不一致 | 保存 Bootloader 启动输出、启动参数、内核版本和 DTB 来源/散列，核对实际加载映像、父总线及节点 `status`。没有日志并不证明代码未执行。 |
+    52	| `/sys/bus/<总线>/devices/<设备>` 不存在 | 核对所选总线、运行中的 `/proc/device-tree`、节点状态和父总线是否创建；不能只看源码 DTS。 |
+    53	| 设备存在但 `driver` 链接不存在 | 比较运行时 compatible 与驱动匹配表及 binding；核对模块是否注册，并检查 probe 返回。绑定规则按总线和内核版本确定。 |
+    54	| compatible 不匹配 | 比较运行时字符串列表及顺序与目标驱动的匹配表、对应硬件 binding；修正实际加载的 DTB 或正确驱动，不能随意伪造硬件标识。 |
+    55	| 日志 `-EPROBE_DEFER`（通常数值为 `-517`） | 检查内核支持时的 `/sys/kernel/debug/devices_deferred` 和首次资源错误；核对供应者是否绑定、时钟、稳压器及引用。可能重试，不应把延迟直接当永久失败。 |
+    56	| 驱动为模块且未加载或未自动加载 | 先区分内建与模块：核对目标配置、`lsmod`、`modinfo` 的别名/依赖、`/sys/bus/.../modalias`、模块与内核版本及用户空间热插拔机制；`lsmod` 看不到内建驱动。 |
+    57	| probe 报其他错误 | 记录首个失败资源及错误码，追查供电、时钟、复位、中断、地址、依赖和驱动自身失败路径。 |
+    58	| `driver` 链接存在且 probe 成功，但应有的 `/dev` 节点缺失 | 先确认驱动是否注册对应字符/块设备及设备号，查看对应 `/sys/class` 的 `dev`；检查 `mount` 中 devtmpfs、内核配置与挂载位置，再查 udev 是否运行及事件和规则。节点存在却 `Permission denied` 时用 `ls -l`、用户组和规则核对权限；权限问题与缺节点不同。 |
+    59	
+    60	例如现场可保存 `dmesg`、`ls -l /sys/bus/<总线>/devices/<设备>/driver`、运行时 compatible 和实际模块状态。命令的权限及日志文字因系统而异；不存在 `driver` 链接是未绑定的状态观察，不足以独立判断是哪种原因。
+    61	
+    62	## 合成日志与主机模拟
+    63	
+    64	以下是**合成日志和人工状态摘要，不是实板日志**。真实内核未必打印这些英文标记；[脚本](linux_boot_log_diag.py)接受标准输入或文件，识别摘要中的明确线索，支持同时报告多项，无法凭日志缺失推断模块未加载。无法识别时提示补证；文件读取失败退出 2。脚本不读取真实 sysfs，也不证明设备状态。
+输入: Rp=4.7 kΩ, Cb=100 pF
+估算上升时间: 398.23 ns
+标准模式: 上升时间上限=1000 ns, 最大 Rp=11.802 kΩ, 估算不超限
+快速模式: 上升时间上限=300 ns, 最大 Rp=3.541 kΩ, 估算超限
+快速模式+: 上升时间上限=120 ns, 最大 Rp=1.416 kΩ, 估算超限
+仅上升时间估算；仍须校核低电平灌电流、电平、其他时序与器件手册并实测。
+
+exec
+/bin/bash -lc "rg -ni '仲裁|eeprom|电平' '02-进阶知识/通信协议.md' '04-面试题库/通信协议.md'; rg -ni -g '*.md' -g '"'!evidence/**'"' -g '"'!eval/**'"' '仲裁' | rg -i 'I2C|SDA|多主|拉伸' | head -55; sed -n '1,115p' evidence/pending5-r3-20261204/ekb-doc-000072.py" in /tmp/eval-new
+ succeeded in 0ms:
+04-面试题库/通信协议.md:18:relations: [{"type": "same_mechanism", "target": "ekb-doc-000188", "evidence": "04-面试题库/通信协议.md#基础 与 docs/deep/can-bus-deep.md#零基础概念：经典 CAN 利用显性位覆盖隐性位进行逐位仲裁；帧格式影响比较。"}]
+04-面试题库/通信协议.md:22:重点考察时序、帧格式、总线仲裁与故障定位。准备时比较具体协议的电气层和协议层，用抓包或波形解释异常。
+04-面试题库/通信协议.md:31:- **标准答法（30秒版）**：通常包含起始位、数据位、可选校验位和停止位，双方必须匹配配置及电平。
+04-面试题库/通信协议.md:32:- **标准答法（2分钟版）**：UART 的重点是双方事先约定相同的串行格式和电气条件。发送端用起始位标识字符开始，随后发送数据位、可选校验位和停止位，接收端根据约定速率采样。比如两端数据位或校验配置不一致，就可能出现乱码。项目中我会先核对双方配置、电平和地线，再用波形确认实际时序。
+04-面试题库/通信协议.md:48:- **标准答法（2分钟版）**：I²C 通过共享的时钟线和数据线寻址设备，线路通常采用开漏配合上拉。控制器发送起始条件、地址和方向，目标设备应答后传输数据；地址、时序和供电限制都要看器件资料。比如扫描不到设备时，可能是地址理解、上拉或接线问题。项目中我会先测空闲电平，再检查地址和应答波形。
+04-面试题库/通信协议.md:52:#### 基础 04：CAN 的仲裁如何工作
+04-面试题库/通信协议.md:54:- **题目**：CAN 的仲裁如何工作？
+04-面试题库/通信协议.md:55:- **标准答法（30秒版）**：节点逐位比较发送和总线状态，发送隐性位却观察到显性位的节点退出仲裁；需按协议帧类型理解优先级。
+04-面试题库/通信协议.md:56:- **标准答法（2分钟版）**：CAN 仲裁让多个节点竞争总线时保留优先级更高的帧，而且不需要冲突后全部重发。节点发送时同时监测总线，发送隐性位却读到显性位的节点退出仲裁；具体比较还受帧格式影响。比如两个节点同时发送不同标识符，会在第一个不同的仲裁位分出先后。项目中我会结合实际帧格式分析优先级和最坏等待时间。
+04-面试题库/通信协议.md:57:- **追问链**：第一层：为什么仲裁不会破坏获胜帧？→ 第二层：标识符相同时会发生什么？
+04-面试题库/通信协议.md:58:- **易错点**：简单认为所有帧仅由数字标识符决定仲裁。
+04-面试题库/通信协议.md:104:- **标准答法（2分钟版）**：分层的价值是把故障定位到各自负责的边界，而不是拘泥于固定层数。物理层关注电平和波形，链路层关注帧和介质访问，上层再处理寻址和业务语义，实际协议栈可能有不同划分。比如波形正常但校验失败，应继续检查帧格式和采样时序。项目中我会从底层证据逐层往上排查，避免业务重试掩盖硬件问题。
+04-面试题库/通信协议.md:153:- **标准答法（30秒版）**：支持该机制的从设备可暂时保持时钟线低电平以延长时序；主控和具体器件支持情况需核对。
+04-面试题库/通信协议.md:154:- **标准答法（2分钟版）**：时钟拉伸允许支持该机制的从设备延长时钟低电平，让自己有时间准备数据。控制端释放时钟后应观察线路是否真的变高，并处理设备长时间占线的超时；支持情况取决于控制器和器件。比如从设备处理尚未完成时可能暂时拉住时钟。项目中我会核对双方手册，并测量波形及超时恢复。
+04-面试题库/通信协议.md:195:- **标准答法（30秒版）**：先核对供电、电平、接地和波形，再检查时序、帧格式和业务状态，逐层建立证据。
+04-面试题库/通信协议.md:196:- **标准答法（2分钟版）**：通信不通时我先确认物理条件，再逐层检查协议状态。供电、电平、共地和波形决定信号能否被可靠识别，之后再看时序、帧格式、地址和业务响应。比如发送端显示已发送，不代表接收端引脚实际看到了正确波形。项目中我会同时记录两端日志和测量点，逐项排除，避免只靠反复修改软件配置。
+04-面试题库/通信协议.md:197:- **追问链**：第一层：有波形为何仍可能电平不合格？→ 第二层：如何用已知正确设备交叉验证？
+04-面试题库/通信协议.md:211:- **标准答法（30秒版）**：将帧开销、仲裁、重传、缓冲和处理时间计入模型，再以代表性负载测量分布。
+04-面试题库/通信协议.md:212:- **标准答法（2分钟版）**：吞吐和延迟需要把协议开销及竞争一起计算，不能只用标称速率相除。帧头、校验、仲裁、重传、排队和处理都消耗时间，突发负载还会拉长尾延迟。比如总线平均利用率不高，但高优先级报文集中到达仍可能推迟低优先级报文。项目中我会先建立保守预算，再用代表性负载测量分布。
+04-面试题库/通信协议.md:235:- **标准答法（30秒版）**：检查接线拓扑、终端、偏置、接地、电平和方向切换时序，再结合负载抓波形。
+04-面试题库/通信协议.md:259:- **标准答法（30秒版）**：统计各帧最坏长度、周期、突发和仲裁重传，计算保守负载并在目标拓扑测量。
+04-面试题库/通信协议.md:260:- **标准答法（2分钟版）**：总线负载要按最坏帧长、发送周期、突发、仲裁和重传综合估算。平均利用率只是起点，高优先级流量可能增加低优先级消息的最坏响应时间，错误重传也会占用带宽。比如多个周期消息同时释放时会形成短时拥塞。项目中我会分析关键报文期限，并在目标拓扑和代表性故障条件下测量。
+02-进阶知识/通信协议.md:22:UART、SPI、I2C 和 CAN 的电气层、帧结构及仲裁规则不同。协议设计要同时明确定界、长度、字节序、完整性检查、超时和错误后的重同步。
+02-进阶知识/通信协议.md:67:串口接收端依靠起始位同步，双方需约定波特率、数据位、校验位和停止位；时钟误差过大或噪声可能造成帧错误。同步串行总线的采样边沿和时钟空闲电平必须一致，片选建立与保持时间应满足从设备手册。共享双线总线依靠开漏输出及上拉，上升时间由电阻和总线电容共同影响。
+02-进阶知识/通信协议.md:94:用逻辑分析仪同时查看数据和时钟，先核对电平、空闲状态、位宽和边沿，再检查地址、应答、长度和校验。总线挂死时区分设备拉低与布线短路；恢复方式必须遵守器件协议。不要把接收回调的一次数据块直接当作一帧，也不要忽略缓冲区溢出和超时。
+02-进阶知识/通信协议.md:98:半双工链路要明确发送与接收的切换时机，发送寄存器空并不一定表示最后一个停止位已经离开引脚。总线仲裁与错误恢复取决于所选协议，不能将一种总线的应答或重试规则套用到另一种总线。针对二进制数据设计解析器时，应测试分片到达、多帧合并、噪声前缀、长度异常和校验失败后的重新同步。示例的简单累加和只用于教学，既不是通用循环冗余校验，也不能验证消息真实性。
+02-进阶知识/通信协议.md:22:UART、SPI、I2C 和 CAN 的电气层、帧结构及仲裁规则不同。协议设计要同时明确定界、长度、字节序、完整性检查、超时和错误后的重同步。
+docs/deep/i2c-spi-uart-timing.md:114:- 仲裁和时钟拉伸改变实际耗时，设备可能不支持某些功能
+"""Replay ideal I2C address-phase samples using the paper example's ACK criterion."""
+
+
+def report(label, start_pair, clock_high_sda):
+    # Input starts with two samples at SCL high, followed by one per clock high.
+    if start_pair != (1, 0) or len(clock_high_sda) != 9:
+        print(f"{label}: START samples={start_pair}, SDA samples={clock_high_sda!r}, incomplete")
+        return None
+    address_byte = int(clock_high_sda[:8], 2)
+    ack = clock_high_sda[8] == "0"
+    print(
+        f"{label}: START samples={start_pair}, SDA samples={clock_high_sda!r}, "
+        f"address_byte=0x{address_byte:02X}, address_7bit=0x{address_byte >> 1:02X}, "
+        f"R/W={address_byte & 1}, ninth_SDA={clock_high_sda[8]}, "
+        f"{'ACK' if ack else 'NACK'}"
+    )
+    return address_byte >> 1, address_byte & 1, ack
+
+
+def main():
+    start_pair = (1, 0)
+    missing_ack = report("paper case", start_pair, "101000001")
+    present_ack = report("ACK control", start_pair, "101000000")
+    incomplete = report("truncated capture", start_pair, "10100000")
+    assert missing_ack == (0x50, 0, False)
+    assert present_ack == (0x50, 0, True)
+    assert incomplete is None
+
+
+if __name__ == "__main__":
+    main()
+
+exec
+/bin/bash -lc 'python3 -B evidence/pending5-r3-20261204/ekb-doc-000072.py' in /tmp/eval-new
+ succeeded in 0ms:
+paper case: START samples=(1, 0), SDA samples='101000001', address_byte=0xA0, address_7bit=0x50, R/W=0, ninth_SDA=1, NACK
+ACK control: START samples=(1, 0), SDA samples='101000000', address_byte=0xA0, address_7bit=0x50, R/W=0, ninth_SDA=0, ACK
+truncated capture: START samples=(1, 0), SDA samples='10100000', incomplete
+
+codex
+### 1. 先查什么
+
+先用时间戳把 `arbitration lost`、`timeout` 和**同一笔失败事务**对齐，确认控制器、目标七位地址、读写方向和失败阶段。同时抓 SDA/SCL 原始波形，看超时时两线已经回到空闲高电平，还是有一根持续为低。再核对总线拓扑是否确有第二个主机，并记录失败前是否刚访问过 EEPROM、是否发生过写入。
+
+### 2. 引用知识库条目
+
+| 文件路径 | 条目 |
+|---|---|
+| [docs/diagnosis/i2c-nack-bus-hang.md](/tmp/eval-new/docs/diagnosis/i2c-nack-bus-hang.md:28) | `ekb-fault-000005`，「缺什么信息」「分支决策表」「可执行实验」。覆盖多主机排查、写后忙、时钟拉伸、线路卡低和驱动等待。 |
+| [docs/deep/i2c-spi-uart-timing.md](/tmp/eval-new/docs/deep/i2c-spi-uart-timing.md:91) | `ekb-doc-000183`，「从两根线读到应答」「原理深入」。定位地址后的第九拍，区分地址 NACK 和读末尾的正常 NACK。 |
+| [docs/problems/i2c-speedup-read-errors.md](/tmp/eval-new/docs/problems/i2c-speedup-read-errors.md:53) | `ekb-doc-000190`，「上升时间计算」「分支判据」「日志计数与统计」。测量边沿、做单变量对照并记录超时阶段。 |
+| [docs/problems/linux-driver-no-dev-node.md](/tmp/eval-new/docs/problems/linux-driver-no-dev-node.md:60) | 「分支判据」末尾的 `dmesg` 采集示例。这里仅借用其 Linux 日志采集方法。 |
+
+### 3. 最小复现或测量命令
+
+在目标 Linux 上，用现有驱动重复原来会超时的事务。先保持速率、负载和事务序列不变，用示波器在控制器端和最远从机端采集失败前后的 SDA/SCL，记录 START、地址、第九拍、STOP、卡低时长及 30%～70% 上升时间。复现后筛选日志，保留时间戳和上下文。
+
+```sh
+dmesg | rg -i -C 3 'arbitration lost|timeout|i2c'
+```
+
+在知识库根目录可运行以下上升时间估算。`4.7 kΩ` 和 `100 pF` 是示例输入，现场用并联后的等效上拉电阻和总线总电容替换。
+
+```sh
+python3 -B docs/problems/i2c_rise_time.py --rp-kohm 4.7 --cb-pf 100
+```
+
+### 4. 如何区分可能根因
+
+| 假设 | 可区分的证据 |
+|---|---|
+| 多主机竞争 | 先确认有第二个主机，再对齐两端发起记录和波形。若尝试重叠时出现报错，且只暂停另一主机的访问后，同条件下错误率下降，支持竞争假设。 |
+| 上拉、负载或线路卡低 | 若失败时接收端上升时间或电平超出适用规格，查等效上拉、总电容和灌电流。若空闲期仍有线持续低，优先定位拉低端，并按持续时间区分允许的时钟拉伸与卡线。 |
+| EEPROM 写后忙 | 若失败集中在 EEPROM 写后的短窗口，且其**自身地址**第九拍出现 NACK，按该器件规定等待后恢复，则支持写后忙。这个判据解释的是该笔 NACK，`arbitration lost` 仍须和对应事务单独对齐。 |
+| 控制器或驱动错误路径 | 若波形显示两线已空闲，驱动却仍等到超时，则检查状态标志、中断、等待阶段和错误清理。捕获标志漏清或等待条件未退出，才有依据进一步定位。 |
+
+### 5. 证据边界
+
+知识库提供的是通用诊断路径，未给出该控制器打印 `arbitration lost` 的具体条件，也未提供 EEPROM 型号或本次故障波形。现有描述只能提出上述假设，根因仍待现场采集确认。本次只运行了知识库的主机 RC 估算和合成 ACK/NACK 重放，未连接目标板、未复现该故障，未修改任何文件。
+tokens used
+37,174

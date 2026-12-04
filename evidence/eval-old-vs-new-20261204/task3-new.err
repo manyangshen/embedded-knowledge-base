@@ -1,0 +1,1285 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0
+--------
+workdir: /tmp/eval-new
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a23fdf-9334-7ed2-8d5a-7e2310898b06
+--------
+user
+用户原话：ADC 采样噪声与 PWM 占空比同步变化，模拟地与数字地单点连接。知识库路径：/tmp/eval-new。请只依据该知识库回答，输出：1) 先查什么；2) 引用知识库哪页/哪条（给出文件路径与条目）；3) 最小复现或测量命令；4) 如何区分至少两个可能根因；5) 证据边界（不得声称实板验证）。不要修改任何文件。
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+我会只读取 `/tmp/eval-new`，查找能支持排查顺序、测量命令和根因判别的条目。
+exec
+/bin/bash -lc "rg --files --hidden -g '"'!.git'"'" in /tmp/eval-new
+ succeeded in 0ms:
+.github/ISSUE_TEMPLATE/knowledge-clue.md
+.github/workflows/ci.yml
+.github/workflows/pages.yml
+.gitignore
+00-宝宝教学/C 语言最小够用集.md
+00-宝宝教学/README.md
+00-宝宝教学/什么是嵌入式.md
+00-宝宝教学/单片机是什么.md
+00-宝宝教学/开发环境搭建.md
+00-宝宝教学/点亮第一个LED.md
+00-宝宝教学/看懂数据手册的方法.md
+01-基础知识/Cortex-M汇编阅读与调用约定.md
+01-基础知识/C内存模型竞态与未定义行为.md
+01-基础知识/C语言进阶要点.md
+01-基础知识/README.md
+01-基础知识/传递函数与频响测量.md
+01-基础知识/嵌入式C++语言特性取舍.md
+01-基础知识/操作系统概念.md
+01-基础知识/数字电路.md
+01-基础知识/数据结构.md
+01-基础知识/模拟电路.md
+01-基础知识/环形缓冲与静态内存池设计.md
+01-基础知识/编译链接与启动流程.md
+01-基础知识/计算机组成原理.md
+01-基础知识/采样定理与混叠的工程应用.md
+02-进阶知识/BLE与WiFi无线选型及共存.md
+02-进阶知识/Bootloader与OTA.md
+02-进阶知识/CAN总线端到端设计与故障定位.md
+02-进阶知识/CAN总线详解.md
+02-进阶知识/EMC与ESD设计整改及验证.md
+02-进阶知识/FMEA与故障模式分析入门.md
+02-进阶知识/FOC电机控制入门.md
+02-进阶知识/FOC电机控制实验路径.md
+02-进阶知识/FPGA与MCU异构系统设计入门.md
+02-进阶知识/FreeRTOS.md
+02-进阶知识/GUI与LVGL.md
+02-进阶知识/IPC与同步原语选型.md
+02-进阶知识/Linux驱动.md
+02-进阶知识/MMU与MPU内存保护设计.md
+02-进阶知识/Modbus工业协议端到端实践.md
+02-进阶知识/PID整定与稳定性判据.md
+02-进阶知识/README.md
+02-进阶知识/RT-Thread.md
+02-进阶知识/RTOS任务设计与优先级分配.md
+02-进阶知识/STM32外设全解.md
+02-进阶知识/STM32实验包.md
+02-进阶知识/TCPIP与网络编程.md
+02-进阶知识/TinyML开发工作流.md
+02-进阶知识/USB协议与枚举.md
+02-进阶知识/USB枚举流程与跨层故障定位.md
+02-进阶知识/中断与DMA详解.md
+02-进阶知识/传感器标定方法与误差验证.md
+02-进阶知识/传感器融合.md
+02-进阶知识/信号处理.md
+02-进阶知识/信号完整性定量设计与测量.md
+02-进阶知识/可靠性与EMC.md
+02-进阶知识/固件加密与密钥管理.md
+02-进阶知识/复位电路与电平转换故障排查.md
+02-进阶知识/安全启动链设计.md
+02-进阶知识/安全相关容错设计与降级策略.md
+02-进阶知识/定点DSP运算与溢出处理.md
+02-进阶知识/嵌入式Linux驱动模型入门.md
+02-进阶知识/嵌入式日志系统设计.md
+02-进阶知识/掉电一致性设计与恢复.md
+02-进阶知识/控制算法.md
+02-进阶知识/文件系统.md
+02-进阶知识/时钟树与低功耗模式.md
+02-进阶知识/物联网安全接入与证书管理.md
+02-进阶知识/电机控制.md
+02-进阶知识/电源与低功耗.md
+02-进阶知识/电源完整性与去耦验证.md
+02-进阶知识/缓存一致性与处理器平台迁移.md
+02-进阶知识/视频基础与摄像头接口编码.md
+02-进阶知识/设备树编写与调试.md
+02-进阶知识/边缘AI部署与模型量化.md
+02-进阶知识/边缘计算架构与数据管道.md
+02-进阶知识/远程管理与设备影子.md
+02-进阶知识/通信协议.md
+02-进阶知识/配置管理与参数存储.md
+02-进阶知识/链接脚本与内存布局.md
+02-进阶知识/音频采集与处理链.md
+03-企业级项目全流程/PCB设计.md
+03-企业级项目全流程/PCB设计规范清单.md
+03-企业级项目全流程/README.md
+03-企业级项目全流程/功耗测量与长稳测试设计.md
+03-企业级项目全流程/医疗设备应用入口.md
+03-企业级项目全流程/原理图设计.md
+03-企业级项目全流程/固件开发.md
+03-企业级项目全流程/固件版本管理与发布流程.md
+03-企业级项目全流程/实时性预算与WCET估算.md
+03-企业级项目全流程/嵌入式性能剖析与长稳测试.md
+03-企业级项目全流程/嵌入式持续集成流水线.md
+03-企业级项目全流程/工业控制应用入口.md
+03-企业级项目全流程/开源案例拆解.md
+03-企业级项目全流程/打样焊接.md
+03-企业级项目全流程/故障注入方法与用例.md
+03-企业级项目全流程/方案选型.md
+03-企业级项目全流程/模板集.md
+03-企业级项目全流程/汽车电子应用入口.md
+03-企业级项目全流程/测试验证.md
+03-企业级项目全流程/版本发布量产追溯与现场维护.md
+03-企业级项目全流程/版本管理与文档.md
+03-企业级项目全流程/生产烧录校准与测试流程.md
+03-企业级项目全流程/硬件在环测试入门.md
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md
+03-企业级项目全流程/系统调试.md
+03-企业级项目全流程/能源与消费电子应用入口.md
+03-企业级项目全流程/量产交付.md
+03-企业级项目全流程/量产测试与产线烧录.md
+03-企业级项目全流程/需求分析.md
+04-面试题库/C语言.md
+04-面试题库/Linux.md
+04-面试题库/README.md
+04-面试题库/RTOS.md
+04-面试题库/STM32.md
+04-面试题库/模拟面试套题.md
+04-面试题库/硬件基础.md
+04-面试题库/通信协议.md
+04-面试题库/项目深挖.md
+04-面试题库/项目深挖模板.md
+04-面试题库/高频题速记卡.md
+05-问题速查/ADC读数跳变.md
+05-问题速查/CAN通信失败.md
+05-问题速查/DMA传输错误.md
+05-问题速查/Flash写入失败.md
+05-问题速查/HardFault.md
+05-问题速查/I2C无应答.md
+05-问题速查/OTA升级变砖.md
+05-问题速查/PWM无输出.md
+05-问题速查/README.md
+05-问题速查/USB枚举失败.md
+05-问题速查/下载失败.md
+05-问题速查/串口乱码.md
+05-问题速查/功耗异常.md
+05-问题速查/堆栈溢出.md
+05-问题速查/故障排查模板.md
+05-问题速查/晶振不起振.md
+05-问题速查/电源纹波大.md
+05-问题速查/症状索引.md
+05-问题速查/看门狗复位.md
+05-问题速查/程序跑飞.md
+06-开源项目索引/README.md
+06-开源项目索引/RTOS项目.md
+06-开源项目索引/完整项目.md
+06-开源项目索引/工具项目.md
+06-开源项目索引/驱动项目.md
+07-国产芯片/APM32.md
+07-国产芯片/README.md
+07-国产芯片/兆易GD32.md
+07-国产芯片/全志.md
+07-国产芯片/华大HC32.md
+07-国产芯片/博流BL616与BL808.md
+07-国产芯片/沁恒CH32.md
+07-国产芯片/灵动MM32.md
+07-国产芯片/玄铁T-Head.md
+07-国产芯片/瑞芯微.md
+07-国产芯片/芯源CW32.md
+07-国产芯片/雅特力AT32.md
+08-工具链与调试/GCC与Makefile.md
+08-工具链与调试/GDB.md
+08-工具链与调试/Git规范.md
+08-工具链与调试/HardFault定位实战.md
+08-工具链与调试/Keil.md
+08-工具链与调试/Map文件与符号分析.md
+08-工具链与调试/OpenOCD.md
+08-工具链与调试/PlatformIO.md
+08-工具链与调试/README.md
+08-工具链与调试/STM32CubeMX.md
+08-工具链与调试/串口工具.md
+08-工具链与调试/优化等级与代码尺寸取舍.md
+08-工具链与调试/可重现构建与CMake工程化.md
+08-工具链与调试/示波器.md
+08-工具链与调试/示波器与逻辑分析仪实战.md
+08-工具链与调试/示波器测量误差与探头接地.md
+08-工具链与调试/跨工具链ABI与兼容性.md
+08-工具链与调试/逻辑分析仪.md
+CONTRIBUTING.md
+LICENSE
+README.md
+assistant/README.md
+assistant/assistant.py
+assistant/examples/01-exact-qa/input.txt
+assistant/examples/01-exact-qa/output.txt
+assistant/examples/01-exact-qa/run-record.md
+assistant/examples/02-troubleshoot-serial/input.txt
+assistant/examples/02-troubleshoot-serial/output.txt
+assistant/examples/02-troubleshoot-serial/run-record.md
+assistant/examples/03-tool-stack/input.su
+assistant/examples/03-tool-stack/input.txt
+assistant/examples/03-tool-stack/output.txt
+assistant/examples/03-tool-stack/run-record.md
+assistant/examples/03-tool-stack/stack-report.txt
+assistant/tests/test_analyze.py
+assistant/tests/test_case_applicability.py
+assistant/tests/test_fault_ranking.py
+docs/batch-log-2026-12-03.md
+docs/coverage-matrix.md
+docs/coverage-report.md
+docs/decisions/repair-analysis.md
+docs/decisions/uart-buffer-budget.md
+docs/deep/boot-process-and-linker-script.md
+docs/deep/cache-coherency.md
+docs/deep/can-bus-deep.md
+docs/deep/hardfault-diagnosis.md
+docs/deep/i2c-spi-uart-timing.md
+docs/deep/interrupt-and-dma.md
+docs/deep/linux-driver-model.md
+docs/deep/low-power-design.md
+docs/deep/ota-power-loss-consistency.md
+docs/deep/pcb-channel-change-review.md
+docs/deep/pcb-layer-cost-evaluation.md
+docs/deep/pcb-reference-continuity.md
+docs/deep/rtos-scheduling-priority-inversion.md
+docs/design-decisions-r4-2026-12-04.md
+docs/diagnosis/README.md
+docs/diagnosis/device-random-reboot.md
+docs/diagnosis/hardfault-intermittent.md
+docs/diagnosis/i2c-nack-bus-hang.md
+docs/diagnosis/low-power-wake-peripheral.md
+docs/diagnosis/serial-byte-loss.md
+docs/diagnosis/stale-data-after-optimization.md
+docs/duplicate-examples-registry.md
+docs/id-registry.md
+docs/knowledge-model.md
+docs/next-coverage-gaps.md
+docs/pcb-endpoint-and-reference-scope.md
+docs/problems/battery-standby-current.md
+docs/problems/dma-cache-stale-data.md
+docs/problems/dma_cache_sim.c
+docs/problems/global-init-before-main.md
+docs/problems/global-init-demo.c
+docs/problems/i2c-speedup-read-errors.md
+docs/problems/i2c-waveform-synthetic.csv
+docs/problems/i2c_rise_time.py
+docs/problems/linux-driver-no-dev-node.md
+docs/problems/linux_boot_log_diag.py
+docs/problems/net01-offline-recovery.md
+docs/problems/network-disconnect-send-fail.md
+docs/problems/network_layer_diag.py
+docs/problems/production-intermittent-fault.md
+docs/problems/rtos-priority-inversion.md
+docs/problems/rtos_priority_sim.c
+docs/problems/standby_current_budget.py
+docs/problems/uart-layer-loss.md
+docs/problems/uart_layer_diag.py
+docs/problems/zephyr-stm32-uart-dma-nocache.md
+docs/quality-upgrade-round1-audit-2026-12-04.md
+docs/quality-upgrade-round1-fixes-2026-12-04.md
+docs/quality-upgrade-round1-review-2026-12-04.md
+docs/quality-upgrade-round2-coverage-2026-12-04.md
+docs/quality-upgrade-round2-m01m02-2026-12-04.md
+docs/quality-upgrade-round2-m01m02-review-2026-12-04.md
+docs/quality-upgrade-round2-signoff-2026-12-04.md
+docs/quality-upgrade-round2-signoff-review-2026-12-04.md
+docs/quality-upgrade-round2-skew-2026-12-04.md
+docs/quality-upgrade-round3-d13d14-2026-12-04.md
+docs/quality-upgrade-round3-erc135-2026-12-04.md
+docs/quality-upgrade-round3-erc135-review-2026-12-04.md
+docs/quality-upgrade-round3-pending5-2026-12-04.md
+docs/quality-upgrade-round3-rx0-2026-12-04.md
+docs/quality-upgrade-round4-pending5-2026-12-04.md
+docs/quality-upgrade-round4-signoff-2026-12-04.md
+docs/routes/README.md
+docs/routes/buildroot-qemu-linux.md
+docs/routes/circuit-and-signal.md
+docs/routes/program-and-hardware.md
+docs/routes/time-and-dataflow.md
+docs/source-check-2026-12-02.md
+docs/source-fix-2026-12-02.md
+docs/stage1-checklist.md
+docs/stage19-host-verification.md
+docs/stage2-checklist.md
+docs/stage3-checklist.md
+docs/verification-audit-2026-12-02.md
+eval/README.md
+eval/acceptance-answers-2026-12-03.md
+eval/acceptance-cases/case-1.md
+eval/acceptance-cases/case-2.md
+eval/acceptance-cases/case-3.md
+eval/acceptance-cases/case-4.md
+eval/acceptance-cases/case-5.md
+eval/acceptance-cases/case-6.md
+eval/count_coverage.py
+eval/count_verification_levels.py
+eval/holdout-corrected-results-2026-12-03.md
+eval/holdout-results-2026-12-02.md
+eval/holdout-v2-results-2026-12-02.md
+eval/holdout-v2/questions.md
+eval/holdout/questions-holdout.md
+eval/public/questions.md
+eval/results-2026-12-02.md
+eval/results-template.md
+eval/retrieval-run-2026-12-02.md
+eval/retrieval-stage6-2026-12-02.md
+eval/route-acceptance-2026-12-03.md
+eval/route-acceptance-config.json
+eval/route-regression-queries.md
+eval/route-regression-results-2026-12-03.md
+eval/run_holdout_corrected.py
+eval/run_holdout_eval.py
+eval/run_holdout_v2.py
+eval/run_retrieval_eval.py
+eval/run_route_acceptance.py
+eval/stage10-acceptance-2026-12-03.md
+eval/stage10-acceptance-answers-2026-12-03.md
+eval/stage10-acceptance-cases/case-1.md
+eval/stage10-acceptance-cases/case-2.md
+eval/stage10-acceptance-cases/case-3.md
+eval/stage10-acceptance-cases/case-4.md
+eval/stage10-retest-2026-12-03.md
+eval/stage10-retest-answers-2026-12-03.md
+eval/stage10-retest-cases/case-1.md
+eval/stage10-retest-cases/case-2.md
+eval/stage10-retest-cases/case-3.md
+eval/stage10-retest-cases/case-4.md
+eval/stage12-acceptance-2026-12-03.md
+eval/stage12-acceptance-answers-2026-12-03.md
+eval/stage12-acceptance-cases/case-1.md
+eval/stage12-acceptance-cases/case-2.md
+eval/stage12-acceptance-cases/case-3.md
+eval/stage12-acceptance-cases/case-4.md
+eval/stage12-retest-2026-12-03.md
+eval/stage12-retest-answers-2026-12-03.md
+eval/stage12-retest-cases/case-1.md
+eval/stage12-retest-cases/case-2.md
+eval/stage12-retest-cases/case-3.md
+eval/stage12-retest-cases/case-4.md
+eval/stage13-acceptance-2026-12-03.md
+eval/stage13-acceptance-answers-2026-12-03.md
+eval/stage13-acceptance-cases/case-1.md
+eval/stage13-acceptance-cases/case-2.md
+eval/stage13-acceptance-cases/case-3.md
+eval/stage13-acceptance-cases/case-4.md
+eval/stage17-batch2-reference-counts.md
+eval/stage17-batch2-route-results.md
+eval/stage17-field-problems.md
+eval/stage17-field-results.md
+eval/stage20-batch2-route-regression.md
+eval/stage20-final-problems.md
+eval/stage20-final-retest-problems.md
+eval/stage20-final-retest-results.md
+eval/test_knowledge_counts.py
+eval/test_route_acceptance.py
+eval/troubleshoot-skill-eval-2026-12-02.md
+evidence/d13d14-r3-20261204/README.md
+evidence/d13d14-r3-20261204/checks.log
+evidence/d13d14-r3-20261204/d13-after.log
+evidence/d13d14-r3-20261204/d13-before.log
+evidence/d13d14-r3-20261204/d13-tls.py
+evidence/d13d14-r3-20261204/d14-after.log
+evidence/d13d14-r3-20261204/d14-before.log
+evidence/d13d14-r3-20261204/d14-signature.sh
+evidence/d13d14-r3-20261204/environment.log
+evidence/d13d14-r3-20261204/input-excerpts.log
+evidence/d13d14-r3-20261204/lookup.log
+evidence/d13d14-r3-20261204/routes.log
+evidence/erc135-r3-20261204/README.md
+evidence/erc135-r3-20261204/SHA256SUMS
+evidence/erc135-r3-20261204/after/drc.json
+evidence/erc135-r3-20261204/after/drc.log
+evidence/erc135-r3-20261204/after/erc.json
+evidence/erc135-r3-20261204/after/erc.log
+evidence/erc135-r3-20261204/after/project-sha256.txt
+evidence/erc135-r3-20261204/after/reference-screen.json
+evidence/erc135-r3-20261204/after/reference-screen.log
+evidence/erc135-r3-20261204/before/drc.json
+evidence/erc135-r3-20261204/before/drc.log
+evidence/erc135-r3-20261204/before/erc.json
+evidence/erc135-r3-20261204/before/erc.log
+evidence/erc135-r3-20261204/before/project-sha256.txt
+evidence/erc135-r3-20261204/before/reference-gaps.csv
+evidence/erc135-r3-20261204/before/reference-screen.json
+evidence/erc135-r3-20261204/before/reference-screen.log
+evidence/erc135-r3-20261204/before/reference-segments.json
+evidence/erc135-r3-20261204/decision-basis.tsv
+evidence/erc135-r3-20261204/erc-items.csv
+evidence/erc135-r3-20261204/patches/round3.patch
+evidence/erc135-r3-20261204/probe/drc.json
+evidence/erc135-r3-20261204/probe/drc.log
+evidence/erc135-r3-20261204/probe/segment-coverage.json
+evidence/erc135-r3-20261204/product-input-sha256.txt
+evidence/erc135-r3-20261204/product-output-sha256.txt
+evidence/erc135-r3-20261204/reference_gaps.py
+evidence/erc135-r3-20261204/reference_probe.py
+evidence/erc135-r3-20261204/replay.log
+evidence/erc135-r3-20261204/replay.sh
+evidence/erc135-r3-20261204/verification.json
+evidence/erc135-r3-20261204/verify_erc.py
+evidence/j2-pcie-r1-20261204/README.md
+evidence/j2-pcie-r1-20261204/candidate-check.json
+evidence/j2-pcie-r1-20261204/candidate-drc.json
+evidence/j2-pcie-r1-20261204/candidate.patch
+evidence/j2-pcie-r1-20261204/check_j2.py
+evidence/j2-pcie-r1-20261204/drc-diff.json
+evidence/j2-pcie-r1-20261204/original-check.json
+evidence/j2-pcie-r1-20261204/original-drc.json
+evidence/j2-pcie-r1-20261204/review.md
+evidence/j2-pcie-r1-20261204/zones-after-refill.json
+evidence/j2-pcie-r1-20261204/zones-before-refill.json
+evidence/pcb-engineering-20261203/README.md
+evidence/pcb-engineering-20261203/SHA256SUMS
+evidence/pcb-engineering-20261203/drc-grid-severity-lessons.md
+evidence/pcb-engineering-20261203/host-check.txt
+evidence/pcb-engineering-20261203/j2/README.md
+evidence/pcb-engineering-20261203/j2/isolate-audit.json
+evidence/pcb-engineering-20261203/j2/isolate-drc.json
+evidence/pcb-engineering-20261203/j2/isolate-failed.kicad_pcb.gz
+evidence/pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_dru
+evidence/pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_pro
+evidence/pcb-engineering-20261203/j2/sha256.txt
+evidence/pcb-engineering-20261203/j3/README.md
+evidence/pcb-engineering-20261203/j3/delivered-final-drc.json
+evidence/pcb-engineering-20261203/j3/delivered-final-path.json
+evidence/pcb-engineering-20261203/j3/jetson-modified-project.tar.gz
+evidence/pcb-engineering-20261203/kicad10-replay-variant.md
+evidence/pcb-engineering-20261203/replay/check_reference.py
+evidence/pcb-engineering-20261203/replay/continuous.kicad_pcb
+evidence/pcb-engineering-20261203/replay/continuous.kicad_pro
+evidence/pcb-engineering-20261203/replay/fp-lib-table
+evidence/pcb-engineering-20261203/replay/plane-void.kicad_pcb
+evidence/pcb-engineering-20261203/replay/plane-void.kicad_pro
+evidence/pcb-engineering-20261203/replay/replay-output.txt
+evidence/pcb-engineering-20261203/replay/replay.py
+evidence/pcb-engineering-20261203/replay/reports/continuous.drc.json
+evidence/pcb-engineering-20261203/replay/reports/continuous.geometry.txt
+evidence/pcb-engineering-20261203/replay/reports/disconnected.drc.json
+evidence/pcb-engineering-20261203/replay/reports/disconnected.geometry.txt
+evidence/pcb-engineering-20261203/replay/reports/off-trace-void.drc.json
+evidence/pcb-engineering-20261203/replay/reports/off-trace-void.geometry.txt
+evidence/pcb-engineering-20261203/replay/reports/plane-void.drc.json
+evidence/pcb-engineering-20261203/replay/reports/plane-void.geometry.txt
+evidence/pcb-engineering-20261203/replay/rule.json
+evidence/pending5-r3-20261204/README.md
+evidence/pending5-r3-20261204/count-after.txt
+evidence/pending5-r3-20261204/count-before.txt
+evidence/pending5-r3-20261204/ekb-doc-000072.py
+evidence/pending5-r3-20261204/ekb-doc-000072.txt
+evidence/pending5-r3-20261204/ekb-doc-000104.sh
+evidence/pending5-r3-20261204/ekb-doc-000104.txt
+evidence/pending5-r3-20261204/ekb-doc-000106.sh
+evidence/pending5-r3-20261204/ekb-doc-000106.txt
+evidence/pending5-r3-20261204/ekb-doc-000113.py
+evidence/pending5-r3-20261204/ekb-doc-000113.txt
+evidence/pending5-r3-20261204/ekb-doc-000116.py
+evidence/pending5-r3-20261204/ekb-doc-000116.txt
+evidence/pending5-r3-20261204/environment.txt
+evidence/pending5-r3-20261204/eval-route-details.txt
+evidence/pending5-r3-20261204/eval-route.txt
+evidence/pending5-r3-20261204/eval-unittest.txt
+evidence/pending5-r3-20261204/level-delta.txt
+evidence/pending5-r3-20261204/links-after.txt
+evidence/pending5-r3-20261204/links-before.txt
+evidence/pending5-r3-20261204/pending-before.tsv
+evidence/pending5-r4-20261204/README.md
+evidence/pending5-r4-20261204/count-after.txt
+evidence/pending5-r4-20261204/count-before.txt
+evidence/pending5-r4-20261204/ekb-doc-000067.py
+evidence/pending5-r4-20261204/ekb-doc-000067.txt
+evidence/pending5-r4-20261204/ekb-doc-000068.py
+evidence/pending5-r4-20261204/ekb-doc-000068.txt
+evidence/pending5-r4-20261204/ekb-doc-000074.py
+evidence/pending5-r4-20261204/ekb-doc-000074.txt
+evidence/pending5-r4-20261204/ekb-doc-000078.py
+evidence/pending5-r4-20261204/ekb-doc-000078.txt
+evidence/pending5-r4-20261204/ekb-doc-000083.py
+evidence/pending5-r4-20261204/ekb-doc-000083.txt
+evidence/pending5-r4-20261204/environment.txt
+evidence/pending5-r4-20261204/eval-route-details.txt
+evidence/pending5-r4-20261204/eval-route.txt
+evidence/pending5-r4-20261204/eval-unittest.txt
+evidence/pending5-r4-20261204/level-delta.txt
+evidence/pending5-r4-20261204/links-after.txt
+evidence/pending5-r4-20261204/links-before.txt
+evidence/pending5-r4-20261204/pending-before.tsv
+evidence/pending5-r4-20261204/signoff-sha256.txt
+evidence/pending5-r4-20261204/tools-unittest.txt
+evidence/product-signoff-r2-20261204/README.md
+evidence/product-signoff-r2-20261204/SHA256SUMS
+evidence/product-signoff-r2-20261204/baseline/archived-report-compare.log
+evidence/product-signoff-r2-20261204/baseline/drc.json
+evidence/product-signoff-r2-20261204/baseline/drc.log
+evidence/product-signoff-r2-20261204/baseline/erc.json
+evidence/product-signoff-r2-20261204/baseline/erc.log
+evidence/product-signoff-r2-20261204/baseline/product-input-sha256.txt
+evidence/product-signoff-r2-20261204/baseline/product-readonly-verify.log
+evidence/product-signoff-r2-20261204/baseline/reference-screen.json
+evidence/product-signoff-r2-20261204/baseline/reference-screen.log
+evidence/product-signoff-r2-20261204/candidate/drc.json
+evidence/product-signoff-r2-20261204/candidate/drc.log
+evidence/product-signoff-r2-20261204/candidate/erc.json
+evidence/product-signoff-r2-20261204/candidate/erc.log
+evidence/product-signoff-r2-20261204/candidate/netlist-compare.log
+evidence/product-signoff-r2-20261204/candidate/project-sha256.txt
+evidence/product-signoff-r2-20261204/candidate/reference-screen.json
+evidence/product-signoff-r2-20261204/candidate/reference-screen.log
+evidence/product-signoff-r2-20261204/candidate/routing-inventory.json
+evidence/product-signoff-r2-20261204/erc-groups.json
+evidence/product-signoff-r2-20261204/erc-items.csv
+evidence/product-signoff-r2-20261204/erc_inventory.py
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir.log
+evidence/product-signoff-r2-20261204/mechanical/comparison.txt
+evidence/product-signoff-r2-20261204/mechanical/control-with-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/control-without-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/environment.txt
+evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json
+evidence/product-signoff-r2-20261204/mechanical/historical-input-verify.log
+evidence/product-signoff-r2-20261204/mechanical/historical-project-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/observed-global-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/original-command-excerpt.txt
+evidence/product-signoff-r2-20261204/mechanical/original-erc.json
+evidence/product-signoff-r2-20261204/mechanical/original-erc.log
+evidence/product-signoff-r2-20261204/mechanical/with-erc.json
+evidence/product-signoff-r2-20261204/mechanical/with.log
+evidence/product-signoff-r2-20261204/mechanical/without-erc.json
+evidence/product-signoff-r2-20261204/mechanical/without.log
+evidence/product-signoff-r2-20261204/patches/snapshot-candidate.patch
+evidence/product-signoff-r2-20261204/replay.log
+evidence/product-signoff-r2-20261204/replay.sh
+evidence/quality-upgrade-round2-coverage-20261204/after.log
+evidence/quality-upgrade-round2-coverage-20261204/before.log
+evidence/quality-upgrade-round2-coverage-20261204/coverage.log
+evidence/quality-upgrade-round2-coverage-20261204/environment.log
+evidence/quality-upgrade-round2-coverage-20261204/input-excerpts.log
+evidence/quality-upgrade-round2-coverage-20261204/link-check.log
+evidence/quality-upgrade-round2-coverage-20261204/lookup.log
+evidence/quality-upgrade-round2-coverage-20261204/replay.py
+evidence/reference-chain-20261203/README.md
+evidence/reference-chain-20261203/baseline-drc.json
+evidence/reference-chain-20261203/baseline-output.txt
+evidence/reference-chain-20261203/branch.kicad_pcb
+evidence/reference-chain-20261203/branch.kicad_pro
+evidence/reference-chain-20261203/check-before.py
+evidence/reference-chain-20261203/complete.kicad_pcb
+evidence/reference-chain-20261203/complete.kicad_pro
+evidence/reference-chain-20261203/fp-lib-table
+evidence/reference-chain-20261203/gap-drc.json
+evidence/reference-chain-20261203/gap.kicad_pcb
+evidence/reference-chain-20261203/gap.kicad_pro
+evidence/reference-chain-20261203/make_cases.py
+evidence/reference-chain-20261203/real-output.txt
+evidence/reference-chain-20261203/real-rule.json
+evidence/reference-chain-20261203/repository-checks.log
+evidence/reference-chain-20261203/results.txt
+evidence/reference-chain-20261203/run.sh
+evidence/reference-chain-20261203/split24.kicad_pcb
+evidence/reference-chain-20261203/split24.kicad_pro
+evidence/reference-chain-20261203/split30.kicad_pcb
+evidence/reference-chain-20261203/split30.kicad_pro
+evidence/rx0-tuning-r3-20261204/after-check.json
+evidence/rx0-tuning-r3-20261204/after-drc.json
+evidence/rx0-tuning-r3-20261204/after-drc.log
+evidence/rx0-tuning-r3-20261204/after-reference-screen.json
+evidence/rx0-tuning-r3-20261204/before-check.json
+evidence/rx0-tuning-r3-20261204/before-drc.json
+evidence/rx0-tuning-r3-20261204/before-drc.log
+evidence/rx0-tuning-r3-20261204/before-reference-screen.json
+evidence/rx0-tuning-r3-20261204/boards-after-refill-sha256.txt
+evidence/rx0-tuning-r3-20261204/boards-before-refill-sha256.txt
+evidence/rx0-tuning-r3-20261204/candidate.patch
+evidence/rx0-tuning-r3-20261204/compare_reference.py
+evidence/rx0-tuning-r3-20261204/drc-diff.json
+evidence/rx0-tuning-r3-20261204/exit-status.txt
+evidence/rx0-tuning-r3-20261204/geometry.json
+evidence/rx0-tuning-r3-20261204/product-input-sha256.txt
+evidence/rx0-tuning-r3-20261204/product-output-sha256.txt
+evidence/rx0-tuning-r3-20261204/reference-diff.json
+evidence/rx0-tuning-r3-20261204/replay.sh
+evidence/rx0-tuning-r3-20261204/skew.json
+evidence/rx0-tuning-r3-20261204/tune_rx0.py
+evidence/rx0-tuning-r3-20261204/zones-after-refill.json
+evidence/rx0-tuning-r3-20261204/zones-before-refill.json
+evidence/signoff-r4-20261204/README.md
+evidence/signoff-r4-20261204/SHA256SUMS
+evidence/signoff-r4-20261204/after/drc.json
+evidence/signoff-r4-20261204/after/drc.log
+evidence/signoff-r4-20261204/after/erc.json
+evidence/signoff-r4-20261204/after/erc.log
+evidence/signoff-r4-20261204/after/exit-status.txt
+evidence/signoff-r4-20261204/after/layer-moves.json
+evidence/signoff-r4-20261204/after/project-sha256.txt
+evidence/signoff-r4-20261204/after/reference-analysis.json
+evidence/signoff-r4-20261204/after/reference-screen.json
+evidence/signoff-r4-20261204/after/route-graft.json
+evidence/signoff-r4-20261204/after/rx0-check.json
+evidence/signoff-r4-20261204/analyze-reference.py
+evidence/signoff-r4-20261204/apply_nc.py
+evidence/signoff-r4-20261204/audit-pcie.py
+evidence/signoff-r4-20261204/product-existing/after-sha256.txt
+evidence/signoff-r4-20261204/product-existing/before-sha256.txt
+evidence/signoff-r4-20261204/product-existing/drc-refill.json
+evidence/signoff-r4-20261204/product-existing/drc-refill.log
+evidence/signoff-r4-20261204/product-existing/erc.json
+evidence/signoff-r4-20261204/product-existing/erc.log
+evidence/signoff-r4-20261204/product-existing/exit-status.txt
+evidence/signoff-r4-20261204/product-existing/git-status.txt
+evidence/signoff-r4-20261204/product-existing/mount.txt
+evidence/signoff-r4-20261204/product-existing/reference-screen.json
+evidence/signoff-r4-20261204/product-tracked-sha256.txt
+evidence/signoff-r4-20261204/replay.log
+evidence/signoff-r4-20261204/replay.sh
+evidence/signoff-r4-20261204/verify-decisions.py
+evidence/signoff-r4-20261204/before/drc.json
+evidence/signoff-r4-20261204/before/drc.log
+evidence/signoff-r4-20261204/before/erc.json
+evidence/signoff-r4-20261204/before/erc.log
+evidence/signoff-r4-20261204/before/exit-status.txt
+evidence/signoff-r4-20261204/before/project-sha256.txt
+evidence/signoff-r4-20261204/before/reference-analysis.json
+evidence/signoff-r4-20261204/before/reference-screen.json
+evidence/signoff-r4-20261204/before/rx0-check.json
+evidence/signoff-r4-20261204/candidate.patch
+evidence/signoff-r4-20261204/erc-decisions.csv
+evidence/signoff-r4-20261204/erc-reconciliation.json
+evidence/step3-product-audit-h03-20261204/SHA256SUMS
+evidence/step3-product-audit-h03-20261204/drc.json
+evidence/step3-product-audit-h03-20261204/erc.json
+evidence/step3-product-audit-h03-20261204/input-sha256.txt
+examples/net01/README.md
+examples/net01/after/node.c
+examples/net01/after/node.h
+examples/net01/before/node.c
+examples/net01/before/node.h
+projects/README.md
+evidence/signoff-r4-20261204/follow-up/after/drc.json
+evidence/signoff-r4-20261204/follow-up/after/drc.log
+evidence/signoff-r4-20261204/follow-up/after/erc.json
+evidence/signoff-r4-20261204/follow-up/after/erc.log
+evidence/signoff-r4-20261204/follow-up/after/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/after/geometry-audit.json
+evidence/signoff-r4-20261204/follow-up/after/product-head.txt
+evidence/signoff-r4-20261204/follow-up/after/product-mount.txt
+evidence/signoff-r4-20261204/follow-up/after/product-status.txt
+evidence/signoff-r4-20261204/follow-up/after/project-sha256.txt
+evidence/signoff-r4-20261204/follow-up/after/reference-screen-legacy.json
+evidence/signoff-r4-20261204/follow-up/after/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/after/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/audit_geometry.py
+examples/net01/evidence/net01-after.txt
+examples/net01/evidence/net01-before.txt
+examples/net01/evidence/stage3-tests.txt
+examples/net01/receiver/receiver.py
+projects/connected-gateway-device/Makefile
+projects/connected-gateway-device/README.md
+projects/connected-gateway-device/build-record.md
+projects/connected-gateway-device/ota-persistence.md
+projects/connected-gateway-device/ota_persistence.py
+examples/net01/tests/e2e_source.c
+examples/net01/tests/net01_acceptance.c
+examples/net01/tests/test_receiver.py
+projects/connected-gateway-device/src/gateway.c
+projects/connected-gateway-device/src/gateway.h
+templates/project-onboarding/AGENTS.md.template
+templates/project-onboarding/README.md
+evidence/signoff-r4-20261204/follow-up/before/drc.json
+evidence/signoff-r4-20261204/follow-up/before/drc.log
+evidence/signoff-r4-20261204/follow-up/before/erc.json
+evidence/signoff-r4-20261204/follow-up/before/erc.log
+evidence/signoff-r4-20261204/follow-up/before/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/before/project-sha256.txt
+evidence/signoff-r4-20261204/follow-up/before/reference-screen-legacy.json
+evidence/signoff-r4-20261204/follow-up/before/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/before/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/candidate.patch
+evidence/signoff-r4-20261204/follow-up/erc-decisions.csv
+evidence/signoff-r4-20261204/follow-up/erc-reconciliation.json
+projects/connected-gateway-device/tests/main.c
+projects/connected-gateway-device/tests/test_ota_persistence.py
+examples/pcb-reference-lab/README.md
+examples/pcb-reference-lab/check_reference.py
+examples/pcb-reference-lab/fp-lib-table
+examples/pcb-reference-lab/moved-void.kicad_pcb
+examples/pcb-reference-lab/moved-void.kicad_pro
+examples/pcb-reference-lab/plane-void.drc.json
+examples/pcb-reference-lab/plane-void.geometry.txt
+examples/pcb-reference-lab/plane-void.kicad_pcb
+examples/pcb-reference-lab/plane-void.kicad_pro
+examples/pcb-reference-lab/rule.json
+examples/pcb-reference-lab/run-attempt.txt
+examples/pcb-reference-lab/variant.diff
+projects/realtime-motor-control/Makefile
+projects/realtime-motor-control/README.md
+projects/realtime-motor-control/build-record.md
+tools/add_metadata.py
+tools/build_site.py
+tools/check_links.py
+projects/realtime-motor-control/src/control.c
+projects/realtime-motor-control/src/control.h
+tools/data/repair-simpson.csv
+tools/repair_groups.py
+evidence/signoff-r4-20261204/island-probe/drc.json
+evidence/signoff-r4-20261204/island-probe/drc.log
+evidence/signoff-r4-20261204/island-probe/exit-status.txt
+evidence/signoff-r4-20261204/island-probe/reference-screen.json
+evidence/signoff-r4-20261204/patches.log
+evidence/signoff-r4-20261204/pcie-route-audit.json
+evidence/signoff-r4-20261204/product-commit.txt
+evidence/signoff-r4-20261204/follow-up/reference_screen.py
+evidence/signoff-r4-20261204/follow-up/replay.sh
+projects/realtime-motor-control/tests/main.c
+tools/tests/test_decision_tools.py
+tools/uart_buffer_budget.py
+tools/validate_skills.py
+tools/verify_stage19_examples.py
+projects/resource-constrained-sensor-node/Makefile
+projects/resource-constrained-sensor-node/README.md
+projects/resource-constrained-sensor-node/build-record.md
+workflows/README.md
+projects/resource-constrained-sensor-node/src/node.c
+workflows/design-review.md
+workflows/field-intermittent-fault.md
+projects/resource-constrained-sensor-node/src/node.h
+workflows/firmware-release.md
+workflows/learn-new-topic.md
+workflows/new-board-bringup.md
+projects/resource-constrained-sensor-node/tests/main.c
+workflows/production-test-traceability.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/erc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/erc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/drc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/drc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/reference-analysis.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/reference-screen.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/changes.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/route-audit.json
+索引/README.md
+索引/全局索引.md
+索引/学习路线图.md
+索引/术语表.md
+索引/知识图谱.md
+索引/验收审计.md
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/drc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/drc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/reference-analysis.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/changes.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/reference-screen.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/drc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/drc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/git-apply-check.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/tune.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/pcie-route-audit.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/replay-exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/replay.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/tool-versions.log
+evidence/signoff-r4-20261204/follow-up/verify_decisions.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/patch-check.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/pending-replay.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-baseline.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-commit.txt
+projects/sensor-node-benchmark/.gitignore
+projects/sensor-node-benchmark/Makefile
+projects/sensor-node-benchmark/README.md
+projects/sensor-node-benchmark/build-record.md
+projects/sensor-node-benchmark/src/main.c
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/reference-screen.json
+skills/README.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/reference-screen.json
+research/README.md
+research/decisions.md
+research/landscape.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/public-sources-sha256.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/revisions.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/tune_pairs.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-push.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/product.patch.gz
+skills/analyze-boot-crash-log/SKILL.md
+skills/analyze-boot-crash-log/example.md
+skills/analyze-boot-crash-log/fault.py
+skills/analyze-boot-crash-log/kb-manifest.json
+skills/analyze-boot-crash-log/run-record.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/requirements/v5-frozen-design-input.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/apply_terminations.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/archive-sha256.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/check-links-restored.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/check-links.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv
+evidence/signoff-r4-20261204/follow-up/frozen-input/input-route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/evidence/step3-baseline-adoption-20261203/reference_screen.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/evidence/step3-baseline-adoption-20261203/README.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/drc.json
+skills/analyze-resources/SKILL.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/reference-screen.json
+skills/analyze-resources/example.md
+skills/analyze-resources/input.su
+skills/analyze-resources/kb-manifest.json
+skills/analyze-resources/run-record.md
+skills/analyze-resources/stack.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/erc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/erc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/tool-versions.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/README.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/add_ground_pour.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/pin-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/erc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/erc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/drc.log
+skills/build-peripheral-driver/SKILL.md
+skills/review-ota-rollback/SKILL.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/reference-screen.json
+skills/build-peripheral-driver/test_timing.py
+skills/build-peripheral-driver/timing.py
+skills/field-fault-lessons/SKILL.md
+skills/field-fault-lessons/example.md
+skills/field-fault-lessons/input.json
+skills/field-fault-lessons/kb-manifest.json
+skills/field-fault-lessons/lessons.py
+skills/field-fault-lessons/run-record.md
+skills/compare-devices-protocols/SKILL.md
+skills/compare-devices-protocols/example.md
+skills/compare-devices-protocols/input.json
+skills/compare-devices-protocols/kb-manifest.json
+skills/compare-devices-protocols/run-record.md
+skills/compare-devices-protocols/score.py
+skills/plan-tests/SKILL.md
+skills/plan-tests/example.md
+skills/plan-tests/input.json
+skills/plan-tests/kb-manifest.json
+skills/plan-tests/plan.py
+skills/plan-tests/run-record.md
+skills/debug-concurrency/SKILL.md
+skills/debug-concurrency/example.md
+skills/debug-concurrency/input.json
+skills/debug-concurrency/kb-manifest.json
+skills/debug-concurrency/rta.py
+skills/debug-concurrency/run-record.md
+skills/build-peripheral-driver/kb-manifest.json
+skills/build-peripheral-driver/run-record.md
+skills/build-peripheral-driver/input.json
+skills/build-peripheral-driver/example.md
+skills/review-ota-rollback/run-record.md
+skills/read-datasheet-constraints/SKILL.md
+skills/read-datasheet-constraints/constraints.py
+skills/read-datasheet-constraints/example.md
+skills/read-datasheet-constraints/input.csv
+skills/read-datasheet-constraints/kb-manifest.json
+skills/read-datasheet-constraints/run-record.md
+skills/review-protocol-boundaries/SKILL.md
+skills/review-protocol-boundaries/example.md
+skills/review-protocol-boundaries/input.json
+skills/review-protocol-boundaries/kb-manifest.json
+skills/review-protocol-boundaries/protocol.py
+skills/review-protocol-boundaries/run-record.md
+skills/version-diff-migration/SKILL.md
+skills/version-diff-migration/diff.py
+skills/version-diff-migration/example.md
+skills/version-diff-migration/kb-manifest.json
+skills/version-diff-migration/new.conf
+skills/version-diff-migration/old.conf
+skills/version-diff-migration/run-record.md
+skills/teach-experiment/SKILL.md
+skills/teach-experiment/answers.json
+skills/teach-experiment/example.md
+skills/teach-experiment/kb-manifest.json
+skills/teach-experiment/questions.json
+skills/teach-experiment/quiz.py
+skills/teach-experiment/run-record.md
+skills/review-ota-rollback/kb-manifest.json
+skills/review-ota-rollback/ota.py
+skills/review-ota-rollback/input.json
+skills/review-ota-rollback/example.md
+sources/D01.md
+sources/D02.md
+sources/D03.md
+sources/D04.md
+sources/D05.md
+sources/D09.md
+sources/D10.md
+sources/D06.md
+sources/D11.md
+sources/D12.md
+sources/D07.md
+sources/D13.md
+sources/D08.md
+sources/D14.md
+sources/README.md
+
+exec
+/bin/bash -lc "rg -n '"'^|''^'"' '05-问题速查/ADC读数跳变.md'" in /tmp/eval-new
+ succeeded in 0ms:
+1:---
+2:id: "ekb-doc-000067"
+3:title: "ADC读数跳变"
+4:entity_type: "doc"
+5:content_form: "操作指南"
+6:aliases: ["ADC读数波动"]
+7:keywords: ["ADC读数跳变", "问题速查", "ADC", "STM32", "故障", "HardFault"]
+8:domain: ["嵌入式开发"]
+9:lifecycle: ["调试", "维护"]
+10:user_tasks: ["排查ADC读数跳变"]
+11:depth: "实践"
+12:platforms: ["通用"]
+13:versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+14:sources: [{"location": "05-问题速查/ADC读数跳变.md", "note": "原文定位；不代表独立验证证据"}]
+15:verification_level: simulated
+16:verification: {"status": "待复核", "basis": "evidence/pending5-r4-20261204/ekb-doc-000067.txt 记录合成输入下的采样保持建立时间，目标硬件及故障根因待复核"}
+17:updated: "2026-12-04"
+18:relations: []
+19:---
+20:# ADC读数跳变
+21:
+22:## 现象
+23:
+24:输入基本稳定时采样值抖动或偶发尖峰。记录硬件版本、固件版本、复现频率与最近变化，避免覆盖故障现场。
+25:
+26:## 可能原因
+27:
+28:输入源阻抗过高、采样时间不足、参考电压或供电噪声、通道切换残留、模拟接地问题。这些是待验证的假设，具体行为以器件手册和实际系统设计为准。
+29:
+30:## 排查步骤
+31:
+32:确认输入不超电源轨及手册限制；示波器同时观察输入与参考电压；固定电压、降低采样速率并延长采样时间；比较单通道与多通道结果；核对分辨率、对齐和 DMA 缓冲区。每次只改变一个因素，记录操作与结果。
+33:
+34:## 解决办法
+35:
+36:按手册匹配源阻抗和采样时间，改善参考与布线，必要时缓冲及滤波；对阶跃响应和精度重新测量。
+37:
+38:## 主机模拟
+39:
+40:在仓库根目录运行 `python3 evidence/pending5-r4-20261204/ekb-doc-000067.py`。一阶 RC 模型从 3 V 切到 1 V，采样窗口从 1 µs 延长到 20 µs，读数从 2.213061 V 接近 1.000091 V。同通道稳态对照为 1.000000 V。实际 ADC 的采样电容、源阻抗和噪声待目标测量。 [脚本](../evidence/pending5-r4-20261204/ekb-doc-000067.py) · [原始输出](../evidence/pending5-r4-20261204/ekb-doc-000067.txt)
+41:
+42:## 关联阅读
+43:
+44:[系统调试](../03-企业级项目全流程/系统调试.md) · [HardFault](HardFault.md) · [通信协议](../02-进阶知识/通信协议.md)
+45:
+46:## 从故障到原理与面试
+47:
+48:- 原理：从 ADC 采样与参考电压理解跳变，阅读[STM32外设全解](../02-进阶知识/STM32外设全解.md)。
+49:- 面试：练习ADC 配置与采样，阅读[STM32](../04-面试题库/STM32.md)，结合实测结果说明定位过程。
+50:- 用[故障排查模板](故障排查模板.md)保存复现、测量、修复与回归证据。
+
+exec
+/bin/bash -lc "rg -n '占空比同步|ADC.{0,25}PWM|PWM.{0,25}ADC|模拟地.{0,15}数字地|单点连接' -g '*.md' -g '"'!evidence/**'"'" in /tmp/eval-new
+ succeeded in 0ms:
+02-进阶知识/FOC电机控制实验路径.md:118:记录：记录 PWM 周期及 ADC 触发点。
+
+exec
+/bin/bash -lc "rg -n '模拟地|数字地|单点|回流|VREF|开关边沿|定时器触发' '01-基础知识' '02-进阶知识' '03-企业级项目全流程' '05-问题速查' '08-工具链与调试' docs/routes eval | head -150" in /tmp/eval-new
+ succeeded in 0ms:
+03-企业级项目全流程/PCB设计.md:18:relations: [{"type": "same_mechanism", "target": "ekb-doc-000040", "evidence": "03-企业级项目全流程/PCB设计.md#原理详解 与 03-企业级项目全流程/PCB设计规范清单.md#原理详解：PCB 布局中的回流路径和去耦回路；具体层叠及制造约束按项目确定。"}]
+03-企业级项目全流程/PCB设计.md:26:把电路连接落实为满足制造和电气约束的布局布线。 换句话说，先明确它要解决的问题和使用边界，再选择实现方法。器件布局、回流路径、阻抗、去耦与散热相互影响。 术语与接口必须结合具体芯片、工具版本和系统约束理解，不能只凭名称推断兼容性。
+03-企业级项目全流程/PCB设计.md:36:器件布局、回流路径、阻抗、去耦与散热相互影响。 分析时先确认输入条件，再检查处理过程，最后用可观察结果验证。对硬件，要同时考虑供电、时钟、复位、引脚与外部电路；对软件，要明确数据所有权、执行上下文、边界条件和错误恢复。涉及型号相关的引脚、寄存器及电气参数时，以该器件的数据手册、参考手册和勘误为准。
+03-企业级项目全流程/PCB设计规范清单.md:18:relations: [{"type": "same_mechanism", "target": "ekb-doc-000142", "evidence": "03-企业级项目全流程/PCB设计规范清单.md#原理详解 与 02-进阶知识/电源完整性与去耦验证.md#原理与边界：去耦布局及回流路径影响芯片供电；具体容值和动态预算须按负载确定。"}]
+02-进阶知识/EMC与ESD设计整改及验证.md:7:keywords: ["EMC", "ESD", "TVS", "回流"]
+02-进阶知识/EMC与ESD设计整改及验证.md:38:- 被保护端实际电压还取决于 TVS 动态钳位、走线及回流路径。
+02-进阶知识/EMC与ESD设计整改及验证.md:52:- 按可能放电路径标注入口、TVS、回流连接及保护后网络。
+02-进阶知识/EMC与ESD设计整改及验证.md:63:- 一次改变一项，例如调整回流、滤波器或线缆连接。
+02-进阶知识/EMC与ESD设计整改及验证.md:102:- **识别**：区分导电耦合、辐射耦合和共模回流路径。
+02-进阶知识/EMC与ESD设计整改及验证.md:121:- **整改**：先检查电流回流路径，再比较保护器和滤波器选型。
+02-进阶知识/EMC与ESD设计整改及验证.md:145:- TVS 回流路径过长：寄生电感可能增加瞬态电压。
+02-进阶知识/STM32外设全解.md:74:以定时器触发采样为例，先稳定时钟和参考电压，再配置模拟引脚与采样时间，设置定时器周期和触发源，配置转换序列及数据搬运，清除旧状态，最后启动接收端和触发源。转换完成时间必须小于触发间隔，输入源阻抗和采样电容共同影响建立时间。多通道扫描时各通道并非必然同时采样。
+01-基础知识/传递函数与频响测量.md:124:- 单点拟合无法证明整个频率范围是一阶系统。
+01-基础知识/数字电路.md:85:推挽输出通常可主动驱动高低电平，两个输出直接相连可能互相冲突。开漏输出通常只能主动拉低，需要适当的上拉才能得到高电平；允许的电压、电流和总线连接方式以器件手册为准。多器件输入连接同一个输出时，要核对输出驱动能力、输入漏电和电容负载，不能只数引脚。长线、边沿速度和回流路径可能导致反射或干扰，逻辑正确也不等于电气可靠。
+02-进阶知识/信号完整性定量设计与测量.md:27:- 前提是理解阻抗、示波器带宽、回流路径和驱动器电气参数。
+02-进阶知识/信号完整性定量设计与测量.md:48:- 并行长度、线间距、边沿速度及回流路径都会影响串扰。
+02-进阶知识/信号完整性定量设计与测量.md:49:- 跨参考平面间隙会增加回流环路和电磁辐射风险。
+02-进阶知识/信号完整性定量设计与测量.md:66:- 确保相邻参考平面连续，跨层时规划就近回流通道。
+02-进阶知识/信号完整性定量设计与测量.md:121:- **回流**：检查快速信号下方参考平面是否连续。
+02-进阶知识/信号完整性定量设计与测量.md:122:- **回流**：跨层处为回流提供低阻抗路径。
+02-进阶知识/信号完整性定量设计与测量.md:123:- **回流**：避免将分割电源面误作连续参考平面。
+02-进阶知识/信号完整性定量设计与测量.md:155:- 参考面连续：记录基准回流路径。
+02-进阶知识/信号完整性定量设计与测量.md:156:- 参考面跨缝：检查仿真与实测的回流变化。
+02-进阶知识/可靠性与EMC.md:26:可靠性关注寿命和故障，EMC 关注电磁发射与抗扰度。 换句话说，先明确它要解决的问题和使用边界，再选择实现方法。回流路径、去耦、接地、瞬态防护和软件恢复共同影响系统表现。 术语与接口必须结合具体芯片、工具版本和系统约束理解，不能只凭名称推断兼容性。
+02-进阶知识/可靠性与EMC.md:36:回流路径、去耦、接地、瞬态防护和软件恢复共同影响系统表现。 分析时先确认输入条件，再检查处理过程，最后用可观察结果验证。对硬件，要同时考虑供电、时钟、复位、引脚与外部电路；对软件，要明确数据所有权、执行上下文、边界条件和错误恢复。涉及型号相关的引脚、寄存器及电气参数时，以该器件的数据手册、参考手册和勘误为准。
+02-进阶知识/可靠性与EMC.md:72:高频电流沿低阻抗回流路径返回，跨越参考平面缝隙会扩大回路并增加辐射和敏感性。去耦电容应与供电脚及回流路径构成紧凑回路；其容量、封装和布局要结合频率及器件要求。接口防护器件的位置、回流路径和钳位能力需与接口、浪涌波形及系统绝缘协调。
+02-进阶知识/定点DSP运算与溢出处理.md:80:- 均方误差合格但峰值误差不合格时检查单点极值与饱和计数。
+eval/public/questions.md:16:| EV-P-010 | D05 | 口语 | 画 PCB 时回流路径应该怎么考虑？ | `ekb-doc-000039` + `03-企业级项目全流程/PCB设计.md` | 指出参考平面及回流路径连续性 | 进阶 |
+02-进阶知识/电源完整性与去耦验证.md:27:- 前提是理解电容、电感、稳压器、PCB 回流和示波器。
+02-进阶知识/电源完整性与去耦验证.md:45:- 高频路径通常受封装、过孔、回流平面和电容位置主导。
+02-进阶知识/电源完整性与去耦验证.md:57:- 将高速负载的去耦与供电和回流路径尽量缩短。
+02-进阶知识/电源完整性与去耦验证.md:58:- 检查电容焊盘及过孔布置，避免长而窄的回流回路。
+02-进阶知识/电源完整性与去耦验证.md:76:- 单点测得正常而系统仍复位时，同步测负载端电压和复位信号。
+02-进阶知识/电源完整性与去耦验证.md:112:- **布局**：为高速负载提供短且连续的供电与回流路径。
+eval/retrieval-run-2026-12-02.md:24:| EV-P-010 | 画 PCB 时回流路径应该怎么考虑？ | ekb-doc-000039 | ekb-doc-000040、ekb-doc-000039、未登记 ID、ekb-doc-000065、ekb-doc-000041 | ekb-doc-000039 | 否 | 是 | 0.088 | 正常 |
+eval/retrieval-run-2026-12-02.md:74:| EV-P-010 | 画 PCB 时回流路径应该怎么考虑？ | ekb-doc-000039 | ekb-doc-000039、ekb-doc-000040、ekb-doc-000065、ekb-doc-000141、ekb-doc-000051 | ekb-doc-000039 | 是 | 是 | 0.172 | 正常 |
+eval/retrieval-run-2026-12-02.md:217:| EV-P-010 | 画 PCB 时回流路径应该怎么考虑？ | ekb-doc-000039 | ekb-doc-000039、ekb-doc-000040、ekb-doc-000065、ekb-doc-000141、ekb-doc-000041 | ekb-doc-000039 | 是 | 是 | 0.100 | 正常 |
+02-进阶知识/边缘计算架构与数据管道.md:56:- 网关聚合可减少带宽，但会引入单点、缓存与身份隔离需求。
+05-问题速查/电源纹波大.md:18:relations: [{"type": "same_mechanism", "target": "ekb-doc-000142", "evidence": "05-问题速查/电源纹波大.md#可能原因 与 02-进阶知识/电源完整性与去耦验证.md#原理与边界：去耦与回流路径影响负载瞬态电压；纹波原因仍需排除测量误差及稳压环路问题。"}]
+05-问题速查/电源纹波大.md:28:去耦不足、回流路径差、环路不稳定、负载瞬态或测量引线引入噪声。这些是待验证的假设，具体行为以器件手册和实际系统设计为准。
+
+exec
+/bin/bash -lc "rg -ni 'adc|pwm' -g '*README.md' -g '*problems.md' -g '*questions*' -g '*manifest*' -g '*config*' eval docs skills assistant projects | head -100; cat evidence/pending5-r4-20261204/ekb-doc-000067.{py,txt}" in /tmp/eval-new
+ succeeded in 0ms:
+eval/public/questions.md:8:| EV-P-002 | D01 | 现象 | ADC 输入电压有噪声，模拟前端该看哪些基础环节？ | `ekb-doc-000013` + `01-基础知识/模拟电路.md` | 指出信号源、滤波及供电等模拟前端检查方向 | 进阶 |
+projects/resource-constrained-sensor-node/README.md:43:2. 在实际硬件适配中，将定时中断置位和 ADC/无线驱动接入主循环；中断和队列的并发所有权必须另行设计。参考[建外设驱动 Skill](../../skills/build-peripheral-driver/SKILL.md)核算采样与外设时序。
+projects/resource-constrained-sensor-node/README.md:64:无真实睡眠、ADC、传感器校准、无线驱动、ACK/重试及持久化；`node_tick` 输入不做空指针校验，须由调用者满足接口契约。CRC 不提供认证；队列操作不支持并发。平均功耗、资源和时间仅为预算。
+"""Simulate sample-and-hold settling after a channel change."""
+from math import exp
+
+
+def sample(input_v, previous_v, acquisition_us, time_constant_us):
+    return input_v + (previous_v - input_v) * exp(-acquisition_us / time_constant_us)
+
+
+if __name__ == "__main__":
+    short = sample(1.0, 3.0, 1, 2)
+    long = sample(1.0, 3.0, 20, 2)
+    stable = sample(1.0, 1.0, 1, 2)
+    assert short - 1.0 > 1.0
+    assert 0 < long - 1.0 < 0.001
+    assert stable == 1.0
+    print(f"1 us acquisition: {short:.6f} V")
+    print(f"20 us acquisition: {long:.6f} V")
+    print(f"same-channel control: {stable:.6f} V")
+1 us acquisition: 2.213061 V
+20 us acquisition: 1.000091 V
+same-channel control: 1.000000 V
+EXIT:0
+
+exec
+/bin/bash -lc "rg -n '"'^##|PWM|相位|触发|采样|地弹'"' '02-进阶知识/FOC电机控制实验路径.md' '01-基础知识/采样定理与混叠的工程应用.md' '08-工具链与调试/示波器测量误差与探头接地.md' '02-进阶知识/电源完整性与去耦验证.md' 'docs/deep/pcb-reference-continuity.md'" in /tmp/eval-new
+ succeeded in 0ms:
+02-进阶知识/FOC电机控制实验路径.md:14:sources: [{"location": "https://www.st.com/resource/en/application_note/an4076-two-or-three-shunt-resistor-based-current-sensing-circuit-design-in-3phase-inverters-stmicroelectronics.pdf", "note": "ST 三相逆变器电流采样应用说明；适用版本需按具体项目核对"}]
+02-进阶知识/FOC电机控制实验路径.md:18:relations: [{"type": "prerequisite", "target": "ekb-doc-000018", "evidence": "02-进阶知识/FOC电机控制实验路径.md#目标与前置知识；02-进阶知识/FOC电机控制入门.md#原理详解：实验前需要理解电流采样、坐标变换和闭环控制；入门页解释 FOC 链路。"}]
+02-进阶知识/FOC电机控制实验路径.md:22:## 目标与前置知识
+02-进阶知识/FOC电机控制实验路径.md:24:应先理解三相逆变器、电流采样、PWM、坐标变换和闭环控制。
+02-进阶知识/FOC电机控制实验路径.md:26:## 原理：控制与反馈
+02-进阶知识/FOC电机控制实验路径.md:30:逆变换和调制模块将电压请求转换为三相 PWM 占空比。
+02-进阶知识/FOC电机控制实验路径.md:33:采样时刻受 PWM 开关和电流放大器建立时间影响。
+02-进阶知识/FOC电机控制实验路径.md:37:## 实验前的边界
+02-进阶知识/FOC电机控制实验路径.md:44:## 操作步骤
+02-进阶知识/FOC电机控制实验路径.md:48:4. 不连接电机或按驱动板说明禁止功率输出，检查控制逻辑和 PWM 时序。
+02-进阶知识/FOC电机控制实验路径.md:49:5. 在安全供电与禁用 PWM 条件下采集电流零偏及噪声。
+02-进阶知识/FOC电机控制实验路径.md:50:6. 核对 ADC 量程、放大倍数、极性和采样同步关系。
+02-进阶知识/FOC电机控制实验路径.md:60:## 常见故障与排查
+02-进阶知识/FOC电机控制实验路径.md:61:使能即过流时立即停机，检查桥臂互锁、接线、采样极性和偏置。
+02-进阶知识/FOC电机控制实验路径.md:63:低速振荡时检查电流环采样延迟、速度反馈分辨率及环路增益。
+02-进阶知识/FOC电机控制实验路径.md:65:某一相电流异常时检查采样窗口、放大器输出及对应连接。
+02-进阶知识/FOC电机控制实验路径.md:67:误触发保护时检查真实峰值与门限、噪声和硬件滤波，而非直接屏蔽保护。
+02-进阶知识/FOC电机控制实验路径.md:68:## 验证方法
+02-进阶知识/FOC电机控制实验路径.md:70:以示波器捕获 PWM、电流和故障信号，同时记录固件时间戳。
+02-进阶知识/FOC电机控制实验路径.md:76:## 关键检查项与失败分支
+02-进阶知识/FOC电机控制实验路径.md:77:### 电源限制
+02-进阶知识/FOC电机控制实验路径.md:81:### 机械固定
+02-进阶知识/FOC电机控制实验路径.md:85:### 急停链
+02-进阶知识/FOC电机控制实验路径.md:89:### 功率级
+02-进阶知识/FOC电机控制实验路径.md:93:### 栅极互锁
+02-进阶知识/FOC电机控制实验路径.md:94:记录：记录 PWM 极性与死区设置。
+02-进阶知识/FOC电机控制实验路径.md:97:### 相线
+02-进阶知识/FOC电机控制实验路径.md:101:### 位置反馈
+02-进阶知识/FOC电机控制实验路径.md:105:### 极对数
+02-进阶知识/FOC电机控制实验路径.md:109:### 电流偏置
+02-进阶知识/FOC电机控制实验路径.md:112:处置：饱和或噪声大时检查采样链。
+02-进阶知识/FOC电机控制实验路径.md:113:### 电流极性
+02-进阶知识/FOC电机控制实验路径.md:114:记录：记录采样电阻、放大器及软件符号。
+02-进阶知识/FOC电机控制实验路径.md:117:### 采样时刻
+02-进阶知识/FOC电机控制实验路径.md:118:记录：记录 PWM 周期及 ADC 触发点。
+02-进阶知识/FOC电机控制实验路径.md:119:检查：观察采样窗口与开关瞬态。
+02-进阶知识/FOC电机控制实验路径.md:121:### 坐标变换
+02-进阶知识/FOC电机控制实验路径.md:125:### 电流环
+02-进阶知识/FOC电机控制实验路径.md:129:### 速度环
+02-进阶知识/FOC电机控制实验路径.md:133:### 保护事件
+02-进阶知识/FOC电机控制实验路径.md:138:## 执行记录与验收约定
+02-进阶知识/FOC电机控制实验路径.md:156:## 示例：记录一次受限阶跃
+02-进阶知识/FOC电机控制实验路径.md:175:## 关联学习路径
+02-进阶知识/FOC电机控制实验路径.md:179:## 来源与核查范围
+02-进阶知识/FOC电机控制实验路径.md:180:- [ST 三相逆变器电流采样应用说明](https://www.st.com/resource/en/application_note/an4076-two-or-three-shunt-resistor-based-current-sensing-circuit-design-in-3phase-inverters-stmicroelectronics.pdf)：核查日期 2026-12-02；用于相关原理或工具入口，具体设备及版本须另查手册。
+docs/deep/pcb-reference-continuity.md:5:## 规则与来源
+docs/deep/pcb-reference-continuity.md:9:## 适用对象、检查与证据
+docs/deep/pcb-reference-continuity.md:18:## 覆盖边界与例外
+docs/deep/pcb-reference-continuity.md:26:## 失效或重验触发
+docs/deep/pcb-reference-continuity.md:30:## 独立变体复跑补充（项目外证据）
+docs/deep/pcb-reference-continuity.md:34:## 制造能力、阻抗与检查的边界
+docs/deep/pcb-reference-continuity.md:36:板厂最小线宽、间距和钻孔能力是工艺边界，不自动给出某一叠层的差分阻抗线宽，也不证明细间距器件的铜、阻焊和孔环满足具体订单。先以器件封装图和板厂确认的叠层/工艺建立规则，再重新布局、布线并检查；对未满足原规则的逐项位置保留测量、依据和未关闭状态，不应仅调低阈值宣称完成。高速线参考面中心线采样即使通过，也不能证明参考铜连通、换层回流、耦合或 SI 合格。
+02-进阶知识/电源完整性与去耦验证.md:25:## 目标与前置知识
+02-进阶知识/电源完整性与去耦验证.md:33:## 原理与边界
+02-进阶知识/电源完整性与去耦验证.md:50:## 操作步骤与决策
+02-进阶知识/电源完整性与去耦验证.md:62:- 为芯片电源附近保留适合短地弹簧或同轴测量的位置。
+02-进阶知识/电源完整性与去耦验证.md:63:- 为负载阶跃测试设计可控制的工作模式与触发信号。
+02-进阶知识/电源完整性与去耦验证.md:68:## 常见故障与排查
+02-进阶知识/电源完整性与去耦验证.md:69:- 长地线探头测得尖峰时，先换短地弹簧或适当同轴连接。
+02-进阶知识/电源完整性与去耦验证.md:74:- 负载瞬态出现持续振荡时，检查稳压器相位裕量和输出网络。
+02-进阶知识/电源完整性与去耦验证.md:78:- 更换元件后保留旧波形并在相同触发条件下对比。
+02-进阶知识/电源完整性与去耦验证.md:80:## 验证方法
+02-进阶知识/电源完整性与去耦验证.md:83:- 同时记录负载阶跃触发，测量电流变化量和恢复时间。
+02-进阶知识/电源完整性与去耦验证.md:92:## 工程边界补充
+02-进阶知识/电源完整性与去耦验证.md:100:## 专项设计与检查清单
+02-进阶知识/电源完整性与去耦验证.md:137:## 典型场景与判定分支
+02-进阶知识/电源完整性与去耦验证.md:164:## 关联文档
+02-进阶知识/电源完整性与去耦验证.md:168:## 来源与核查
+08-工具链与调试/示波器测量误差与探头接地.md:25:## 目标与前置知识
+08-工具链与调试/示波器测量误差与探头接地.md:27:- 能够识别带宽、采样率、探头负载和地线造成的误差。
+08-工具链与调试/示波器测量误差与探头接地.md:38:## 原理与推导
+08-工具链与调试/示波器测量误差与探头接地.md:50:- 采样率影响时间分辨率，但高采样率不能补偿模拟带宽不足。
+08-工具链与调试/示波器测量误差与探头接地.md:51:- 波形重建还依赖触发、插值和记录长度。
+08-工具链与调试/示波器测量误差与探头接地.md:54:- 地弹和共模电流也可能污染实际测量参考点。
+08-工具链与调试/示波器测量误差与探头接地.md:59:- 两通道时间偏斜会影响短时间差和相位测量。
+08-工具链与调试/示波器测量误差与探头接地.md:63:## 操作步骤与决策
+08-工具链与调试/示波器测量误差与探头接地.md:74:- 对低压快速信号优先考虑短地弹簧并确保不短接邻近引脚。
+08-工具链与调试/示波器测量误差与探头接地.md:76:- 从保守时基与触发开始，再逐步放大目标事件。
+08-工具链与调试/示波器测量误差与探头接地.md:77:- 记录采样率、带宽限制、耦合方式和探头型号。
+08-工具链与调试/示波器测量误差与探头接地.md:78:- 核对波形是否超出屏幕或触发不稳定。
+08-工具链与调试/示波器测量误差与探头接地.md:79:- 测相位时先校准或评估两通道延迟差。
+08-工具链与调试/示波器测量误差与探头接地.md:80:- 比较长地线和短地弹簧结果以识别测量伪影。
+08-工具链与调试/示波器测量误差与探头接地.md:86:## 具体算例与边界
+08-工具链与调试/示波器测量误差与探头接地.md:96:- 不能简单以最高采样率替代带宽指标。
+08-工具链与调试/示波器测量误差与探头接地.md:97:- 设示波器对正弦信号每周期只有两个采样点。
+08-工具链与调试/示波器测量误差与探头接地.md:98:- 即使满足理想频率条件，实际幅值和相位估计仍可能不可靠。
+08-工具链与调试/示波器测量误差与探头接地.md:99:- 检查仪器规定的采样模式、插值方式和带宽。
+08-工具链与调试/示波器测量误差与探头接地.md:101:- 地弹簧缩短回路，但裸露金属也可能造成相邻引脚短路。
+08-工具链与调试/示波器测量误差与探头接地.md:127:- 原始数据还应包含采样率与通道设置。
+08-工具链与调试/示波器测量误差与探头接地.md:133:## 常见故障与排查
+08-工具链与调试/示波器测量误差与探头接地.md:142:- 周期漂移时检查触发源、触发电平和采样模式。
+08-工具链与调试/示波器测量误差与探头接地.md:144:- 测相位不一致时交换通道评估通道偏斜。
+08-工具链与调试/示波器测量误差与探头接地.md:148:## 验证方法
+08-工具链与调试/示波器测量误差与探头接地.md:152:- 记录探头倍率、接线方式、仪器带宽和采样率。
+08-工具链与调试/示波器测量误差与探头接地.md:164:## 关联阅读
+08-工具链与调试/示波器测量误差与探头接地.md:166:- [示波器](示波器.md)：先读示波器了解通道和触发设置。
+08-工具链与调试/示波器测量误差与探头接地.md:169:## 来源
+01-基础知识/采样定理与混叠的工程应用.md:3:title: "采样定理与混叠的工程应用"
+01-基础知识/采样定理与混叠的工程应用.md:6:aliases: ["采样定理和混叠"]
+01-基础知识/采样定理与混叠的工程应用.md:7:keywords: ["采样", "混叠", "抗混叠滤波", "ADC", "D01"]
+01-基础知识/采样定理与混叠的工程应用.md:10:user_tasks: ["分析采样定理与混叠的工程应用", "设计验证与排查方案"]
+01-基础知识/采样定理与混叠的工程应用.md:21:# 采样定理与混叠的工程应用
+01-基础知识/采样定理与混叠的工程应用.md:25:## 目标与前置知识
+01-基础知识/采样定理与混叠的工程应用.md:27:- 区分模拟输入频率、采样率和离散频率。
+01-基础知识/采样定理与混叠的工程应用.md:30:- 需要知道 ADC 的输入范围、采样保持时间和触发时钟。
+01-基础知识/采样定理与混叠的工程应用.md:31:- 本篇讨论均匀采样；欠采样接收机需另做频带规划。
+01-基础知识/采样定理与混叠的工程应用.md:34:- 选择采样率还应考虑系统延迟和处理器预算。
+01-基础知识/采样定理与混叠的工程应用.md:38:## 原理与推导
+01-基础知识/采样定理与混叠的工程应用.md:41:- 以采样周期 T_s 采样，得到 x[n]=A cos(2πfnT_s+φ)。
+01-基础知识/采样定理与混叠的工程应用.md:42:- 采样频率 f_s=1/T_s，单位为 Hz。
+01-基础知识/采样定理与混叠的工程应用.md:43:- 将 f 替换成 f+kf_s，整数 k 对采样值不产生区别。
+01-基础知识/采样定理与混叠的工程应用.md:47:- 恰好等于两倍时相位和频带边界会造成退化，应留余量。
+01-基础知识/采样定理与混叠的工程应用.md:51:- 同一采样率下 1100 Hz 也映射到 100 Hz。
+01-基础知识/采样定理与混叠的工程应用.md:55:- 更高采样率增加计算与数据吞吐，仍不能消除所有带外输入。
+01-基础知识/采样定理与混叠的工程应用.md:60:- 滤波器输出阻抗和 ADC 采样电容可能使采集时间不足。
+01-基础知识/采样定理与混叠的工程应用.md:63:- 有限采样记录造成的频谱泄漏也不等于输入频率发生混叠。
+01-基础知识/采样定理与混叠的工程应用.md:65:## 操作步骤与决策
+01-基础知识/采样定理与混叠的工程应用.md:68:- 列出电机 PWM、开关电源和无线干扰的可能频率及幅值。
+01-基础知识/采样定理与混叠的工程应用.md:74:- 把器件容差、滤波级数和相位延迟加入裕量。
+01-基础知识/采样定理与混叠的工程应用.md:76:- 核对采样时钟是否稳定以及各通道实际采样时刻。
+01-基础知识/采样定理与混叠的工程应用.md:77:- 核对多通道扫描导致的有效单通道采样率。
+01-基础知识/采样定理与混叠的工程应用.md:79:- 检查 ADC 驱动器建立时间满足采样保持窗口。
+01-基础知识/采样定理与混叠的工程应用.md:80:- 在数据处理端记录原始采样值和时间戳。
+01-基础知识/采样定理与混叠的工程应用.md:85:- 更改采样率后比较可疑谱峰是否按混叠公式移动。
+01-基础知识/采样定理与混叠的工程应用.md:88:## 具体算例与边界
+01-基础知识/采样定理与混叠的工程应用.md:91:- 选用 1 kHz 采样时，900 Hz 会折叠到 100 Hz。
+01-基础知识/采样定理与混叠的工程应用.md:100:- 也可提高采样率并配合数字滤波及抽取。
+01-基础知识/采样定理与混叠的工程应用.md:101:- 设先以 4 kHz 采样，再数字低通后抽取至 1 kHz。
+01-基础知识/采样定理与混叠的工程应用.md:102:- 900 Hz 在初始采样数据中仍位于 0 至 2 kHz 带内。
+01-基础知识/采样定理与混叠的工程应用.md:105:- 原始 4 kHz 采样也需要抑制高于 2 kHz 的模拟干扰。
+01-基础知识/采样定理与混叠的工程应用.md:106:- 例如 3900 Hz 会在 4 kHz 采样后折叠到 100 Hz。
+01-基础知识/采样定理与混叠的工程应用.md:107:- 提高采样率只是把抗混叠滤波的压力转移到更高频段。
+01-基础知识/采样定理与混叠的工程应用.md:109:- 对 1 kHz 采样和 2048 点 FFT，频率间隔约 0.488 Hz。
+01-基础知识/采样定理与混叠的工程应用.md:111:- 非相干采样可使用合适窗函数，但必须补偿幅值偏差。
+01-基础知识/采样定理与混叠的工程应用.md:117:- 定时触发相较软件轮询通常更容易控制采样间隔。
+01-基础知识/采样定理与混叠的工程应用.md:118:- 具体抖动仍需根据时钟源与触发链测量。
+01-基础知识/采样定理与混叠的工程应用.md:119:- 多个通道交错采样时，通道间相位差与转换时序相关。
+01-基础知识/采样定理与混叠的工程应用.md:120:- 如果用两通道计算相位，应记录各通道的实际采样偏移。
+01-基础知识/采样定理与混叠的工程应用.md:121:- 采样数据丢点时不能继续把时间轴当作严格均匀。
+01-基础知识/采样定理与混叠的工程应用.md:125:- 滤波器相位延迟可能影响控制闭环，应与控制预算共同评审。
+01-基础知识/采样定理与混叠的工程应用.md:129:- 若频谱分析发现可疑分量，改变采样率是一种诊断手段。
+01-基础知识/采样定理与混叠的工程应用.md:133:## 常见故障与排查
+01-基础知识/采样定理与混叠的工程应用.md:135:- 低频谱峰随采样率改变而移动时，优先核对混叠预测。
+01-基础知识/采样定理与混叠的工程应用.md:137:- 采样率来自时钟配置而非程序期望值，需独立确认。
+01-基础知识/采样定理与混叠的工程应用.md:138:- 多路扫描时漏掉通道数会高估每路采样率。
+01-基础知识/采样定理与混叠的工程应用.md:140:- 数字抽取前仍需数字低通，防止降采样时再次混叠。
+01-基础知识/采样定理与混叠的工程应用.md:145:- 先比较不同采样时间下的读数，再评估驱动能力。
+01-基础知识/采样定理与混叠的工程应用.md:146:- 记录供电、参考源和接地状态，避免把电源干扰误当采样数学问题。
+01-基础知识/采样定理与混叠的工程应用.md:148:## 验证方法
+01-基础知识/采样定理与混叠的工程应用.md:152:- 记录输入真实频率、幅值、触发时钟和滤波器配置。
+01-基础知识/采样定理与混叠的工程应用.md:154:- 保存原始采样、采样时间及处理脚本版本。
+01-基础知识/采样定理与混叠的工程应用.md:157:- 再改采样率并按公式重新预测折返频率。
+01-基础知识/采样定理与混叠的工程应用.md:160:- 检查输入幅值上限和采样时间不足两个边界。
+01-基础知识/采样定理与混叠的工程应用.md:164:## 关联阅读
+01-基础知识/采样定理与混叠的工程应用.md:167:- [ADC读数跳变](../05-问题速查/ADC读数跳变.md)：遇到采样抖动时检查 ADC 故障线索。
+01-基础知识/采样定理与混叠的工程应用.md:169:## 来源
+
+exec
+/bin/bash -lc 'python3 -B evidence/pending5-r4-20261204/ekb-doc-000067.py' in /tmp/eval-new
+ succeeded in 0ms:
+1 us acquisition: 2.213061 V
+20 us acquisition: 1.000091 V
+same-channel control: 1.000000 V
+
+codex
+### 1) 先查什么
+
+先用量程内的稳定直流输入建立单通道基线，记录 PWM 关闭时的 ADC 原始码。再固定 PWM 频率、占空比和负载，以 PWM 边沿触发示波器，同步看 **ADC 输入、参考电压和 ADC 采样窗口**，确认采样窗口是否碰到开关瞬态。随后在原理图和 PCB 上沿 PWM 负载回流走一遍，检查它是否与 ADC 输入或参考源共用回流段，以及快速信号是否跨越参考面缝隙。单点连接只交代了连接拓扑，实际回流路径还要核对布局和波形。
+
+### 2) 知识库引用
+
+以下路径均相对于 `/tmp/eval-new`。
+
+| 文件路径 | 条目 |
+|---|---|
+| [05-问题速查/ADC读数跳变.md](/tmp/eval-new/05-问题速查/ADC读数跳变.md:26) | 「可能原因」「排查步骤」「主机模拟」，涵盖参考与供电噪声、模拟接地、采样时间及通道切换残留 |
+| [02-进阶知识/FOC电机控制实验路径.md](/tmp/eval-new/02-进阶知识/FOC电机控制实验路径.md:117) | 「采样时刻」，记录 PWM 周期和 ADC 触发点，观察采样窗口与开关瞬态 |
+| [02-进阶知识/信号完整性定量设计与测量.md](/tmp/eval-new/02-进阶知识/信号完整性定量设计与测量.md:48) | 第 48–49 行及「回流」检查项，涵盖参考面跨缝、连续性和跨层回流 |
+| [08-工具链与调试/示波器测量误差与探头接地.md](/tmp/eval-new/08-工具链与调试/示波器测量误差与探头接地.md:63) | 「操作步骤与决策」，用短地弹簧对照长地线造成的测量伪影 |
+
+### 3) 最小复现或测量命令
+
+在知识库根目录运行，只读执行：
+
+```bash
+python3 -B evidence/pending5-r4-20261204/ekb-doc-000067.py
+```
+
+本次复跑得到 `1 µs → 2.213061 V`、`20 µs → 1.000091 V`，同通道稳态对照为 `1.000000 V`。脚本模拟的是输入从 3 V 切到 1 V 后的一阶 RC 建立过程。
+
+针对所述故障，最小测量对照是 **PWM 关闭 → PWM 开启且占空比固定 → 只移动 ADC 触发相位**。各组记录同样数量的原始码，比较均值和峰峰值，并对照同一 PWM 触发下的输入与参考波形。再固定采样设置、只改占空比复查。若通道数不足，用同一触发条件分组测量。
+
+### 4) 如何区分可能根因
+
+| 假设 | 单变量对照与判据 |
+|---|---|
+| **采样窗口碰到 PWM 开关瞬态** | 固定占空比、负载和采样时间，只移动触发相位。若原始码尖峰集中在开关边沿附近，窗口移到平稳区后明显减小，支持采样时序参与。扰动的耦合路径仍需靠波形定位。 |
+| **地回流或参考、供电受 PWM 耦合** | 保持采样设置不变，测 ADC 端 `VREF–AGND`、模拟供电对本地地，以及 ADC 模拟地与 PWM 负载回流点之间的差分电压。若固定输入时原始码仍随占空比变化，且与某一路瞬态同步，优先追查该路径。测地间电压时用合适的差分测法，避免探头地夹跨接两处地。 |
+| **采样保持建立不足或通道切换残留** | 保持采样窗口远离开关边沿，只延长采样时间，另做单通道与多通道扫描对照。若误差主要出现在切换后的读数，且随采样时间延长或改为单通道而减小，支持建立不足或通道残留。 |
+
+### 5) 证据边界
+
+本次只读取了知识库并复跑主机模拟，未修改文件，未进行实板测量。模拟只覆盖采样保持建立过程。PWM 同步变化和单点接地来自用户描述，当前没有目标板原理图、布局、原始码或同步波形来确认根因。
+tokens used
+29,386
