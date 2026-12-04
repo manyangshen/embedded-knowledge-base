@@ -12,9 +12,9 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "05-问题速查/ADC读数跳变.md", "note": "原文定位；不代表独立验证证据"}]
-verification_level: pending
-verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
-updated: "2026-12-02"
+verification_level: simulated
+verification: {"status": "待复核", "basis": "evidence/pending5-r4-20261204/ekb-doc-000067.txt 记录合成输入下的采样保持建立时间，目标硬件及故障根因待复核"}
+updated: "2026-12-04"
 relations: []
 ---
 # ADC读数跳变
@@ -34,6 +34,10 @@ relations: []
 ## 解决办法
 
 按手册匹配源阻抗和采样时间，改善参考与布线，必要时缓冲及滤波；对阶跃响应和精度重新测量。
+
+## 主机模拟
+
+在仓库根目录运行 `python3 evidence/pending5-r4-20261204/ekb-doc-000067.py`。一阶 RC 模型从 3 V 切到 1 V，采样窗口从 1 µs 延长到 20 µs，读数从 2.213061 V 接近 1.000091 V。同通道稳态对照为 1.000000 V。实际 ADC 的采样电容、源阻抗和噪声待目标测量。 [脚本](../evidence/pending5-r4-20261204/ekb-doc-000067.py) · [原始输出](../evidence/pending5-r4-20261204/ekb-doc-000067.txt)
 
 ## 关联阅读
 

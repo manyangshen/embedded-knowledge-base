@@ -1,0 +1,792 @@
+{
+  "method": "PCB pad-centered graph; TX sums measured trace segments on both capacitor sides. Skew is planar and omits via and package delay.",
+  "endpoint_membership_unchanged": true,
+  "before": {
+    "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+    ],
+    "plane_signal_count": {
+      "In1.Cu": 28,
+      "In3.Cu": 28,
+      "In6.Cu": 18
+    },
+    "differential_pairs": {
+      "RX0": {
+        "negative_planar_mm": 58.149691,
+        "positive_planar_mm": 58.149691,
+        "skew_mm": 0.0,
+        "within_0_15_mm": true
+      },
+      "RX1": {
+        "negative_planar_mm": 61.367727,
+        "positive_planar_mm": 60.415445,
+        "skew_mm": 0.952282,
+        "within_0_15_mm": false
+      },
+      "RX2": {
+        "negative_planar_mm": 68.117323,
+        "positive_planar_mm": 64.608157,
+        "skew_mm": 3.509166,
+        "within_0_15_mm": false
+      },
+      "RX3": {
+        "negative_planar_mm": 74.390291,
+        "positive_planar_mm": 69.126819,
+        "skew_mm": 5.263472,
+        "within_0_15_mm": false
+      },
+      "TX0": {
+        "negative_planar_mm": 63.191154,
+        "positive_planar_mm": 72.775926,
+        "skew_mm": 9.584772,
+        "within_0_15_mm": false
+      },
+      "TX1": {
+        "negative_planar_mm": 61.130172,
+        "positive_planar_mm": 63.523769,
+        "skew_mm": 2.393597,
+        "within_0_15_mm": false
+      },
+      "TX2": {
+        "negative_planar_mm": 65.289716,
+        "positive_planar_mm": 74.152137,
+        "skew_mm": 8.862421,
+        "within_0_15_mm": false
+      },
+      "TX3": {
+        "negative_planar_mm": 75.346462,
+        "positive_planar_mm": 75.414323,
+        "skew_mm": 0.067861,
+        "within_0_15_mm": true
+      },
+      "CLK": {
+        "negative_planar_mm": 61.259239,
+        "positive_planar_mm": 53.53247,
+        "skew_mm": 7.726769,
+        "within_0_15_mm": false
+      }
+    },
+    "net_inventory": {
+      "/C_PCIE0_TX0_N": {
+        "pads": [
+          "C101.2",
+          "J2.47"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 8,
+        "via_count": 3,
+        "sum_planar_segments_mm": 31.202444,
+        "verified_pad_center_path_planar_mm": 31.202444
+      },
+      "/C_PCIE0_TX0_P": {
+        "pads": [
+          "C102.2",
+          "J2.49"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 9,
+        "via_count": 3,
+        "sum_planar_segments_mm": 38.858452,
+        "verified_pad_center_path_planar_mm": 38.858452
+      },
+      "/C_PCIE0_TX1_N": {
+        "pads": [
+          "C103.2",
+          "J2.35"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 6,
+        "via_count": 2,
+        "sum_planar_segments_mm": 25.827064,
+        "verified_pad_center_path_planar_mm": 25.827064
+      },
+      "/C_PCIE0_TX1_P": {
+        "pads": [
+          "C104.2",
+          "J2.37"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 6,
+        "via_count": 3,
+        "sum_planar_segments_mm": 24.040907,
+        "verified_pad_center_path_planar_mm": 24.040907
+      },
+      "/C_PCIE0_TX2_N": {
+        "pads": [
+          "C105.2",
+          "J2.23"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 7,
+        "via_count": 2,
+        "sum_planar_segments_mm": 24.497447,
+        "verified_pad_center_path_planar_mm": 24.497447
+      },
+      "/C_PCIE0_TX2_P": {
+        "pads": [
+          "C106.2",
+          "J2.25"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 7,
+        "via_count": 2,
+        "sum_planar_segments_mm": 21.093678,
+        "verified_pad_center_path_planar_mm": 21.093678
+      },
+      "/C_PCIE0_TX3_N": {
+        "pads": [
+          "C107.2",
+          "J2.11"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 9,
+        "via_count": 2,
+        "sum_planar_segments_mm": 18.93523,
+        "verified_pad_center_path_planar_mm": 18.93523
+      },
+      "/C_PCIE0_TX3_P": {
+        "pads": [
+          "C108.2",
+          "J2.13"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 6,
+        "via_count": 2,
+        "sum_planar_segments_mm": 13.509977,
+        "verified_pad_center_path_planar_mm": 13.509977
+      },
+      "/PCIE0_CLKREQ": {
+        "pads": [
+          "J15.180",
+          "J2.52"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 9,
+        "via_count": 3,
+        "sum_planar_segments_mm": 57.946544,
+        "verified_pad_center_path_planar_mm": 57.946544
+      },
+      "/PCIE0_CLK_N": {
+        "pads": [
+          "J15.160",
+          "J2.53"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 8,
+        "via_count": 3,
+        "sum_planar_segments_mm": 61.259239,
+        "verified_pad_center_path_planar_mm": 61.259239
+      },
+      "/PCIE0_CLK_P": {
+        "pads": [
+          "J15.162",
+          "J2.55"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 11,
+        "via_count": 3,
+        "sum_planar_segments_mm": 53.53247,
+        "verified_pad_center_path_planar_mm": 53.53247
+      },
+      "/PCIE0_PERST": {
+        "pads": [
+          "J15.181",
+          "J2.50"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 51,
+        "via_count": 2,
+        "sum_planar_segments_mm": 55.590342,
+        "verified_pad_center_path_planar_mm": 55.590342
+      },
+      "/PCIE0_RX0_N": {
+        "pads": [
+          "J15.131",
+          "J2.41"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 10,
+        "via_count": 3,
+        "sum_planar_segments_mm": 58.149691,
+        "verified_pad_center_path_planar_mm": 58.149691
+      },
+      "/PCIE0_RX0_P": {
+        "pads": [
+          "J15.133",
+          "J2.43"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 17,
+        "via_count": 3,
+        "sum_planar_segments_mm": 58.149691,
+        "verified_pad_center_path_planar_mm": 58.149691
+      },
+      "/PCIE0_RX1_N": {
+        "pads": [
+          "J15.137",
+          "J2.29"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 15,
+        "via_count": 4,
+        "sum_planar_segments_mm": 61.367727,
+        "verified_pad_center_path_planar_mm": 61.367727
+      },
+      "/PCIE0_RX1_P": {
+        "pads": [
+          "J15.139",
+          "J2.31"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 57,
+        "via_count": 1,
+        "sum_planar_segments_mm": 60.415445,
+        "verified_pad_center_path_planar_mm": 60.415445
+      },
+      "/PCIE0_RX2_N": {
+        "pads": [
+          "J15.149",
+          "J2.17"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 11,
+        "via_count": 3,
+        "sum_planar_segments_mm": 68.117323,
+        "verified_pad_center_path_planar_mm": 68.117323
+      },
+      "/PCIE0_RX2_P": {
+        "pads": [
+          "J15.151",
+          "J2.19"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 10,
+        "via_count": 3,
+        "sum_planar_segments_mm": 64.608157,
+        "verified_pad_center_path_planar_mm": 64.608157
+      },
+      "/PCIE0_RX3_N": {
+        "pads": [
+          "J15.155",
+          "J2.5"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 13,
+        "via_count": 4,
+        "sum_planar_segments_mm": 74.390291,
+        "verified_pad_center_path_planar_mm": 74.390291
+      },
+      "/PCIE0_RX3_P": {
+        "pads": [
+          "J15.157",
+          "J2.7"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 13,
+        "via_count": 4,
+        "sum_planar_segments_mm": 69.126819,
+        "verified_pad_center_path_planar_mm": 69.126819
+      },
+      "/PCIE0_TX0_N": {
+        "pads": [
+          "C101.1",
+          "J15.134"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 9,
+        "via_count": 3,
+        "sum_planar_segments_mm": 31.98871,
+        "verified_pad_center_path_planar_mm": 31.98871
+      },
+      "/PCIE0_TX0_P": {
+        "pads": [
+          "C102.1",
+          "J15.136"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 7,
+        "via_count": 3,
+        "sum_planar_segments_mm": 33.917474,
+        "verified_pad_center_path_planar_mm": 33.917474
+      },
+      "/PCIE0_TX1_N": {
+        "pads": [
+          "C103.1",
+          "J15.140"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 7,
+        "via_count": 2,
+        "sum_planar_segments_mm": 35.303108,
+        "verified_pad_center_path_planar_mm": 35.303108
+      },
+      "/PCIE0_TX1_P": {
+        "pads": [
+          "C104.1",
+          "J15.142"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 5,
+        "via_count": 2,
+        "sum_planar_segments_mm": 39.482862,
+        "verified_pad_center_path_planar_mm": 39.482862
+      },
+      "/PCIE0_TX2_N": {
+        "pads": [
+          "C105.1",
+          "J15.148"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 17,
+        "via_count": 2,
+        "sum_planar_segments_mm": 40.792269,
+        "verified_pad_center_path_planar_mm": 40.792269
+      },
+      "/PCIE0_TX2_P": {
+        "pads": [
+          "C106.1",
+          "J15.150"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 8,
+        "via_count": 3,
+        "sum_planar_segments_mm": 53.058459,
+        "verified_pad_center_path_planar_mm": 53.058459
+      },
+      "/PCIE0_TX3_N": {
+        "pads": [
+          "C107.1",
+          "J15.154"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 11,
+        "via_count": 3,
+        "sum_planar_segments_mm": 56.411232,
+        "verified_pad_center_path_planar_mm": 56.411232
+      },
+      "/PCIE0_TX3_P": {
+        "pads": [
+          "C108.1",
+          "J15.156"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 10,
+        "via_count": 3,
+        "sum_planar_segments_mm": 61.904346,
+        "verified_pad_center_path_planar_mm": 61.904346
+      },
+      "/PCIE_WAKE": {
+        "pads": [
+          "J15.179",
+          "J2.54"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 24,
+        "via_count": 1,
+        "sum_planar_segments_mm": 51.021713,
+        "verified_pad_center_path_planar_mm": 51.021713
+      }
+    }
+  },
+  "after": {
+    "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+    ],
+    "plane_signal_count": {
+      "In1.Cu": 0,
+      "In3.Cu": 0,
+      "In6.Cu": 0
+    },
+    "differential_pairs": {
+      "RX0": {
+        "negative_planar_mm": 58.149691,
+        "positive_planar_mm": 58.149691,
+        "skew_mm": 0.0,
+        "within_0_15_mm": true
+      },
+      "RX1": {
+        "negative_planar_mm": 61.367727,
+        "positive_planar_mm": 60.415445,
+        "skew_mm": 0.952282,
+        "within_0_15_mm": false
+      },
+      "RX2": {
+        "negative_planar_mm": 68.117323,
+        "positive_planar_mm": 68.905779,
+        "skew_mm": 0.788456,
+        "within_0_15_mm": false
+      },
+      "RX3": {
+        "negative_planar_mm": 74.390291,
+        "positive_planar_mm": 69.126819,
+        "skew_mm": 5.263472,
+        "within_0_15_mm": false
+      },
+      "TX0": {
+        "negative_planar_mm": 63.191154,
+        "positive_planar_mm": 72.775926,
+        "skew_mm": 9.584772,
+        "within_0_15_mm": false
+      },
+      "TX1": {
+        "negative_planar_mm": 61.130172,
+        "positive_planar_mm": 63.523769,
+        "skew_mm": 2.393597,
+        "within_0_15_mm": false
+      },
+      "TX2": {
+        "negative_planar_mm": 65.289716,
+        "positive_planar_mm": 74.152137,
+        "skew_mm": 8.862421,
+        "within_0_15_mm": false
+      },
+      "TX3": {
+        "negative_planar_mm": 75.346462,
+        "positive_planar_mm": 75.414323,
+        "skew_mm": 0.067861,
+        "within_0_15_mm": true
+      },
+      "CLK": {
+        "negative_planar_mm": 61.259239,
+        "positive_planar_mm": 53.53247,
+        "skew_mm": 7.726769,
+        "within_0_15_mm": false
+      }
+    },
+    "net_inventory": {
+      "/C_PCIE0_TX0_N": {
+        "pads": [
+          "C101.2",
+          "J2.47"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 8,
+        "via_count": 1,
+        "sum_planar_segments_mm": 31.202444,
+        "verified_pad_center_path_planar_mm": 31.202444
+      },
+      "/C_PCIE0_TX0_P": {
+        "pads": [
+          "C102.2",
+          "J2.49"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 9,
+        "via_count": 3,
+        "sum_planar_segments_mm": 38.858452,
+        "verified_pad_center_path_planar_mm": 38.858452
+      },
+      "/C_PCIE0_TX1_N": {
+        "pads": [
+          "C103.2",
+          "J2.35"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 6,
+        "via_count": 2,
+        "sum_planar_segments_mm": 25.827064,
+        "verified_pad_center_path_planar_mm": 25.827064
+      },
+      "/C_PCIE0_TX1_P": {
+        "pads": [
+          "C104.2",
+          "J2.37"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 6,
+        "via_count": 2,
+        "sum_planar_segments_mm": 24.040907,
+        "verified_pad_center_path_planar_mm": 24.040907
+      },
+      "/C_PCIE0_TX2_N": {
+        "pads": [
+          "C105.2",
+          "J2.23"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 7,
+        "via_count": 2,
+        "sum_planar_segments_mm": 24.497447,
+        "verified_pad_center_path_planar_mm": 24.497447
+      },
+      "/C_PCIE0_TX2_P": {
+        "pads": [
+          "C106.2",
+          "J2.25"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 7,
+        "via_count": 1,
+        "sum_planar_segments_mm": 21.093678,
+        "verified_pad_center_path_planar_mm": 21.093678
+      },
+      "/C_PCIE0_TX3_N": {
+        "pads": [
+          "C107.2",
+          "J2.11"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 9,
+        "via_count": 1,
+        "sum_planar_segments_mm": 18.93523,
+        "verified_pad_center_path_planar_mm": 18.93523
+      },
+      "/C_PCIE0_TX3_P": {
+        "pads": [
+          "C108.2",
+          "J2.13"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 6,
+        "via_count": 2,
+        "sum_planar_segments_mm": 13.509977,
+        "verified_pad_center_path_planar_mm": 13.509977
+      },
+      "/PCIE0_CLKREQ": {
+        "pads": [
+          "J15.180",
+          "J2.52"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 9,
+        "via_count": 3,
+        "sum_planar_segments_mm": 57.946544,
+        "verified_pad_center_path_planar_mm": 57.946544
+      },
+      "/PCIE0_CLK_N": {
+        "pads": [
+          "J15.160",
+          "J2.53"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 8,
+        "via_count": 2,
+        "sum_planar_segments_mm": 61.259239,
+        "verified_pad_center_path_planar_mm": 61.259239
+      },
+      "/PCIE0_CLK_P": {
+        "pads": [
+          "J15.162",
+          "J2.55"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 11,
+        "via_count": 3,
+        "sum_planar_segments_mm": 53.53247,
+        "verified_pad_center_path_planar_mm": 53.53247
+      },
+      "/PCIE0_PERST": {
+        "pads": [
+          "J15.181",
+          "J2.50"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 51,
+        "via_count": 2,
+        "sum_planar_segments_mm": 55.590342,
+        "verified_pad_center_path_planar_mm": 55.590342
+      },
+      "/PCIE0_RX0_N": {
+        "pads": [
+          "J15.131",
+          "J2.41"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 10,
+        "via_count": 3,
+        "sum_planar_segments_mm": 58.149691,
+        "verified_pad_center_path_planar_mm": 58.149691
+      },
+      "/PCIE0_RX0_P": {
+        "pads": [
+          "J15.133",
+          "J2.43"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 17,
+        "via_count": 3,
+        "sum_planar_segments_mm": 58.149691,
+        "verified_pad_center_path_planar_mm": 58.149691
+      },
+      "/PCIE0_RX1_N": {
+        "pads": [
+          "J15.137",
+          "J2.29"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 15,
+        "via_count": 4,
+        "sum_planar_segments_mm": 61.367727,
+        "verified_pad_center_path_planar_mm": 61.367727
+      },
+      "/PCIE0_RX1_P": {
+        "pads": [
+          "J15.139",
+          "J2.31"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 57,
+        "via_count": 1,
+        "sum_planar_segments_mm": 60.415445,
+        "verified_pad_center_path_planar_mm": 60.415445
+      },
+      "/PCIE0_RX2_N": {
+        "pads": [
+          "J15.149",
+          "J2.17"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 11,
+        "via_count": 3,
+        "sum_planar_segments_mm": 68.117323,
+        "verified_pad_center_path_planar_mm": 68.117323
+      },
+      "/PCIE0_RX2_P": {
+        "pads": [
+          "J15.151",
+          "J2.19"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 10,
+        "via_count": 4,
+        "sum_planar_segments_mm": 68.905779,
+        "verified_pad_center_path_planar_mm": 68.905779
+      },
+      "/PCIE0_RX3_N": {
+        "pads": [
+          "J15.155",
+          "J2.5"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 13,
+        "via_count": 4,
+        "sum_planar_segments_mm": 74.390291,
+        "verified_pad_center_path_planar_mm": 74.390291
+      },
+      "/PCIE0_RX3_P": {
+        "pads": [
+          "J15.157",
+          "J2.7"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 13,
+        "via_count": 4,
+        "sum_planar_segments_mm": 69.126819,
+        "verified_pad_center_path_planar_mm": 69.126819
+      },
+      "/PCIE0_TX0_N": {
+        "pads": [
+          "C101.1",
+          "J15.134"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 9,
+        "via_count": 3,
+        "sum_planar_segments_mm": 31.98871,
+        "verified_pad_center_path_planar_mm": 31.98871
+      },
+      "/PCIE0_TX0_P": {
+        "pads": [
+          "C102.1",
+          "J15.136"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 7,
+        "via_count": 3,
+        "sum_planar_segments_mm": 33.917474,
+        "verified_pad_center_path_planar_mm": 33.917474
+      },
+      "/PCIE0_TX1_N": {
+        "pads": [
+          "C103.1",
+          "J15.140"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 7,
+        "via_count": 2,
+        "sum_planar_segments_mm": 35.303108,
+        "verified_pad_center_path_planar_mm": 35.303108
+      },
+      "/PCIE0_TX1_P": {
+        "pads": [
+          "C104.1",
+          "J15.142"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 5,
+        "via_count": 2,
+        "sum_planar_segments_mm": 39.482862,
+        "verified_pad_center_path_planar_mm": 39.482862
+      },
+      "/PCIE0_TX2_N": {
+        "pads": [
+          "C105.1",
+          "J15.148"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 17,
+        "via_count": 2,
+        "sum_planar_segments_mm": 40.792269,
+        "verified_pad_center_path_planar_mm": 40.792269
+      },
+      "/PCIE0_TX2_P": {
+        "pads": [
+          "C106.1",
+          "J15.150"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 8,
+        "via_count": 3,
+        "sum_planar_segments_mm": 53.058459,
+        "verified_pad_center_path_planar_mm": 53.058459
+      },
+      "/PCIE0_TX3_N": {
+        "pads": [
+          "C107.1",
+          "J15.154"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 11,
+        "via_count": 3,
+        "sum_planar_segments_mm": 56.411232,
+        "verified_pad_center_path_planar_mm": 56.411232
+      },
+      "/PCIE0_TX3_P": {
+        "pads": [
+          "C108.1",
+          "J15.156"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 10,
+        "via_count": 3,
+        "sum_planar_segments_mm": 61.904346,
+        "verified_pad_center_path_planar_mm": 61.904346
+      },
+      "/PCIE_WAKE": {
+        "pads": [
+          "J15.179",
+          "J2.54"
+        ],
+        "pad_center_path_is_single_unbranched": true,
+        "track_segments": 24,
+        "via_count": 1,
+        "sum_planar_segments_mm": 51.021713,
+        "verified_pad_center_path_planar_mm": 51.021713
+      }
+    }
+  }
+}

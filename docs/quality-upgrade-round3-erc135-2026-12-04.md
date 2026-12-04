@@ -28,7 +28,7 @@
 
 ## ERC 关闭与待决
 
-**ERC-130，J15.217 MODULE_ID，关闭。** NVIDIA DG-10931-001 v1.5 第 18 页 §6.1 “Module ID” 将 J15.217 的载板上拉和宽压识别用于支持扩展 VDD_IN 范围的方案。产品 1788fa5 的 V5 冻结输入第 15 行选用 12 V 输入转换到 5 V 的 SoM 电源轨。本轮依该 5 V 方案在 (104.14, 133.35) mm 标 NC。KiCad 仅消除此诊断，新增诊断 0。220 个网名和逐针成员一致，且仅该单端点的导出类型增加 `+no_connect`。如果产品选择支持宽压 VDD_IN，须重做 MODULE_ID 检测、上拉与电源切换。VDD_IN 实际电源仍由 ERC-153 追踪。 [NVIDIA DG-10931-001 v1.5，第 18 页](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · [V5 冻结输入第 15 行](/data/home/pcb-carrier/requirements/v5-frozen-design-input.md:15) · [第三轮补丁](../evidence/erc135-r3-20261204/patches/round3.patch)
+**ERC-130，J15.217 MODULE_ID，关闭。** NVIDIA DG-10931-001 v1.5 第 18 页 §6.1 “Module ID” 将 J15.217 的载板上拉和宽压识别用于支持扩展 VDD_IN 范围的方案。产品 1788fa5 的 V5 冻结输入第 15 行选用 12 V 输入转换到 5 V 的 SoM 电源轨。本轮依该 5 V 方案在 (104.14, 133.35) mm 标 NC。KiCad 仅消除此诊断，新增诊断 0。220 个网名和逐针成员一致，且仅该单端点的导出类型增加 `+no_connect`。如果产品选择支持宽压 VDD_IN，须重做 MODULE_ID 检测、上拉与电源切换。VDD_IN 实际电源仍由 ERC-153 追踪。 [NVIDIA DG-10931-001 v1.5，第 18 页](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · V5 冻结输入第 15 行（产品仓 `requirements/v5-frozen-design-input.md:15`） · [第三轮补丁](../evidence/erc135-r3-20261204/patches/round3.patch)
 
 以下三条在逐项表中均记为“需产品决策”，当前 ERC 仍报错。
 
@@ -44,9 +44,9 @@
 
 ## PCIe 相邻地铜 FAIL 的根因与处置
 
-**7,669／13,080 个中心线采样点缺少相邻地铜，涉及 349 段中的 304 段。** 产品 1788fa5 的 `evidence/step3-baseline-adoption-20261203/reference_screen.py` 第 5–18 行按物理铜层顺序检查紧邻层，在 `/PCIE0_`、`/C_PCIE0_` 前缀的直线段上每不大于 0.1 mm 取一中心线中点，至少一层须命中已填 `/GND`。任一点未命中即 FAIL。该规则也覆盖 `/PCIE0_CLKREQ`、`/PCIE0_PERST`，范围不含 `/PCIE_WAKE`，本板无纳入范围的圆弧。筛查仅检查中心线投影，地铜全局连通、回流过孔、全线宽、焊盘、阻抗和 SI 需独立验证。 [规则原文](/data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/reference_screen.py:5) · [修复前筛查](../evidence/erc135-r3-20261204/before/reference-screen.json) · [修复后筛查](../evidence/erc135-r3-20261204/after/reference-screen.json)
+**7,669／13,080 个中心线采样点缺少相邻地铜，涉及 349 段中的 304 段。** 产品 1788fa5 的 `evidence/step3-baseline-adoption-20261203/reference_screen.py` 第 5–18 行按物理铜层顺序检查紧邻层，在 `/PCIE0_`、`/C_PCIE0_` 前缀的直线段上每不大于 0.1 mm 取一中心线中点，至少一层须命中已填 `/GND`。任一点未命中即 FAIL。该规则也覆盖 `/PCIE0_CLKREQ`、`/PCIE0_PERST`，范围不含 `/PCIE_WAKE`，本板无纳入范围的圆弧。筛查仅检查中心线投影，地铜全局连通、回流过孔、全线宽、焊盘、阻抗和 SI 需独立验证。 规则原文（产品仓 `evidence/step3-baseline-adoption-20261203/reference_screen.py:5`） · [修复前筛查](../evidence/erc135-r3-20261204/before/reference-screen.json) · [修复后筛查](../evidence/erc135-r3-20261204/after/reference-screen.json)
 
-**5,979 点的相邻层根本没有填充地铜区。** 当前地铜区只有 In1、In3、In6，其轮廓均为 (1, 1)–(99, 79) mm。自动试布同时把信号线放在这三层上，正好使这些信号两侧都没有地铜区。F.Cu、In2、In4、In5、B.Cu 上其余 **1,690 个缺失点** 落在至少一个相邻地铜区的轮廓里，重填后在相应坐标没有铜。下表列出可直接定位的线段，完整 UUID、采样首末坐标和相邻层见证据表。 [产品地铜区来源与限制](/data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/README.md:7) · [349 段清册](../evidence/erc135-r3-20261204/before/reference-segments.json) · [全部缺口坐标](../evidence/erc135-r3-20261204/before/reference-gaps.csv)
+**5,979 点的相邻层根本没有填充地铜区。** 当前地铜区只有 In1、In3、In6，其轮廓均为 (1, 1)–(99, 79) mm。自动试布同时把信号线放在这三层上，正好使这些信号两侧都没有地铜区。F.Cu、In2、In4、In5、B.Cu 上其余 **1,690 个缺失点** 落在至少一个相邻地铜区的轮廓里，重填后在相应坐标没有铜。下表列出可直接定位的线段，完整 UUID、采样首末坐标和相邻层见证据表。 产品地铜区来源与限制（产品仓 `evidence/step3-baseline-adoption-20261203/README.md:7`） · [349 段清册](../evidence/erc135-r3-20261204/before/reference-segments.json) · [全部缺口坐标](../evidence/erc135-r3-20261204/before/reference-gaps.csv)
 
 | 网络与走线层 | 线段 UUID／端点（mm） | 相邻参考面缺口 |
 | --- | --- | --- |
@@ -58,7 +58,7 @@
 
 在隔离诊断板上仅删除表中的 In6 RX3_N 线段，再用同样的规则重填。B.Cu RX1_P 样例的覆盖从 **0/17 增至 10/17**，验证该相邻层走线占据了部分参考地铜的投影。仍缺铜的 7 点及坐标已保留。诊断板因删线产生 2 条悬空警告和 1 个 PCB 未连接，该试验未纳入第三轮候选。 [对照坐标](../evidence/erc135-r3-20261204/probe/segment-coverage.json) · [对照 DRC](../evidence/erc135-r3-20261204/probe/drc.json)
 
-**处置为待产品决策，PCIe 项继续阻断签核。** DG v1.5 §7.2.1 表 7-10 要求 PCIe 参考面为 GND，第 83 页表 17-2 限制跨参考面空洞。实测缺口分布于多个层，既有整段无相邻平面，也有进入试布信号区域后重填缺铜。单段改线无法解决整体分层问题。 [DG v1.5 §7.2.1、§17.5](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · [V5 叠层和工艺输入第 9 行](/data/home/pcb-carrier/requirements/v5-frozen-design-input.md:9)
+**处置为待产品决策，PCIe 项继续阻断签核。** DG v1.5 §7.2.1 表 7-10 要求 PCIe 参考面为 GND，第 83 页表 17-2 限制跨参考面空洞。实测缺口分布于多个层，既有整段无相邻平面，也有进入试布信号区域后重填缺铜。单段改线无法解决整体分层问题。 [DG v1.5 §7.2.1、§17.5](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · V5 叠层和工艺输入第 9 行（产品仓 `requirements/v5-frozen-design-input.md:9`）
 
 1. **保留 8 层，重新分配信号和专用地层。** 先由板厂确认介质、阻抗目标和线宽间距，然后在有专用连续参考地的信号层成对重布 PCIe0 x4 与参考时钟，预留高速扇出及换层回流地过孔。现有试布需重做，电源和其它接口在同一叠层上的布线资源会减少，仍须验证能否完整布通。
 2. **调整叠层或 J15/J2/C101–C108 布局后重布。** 更换层分配或移动器件可释放连续参考层和扇出走廊。需要板厂报价、阻抗/过孔能力、机械包络和差分拓扑复核，影响板成本和排期。产品先确认 8 层或机械约束的放宽范围。
@@ -67,4 +67,4 @@
 
 两条路径的验收均要求原筛查返回 `SCREEN_ONLY`、退出码为 0（有效线段数大于 0、跳过圆弧数为 0、未覆盖样本数为 0）。全严重度重填 DRC 的退出码须为 0，并分别报告零错误、零警告、零未连接、零一致性问题。
 
-同时检查整条差分路径、参考铜连通、换层回流、配对和阻抗。有关新增电源、接口和时序的 ERC 决策各自保留。 [第二轮 PCIe 拓扑与试布](quality-upgrade-round2-signoff-2026-12-04.md#pcb-未连接逐项处置) · [产品原始参考面限制](/data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/README.md:13)
+同时检查整条差分路径、参考铜连通、换层回流、配对和阻抗。有关新增电源、接口和时序的 ERC 决策各自保留。 [第二轮 PCIe 拓扑与试布](quality-upgrade-round2-signoff-2026-12-04.md#pcb-未连接逐项处置) · 产品原始参考面限制（产品仓 `evidence/step3-baseline-adoption-20261203/README.md:13`）

@@ -29,7 +29,7 @@
 
 ## 2. ERC-130 的关闭依据　通过（限 5 V SoM 候选）
 
-DG-10931-001 v1.5 第 18 页 §6.1 规定载板须支持 5 V，支持扩展 VDD_IN 的载板才需要在第 217 脚上拉并按模块标识选择电压。SP-11324-001 v1.3 第 1 页另有固定 5 V、载板不装 MODULE_ID 上拉的实例。产品提交 `1788fa5` 的 V5 第 15 行将 12 V 列为板级输入，拟经转换向 SoM 供 5 V。在该方案下，J15.217 可以标 NC。若引入宽压供电，必须重审识别与切换。实际 5 V 源仍由 ERC-153 追踪。[NVIDIA 模块设计指南](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · [NVIDIA 开发板规格](https://developer.nvidia.com/embedded/downloads#?search=Jetson%20Orin%20Nano%20Developer%20Kit%20Carrier%20Board%20Specification) · [V5 第 15 行](/data/home/pcb-carrier/requirements/v5-frozen-design-input.md:15)
+DG-10931-001 v1.5 第 18 页 §6.1 规定载板须支持 5 V，支持扩展 VDD_IN 的载板才需要在第 217 脚上拉并按模块标识选择电压。SP-11324-001 v1.3 第 1 页另有固定 5 V、载板不装 MODULE_ID 上拉的实例。产品提交 `1788fa5` 的 V5 第 15 行将 12 V 列为板级输入，拟经转换向 SoM 供 5 V。在该方案下，J15.217 可以标 NC。若引入宽压供电，必须重审识别与切换。实际 5 V 源仍由 ERC-153 追踪。[NVIDIA 模块设计指南](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · [NVIDIA 开发板规格](https://developer.nvidia.com/embedded/downloads#?search=Jetson%20Orin%20Nano%20Developer%20Kit%20Carrier%20Board%20Specification) · V5 第 15 行（产品仓 `requirements/v5-frozen-design-input.md:15`）
 
 修复前诊断为 `pin_not_connected`，对象 `db93ce94-1943-4761-a352-76b618680302`，J15.217 `GND(MODULE_ID)`，位置 (104.14, 133.35) mm。三轮补丁只在该坐标增加一个 NC，标记总数 39 → 40。前后 220 个网名及全部引脚成员一致。唯一的类型变化发生在该单端点，由 `passive` 变为 `passive+no_connect`。ERC 对象差集减少 1、增加 0。[三轮补丁](../evidence/erc135-r3-20261204/patches/round3.patch) · [网表对照](../evidence/erc135-r3-20261204/verification.json)
 
@@ -43,7 +43,7 @@ DG-10931-001 v1.5 第 18 页 §6.1 规定载板须支持 5 V，支持扩展 VDD_
 
 三行的选项、前提和功能后果完整。另从三轮候选复制一份原理图，只给这三脚加 NC，KiCad 返回 `Found 131 violations`、退出 5。相对正式候选 134 条，逐对象仅消失上述三条，新增 0。该实验验证诊断归属，产品尚未作出这三项选择。[逐项依据](../evidence/erc135-r3-20261204/decision-basis.tsv) · [DG 第 10、14 章](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · [SP 表 2-7](https://developer.nvidia.com/embedded/downloads#?search=Jetson%20Orin%20Nano%20Developer%20Kit%20Carrier%20Board%20Specification)
 
-另抽查 **12 条**，覆盖允许悬空但用途待定的接口、专用信号、真实供电和 SSD 特性。下表“单端点”及端点数均来自本次重导网表。每条仍报 error；样本中可凭现有设计直接关闭或已有书面依据可豁免而被漏列的条目为 **0**。[处置表](../evidence/erc135-r3-20261204/erc-items.csv) · [V5 冻结输入](/data/home/pcb-carrier/requirements/v5-frozen-design-input.md) · [模块设计指南](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · [开发板规格](https://developer.nvidia.com/embedded/downloads#?search=Jetson%20Orin%20Nano%20Developer%20Kit%20Carrier%20Board%20Specification)
+另抽查 **12 条**，覆盖允许悬空但用途待定的接口、专用信号、真实供电和 SSD 特性。下表“单端点”及端点数均来自本次重导网表。每条仍报 error；样本中可凭现有设计直接关闭或已有书面依据可豁免而被漏列的条目为 **0**。[处置表](../evidence/erc135-r3-20261204/erc-items.csv) · V5 冻结输入（产品仓 `requirements/v5-frozen-design-input.md`） · [模块设计指南](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · [开发板规格](https://developer.nvidia.com/embedded/downloads#?search=Jetson%20Orin%20Nano%20Developer%20Kit%20Carrier%20Board%20Specification)
 
 | 条目 | 原始结果 | 保留待决的理由 |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ DG-10931-001 v1.5 第 18 页 §6.1 规定载板须支持 5 V，支持扩展 VDD_
 
 ## 4. PCIe 相邻地铜与后续验收　不通过（验收条件不完整）
 
-**采样与根因通过。** 在重填板上按物理层序读取紧邻层 `/GND` 区，逐段按原规则取间隔不大于 0.1 mm 的中心线中点，分别测试填铜命中与轮廓包含。只纳入 `/PCIE0_`、`/C_PCIE0_` 前缀，含 CLKREQ、PERST，未含 `/PCIE_WAKE`。每个缺失点的线段 UUID、点索引和原因均与归档 342 个连续区间一致。前后均为 349 段、304 段有缺口、跳过圆弧 0、筛查退出 1。[产品原筛查脚本](/data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/reference_screen.py) · [段清册](../evidence/erc135-r3-20261204/before/reference-segments.json) · [缺口区间](../evidence/erc135-r3-20261204/before/reference-gaps.csv)
+**采样与根因通过。** 在重填板上按物理层序读取紧邻层 `/GND` 区，逐段按原规则取间隔不大于 0.1 mm 的中心线中点，分别测试填铜命中与轮廓包含。只纳入 `/PCIE0_`、`/C_PCIE0_` 前缀，含 CLKREQ、PERST，未含 `/PCIE_WAKE`。每个缺失点的线段 UUID、点索引和原因均与归档 342 个连续区间一致。前后均为 349 段、304 段有缺口、跳过圆弧 0、筛查退出 1。产品原筛查脚本（产品仓 `evidence/step3-baseline-adoption-20261203/reference_screen.py`） · [段清册](../evidence/erc135-r3-20261204/before/reference-segments.json) · [缺口区间](../evidence/erc135-r3-20261204/before/reference-gaps.csv)
 
 | 信号层 | 采样 | 命中地铜 | 紧邻层无填充地铜区 | 在紧邻地铜区轮廓内仍缺铜 |
 | --- | ---: | ---: | ---: | ---: |
@@ -82,7 +82,7 @@ DG-10931-001 v1.5 第 18 页 §6.1 规定载板须支持 5 V，支持扩展 VDD_
 
 **两条待选路径通过。** 其一保留 8 层，重新分配连续专用地层并成对重布，代价是其他信号与电源层资源减少。其二调整叠层或移动 J15、J2 及串联电容后重布，需确认板厂能力、机械包络、成本与排期。两条路径都保留 Gen3 x4 端点及串联电容拓扑，要求核实差分配对、整条路径的参考铜连通、换层回流和阻抗。DG 表 7-10 指定 GND 参考面及 85 Ω 差分标称值（±15%），V5 的 90 Ω 目标须结合所选 SSD 和板厂叠层确认。[原记录末节](quality-upgrade-round3-erc135-2026-12-04.md) · [DG 表 7-10、17-2](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide)
 
-**验收条件不通过。** 原记录末段列出 DRC 零错误、零未连接、零一致性问题，遗漏零警告。本轮实际 DRC 使用全严重度并要求退出 0，后续按文字验收会放过仅有警告的回归。另外，“0 个未覆盖样本”未完整表达原脚本的成功条件。若没有纳入的直线段，或重布出现被跳过的圆弧，即使未覆盖中点为 0，原脚本也返回 `FAIL`。两条路径验收均应记录原筛查返回 `SCREEN_ONLY`、退出 0（有效线段大于 0、跳过圆弧 0、未覆盖点 0），全严重度重填 DRC 退出 0 并分别报告零错误、零警告、零未连接、零一致性问题。整条回流与阻抗仍按原记录独立检查。此缺项影响后续验收，对本次筛查 `FAIL` 和 DRC 实测零警告的判定无影响。[原验收文字](quality-upgrade-round3-erc135-2026-12-04.md) · [原脚本判定](/data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/reference_screen.py:19) · [候选 DRC 日志](../evidence/erc135-r3-20261204/after/drc.log)
+**验收条件不通过。** 原记录末段列出 DRC 零错误、零未连接、零一致性问题，遗漏零警告。本轮实际 DRC 使用全严重度并要求退出 0，后续按文字验收会放过仅有警告的回归。另外，“0 个未覆盖样本”未完整表达原脚本的成功条件。若没有纳入的直线段，或重布出现被跳过的圆弧，即使未覆盖中点为 0，原脚本也返回 `FAIL`。两条路径验收均应记录原筛查返回 `SCREEN_ONLY`、退出 0（有效线段大于 0、跳过圆弧 0、未覆盖点 0），全严重度重填 DRC 退出 0 并分别报告零错误、零警告、零未连接、零一致性问题。整条回流与阻抗仍按原记录独立检查。此缺项影响后续验收，对本次筛查 `FAIL` 和 DRC 实测零警告的判定无影响。[原验收文字](quality-upgrade-round3-erc135-2026-12-04.md) · 原脚本判定（产品仓 `evidence/step3-baseline-adoption-20261203/reference_screen.py:19`） · [候选 DRC 日志](../evidence/erc135-r3-20261204/after/drc.log)
 
 ## 5. 产品原文件 SHA-256　通过
 
