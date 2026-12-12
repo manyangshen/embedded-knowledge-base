@@ -1,5 +1,7 @@
 # PCB 布线步第一小段签核（电源网络布线）
 
+> **superseded（当前状态已由后续记录接替）**：[查看 2026-12-11 fix5 主机 CAD 检查与未放行状态](pcb-fix5-cad-status-2026-12-11.md)。`225 → 91` 是当时电源布线阶段的整板未连接项数，历史签核原文保留如下。
+
 - 日期：2026-12-06
 - 产品：`pcb-carrier` `main`，基线 `4db03c0`（布局检查点），本次提交 `b1d63451478c78a6c7a972e516f9ecba79f1dd1f`
 - 知识库：`embedded-knowledge-base` 分支 `pcb-reference-rules`

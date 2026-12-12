@@ -1,5 +1,7 @@
 # PCB 集成第一小步签核（布局检查点）
 
+> **superseded（当前状态已由后续记录接替）**：[查看 2026-12-11 fix5 主机 CAD 检查与未放行状态](pcb-fix5-cad-status-2026-12-11.md)。`176 → 225` 是当时布局检查点的整板未连接项起始值和结束值，历史签核原文保留如下。
+
 - 日期：2026-12-06
 - 产品仓：`pcb-carrier` `main`，基线 `46ad393`，本步提交 `6d0e4cf`
 - 知识库：`embedded-knowledge-base` 分支 `pcb-reference-rules`，基线 `b0ae5a9`
