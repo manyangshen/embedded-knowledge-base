@@ -12,9 +12,9 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "08-工具链与调试/GCC与Makefile.md", "note": "原文定位；不代表独立验证证据"}]
-verification_level: pending
-verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
-updated: "2026-12-02"
+verification_level: host-compiled
+verification: {"status": "待复核", "basis": "evidence/pending5-r3-20261204/ekb-doc-000104.txt 记录 Linux 主机 GCC 14.2.0 与 Make 4.4.1 的预演、双文件编译链接和执行，以及遗漏 foo.o 的链接失败；范围限本机示例"}
+updated: "2026-12-03"
 relations: []
 ---
 # GCC与Makefile
@@ -47,6 +47,8 @@ GCC 工具链编译代码，Make 根据依赖执行构建。 换句话说，先�
 先在主机运行下面示例，再切换目标工具链、启动文件与链接脚本。
 
 纸面案例：假设 `main.c` 调用 `foo.c` 中的函数：分别编译两个源文件，再将两个目标文件链接；若遗漏 `foo.o`，链接阶段应报告未定义引用。可用 `make -n` 查看计划执行的命令，再核对依赖关系。
+
+在仓库根目录运行 `bash evidence/pending5-r3-20261204/ekb-doc-000104.sh`。实跑中 `make -n` 仅列出命令，完整构建执行后打印 `foo() = 42`；遗漏 `foo.o` 时链接报告 `foo` 未定义。范围限 Linux 主机构建。 [脚本](../evidence/pending5-r3-20261204/ekb-doc-000104.sh) · [原始输出](../evidence/pending5-r3-20261204/ekb-doc-000104.txt)
 
 ## 常见坑与排查
 

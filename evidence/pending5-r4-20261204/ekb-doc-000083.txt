@@ -1,0 +1,3 @@
+same rail: 20.0 mVpp without pickup, 80.0 mVpp with pickup
+example 50 mVpp budget: PASS without pickup, FAIL with pickup
+EXIT:0

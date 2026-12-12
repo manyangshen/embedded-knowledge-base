@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""统计带 front matter 的实体；领域主属沿用覆盖矩阵并补跨域实体主属。"""
+"""统计带 front matter 的实体，主领域来自覆盖矩阵。"""
 from collections import Counter
 from pathlib import Path
 import re
@@ -27,18 +27,27 @@ knowledge = {k:v for k,v in entities.items() if k.startswith(('ekb-doc-', 'ekb-f
 matrix = (root/'docs/coverage-matrix.md').read_text(encoding='utf-8')
 primary = {}
 for line in matrix.splitlines():
-    m = re.match(r'\| (ekb-doc-\d+) \|.*?\|\s*(?:\*\*)?(D\d{2})(?:\*\*)?', line)
-    if m and int(m.group(1)[-6:]) <= 179:
-        primary[m.group(1)] = m.group(2)
-# 矩阵将深度文档与诊断路径单列；这里只为完整计数指定一个主属，不改变矩阵评级。
-extra = {'ekb-doc-000180':'D04','ekb-doc-000181':'D04','ekb-doc-000182':'D07','ekb-doc-000183':'D06','ekb-doc-000184':'D03','ekb-doc-000185':'D08','ekb-doc-000186':'D09','ekb-doc-000187':'D04','ekb-doc-000188':'D06','ekb-doc-000189':'D07','ekb-fault-000001':'D06','ekb-fault-000002':'D02','ekb-fault-000003':'D09','ekb-fault-000004':'D04','ekb-fault-000005':'D06','ekb-fault-000006':'D09'}
-primary.update(extra)
+    row = re.match(r'\|\s*(ekb-(?:doc|fault)-\d+)\s*\|[^|]*\|([^|]*)\|', line)
+    if not row:
+        continue
+    ident, domains = row.groups()
+    if ident in primary:
+        raise ValueError(f'重复领域映射: {ident}')
+    first_domain = domains.split('、', 1)[0].strip()
+    if first_domain.startswith('**') and first_domain.endswith('**'):
+        first_domain = first_domain[2:-2]
+    if not re.fullmatch(r'D(?:0[1-9]|1[0-4])', first_domain):
+        raise ValueError(f'无效主领域: {ident}: {first_domain}')
+    primary[ident] = first_domain
 if set(primary) != set(knowledge):
-    raise ValueError(f'领域映射与文档不一致: {set(primary) ^ set(knowledge)}')
+    raise ValueError(f'领域映射与文档不一致: {sorted(set(primary) ^ set(knowledge))}')
 print('知识文档：', len(knowledge), '（doc',sum(k.startswith('ekb-doc-') for k in knowledge),'fault',sum(k.startswith('ekb-fault-') for k in knowledge),'）')
-print('知识文档验证状态：',dict(Counter(v[1] for v in knowledge.values())))
-print('全部实体验证状态：',dict(Counter(v[1] for v in entities.values())))
-for domain, count in sorted(Counter(primary.values()).items()): print(domain, count)
+print('知识文档验证状态：',dict(sorted(Counter(v[1] for v in knowledge.values()).items())))
+print('全部实体验证状态：',dict(sorted(Counter(v[1] for v in entities.values()).items())))
+domain_counts = Counter(primary.values())
+for domain, count in sorted(domain_counts.items()):
+    print(domain, count)
+print('领域合计：', sum(domain_counts.values()))
 print('深度文档：',sum(1 for p in (root/'docs/deep').glob('*.md') if p.relative_to(root) in [v[0] for v in knowledge.values()]))
 print('诊断路径：',sum(k.startswith('ekb-fault-') for k in knowledge))
 print('tools 脚本：',len(list((root/'tools').glob('*.py'))))

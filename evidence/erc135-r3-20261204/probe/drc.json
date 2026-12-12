@@ -1,0 +1,71 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-03T18:29:51",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "carrier-clean-sheet.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In6.Cu, length 0.4663 mm",
+                    "pos": {
+                        "x": 44.2917,
+                        "y": 4.2447
+                    },
+                    "uuid": "2b482cf6-47a1-4ce6-9250-f1e317ffd2a6"
+                },
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In3.Cu, length 23.1613 mm",
+                    "pos": {
+                        "x": 70.4005,
+                        "y": 27.7357
+                    },
+                    "uuid": "c8590515-b1b2-4be6-93de-4b35610d2ff4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX3_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 70.4005,
+                        "y": 4.5744
+                    },
+                    "uuid": "5d52f32d-cbb8-45c8-a72b-0de487a067fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In6.Cu, length 0.4663 mm",
+                    "pos": {
+                        "x": 44.2917,
+                        "y": 4.2447
+                    },
+                    "uuid": "2b482cf6-47a1-4ce6-9250-f1e317ffd2a6"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        }
+    ]
+}

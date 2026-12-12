@@ -1,0 +1,73 @@
+{
+  "before_erc": {
+    "pin_not_connected": 133,
+    "pin_not_driven": 1,
+    "power_pin_not_driven": 1
+  },
+  "after_erc": {
+    "pin_not_connected": 132,
+    "pin_not_driven": 1,
+    "power_pin_not_driven": 1
+  },
+  "closed": [
+    "ERC-130"
+  ],
+  "waived": 0,
+  "product_decision_count": 134,
+  "new_diagnostics": 0,
+  "conditional_nc": [
+    "ERC-126",
+    "ERC-128",
+    "ERC-156"
+  ],
+  "erc_ignored_checks": [
+    "single_global_label",
+    "four_way_junction",
+    "simulation_model_issue",
+    "footprint_filter"
+  ],
+  "netlist": {
+    "nets_with_identical_names_and_endpoints": 220,
+    "single_endpoint_with_nc_type_change": [
+      [
+        "unconnected-(J15A-GND(MODULE_ID)-Pad217)",
+        [
+          "J15",
+          "217"
+        ],
+        "passive",
+        "passive+no_connect"
+      ]
+    ],
+    "verified_decision_net_groups": {
+      "J15.252": {
+        "net": "Net-(J15A-VDD_IN-Pad251)",
+        "endpoints": 10
+      },
+      "J2.12": {
+        "net": "Net-(J2-3V3-Pad12)",
+        "endpoints": 9
+      },
+      "J2.1": {
+        "net": "/GND",
+        "endpoints": 82
+      },
+      "J2.68": {
+        "net": "unconnected-(J2-SUSCLK-Pad68)",
+        "endpoints": 1
+      }
+    }
+  },
+  "before_drc": {
+    "violations": 0,
+    "unconnected_items": 0,
+    "schematic_parity": 0,
+    "ignored_checks": 0
+  },
+  "after_drc": {
+    "violations": 0,
+    "unconnected_items": 0,
+    "schematic_parity": 0,
+    "ignored_checks": 0
+  }
+}

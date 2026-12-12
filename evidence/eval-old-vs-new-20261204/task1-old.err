@@ -1,0 +1,987 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0
+--------
+workdir: /tmp/eval-old
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a23fdc-2676-7591-b3bb-c171d916037d
+--------
+user
+用户原话：SPI Flash 冷启动读 ID 正常、热重启后读到 0xFF，复位脚波形未测。知识库路径：/tmp/eval-old。请只依据该知识库回答，输出：1) 先查什么；2) 引用知识库哪页/哪条（给出文件路径与条目）；3) 最小复现或测量命令；4) 如何区分至少两个可能根因；5) 证据边界（不得声称实板验证）。不要修改任何文件。
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+我会只读检索 `/tmp/eval-old`，核对与热重启、读 ID 返回 `0xFF` 和复位测量相关的条目。
+exec
+/bin/bash -lc "rg --files --hidden -g '"'!.git'"'" in /tmp/eval-old
+ succeeded in 0ms:
+.github/ISSUE_TEMPLATE/knowledge-clue.md
+.github/workflows/ci.yml
+.github/workflows/pages.yml
+.gitignore
+00-宝宝教学/C 语言最小够用集.md
+00-宝宝教学/README.md
+00-宝宝教学/什么是嵌入式.md
+00-宝宝教学/单片机是什么.md
+00-宝宝教学/开发环境搭建.md
+00-宝宝教学/点亮第一个LED.md
+00-宝宝教学/看懂数据手册的方法.md
+01-基础知识/Cortex-M汇编阅读与调用约定.md
+01-基础知识/C内存模型竞态与未定义行为.md
+01-基础知识/C语言进阶要点.md
+01-基础知识/README.md
+01-基础知识/传递函数与频响测量.md
+01-基础知识/嵌入式C++语言特性取舍.md
+01-基础知识/操作系统概念.md
+01-基础知识/数字电路.md
+01-基础知识/数据结构.md
+01-基础知识/模拟电路.md
+01-基础知识/环形缓冲与静态内存池设计.md
+01-基础知识/编译链接与启动流程.md
+01-基础知识/计算机组成原理.md
+01-基础知识/采样定理与混叠的工程应用.md
+02-进阶知识/BLE与WiFi无线选型及共存.md
+02-进阶知识/Bootloader与OTA.md
+02-进阶知识/CAN总线端到端设计与故障定位.md
+02-进阶知识/CAN总线详解.md
+02-进阶知识/EMC与ESD设计整改及验证.md
+02-进阶知识/FMEA与故障模式分析入门.md
+02-进阶知识/FOC电机控制入门.md
+02-进阶知识/FOC电机控制实验路径.md
+02-进阶知识/FPGA与MCU异构系统设计入门.md
+02-进阶知识/FreeRTOS.md
+02-进阶知识/GUI与LVGL.md
+02-进阶知识/IPC与同步原语选型.md
+02-进阶知识/Linux驱动.md
+02-进阶知识/MMU与MPU内存保护设计.md
+02-进阶知识/Modbus工业协议端到端实践.md
+02-进阶知识/PID整定与稳定性判据.md
+02-进阶知识/README.md
+02-进阶知识/RT-Thread.md
+02-进阶知识/RTOS任务设计与优先级分配.md
+02-进阶知识/STM32外设全解.md
+02-进阶知识/STM32实验包.md
+02-进阶知识/TCPIP与网络编程.md
+02-进阶知识/TinyML开发工作流.md
+02-进阶知识/USB协议与枚举.md
+02-进阶知识/USB枚举流程与跨层故障定位.md
+02-进阶知识/中断与DMA详解.md
+02-进阶知识/传感器标定方法与误差验证.md
+02-进阶知识/传感器融合.md
+02-进阶知识/信号处理.md
+02-进阶知识/信号完整性定量设计与测量.md
+02-进阶知识/可靠性与EMC.md
+02-进阶知识/固件加密与密钥管理.md
+02-进阶知识/复位电路与电平转换故障排查.md
+02-进阶知识/安全启动链设计.md
+02-进阶知识/安全相关容错设计与降级策略.md
+02-进阶知识/定点DSP运算与溢出处理.md
+02-进阶知识/嵌入式Linux驱动模型入门.md
+02-进阶知识/嵌入式日志系统设计.md
+02-进阶知识/掉电一致性设计与恢复.md
+02-进阶知识/控制算法.md
+02-进阶知识/文件系统.md
+02-进阶知识/时钟树与低功耗模式.md
+02-进阶知识/物联网安全接入与证书管理.md
+02-进阶知识/电机控制.md
+02-进阶知识/电源与低功耗.md
+02-进阶知识/电源完整性与去耦验证.md
+02-进阶知识/缓存一致性与处理器平台迁移.md
+02-进阶知识/视频基础与摄像头接口编码.md
+02-进阶知识/设备树编写与调试.md
+02-进阶知识/边缘AI部署与模型量化.md
+02-进阶知识/边缘计算架构与数据管道.md
+02-进阶知识/远程管理与设备影子.md
+02-进阶知识/通信协议.md
+02-进阶知识/配置管理与参数存储.md
+02-进阶知识/链接脚本与内存布局.md
+02-进阶知识/音频采集与处理链.md
+03-企业级项目全流程/PCB设计.md
+03-企业级项目全流程/PCB设计规范清单.md
+03-企业级项目全流程/README.md
+03-企业级项目全流程/功耗测量与长稳测试设计.md
+03-企业级项目全流程/医疗设备应用入口.md
+03-企业级项目全流程/原理图设计.md
+03-企业级项目全流程/固件开发.md
+03-企业级项目全流程/固件版本管理与发布流程.md
+03-企业级项目全流程/实时性预算与WCET估算.md
+03-企业级项目全流程/嵌入式性能剖析与长稳测试.md
+03-企业级项目全流程/嵌入式持续集成流水线.md
+03-企业级项目全流程/工业控制应用入口.md
+03-企业级项目全流程/开源案例拆解.md
+03-企业级项目全流程/打样焊接.md
+03-企业级项目全流程/故障注入方法与用例.md
+03-企业级项目全流程/方案选型.md
+03-企业级项目全流程/模板集.md
+03-企业级项目全流程/汽车电子应用入口.md
+03-企业级项目全流程/测试验证.md
+03-企业级项目全流程/版本发布量产追溯与现场维护.md
+03-企业级项目全流程/版本管理与文档.md
+03-企业级项目全流程/生产烧录校准与测试流程.md
+03-企业级项目全流程/硬件在环测试入门.md
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md
+03-企业级项目全流程/系统调试.md
+03-企业级项目全流程/能源与消费电子应用入口.md
+03-企业级项目全流程/量产交付.md
+03-企业级项目全流程/量产测试与产线烧录.md
+03-企业级项目全流程/需求分析.md
+04-面试题库/C语言.md
+04-面试题库/Linux.md
+04-面试题库/README.md
+04-面试题库/RTOS.md
+04-面试题库/STM32.md
+04-面试题库/模拟面试套题.md
+04-面试题库/硬件基础.md
+04-面试题库/通信协议.md
+04-面试题库/项目深挖.md
+04-面试题库/项目深挖模板.md
+04-面试题库/高频题速记卡.md
+05-问题速查/ADC读数跳变.md
+05-问题速查/CAN通信失败.md
+05-问题速查/DMA传输错误.md
+05-问题速查/Flash写入失败.md
+05-问题速查/HardFault.md
+05-问题速查/I2C无应答.md
+05-问题速查/OTA升级变砖.md
+05-问题速查/PWM无输出.md
+05-问题速查/README.md
+05-问题速查/USB枚举失败.md
+05-问题速查/下载失败.md
+05-问题速查/串口乱码.md
+05-问题速查/功耗异常.md
+05-问题速查/堆栈溢出.md
+05-问题速查/故障排查模板.md
+05-问题速查/晶振不起振.md
+05-问题速查/电源纹波大.md
+05-问题速查/症状索引.md
+05-问题速查/看门狗复位.md
+05-问题速查/程序跑飞.md
+06-开源项目索引/README.md
+06-开源项目索引/RTOS项目.md
+06-开源项目索引/完整项目.md
+06-开源项目索引/工具项目.md
+06-开源项目索引/驱动项目.md
+07-国产芯片/APM32.md
+07-国产芯片/README.md
+07-国产芯片/兆易GD32.md
+07-国产芯片/全志.md
+07-国产芯片/华大HC32.md
+07-国产芯片/博流BL616与BL808.md
+07-国产芯片/沁恒CH32.md
+07-国产芯片/灵动MM32.md
+07-国产芯片/玄铁T-Head.md
+07-国产芯片/瑞芯微.md
+07-国产芯片/芯源CW32.md
+07-国产芯片/雅特力AT32.md
+08-工具链与调试/GCC与Makefile.md
+08-工具链与调试/GDB.md
+08-工具链与调试/Git规范.md
+08-工具链与调试/HardFault定位实战.md
+08-工具链与调试/Keil.md
+08-工具链与调试/Map文件与符号分析.md
+08-工具链与调试/OpenOCD.md
+08-工具链与调试/PlatformIO.md
+08-工具链与调试/README.md
+08-工具链与调试/STM32CubeMX.md
+08-工具链与调试/串口工具.md
+08-工具链与调试/优化等级与代码尺寸取舍.md
+08-工具链与调试/可重现构建与CMake工程化.md
+08-工具链与调试/示波器.md
+08-工具链与调试/示波器与逻辑分析仪实战.md
+08-工具链与调试/示波器测量误差与探头接地.md
+08-工具链与调试/跨工具链ABI与兼容性.md
+08-工具链与调试/逻辑分析仪.md
+CONTRIBUTING.md
+LICENSE
+README.md
+assistant/README.md
+assistant/assistant.py
+assistant/examples/01-exact-qa/input.txt
+assistant/examples/01-exact-qa/output.txt
+assistant/examples/01-exact-qa/run-record.md
+assistant/examples/02-troubleshoot-serial/input.txt
+assistant/examples/02-troubleshoot-serial/output.txt
+assistant/examples/02-troubleshoot-serial/run-record.md
+assistant/examples/03-tool-stack/input.su
+assistant/examples/03-tool-stack/input.txt
+assistant/examples/03-tool-stack/output.txt
+assistant/examples/03-tool-stack/run-record.md
+assistant/examples/03-tool-stack/stack-report.txt
+assistant/tests/test_analyze.py
+assistant/tests/test_case_applicability.py
+assistant/tests/test_fault_ranking.py
+docs/batch-log-2026-12-03.md
+docs/coverage-matrix.md
+docs/coverage-report.md
+docs/decisions/repair-analysis.md
+docs/decisions/uart-buffer-budget.md
+docs/deep/boot-process-and-linker-script.md
+docs/deep/cache-coherency.md
+docs/deep/can-bus-deep.md
+docs/deep/hardfault-diagnosis.md
+docs/deep/i2c-spi-uart-timing.md
+docs/deep/interrupt-and-dma.md
+docs/deep/linux-driver-model.md
+docs/deep/low-power-design.md
+docs/deep/ota-power-loss-consistency.md
+docs/deep/rtos-scheduling-priority-inversion.md
+docs/diagnosis/README.md
+docs/diagnosis/device-random-reboot.md
+docs/diagnosis/hardfault-intermittent.md
+docs/diagnosis/i2c-nack-bus-hang.md
+docs/diagnosis/low-power-wake-peripheral.md
+docs/diagnosis/serial-byte-loss.md
+docs/diagnosis/stale-data-after-optimization.md
+docs/duplicate-examples-registry.md
+docs/id-registry.md
+docs/knowledge-model.md
+docs/next-coverage-gaps.md
+docs/problems/battery-standby-current.md
+docs/problems/dma-cache-stale-data.md
+docs/problems/dma_cache_sim.c
+docs/problems/global-init-before-main.md
+docs/problems/global-init-demo.c
+docs/problems/i2c-speedup-read-errors.md
+docs/problems/i2c-waveform-synthetic.csv
+docs/problems/i2c_rise_time.py
+docs/problems/linux-driver-no-dev-node.md
+docs/problems/linux_boot_log_diag.py
+docs/problems/net01-offline-recovery.md
+docs/problems/network-disconnect-send-fail.md
+docs/problems/network_layer_diag.py
+docs/problems/production-intermittent-fault.md
+docs/problems/rtos-priority-inversion.md
+docs/problems/rtos_priority_sim.c
+docs/problems/standby_current_budget.py
+docs/problems/uart-layer-loss.md
+docs/problems/uart_layer_diag.py
+docs/problems/zephyr-stm32-uart-dma-nocache.md
+docs/routes/README.md
+docs/routes/buildroot-qemu-linux.md
+docs/routes/circuit-and-signal.md
+docs/routes/program-and-hardware.md
+docs/routes/time-and-dataflow.md
+docs/source-check-2026-12-02.md
+docs/source-fix-2026-12-02.md
+docs/stage1-checklist.md
+docs/stage19-host-verification.md
+docs/stage2-checklist.md
+docs/stage3-checklist.md
+docs/verification-audit-2026-12-02.md
+eval/README.md
+eval/acceptance-answers-2026-12-03.md
+eval/acceptance-cases/case-1.md
+eval/acceptance-cases/case-2.md
+eval/acceptance-cases/case-3.md
+eval/acceptance-cases/case-4.md
+eval/acceptance-cases/case-5.md
+eval/acceptance-cases/case-6.md
+eval/count_coverage.py
+eval/count_verification_levels.py
+eval/holdout-corrected-results-2026-12-03.md
+eval/holdout-results-2026-12-02.md
+eval/holdout-v2-results-2026-12-02.md
+eval/holdout-v2/questions.md
+eval/holdout/questions-holdout.md
+eval/public/questions.md
+eval/results-2026-12-02.md
+eval/results-template.md
+eval/retrieval-run-2026-12-02.md
+eval/retrieval-stage6-2026-12-02.md
+eval/route-acceptance-2026-12-03.md
+eval/route-acceptance-config.json
+eval/route-regression-queries.md
+eval/route-regression-results-2026-12-03.md
+eval/run_holdout_corrected.py
+eval/run_holdout_eval.py
+eval/run_holdout_v2.py
+eval/run_retrieval_eval.py
+eval/run_route_acceptance.py
+eval/stage10-acceptance-2026-12-03.md
+eval/stage10-acceptance-answers-2026-12-03.md
+eval/stage10-acceptance-cases/case-1.md
+eval/stage10-acceptance-cases/case-2.md
+eval/stage10-acceptance-cases/case-3.md
+eval/stage10-acceptance-cases/case-4.md
+eval/stage10-retest-2026-12-03.md
+eval/stage10-retest-answers-2026-12-03.md
+eval/stage10-retest-cases/case-1.md
+eval/stage10-retest-cases/case-2.md
+eval/stage10-retest-cases/case-3.md
+eval/stage10-retest-cases/case-4.md
+eval/stage12-acceptance-2026-12-03.md
+eval/stage12-acceptance-answers-2026-12-03.md
+eval/stage12-acceptance-cases/case-1.md
+eval/stage12-acceptance-cases/case-2.md
+eval/stage12-acceptance-cases/case-3.md
+eval/stage12-acceptance-cases/case-4.md
+eval/stage12-retest-2026-12-03.md
+eval/stage12-retest-answers-2026-12-03.md
+eval/stage12-retest-cases/case-1.md
+eval/stage12-retest-cases/case-2.md
+eval/stage12-retest-cases/case-3.md
+eval/stage12-retest-cases/case-4.md
+eval/stage13-acceptance-2026-12-03.md
+eval/stage13-acceptance-answers-2026-12-03.md
+eval/stage13-acceptance-cases/case-1.md
+eval/stage13-acceptance-cases/case-2.md
+eval/stage13-acceptance-cases/case-3.md
+eval/stage13-acceptance-cases/case-4.md
+eval/stage17-batch2-reference-counts.md
+eval/stage17-batch2-route-results.md
+eval/stage17-field-problems.md
+eval/stage17-field-results.md
+eval/stage20-batch2-route-regression.md
+eval/stage20-final-problems.md
+eval/stage20-final-retest-problems.md
+eval/stage20-final-retest-results.md
+eval/test_route_acceptance.py
+eval/troubleshoot-skill-eval-2026-12-02.md
+examples/net01/README.md
+examples/net01/after/node.c
+examples/net01/after/node.h
+examples/net01/before/node.c
+examples/net01/before/node.h
+examples/net01/evidence/net01-after.txt
+examples/net01/evidence/net01-before.txt
+examples/net01/evidence/stage3-tests.txt
+examples/net01/receiver/receiver.py
+examples/net01/tests/e2e_source.c
+examples/net01/tests/net01_acceptance.c
+examples/net01/tests/test_receiver.py
+projects/README.md
+projects/connected-gateway-device/Makefile
+projects/connected-gateway-device/README.md
+projects/connected-gateway-device/build-record.md
+projects/connected-gateway-device/ota-persistence.md
+projects/connected-gateway-device/ota_persistence.py
+projects/connected-gateway-device/src/gateway.c
+projects/connected-gateway-device/src/gateway.h
+projects/connected-gateway-device/tests/main.c
+projects/connected-gateway-device/tests/test_ota_persistence.py
+projects/realtime-motor-control/Makefile
+projects/realtime-motor-control/README.md
+projects/realtime-motor-control/build-record.md
+projects/realtime-motor-control/src/control.c
+projects/realtime-motor-control/src/control.h
+projects/realtime-motor-control/tests/main.c
+projects/resource-constrained-sensor-node/Makefile
+projects/resource-constrained-sensor-node/README.md
+projects/resource-constrained-sensor-node/build-record.md
+projects/resource-constrained-sensor-node/src/node.c
+projects/resource-constrained-sensor-node/src/node.h
+projects/resource-constrained-sensor-node/tests/main.c
+projects/sensor-node-benchmark/.gitignore
+projects/sensor-node-benchmark/Makefile
+projects/sensor-node-benchmark/README.md
+projects/sensor-node-benchmark/build-record.md
+projects/sensor-node-benchmark/src/main.c
+research/README.md
+research/decisions.md
+research/landscape.md
+skills/README.md
+skills/analyze-boot-crash-log/SKILL.md
+skills/analyze-boot-crash-log/example.md
+skills/analyze-boot-crash-log/fault.py
+skills/analyze-boot-crash-log/kb-manifest.json
+skills/analyze-boot-crash-log/run-record.md
+skills/analyze-resources/SKILL.md
+skills/analyze-resources/example.md
+skills/analyze-resources/input.su
+skills/analyze-resources/kb-manifest.json
+skills/analyze-resources/run-record.md
+skills/analyze-resources/stack.py
+skills/build-peripheral-driver/SKILL.md
+skills/build-peripheral-driver/example.md
+skills/build-peripheral-driver/input.json
+skills/build-peripheral-driver/kb-manifest.json
+skills/build-peripheral-driver/run-record.md
+skills/build-peripheral-driver/test_timing.py
+skills/build-peripheral-driver/timing.py
+skills/compare-devices-protocols/SKILL.md
+skills/compare-devices-protocols/example.md
+skills/compare-devices-protocols/input.json
+skills/compare-devices-protocols/kb-manifest.json
+skills/compare-devices-protocols/run-record.md
+skills/compare-devices-protocols/score.py
+skills/debug-concurrency/SKILL.md
+skills/debug-concurrency/example.md
+skills/debug-concurrency/input.json
+skills/debug-concurrency/kb-manifest.json
+skills/debug-concurrency/rta.py
+skills/debug-concurrency/run-record.md
+skills/field-fault-lessons/SKILL.md
+skills/field-fault-lessons/example.md
+skills/field-fault-lessons/input.json
+skills/field-fault-lessons/kb-manifest.json
+skills/field-fault-lessons/lessons.py
+skills/field-fault-lessons/run-record.md
+skills/plan-tests/SKILL.md
+skills/plan-tests/example.md
+skills/plan-tests/input.json
+skills/plan-tests/kb-manifest.json
+skills/plan-tests/plan.py
+skills/plan-tests/run-record.md
+skills/read-datasheet-constraints/SKILL.md
+skills/read-datasheet-constraints/constraints.py
+skills/read-datasheet-constraints/example.md
+skills/read-datasheet-constraints/input.csv
+skills/read-datasheet-constraints/kb-manifest.json
+skills/read-datasheet-constraints/run-record.md
+skills/review-ota-rollback/SKILL.md
+skills/review-ota-rollback/example.md
+skills/review-ota-rollback/input.json
+skills/review-ota-rollback/kb-manifest.json
+skills/review-ota-rollback/ota.py
+skills/review-ota-rollback/run-record.md
+skills/review-protocol-boundaries/SKILL.md
+skills/review-protocol-boundaries/example.md
+skills/review-protocol-boundaries/input.json
+skills/review-protocol-boundaries/kb-manifest.json
+skills/review-protocol-boundaries/protocol.py
+skills/review-protocol-boundaries/run-record.md
+skills/teach-experiment/SKILL.md
+skills/teach-experiment/answers.json
+skills/teach-experiment/example.md
+skills/teach-experiment/kb-manifest.json
+skills/teach-experiment/questions.json
+skills/teach-experiment/quiz.py
+skills/teach-experiment/run-record.md
+skills/version-diff-migration/SKILL.md
+skills/version-diff-migration/diff.py
+skills/version-diff-migration/example.md
+skills/version-diff-migration/kb-manifest.json
+skills/version-diff-migration/new.conf
+skills/version-diff-migration/old.conf
+skills/version-diff-migration/run-record.md
+sources/D01.md
+sources/D02.md
+sources/D03.md
+sources/D04.md
+sources/D05.md
+sources/D06.md
+sources/D07.md
+sources/D08.md
+sources/D09.md
+sources/D10.md
+sources/D11.md
+sources/D12.md
+sources/D13.md
+sources/D14.md
+sources/README.md
+templates/project-onboarding/AGENTS.md.template
+templates/project-onboarding/README.md
+tools/add_metadata.py
+tools/build_site.py
+tools/check_links.py
+tools/data/repair-simpson.csv
+tools/repair_groups.py
+tools/tests/test_decision_tools.py
+tools/uart_buffer_budget.py
+tools/validate_skills.py
+tools/verify_stage19_examples.py
+workflows/README.md
+workflows/design-review.md
+workflows/field-intermittent-fault.md
+workflows/firmware-release.md
+workflows/learn-new-topic.md
+workflows/new-board-bringup.md
+workflows/production-test-traceability.md
+索引/README.md
+索引/全局索引.md
+索引/学习路线图.md
+索引/术语表.md
+索引/知识图谱.md
+索引/验收审计.md
+
+exec
+/bin/bash -lc "rg -n -i --hidden -g '"'!.git'"' '热重启|冷启动|0xff|spi flash|jedec' ." in /tmp/eval-old
+ succeeded in 0ms:
+./skills/analyze-boot-crash-log/fault.py:14:        if not 0 <= n <= 0xffffffff:
+./docs/deep/boot-process-and-linker-script.md:242:- 仅调试启动正常而冷启动失败时，检查复位状态与调试器预初始化差异
+./docs/deep/boot-process-and-linker-script.md:254:- 修复后执行冷启动、软复位、看门狗复位及升级回滚等适用场景
+./docs/deep/boot-process-and-linker-script.md:278:- 冷启动后停在复位入口，核对 SP、PC、数据复制前后及 bss 范围
+./skills/review-protocol-boundaries/protocol.py:8:    crc = 0xFFFF
+./docs/diagnosis/stale-data-after-optimization.md:49:| 地址变化、冷启动异常或 DMA 不可达 | 链接段、初始化、内存属性或变量放置错误 | 对照 map、链接脚本、启动复制/清零及硬件映射 | 地址越界、重叠、未初始化或 DMA 不可访问 | 实际映像、地址和初始化在所有测试配置均符合约束 |
+./02-进阶知识/复位电路与电平转换故障排查.md:82:- 覆盖冷启动、热启动、缓慢上电、短暂跌落和掉电再上电。
+./docs/problems/global-init-before-main.md:115:| 单步正常而冷启动异常 | 检查调试器是否预装载 RAM、复位路径、栈与内存初始化顺序，再从真实复位入口观察。 |
+./docs/problems/global-init-before-main.md:117:修复后保存对应 ELF、map、镜像、脚本和启动文件版本。在目标板以真实冷启动及项目适用的复位方式，从 `Reset_Handler` 观察复制/清零前后，核对范围边界、源内容、目的内容和保留区；到 `main` 首行检查示例变量和需要动态初始化的对象，并多次复测。比较烧录地址与镜像内容，记录编译器、板卡和实际结果；主机成功不能替代这些目标验证。
+./02-进阶知识/边缘AI部署与模型量化.md:72:- 在目标平台用真实输入量测冷启动、稳态延迟和功耗；确认频率及缓存设置。
+./eval/acceptance-answers-2026-12-03.md:40:- **下一步**：检查 ELF/map 中 `g_count` 的实际地址和烧录镜像中的初值，从真实复位入口单步核对复制是否执行；按链接脚本将 `_sidata` 起的初值复制到 `[_sdata, _edata)`，并按工程约定检查 `.bss` 清零与运行库初始化。冷启动后在 `main` 首行检查变量为 42，并核对复制前后的源和目标内容。
+./05-问题速查/晶振不起振.md:36:按厂商设计指南修正器件与布局，重测冷启动、温度和电源边界；不应凭示波器普通探头未见波形就断定晶振损坏。
+./examples/net01/after/node.c:15:/* CRC-16/CCITT-FALSE：多项式 0x1021，初值 0xffff，无反射，无异或。 */
+./examples/net01/after/node.c:17:    uint16_t crc = 0xffff;
+./examples/net01/receiver/receiver.py:9:    crc = 0xffff
+./examples/net01/receiver/receiver.py:13:            crc = ((crc << 1) ^ (0x1021 if crc & 0x8000 else 0)) & 0xffff
+./examples/net01/before/node.c:15:/* CRC-16/CCITT-FALSE：多项式 0x1021，初值 0xffff，无反射，无异或。 */
+./examples/net01/before/node.c:17:    uint16_t crc = 0xffff;
+./examples/net01/tests/net01_acceptance.c:12:    uint16_t crc = 0xffff;
+./examples/net01/tests/net01_acceptance.c:129:    static const uint16_t alternate[] = {0xffff, 0, 0x1234, 0xa502};
+./projects/resource-constrained-sensor-node/README.md:38:`node_tick(n, timer, sample, link_ready, out, len)` 的 `len` 输入为缓冲容量、输出为生成字节数，`n` 和 `len` 必须有效，状态初始化全零。`sample` 在 SAMPLE 步读取；生成帧仅表示交给调用方，**不表示无线链路送达**。帧为 `A5 02 数据高字节 数据低字节 CRC高字节 CRC低字节`，CRC-16/CCITT-FALSE 覆盖前四字节，初值 `0xffff`、多项式 `0x1021`、无反射及末尾异或。`ring_push` 满时返回 0，`ring_pop` 空时返回 0。
+./projects/resource-constrained-sensor-node/src/node.c:15:/* CRC-16/CCITT-FALSE：多项式 0x1021，初值 0xffff，无反射，无异或。 */
+./projects/resource-constrained-sensor-node/src/node.c:17:    uint16_t crc = 0xffff;
+
+exec
+/bin/bash -lc "nl -ba '02-进阶知识/复位电路与电平转换故障排查.md'" in /tmp/eval-old
+ succeeded in 0ms:
+     1	---
+     2	id: "ekb-doc-000143"
+     3	title: "复位电路与电平转换故障排查"
+     4	entity_type: "doc"
+     5	content_form: "操作指南"
+     6	aliases: ["复位电路与电平转换问题排查"]
+     7	keywords: ["复位", "电平转换", "上拉电阻", "上电时序"]
+     8	domain: ["嵌入式开发"]
+     9	lifecycle: ["学习", "设计", "调试", "验证"]
+    10	user_tasks: ["设计并排查复位电路与电平转换故障排查"]
+    11	depth: "实践"
+    12	platforms: ["未知"]
+    13	versions: [{"component": "目标硬件与软件", "scope": "未知"}]
+    14	sources: [{"location": "https://www.ti.com/lit/an/scea035a/scea035a.pdf", "note": "官方资料，在线核查入口及相关内容；目标器件仍需查手册"}, {"location": "https://www.ti.com/product/TPS3820", "note": "复位监控器实例；不代表目标产品选型"}]
+    15	verification_level: source-listed
+    16	verification: {"status": "待复核", "basis": "文档分析及待执行验证方案；未进行编译、仿真或目标硬件测试"}
+    17	updated: "2026-12-02"
+    18	relations: []
+    19	---
+    20	# 复位电路与电平转换故障排查
+    21	
+    22	> 领域：D05。适用范围：MCU与数字外设，具体型号未知。
+    23	> 版本边界：芯片及转换器版本未知。本文为文档分析和验证方案，非硬件实测结果。
+    24	
+    25	## 目标与前置知识
+    26	- 目标是区分供电、复位、时钟和跨电压接口导致的启动或通信失败。
+    27	- 前提是阅读 MCU 和转换器数据手册，能使用双通道示波器。
+    28	- 输入为两侧电源、复位极性、电路图、负载和上电时序。
+    29	- 输出为电压门限预算、复位时序图和带判定的故障记录。
+    30	- 断电后再更换连接或电阻，并确认仪器接地不会短路供电。
+    31	- 不同器件的绝对最大值和允许上电顺序必须单独核对。
+    32	
+    33	## 原理与边界
+    34	- 上电复位通常在电源达到检测条件后保持一段时间再释放。
+    35	- 阈值、滞回、传播延迟和上电斜率限制均由具体器件规定。
+    36	- 复位线可能为开漏或推挽输出，多源连接方式必须匹配。
+    37	- 开漏线需要上拉，电阻与总电容共同决定上升时间。
+    38	- 单纯 RC 网络不能自动保证慢电源斜坡下的可靠复位。
+    39	- 电平转换须同时满足源端 VOH/VOL 和接收端 VIH/VIL 最坏值。
+    40	- 电源未上电时输入电压可能通过钳位结构反向供电。
+    41	- 部分器件具备断电隔离或 Ioff 特性，需核对型号和条件。
+    42	- 推挽、开漏、单向和双向总线需要不同类型的转换器。
+    43	- 自动方向转换器对负载电容、驱动能力和边沿有具体限制。
+    44	- 开漏上拉电阻的下限受最大灌电流和低电平约束。
+    45	- 上拉电阻的上限受总电容、上升时间及协议限制。
+    46	- 简单 RC 近似中 30% 到 70% 上升时间约为 0.8473RC。
+    47	- 电压合格仍可能因时序、方向控制、引脚复用而无法通信。
+    48	- 地电位差和参考方式也会改变接收端看到的电平。
+    49	
+    50	## 操作步骤与决策
+    51	- 列出每条电源的额定范围、上升时间、上电先后和有效门限。
+    52	- 读取复位芯片的阈值容差、释放延迟、最小工作电压及输出类型。
+    53	- 在 MCU 引脚同时测供电与复位，触发选择上电或掉电事件。
+    54	- 确认电源进入有效范围后复位仍保持足够时间。
+    55	- 检查复位释放到时钟稳定、启动采样的时间关系。
+    56	- 若复位持续有效，测监控电压并排查上拉或外部拉低。
+    57	- 若复位提前释放，检查检测门限、延迟和负载电源是否全部有效。
+    58	- 读取 MCU 的复位原因，结合波形区分掉电、外部复位和看门狗。
+    59	- 对每个信号标记方向、驱动类型、电压域及未上电状态。
+    60	- 比较发送端最坏 VOH 最小值与接收端 VIH 最小要求。
+    61	- 比较发送端最坏 VOL 最大值与接收端 VIL 最大允许值。
+    62	- 例如 3.3 V 上拉、总电容 100 pF、上升时间目标 300 ns。
+    63	- 按 0.8473RC 估算上拉电阻上限约 3.54 kΩ。
+    64	- 若最大上拉电压 3.3 V、允许低电平 0.4 V、保证灌电流 3 mA。
+    65	- 对应电阻下限约 (3.3-0.4)/0.003=967 Ω，仍需纳入容差。
+    66	- 选候选阻值后核对所有器件灌电流、电压和协议边界。
+    67	- 对自动方向转换器检查 OE、电源顺序、负载及禁止状态。
+    68	
+    69	## 常见故障与排查
+    70	- 电源正常但复位始终低，断电检查短路、上拉及所有复位源。
+    71	- 复位已释放但无启动活动，检查启动脚、时钟与固件入口。
+    72	- 热插拔后异常，比较两域上电顺序及断电侧反向供电电流。
+    73	- 低速通信正常高速失败，测上升时间、边沿和双侧波形。
+    74	- 高电平不足时测上拉电压、泄漏电流和接收器输入阈值。
+    75	- 低电平过高时检查上拉过强、驱动能力和地电位差。
+    76	- 方向反转时总线卡死，检查两侧推挽冲突和自动方向器适用范围。
+    77	- 仅一个方向失败时检查方向控制、引脚模式和转换器使能。
+    78	- 复位线上的窄脉冲须结合器件最小脉宽判定是否有效。
+    79	- 单靠逻辑分析仪显示的零一不能证明电压裕量。
+    80	
+    81	## 验证方法
+    82	- 覆盖冷启动、热启动、缓慢上电、短暂跌落和掉电再上电。
+    83	- 同步记录每条电源、复位、时钟就绪及接口使能的相对时刻。
+    84	- 测量两端高低电平、上升下降时间和最大负载条件。
+    85	- 对开漏总线记录总电容估计、上拉实测值及器件容差。
+    86	- 分别测试两侧先上电和一侧断电，观察漏电与反向供电。
+    87	- 在允许范围内改变温度和电源，检查最坏时序裕量。
+    88	- 制造断线、复位保持及使能关闭，确认诊断分支。
+    89	- 以数据手册门限和项目启动时间为预先约定的判据。
+    90	- 保存原始波形、测量位置、探头、板号和固件版本。
+    91	- 本文未进行实际测量或硬件验证。
+    92	
+    93	## 工程边界补充
+    94	- 核对复位监控器输出在极低供电时是否具有确定状态。
+    95	- 复位监控门限需要覆盖目标芯片最低可靠工作电压及容差。
+    96	- 对于共享总线，逐一核对所有设备的灌电流能力。
+    97	- 两个电压域之间的地参考差应纳入输入电平预算。
+    98	- 实际上拉设计还应检查静态电流与器件功耗。
+    99	- 通过波形确认时序后再对照设备所需的具体协议参数。
+   100	
+   101	## 专项设计与检查清单
+   102	- **供电**：列出所有电压域的允许范围和上电顺序。
+   103	- **供电**：在芯片引脚而非仅电源输出端测量电压。
+   104	- **供电**：记录缓慢上电、快速上电与短时跌落的波形。
+   105	- **复位**：核对有效极性、开漏或推挽输出类型。
+   106	- **复位**：确认上拉连接到可用电压域及负载电容。
+   107	- **复位**：检查上电检测门限的最小和最大容差。
+   108	- **复位**：检查复位脉冲宽度和释放延迟满足芯片要求。
+   109	- **复位**：复位线连接多个源时检查是否允许并联。
+   110	- **复位**：结合复位原因寄存器判断实际复位来源。
+   111	- **复位**：监控器检测的电源轨不一定覆盖所有关键电源。
+   112	- **时钟**：确认振荡器和锁相环稳定后再进入相关工作模式。
+   113	- **时钟**：时钟不存在时不能凭复位释放推断固件正常。
+   114	- **启动**：测量启动配置脚在采样窗口内的电平。
+   115	- **启动**：确保外部设备不会在采样期间改变启动脚。
+   116	- **转换**：列出每个信号的发送端、接收端和方向。
+   117	- **转换**：比较发送端最小 VOH 与接收端最小 VIH。
+   118	- **转换**：比较发送端最大 VOL 与接收端最大 VIL。
+   119	- **转换**：比较两侧绝对最大输入电压与电源时序。
+   120	- **转换**：检查 OE、方向控制及上电默认状态。
+   121	- **转换**：断电一侧是否容忍输入由器件 Ioff 等条件决定。
+   122	- **转换**：推挽输出对接必须防止两侧同时驱动相反电平。
+   123	- **开漏**：电阻下限由最大上拉电压与保证灌电流计算。
+   124	- **开漏**：电阻上限由总电容和允许上升时间估算。
+   125	- **开漏**：计算时纳入电阻容差和输入漏电。
+   126	- **开漏**：若上下限没有交集，需调整电容、速度或器件。
+   127	- **示例**：3.3 V、100 pF、300 ns 得到约 3.54 kΩ 上限。
+   128	- **示例**：3.3 V、0.4 V、3 mA 得到约 967 Ω 下限。
+   129	- **示例**：示例边界不是任意芯片的通用推荐值。
+   130	- **排障**：无电平变化先查驱动使能和引脚复用。
+   131	- **排障**：只有高电平异常先查上拉、负载和泄漏。
+   132	- **排障**：只有低电平异常先查灌电流和接地偏移。
+   133	- **排障**：高速才失败时测实际边沿而非只测直流电压。
+   134	- **验证**：同步捕获两侧电源、复位及关键总线波形。
+   135	- **验证**：覆盖两侧不同上电顺序和一侧断电场景。
+   136	- **验证**：记录探头、测点、板号、温度及元件容差。
+   137	
+   138	## 典型场景与判定分支
+   139	- 低电压先上电：检查另一侧输入是否发生反向供电。
+   140	- 高电压先上电：确认转换器的供电和输入耐压。
+   141	- 一侧断电：测量未上电电源轨与泄漏电流。
+   142	- 两侧同时上电：核对使能默认值和电源斜率。
+   143	- 电源下降后恢复：检查复位是否重新有效及延迟。
+   144	- 电源缓慢上升：检查监控器最小有效电压和门限。
+   145	- 外部复位按键按下：确认复位极性和最小脉宽。
+   146	- 复位按键松开：检查上升沿和接触抖动。
+   147	- 上拉电阻断开：开漏复位可能无法形成有效高电平。
+   148	- 上拉电阻过小：驱动器可能不能拉到规定低电平。
+   149	- 上拉电阻过大：总电容可能使上升时间超限。
+   150	- 复位线上多器件：确认没有推挽输出互相冲突。
+   151	- 外设长时间拉低：逐一隔离复位源以定位。
+   152	- MCU 复位后立刻再次复位：读取看门狗与掉电原因。
+   153	- 启动脚电平异常：检查采样时刻的外部驱动。
+   154	- 晶振尚未稳定：确认启动时序和时钟源切换策略。
+   155	- 方向脚配置错误：检查单向转换方向与控制电平。
+   156	- 自动方向器负载过重：核对总电容和驱动器限制。
+   157	- 单边高电平不够：对照 VOH、VIH 和上拉电压。
+   158	- 单边低电平不够：对照 VOL、VIL 和灌电流。
+   159	- 波形存在过冲：检查额定值、探头负载和端接。
+   160	- 两端逻辑正确但数据错误：转向采样边沿和协议帧。
+   161	- 改阻值后：复测低电平与上升时间两个边界。
+   162	- 环境变化：在指定温度和供电范围重复启动。
+   163	- 记录结果：保存各域波形及第一条异常时序。
+   164	
+   165	## 关联文档
+   166	- [晶振不起振](../05-问题速查/晶振不起振.md)：排除时钟导致的启动失败。
+   167	- [串口乱码](../05-问题速查/串口乱码.md)：继续诊断电平正常后的串口帧问题。
+   168	
+   169	## 来源与核查
+   170	- [TI SCEA035A 电平转换选型](https://www.ti.com/lit/an/scea035a/scea035a.pdf)：官方资料；在线核查日期：2026-12-02。
+   171	- [TI TPS3820 电压监控器资料](https://www.ti.com/product/TPS3820)：复位阈值、输出和延迟实例；在线核查日期：2026-12-02，具体项目须另核对所选型号。
+   172	- 来源支持相关机制或规范入口；具体数值、器件限制及测试判据需再查项目所用版本的手册和勘误。
+   173	- 本文的计算示例和实验步骤是设计分析，不表示已经进行编译、仿真或目标硬件实测。
+
+exec
+/bin/bash -lc "rg -n -i '读.?id|片选|SPI|Flash' '05-问题速查/Flash写入失败.md' '02-进阶知识/通信协议.md' '08-工具链与调试' docs -g '*.md'" in /tmp/eval-old
+ succeeded in 0ms:
+02-进阶知识/通信协议.md:22:UART、SPI、I2C 和 CAN 的电气层、帧结构及仲裁规则不同。协议设计要同时明确定界、长度、字节序、完整性检查、超时和错误后的重同步。
+02-进阶知识/通信协议.md:67:串口接收端依靠起始位同步，双方需约定波特率、数据位、校验位和停止位；时钟误差过大或噪声可能造成帧错误。同步串行总线的采样边沿和时钟空闲电平必须一致，片选建立与保持时间应满足从设备手册。共享双线总线依靠开漏输出及上拉，上升时间由电阻和总线电容共同影响。
+02-进阶知识/通信协议.md:69:I2C 初学者可从[两根线读到应答](../docs/deep/i2c-spi-uart-timing.md#从两根线读到应答)开始，按 SCL 数出地址和第九个应答时钟。
+docs/batch-log-2026-12-03.md:32:- 实际改动文件：docs/problems/i2c-speedup-read-errors.md、docs/problems/i2c_rise_time.py、docs/problems/i2c-waveform-synthetic.csv、docs/deep/i2c-spi-uart-timing.md（桥接小节）、02-进阶知识/通信协议.md（入口链接）、docs/batch-log-2026-12-03.md。
+docs/batch-log-2026-12-03.md:33:- 四处现有内容：I2C 入门为时序深度页零基础概念小节（仓库无独立 I2C 入门教程）；通信原理为 02-进阶知识/通信协议.md；无应答排障为 docs/diagnosis/i2c-nack-bus-hang.md；时序工具为 skills/build-peripheral-driver/timing.py 与 docs/deep/i2c-spi-uart-timing.md。
+docs/batch-log-2026-12-03.md:298:  - “.su文件怎么看栈占用”首位为 `ekb-skill-000006`《分析 RAM、Flash、栈与执行时间》“执行步骤”，平台为未知、验证状态待复核。摘录：“用与目标一致的工具链和优化选项构建并保留 .su 和 map；运行脚本排序函数栈帧，另核对 map 中段及内存区域、调用链、中断嵌套和运行时高水位与执行时间。”
+docs/batch-log-2026-12-03.md:430:- 证据边界：主机文件和进程模拟不等于 Flash 掉电或真实 bootloader；串口预算依赖最坏时延、缓冲与流控测量；返修为构造数据，不代表实际产品。三例均未实板，远端 CI 另待实际运行验证。
+docs/coverage-matrix.md:49:| D08 存储启动与生命周期 | 3 | 5 | 5 | M2：有入门及局部实践，覆盖不均 | [Bootloader 与 OTA](../02-进阶知识/Bootloader与OTA.md)、[Flash写入失败](../05-问题速查/Flash写入失败.md)、[OTA升级变砖](../05-问题速查/OTA升级变砖.md) |
+docs/coverage-matrix.md:68:| D06 外设总线与通信 | M3 | 4 篇含 CAN、Modbus、无线及 USB；[CAN 深度](deep/can-bus-deep.md)、[串行时序深度](deep/i2c-spi-uart-timing.md)及[I2C 路径](diagnosis/i2c-nack-bus-hang.md)支持限定 CAN 网络的设计与分层排查，目标波形与回归仍缺。 |
+docs/coverage-matrix.md:91:| D08 存储启动与生命周期 | M3 | [升级回滚检查](../skills/review-ota-rollback/run-record.md)与[网关状态机测试](../projects/connected-gateway-device/build-record.md)支持有限恢复设计；样例有缺失路径，缺真实 Flash 掉电诊断与修复回归。 |
+docs/coverage-matrix.md:112:| D08 存储、掉电一致性、Bootloader、OTA、回滚、配置、日志、诊断、远程管理、生命周期 | 更新或断电时如何保住状态；设计、恢复、维护 | Flash 特性、构建、启动 | Flash 数据手册与勘误、MCUboot 官方文档 | 部分补：配置、日志、远程管理和掉电设计已补；目标掉电注入与恢复诊断路径仍缺。 |
+docs/coverage-matrix.md:209:| ekb-doc-000070 | [Flash写入失败](../05-问题速查/Flash写入失败.md) | **D08** | 进阶 | 故障线索/诊断候选；待验证 |
+docs/coverage-matrix.md:289:- **P0：D08/D14**：先补升级回滚 Skill 样例中“写入中断”状态的恢复分支，再以目标 Flash 和实际信任链开展逐写入点断电及回滚验证。
+docs/coverage-report.md:54:仍有主要缺口：板级电源、复位、串口/I2C 波形及同故障回归；真实 Flash 掉电、信任链和回滚；并发调度、功耗、长稳及 CI/HIL/产线闭环；传感器和电机目标实验；具体行业标准适用性、真实联网/边缘 AI 与威胁建模和密钥管理。OTA Skill 样例仍指出写入中断状态缺恢复路径，须先补设计再做目标验证。具体优先级见[覆盖矩阵](coverage-matrix.md#阶段-3-缺口状态与下一阶段建议)。
+docs/coverage-report.md:272:| [ekb-doc-000070 Flash写入失败](../05-问题速查/Flash写入失败.md) | 参见[可能原因](../05-问题速查/Flash写入失败.md#可能原因)。列出的是待排查假设；症状相似或普通关联阅读不能单独证明相同根因或故障因果。 |
+docs/deep/boot-process-and-linker-script.md:87:- map 文件记录链接布局和符号，可辅助核对 Flash 与 RAM 使用
+docs/deep/boot-process-and-linker-script.md:135:- Flash 分区必须避免引导程序、应用、升级槽和持久化数据互相覆盖
+docs/deep/boot-process-and-linker-script.md:159:  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 128K
+docs/deep/boot-process-and-linker-script.md:169:  } > FLASH
+docs/deep/boot-process-and-linker-script.md:175:  } > RAM AT> FLASH
+docs/deep/boot-process-and-linker-script.md:187:- `.data` 在 RAM 运行，但初值由链接器安排在 FLASH 加载区。
+docs/deep/boot-process-and-linker-script.md:203:| 代码从 Flash 执行 | 节省 RAM | 速度和等待状态受硬件限制 | 代码容量较大 |
+docs/deep/i2c-spi-uart-timing.md:3:title: "I2C/SPI/UART 时序深度"
+docs/deep/i2c-spi-uart-timing.md:7:keywords: ["I2C", "SPI", "UART", "波特率", "时序"]
+docs/deep/i2c-spi-uart-timing.md:10:user_tasks: ["分析I2C/SPI/UART 时序原理与工程取舍", "设计故障定位和验证实验"]
+docs/deep/i2c-spi-uart-timing.md:21:  - location: "docs/deep/i2c-spi-uart-timing.md"
+docs/deep/i2c-spi-uart-timing.md:26:  basis: "主机 GCC 14.2.0 示例编译运行记录见 docs/deep/i2c-spi-uart-timing.md 的验证实验及 eval/results-2026-12-02.md；仅覆盖主机固定示例，目标硬件、目标工具链和独立评审仍待验证"
+docs/deep/i2c-spi-uart-timing.md:31:# I2C/SPI/UART 时序深度
+docs/deep/i2c-spi-uart-timing.md:37:- 读完能识别 I2C 起止、SPI 模式与 UART 帧格式
+docs/deep/i2c-spi-uart-timing.md:73:- SPI 常见信号为 SCK、控制器输出、控制器输入和片选
+docs/deep/i2c-spi-uart-timing.md:75:- SPI 使用同步时钟；每次时钟移位时两个方向可同时传输
+docs/deep/i2c-spi-uart-timing.md:79:- SPI 器件各自规定命令、字长、片选间隔和读写顺序
+docs/deep/i2c-spi-uart-timing.md:122:- SPI 片选有效后需要满足器件规定的建立时间才能发第一个时钟
+docs/deep/i2c-spi-uart-timing.md:130:- SPI 模式还需匹配位序、数据字长和片选有效电平
+docs/deep/i2c-spi-uart-timing.md:132:- 以 1 MHz 传 24 位理想用时 24 µs，不含片选延时与字间间隙
+docs/deep/i2c-spi-uart-timing.md:134:- SPI 读操作通常需要发送命令或虚拟数据来产生时钟
+docs/deep/i2c-spi-uart-timing.md:136:- 控制器 FIFO、DMA 和软件切换片选可能制造额外间隙
+docs/deep/i2c-spi-uart-timing.md:161:| SPI | 高吞吐、全双工灵活 | 片选和引脚多，协议由器件定义 | 高速短距离外设 |
+docs/deep/i2c-spi-uart-timing.md:177:    const double i2c_hz = 100000, spi_hz = 1000000, baud = 115200;
+docs/deep/i2c-spi-uart-timing.md:180:    double spi_us = 24.0 / spi_hz * 1e6;
+docs/deep/i2c-spi-uart-timing.md:182:    printf("I2C=%.1f us SPI=%.1f us UART_8N1=%.2f us\n",
+docs/deep/i2c-spi-uart-timing.md:183:           i2c_us, spi_us, uart_us);
+docs/deep/i2c-spi-uart-timing.md:184:    return (i2c_us > 269.9 && i2c_us < 270.1 && spi_us == 24.0 &&
+docs/deep/i2c-spi-uart-timing.md:199:- SPI 返回全 0 或全 1：检查片选、MISO 驱动、供电和空闲电平
+docs/deep/i2c-spi-uart-timing.md:201:- SPI 数据按位错位：核对 CPOL、CPHA、首位建立和采样边沿
+docs/deep/i2c-spi-uart-timing.md:203:- SPI 偶发错误：降低速率对照，测量片选建立保持和边沿完整性
+docs/deep/i2c-spi-uart-timing.md:217:- 主机实验输入：I2C 100 kHz、SPI 1 MHz、UART 115200 baud
+docs/deep/i2c-spi-uart-timing.md:219:- 工具：GCC 与终端；示例计算 I2C 三字节、SPI 24 位和 UART 一帧
+docs/deep/i2c-spi-uart-timing.md:227:- SPI 结果不含片选和设备等待；UART 结果不含帧间空闲
+docs/deep/i2c-spi-uart-timing.md:237:- 在器件引脚测 I2C 上升时间、SPI 采样边沿与 UART 位周期
+docs/deep/i2c-spi-uart-timing.md:255:I2C=270.0 us SPI=24.0 us UART_8N1=86.81 us
+docs/deep/i2c-spi-uart-timing.md:264:- [Linux 内核 SPI 概述](https://docs.kernel.org/spi/spi-summary.html)：SPI 信号与模式背景；在线核查日期 2026-12-02。
+docs/deep/linux-driver-model.md:53:I2C、SPI、USB 等总线有各自设备类型和匹配机制。
+docs/deep/ota-power-loss-consistency.md:288:[网关 OTA 持久化模拟](../../projects/connected-gateway-device/ota-persistence.md#原理来源与回归)验证旧镜像和配置共同回滚，并以静默恢复默认值为反例；模拟的文件持久化假设不能代替目标 Flash 掉电实验。
+docs/diagnosis/hardfault-intermittent.md:7:keywords: ["HardFault", "异常现场", "栈", "DMA", "未对齐", "中断", "Flash"]
+docs/diagnosis/hardfault-intermittent.md:37:| 时钟树、供电、Flash 等待周期和最近变化 | 核查运行条件 |
+docs/diagnosis/hardfault-intermittent.md:51:| 升频、温度或供电变化后出现取指故障 | Flash 等待周期、时钟或电压配置不匹配 | 对照实际时钟、切换顺序、电压及 Flash 限制 | 配置或时序超限，按手册修正后对照改善 | 全工况实测频率、供电及等待周期满足手册 |
+docs/diagnosis/hardfault-intermittent.md:59:3. 记录任务和中断栈水位、嵌套、DMA 地址长度及关键指针；用保护区、哨兵或监视点捕获首次破坏，核对时钟、供电和 Flash 配置。
+docs/diagnosis/hardfault-intermittent.md:66:修复指针检查及生命周期；按最坏调用和嵌套调整栈及保护；按目标架构对齐访问；限制 DMA 地址、计数并管理所有权；保护函数指针及写入边界；修正中断优先级、同步和栈预算；依手册按电压、频率和切换顺序配置 Flash 等待周期和时钟。
+docs/diagnosis/hardfault-intermittent.md:74:[HardFault定位实战](../../08-工具链与调试/HardFault定位实战.md)：解析有效异常现场；[堆栈溢出](../../05-问题速查/堆栈溢出.md)：检查栈余量；[中断与 DMA](../../02-进阶知识/中断与DMA详解.md)：核查中断和 DMA；[时钟树与低功耗模式](../../02-进阶知识/时钟树与低功耗模式.md)：核对频率与 Flash 等待要求。评测题：EV-P-008（异常栈定位）、EV-P-014（栈）、EV-P-007（DMA 配置）；均为局部覆盖，建议新增偶发内存破坏与异常现场关联定位题。
+docs/id-registry.md:76:| ekb-doc-000070 | 05-问题速查/Flash写入失败.md | Flash写入失败 |
+docs/id-registry.md:189:| ekb-doc-000183 | docs/deep/i2c-spi-uart-timing.md | I2C/SPI/UART 时序深度 |
+docs/id-registry.md:207:| ekb-skill-000006 | skills/analyze-resources/SKILL.md | 分析 RAM、Flash、栈与执行时间 |
+docs/next-coverage-gaps.md:10:| 4 硬件上电 | M / H / M：上电失败易损硬件，测点和电源波形不总可得 | 电源未达标、复位保持与时钟未起振如何先后隔离 | 供电时序、复位阈值、时钟、限流与测量负载 | [KiCad](https://www.kicad.org/)、[ngspice](https://ngspice.sourceforge.io/) | 标注测点和器件限值的最小电路与合成波形，含反例和目标板待验证项 |
+docs/problems/global-init-before-main.md:7:keywords: ["全局变量", "初始化", "main", "复位", "启动代码", "链接脚本", "Flash", "RAM", "data", "bss", "拷贝", "清零", "C++", "构造函数"]
+docs/problems/global-init-before-main.md:38:| `.data` | 有非零初值的可写静态存储期对象，例如 `int x = 42`；运行地址 VMA 通常在 RAM，初值的加载地址 LMA 通常在 Flash。 | 复制 Flash 初值到 RAM。 |
+docs/problems/global-init-before-main.md:40:| `.rodata` | 只读常量，例如常见的文件作用域 `const int`；通常在 Flash 直接读取，可能被链接脚本并入 `.text`。 | 一般无需复制；若工程安排到 RAM，须按其脚本和启动代码初始化。 |
+docs/problems/global-init-before-main.md:50:- 然后按工具链启动约定完成运行库初始化和 C++ 动态初始化，最后进入 `main`。初始化前不能依赖普通全局变量的规定初值。脚本的 `> RAM AT> FLASH`、源镜像和实际烧录地址必须与启动代码一致。
+docs/problems/global-init-before-main.md:105:本例主机 ELF 由操作系统加载器映射文件并提供零填充内存，运行库完成启动及适用的构造调用；没有 MCU 的 Flash 到 RAM 复制循环。段头只是布局证据，主机的 VMA/LMA 和固定地址不能套用于 MCU。典型裸机目标由 `Reset_Handler` 和链接脚本符号配合复制、清零并调用所需构造初始化；本 C 演示也没有证明 C++ 构造函数在目标上执行。
+docs/problems/i2c-speedup-read-errors.md:43:| 只知道两根线：线名、空闲、开漏和电压参考 | [零基础概念](../deep/i2c-spi-uart-timing.md#零基础概念)列出 SDA、SCL 与上拉；[通信原理概述](../../02-进阶知识/通信协议.md#原理细节)提及开漏和电容 | 仓库检索未发现独立的 I2C 入门页；这里的零基础概念是现有入门入口。看两线释放、高低电平与共地。 |
+docs/problems/i2c-speedup-read-errors.md:44:| 从波形识别事务与地址、ACK | 原零基础概念列出 START、地址、第九应答位及七位地址，但没有如何从波形开始数位 | **原第一个卡点**：不知道 START 后怎样数、谁在第九位拉低，也不能区分地址 NACK 和读末尾正常 NACK。已在[从两根线读到应答](../deep/i2c-spi-uart-timing.md#从两根线读到应答)补桥接；先用下方练习数位。 |
+docs/problems/i2c-speedup-read-errors.md:45:| 理解提速为何影响波形 | [原理深入](../deep/i2c-spi-uart-timing.md#原理深入)给出开漏、RC、上升时间以及时序边界 | 算 4.7 kΩ、100 pF，再按模式比较；测接收端，不能仅凭解码器判电气合格。 |
+docs/problems/i2c-speedup-read-errors.md:51:先读[从两根线读到应答](../deep/i2c-spi-uart-timing.md#从两根线读到应答)，再读[上拉与上升时间原理](../deep/i2c-spi-uart-timing.md#原理深入)：开漏释放后电阻给总电容充电，边沿占用可用时间；提速后采样窗口缩短，原先可工作的边沿或建立保持时间可能不足。它只是可能机制，波形、实际门限和器件时序须共同核对。总线事务可能包含寄存器写入、重复 START 和读取，具体顺序按器件手册。
+docs/routes/circuit-and-signal.md:12:6. **开漏总线释放后电压缓慢上升，过慢时可能通信失败** → 学[I2C 上拉与上升时间](../deep/i2c-spi-uart-timing.md#原理深入) → 纸算 4.7 kΩ、100 pF 的 30% 至 70% 上升时间，并按实际器件和总线模式查允许值；有安全测量条件再在接收端观测 → 一阶估算约 398 ns，是否合格须比较实际限值并实测 → 卡点：上拉过大上升慢，过小可能超出灌电流能力，不能随意改阻值。
+docs/routes/circuit-and-signal.md:22:| I2C 无应答：空闲时 SDA、SCL 实际电压及释放后的上升时间如何？ | 线一直低或升不上门限 → [上拉和开漏](../deep/i2c-spi-uart-timing.md#原理深入) → 查供电、短路、拉低方及负载；电平与边沿满足规格 → [故障案例](../deep/i2c-spi-uart-timing.md#常见故障案例与定位) → 查地址、复位及事务时序。 |
+docs/routes/circuit-and-signal.md:36:| ekb-doc-000183 | [docs/deep/i2c-spi-uart-timing.md：I2C/SPI/UART 时序深度](../deep/i2c-spi-uart-timing.md#原理深入) | 原理深入、常见故障案例与定位 | 总线上拉与排查 | 电平、时间 |
+docs/routes/time-and-dataflow.md:7:1. **同一个信号会反复变化，事件有先后和间隔** → 学[串行时序零基础概念](../deep/i2c-spi-uart-timing.md#零基础概念)和[时间线桥接](#画时间线) → 画出 0、10、20 ms 三次采样及 3、13、23 ms 的对应处理完成 → 相邻采样周期为 10 ms，每次采样到完成的延迟为 3 ms → 卡点：周期、延迟、截止时间和超时不是同一个量。
+docs/routes/time-and-dataflow.md:12:6. **外设持续收字节，软件处理不及时就可能溢出** → 学[串行时序原理](../deep/i2c-spi-uart-timing.md#原理深入)及[串口丢字节分支](../diagnosis/serial-byte-loss.md#分支决策表) → 计算 115200 baud、8N1 理想每字节时间，画接收、暂存和取走的路径 → 约 86.8 µs/字节，实际服务窗口仍取决于 FIFO、阈值与已有占用 → 卡点：波特率不是有效字节率；计算值不等于目标板实测。
+docs/routes/time-and-dataflow.md:30:| 串口偶尔丢字节：保存外设溢出标志和软件队列满计数，观测与丢失的时间关系 | 硬件溢出增加 → [串口与服务间隔](../deep/i2c-spi-uart-timing.md#原理深入) → 测最坏服务延迟及 FIFO 余量；软件满计数增加 → [队列故障](../../01-基础知识/环形缓冲与静态内存池设计.md#常见故障与排查) → 测生产、消费和突发；均未增加 → [丢字节分支](../diagnosis/serial-byte-loss.md#分支决策表) → 检查线路、帧错误及计数覆盖范围。 |
+docs/routes/time-and-dataflow.md:34:| 周期输出不均匀：同时记录触发时刻和处理完成时刻 | 触发已不均匀 → [时序原理](../deep/i2c-spi-uart-timing.md#零基础概念) → 查时钟与触发源；触发均匀而完成抖动 → [实时性预算](../../03-企业级项目全流程/实时性预算与WCET估算.md#原理与边界) → 分解等待、执行和中断干扰。 |
+docs/routes/time-and-dataflow.md:46:| ekb-doc-000183 | [docs/deep/i2c-spi-uart-timing.md：I2C/SPI/UART 时序深度](../deep/i2c-spi-uart-timing.md#零基础概念) | 零基础概念、原理深入 | 周期、协议开销、字节时间 | 时间、比特 |
+docs/stage19-host-verification.md:139:- `ekb-doc-000070` [Flash写入失败](../05-问题速查/Flash写入失败.md)
+docs/stage2-checklist.md:30:- [I2C/SPI/UART 时序深度](deep/i2c-spi-uart-timing.md)：D06，`ekb-doc-000183`。
+docs/stage3-checklist.md:16:| [分析 RAM、Flash、栈与执行时间](../skills/analyze-resources/SKILL.md) | [stack.py](../skills/analyze-resources/stack.py)；[运行记录](../skills/analyze-resources/run-record.md) | 0 |
+docs/stage3-checklist.md:24:样例中的 SPI 建立时间和数据手册保持时间不合格、协议观察结果有一处不一致、OTA 模型有一条恢复路径缺失；这些是脚本报告出的待处理项，并非脚本运行失败。
+docs/verification-audit-2026-12-02.md:10:| ekb-doc-000183 | 待复核 | 待复核 | `docs/deep/i2c-spi-uart-timing.md` 的验证实验；`eval/results-2026-12-02.md`；主机示例，非目标硬件验证 |
+05-问题速查/Flash写入失败.md:3:title: "Flash写入失败"
+05-问题速查/Flash写入失败.md:7:keywords: ["Flash写入失败", "问题速查", "故障", "Flash", "HardFault", "STM32"]
+05-问题速查/Flash写入失败.md:10:user_tasks: ["排查Flash写入失败"]
+05-问题速查/Flash写入失败.md:14:sources: [{"location": "05-问题速查/Flash写入失败.md", "note": "原文定位；不代表独立验证证据"}]
+05-问题速查/Flash写入失败.md:20:# Flash写入失败
+05-问题速查/Flash写入失败.md:45:- 面试：练习Flash 与存储布局，阅读[STM32](../04-面试题库/STM32.md)，结合实测结果说明定位过程。
+08-工具链与调试/Keil.md:49:纸面案例：假设构建成功但下载后行为异常，先保存目标配置、编译日志和 map 文件，确认选择的器件、Flash 算法及内存区与板卡一致；再对照下载日志与读取校验结果。编译成功本身不证明烧录成功。
+08-工具链与调试/优化等级与代码尺寸取舍.md:31:- Flash、RAM、栈、执行时间和功耗应分别测量。
+08-工具链与调试/优化等级与代码尺寸取舍.md:73:- 分别记录 Flash 加载大小、静态 RAM 和运行期栈峰值。
+08-工具链与调试/优化等级与代码尺寸取舍.md:90:- 设同一固件需要满足 Flash、RAM 和实时三个预算。
+08-工具链与调试/优化等级与代码尺寸取舍.md:99:- 统计 Flash 时需包含 .data 的加载副本。
+08-工具链与调试/优化等级与代码尺寸取舍.md:105:- 缓存、Flash 等待周期和分支布局都可能影响结果。
+08-工具链与调试/优化等级与代码尺寸取舍.md:114:- 没有缓存的 MCU 也可能受 Flash 等待周期影响。
+08-工具链与调试/Map文件与符号分析.md:27:- 能够用 map 和 ELF 解释 Flash、RAM 及符号来源。
+08-工具链与调试/Map文件与符号分析.md:32:- 文件大小不等于实际烧录 Flash 占用。
+08-工具链与调试/Map文件与符号分析.md:43:- 初始化数据常在 Flash 存放初值，启动时复制到 RAM。
+08-工具链与调试/Map文件与符号分析.md:72:- 计算各 Flash 区域内实际加载段所占范围。
+08-工具链与调试/Map文件与符号分析.md:74:- 确认 .data 的 Flash 初值与 RAM 运行副本都被计入。
+08-工具链与调试/Map文件与符号分析.md:90:- 假设链接脚本将 Flash 起点设为 0x08000000。
+08-工具链与调试/Map文件与符号分析.md:96:- 在没有其他加载段和填充的简化模型中，Flash 至少需要 22 KiB。
+08-工具链与调试/Map文件与符号分析.md:97:- 其中 2 KiB 是 .data 在 Flash 中的初始化副本。
+08-工具链与调试/Map文件与符号分析.md:107:- 对双镜像或 Bootloader 系统，应用 Flash 起点可能发生偏移。
+08-工具链与调试/Map文件与符号分析.md:135:- ELF 文件很大不等于 Flash 超限，先区分调试段。
+08-工具链与调试/OpenOCD.md:49:纸面案例：假设 OpenOCD 启动后能连接目标但无法暂停，保存配置文件、探针接口速度和完整日志；依次核对目标型号配置、复位接线及供电。连接成功只说明调试链路已有响应，不能证明 Flash 编程成功。
+
+exec
+/bin/bash -lc "rg -n -i --hidden -g '"'!.git'"' '热.?启动|热复位|reset.*flash|flash.*reset|sigrok-cli|0x9f|深度掉电|四线模式' ." in /tmp/eval-old
+ succeeded in 0ms:
+./02-进阶知识/复位电路与电平转换故障排查.md:82:- 覆盖冷启动、热启动、缓慢上电、短暂跌落和掉电再上电。
+./docs/problems/global-init-before-main.md:105:本例主机 ELF 由操作系统加载器映射文件并提供零填充内存，运行库完成启动及适用的构造调用；没有 MCU 的 Flash 到 RAM 复制循环。段头只是布局证据，主机的 VMA/LMA 和固定地址不能套用于 MCU。典型裸机目标由 `Reset_Handler` 和链接脚本符号配合复制、清零并调用所需构造初始化；本 C 演示也没有证明 C++ 构造函数在目标上执行。
+
+exec
+/bin/bash -lc "rg -n '"'^(#|.*触发|.*采样率|.*原始波形)'"' '08-工具链与调试/示波器与逻辑分析仪实战.md' '08-工具链与调试/逻辑分析仪.md' '08-工具链与调试/OpenOCD.md' 'docs/deep/i2c-spi-uart-timing.md'" in /tmp/eval-old
+ succeeded in 0ms:
+docs/deep/i2c-spi-uart-timing.md:31:# I2C/SPI/UART 时序深度
+docs/deep/i2c-spi-uart-timing.md:33:## 学习地图
+docs/deep/i2c-spi-uart-timing.md:43:### 延伸阅读与跳转理由
+docs/deep/i2c-spi-uart-timing.md:53:## 零基础概念
+docs/deep/i2c-spi-uart-timing.md:91:### 从两根线读到应答
+docs/deep/i2c-spi-uart-timing.md:100:## 原理深入
+docs/deep/i2c-spi-uart-timing.md:148:- 总线频率不等于应用采样率，软件排队和设备内部转换还会增加延时
+docs/deep/i2c-spi-uart-timing.md:156:## 工程取舍
+docs/deep/i2c-spi-uart-timing.md:167:## 可运行代码示例
+docs/deep/i2c-spi-uart-timing.md:174:#include <stdio.h>
+docs/deep/i2c-spi-uart-timing.md:175:#include <stdlib.h>
+docs/deep/i2c-spi-uart-timing.md:189:## 常见故障案例与定位
+docs/deep/i2c-spi-uart-timing.md:209:- 协议解码器设置错误也会产生假象，先对照原始波形
+docs/deep/i2c-spi-uart-timing.md:215:## 验证实验
+docs/deep/i2c-spi-uart-timing.md:235:- 记录探头接地位置、电压、线长、电容估计、采样率及设备型号
+docs/deep/i2c-spi-uart-timing.md:239:- 对照实际手册规定的阈值、建立保持和允许误差，保存原始波形
+docs/deep/i2c-spi-uart-timing.md:243:### 已执行的主机编译与运行
+docs/deep/i2c-spi-uart-timing.md:260:## 来源
+08-工具链与调试/OpenOCD.md:20:# OpenOCD
+08-工具链与调试/OpenOCD.md:24:## 核心概念
+08-工具链与调试/OpenOCD.md:28:## 原理详解
+08-工具链与调试/OpenOCD.md:45:## 实战示例
+08-工具链与调试/OpenOCD.md:51:## 常见坑与排查
+08-工具链与调试/OpenOCD.md:58:## 面试怎么问
+08-工具链与调试/OpenOCD.md:64:## 延伸阅读
+08-工具链与调试/逻辑分析仪.md:20:# 逻辑分析仪
+08-工具链与调试/逻辑分析仪.md:24:## 核心概念
+08-工具链与调试/逻辑分析仪.md:26:逻辑分析仪记录数字电平变化并辅助解码协议。 换句话说，先明确它要解决的问题和使用边界，再选择实现方法。采样率、电平阈值和缓冲深度决定观测范围；解码器不能替代电气测量。 术语与接口必须结合具体芯片、工具版本和系统约束理解，不能只凭名称推断兼容性。
+08-工具链与调试/逻辑分析仪.md:28:## 原理详解
+08-工具链与调试/逻辑分析仪.md:36:采样率、电平阈值和缓冲深度决定观测范围；解码器不能替代电气测量。 分析时先确认输入条件，再检查处理过程，最后用可观察结果验证。对硬件，要同时考虑供电、时钟、复位、引脚与外部电路；对软件，要明确数据所有权、执行上下文、边界条件和错误恢复。涉及型号相关的引脚、寄存器及电气参数时，以该器件的数据手册、参考手册和勘误为准。
+08-工具链与调试/逻辑分析仪.md:45:## 实战示例
+08-工具链与调试/逻辑分析仪.md:47:共地后先看原始波形，再核对采样率与协议解码参数。
+08-工具链与调试/逻辑分析仪.md:49:纸面案例：假设数字采样记录中相邻上升沿时间为 10 µs 和 18 µs，周期为 8 µs，对应 125 kHz。检查采样率、阈值与共地；数字解码结果不能替代对边沿质量和电压幅度的模拟测量。
+08-工具链与调试/逻辑分析仪.md:51:## 常见坑与排查
+08-工具链与调试/逻辑分析仪.md:58:## 面试怎么问
+08-工具链与调试/逻辑分析仪.md:64:## 延伸阅读
+08-工具链与调试/示波器与逻辑分析仪实战.md:20:# 示波器与逻辑分析仪实战
+08-工具链与调试/示波器与逻辑分析仪实战.md:22:## 核心概念
+08-工具链与调试/示波器与逻辑分析仪实战.md:29:## 原理详解
+08-工具链与调试/示波器与逻辑分析仪实战.md:31:测量前确认信号电压范围、参考地、探头衰减和仪器输入限制。示波器设置合适量程、触发和时基，缩短接地回路，并核对探头补偿；分析仪选择兼容的逻辑阈值及足够采样率，先看原始边沿再相信解码。电源纹波测量应控制探头回路，不能把仪器噪声直接当作产品纹波。
+08-工具链与调试/示波器与逻辑分析仪实战.md:37:触发设置决定能否捕获真正的问题：可以先用稳定边沿建立基线，再依据异常脉宽、超时或协议条件选择仪器支持的触发方式。示波器采样率与记录长度共同影响时间窗口，放大后的波形不一定包含足够的原始采样点；分析仪的时间分辨率也会影响脉宽测量。比较两个通道时，注意探头延迟差和连接位置；协议分析时同时观察时钟与数据，检查建立保持关系。保存原始波形、量程、探头设置和接线照片，才能让其他人复核结论并重复测量。
+08-工具链与调试/示波器与逻辑分析仪实战.md:41:## 实战示例
+08-工具链与调试/示波器与逻辑分析仪实战.md:48:#include <stdio.h>
+08-工具链与调试/示波器与逻辑分析仪实战.md:60:## 常见坑与排查
+08-工具链与调试/示波器与逻辑分析仪实战.md:62:协议解码错误可能来自采样率不足、阈值错误、触发位置或参数设置错误。测量高压、隔离域或非共地系统时，必须按仪器和探头手册选择适当隔离及连接方式；普通接地夹可能造成短路。
+08-工具链与调试/示波器与逻辑分析仪实战.md:67:## 面试怎么问
+08-工具链与调试/示波器与逻辑分析仪实战.md:76:## 延伸阅读
+08-工具链与调试/示波器与逻辑分析仪实战.md:82:## 总结
+
+exec
+/bin/bash -lc "rg -n 'reset (run|halt)|monitor reset|SPI.*初始化|SPI.*复用' '08-工具链与调试' '02-进阶知识' docs -g '*.md'" in /tmp/eval-old
+ exited 1 in 0ms:
+exec
+/bin/bash -lc "sed -n '119,137p;189,212p;233,259p' docs/deep/i2c-spi-uart-timing.md" in /tmp/eval-old
+ succeeded in 0ms:
+
+- 地址读写可能要求寄存器地址阶段和重复 START，不能只计算数据字节
+
+- SPI 片选有效后需要满足器件规定的建立时间才能发第一个时钟
+
+- CPOL=0 时空闲为低，CPOL=1 时空闲为高
+
+- CPHA=0 在第一个有效边沿采样，CPHA=1 在第二个有效边沿采样
+
+- 有效边沿是离开空闲电平的边沿，并非固定上升沿
+
+- SPI 模式还需匹配位序、数据字长和片选有效电平
+
+- 以 1 MHz 传 24 位理想用时 24 µs，不含片选延时与字间间隙
+
+- SPI 读操作通常需要发送命令或虚拟数据来产生时钟
+
+- 控制器 FIFO、DMA 和软件切换片选可能制造额外间隙
+
+## 常见故障案例与定位
+
+- I2C 地址无 ACK：先确认供电、共地、七位地址和读写位约定
+
+- 测量 SDA 与 SCL 的高低电平和上升时间，再检查设备复位和使能
+
+- 地址 ACK 但数据错误：核对寄存器地址宽度、重复 START 和字节顺序
+
+- SCL 长期为低：区分设备拉伸、短路与控制器配置，不能立即强制驱动高
+
+- SPI 返回全 0 或全 1：检查片选、MISO 驱动、供电和空闲电平
+
+- SPI 数据按位错位：核对 CPOL、CPHA、首位建立和采样边沿
+
+- SPI 偶发错误：降低速率对照，测量片选建立保持和边沿完整性
+
+- UART 乱码：核对两端时钟、波特率、位数、校验、停止位与地线
+
+- UART 丢字节：读取溢出标志，分析 FIFO 服务延迟与流控
+
+- 协议解码器设置错误也会产生假象，先对照原始波形
+
+- 只改一个变量并保存前后波形，避免把多个因素同时改变
+
+- 目标实验方案：准备对应开发板、器件、示波器与逻辑分析仪
+
+- 记录探头接地位置、电压、线长、电容估计、采样率及设备型号
+
+- 在器件引脚测 I2C 上升时间、SPI 采样边沿与 UART 位周期
+
+- 对照实际手册规定的阈值、建立保持和允许误差，保存原始波形
+
+- 目标硬件实验未执行；协议计算不证明实际波形合规
+
+### 已执行的主机编译与运行
+
+环境：Linux 主机，`gcc (Debian 14.2.0-19) 14.2.0`；核查与运行日期：2026-12-02。
+
+```sh
+gcc -std=c11 -Wall -Wextra -Werror -O2 /tmp/ekb-stage2/bus.c -o /tmp/ekb-stage2/bus
+/tmp/ekb-stage2/bus
+```
+
+实际标准输出：
+
+```text
+I2C=270.0 us SPI=24.0 us UART_8N1=86.81 us
+```
+
+编译与运行均成功，程序退出码为 0；结果只覆盖示例输入和此主机环境。
+
+
+exec
+/bin/bash -lc "rg -n 'python|setup_ns|hold_ns|不|边界' skills/build-peripheral-driver/example.md skills/build-peripheral-driver/timing.py" in /tmp/eval-old
+ succeeded in 0ms:
+skills/build-peripheral-driver/timing.py:1:#!/usr/bin/env python3
+skills/build-peripheral-driver/timing.py:20:            raise ValueError('分频候选不能为空')
+skills/build-peripheral-driver/timing.py:28:            print(f'UART: 分频={div:g}, 波特率={actual:.3f}, 误差={error:+.3f}%, ' + ('合格' if abs(error) <= tolerance else '不合格'))
+skills/build-peripheral-driver/timing.py:30:            # 速率不得超过目标，避免选择超出外设最大频率的值。
+skills/build-peripheral-driver/timing.py:36:                print(f'{bus.upper()}: 无不超过目标频率的分频，频率不合格')
+skills/build-peripheral-driver/timing.py:47:                print(f"  {field}: {measured:g} ns，最低 {limit:g} ns，{'合格' if measured >= limit else '不合格'}")
+skills/build-peripheral-driver/example.md:8:{"i2c":{"clock_hz":8000000,"target_hz":100000,"divisors":[40,80,160],"setup_ns":300,"min_setup_ns":250,"hold_ns":100,"min_hold_ns":80},"spi":{"clock_hz":8000000,"target_hz":2000000,"divisors":[2,4,8],"setup_ns":40,"min_setup_ns":50,"hold_ns":30,"min_hold_ns":20},"uart":{"clock_hz":8000000,"target_hz":115200,"divisors":[68,69,70],"max_error_percent":2}}
+skills/build-peripheral-driver/example.md:13:I2C 为 100000 Hz 且两项时间合格；SPI 为 2000000 Hz，建立时间不合格；UART 使用分频 69，误差约 +0.644%，合格。 命令退出码为 0 表示输入已处理；该样例不证明实际硬件或完整任务通过。
+
+codex
+1. **先查什么**  
+   先确认这次热重启的复位来源，以及它是否复位了 Flash。用示波器在 Flash 芯片引脚处测 `VCC` 和 `RESET`（若该器件有独立复位脚），对比冷启动与热重启的电压、复位脉宽，以及复位释放到首次读 ID 的间隔。同时抓首次读 ID 的 `CS`、`SCK`、`MOSI`、`MISO`，确认 `0xFF` 是否对应读回期间 `MISO` 始终为高。
+
+2. **知识库条目**
+
+   - 「操作步骤与决策」要求结合供电、复位波形和 MCU 复位原因判断实际复位来源。「验证方法」要求覆盖冷热启动，并同步记录供电、复位和接口使能。[02-进阶知识/复位电路与电平转换故障排查.md:50](/tmp/eval-old/02-进阶知识/复位电路与电平转换故障排查.md:50) · [验证方法，第 81 行](/tmp/eval-old/02-进阶知识/复位电路与电平转换故障排查.md:81)
+   - 「常见故障案例与定位」的对应条目是“SPI 返回全 0 或全 1”，要求检查片选、MISO 驱动、供电和空闲电平。「原理深入」给出片选建立时间及 CPOL/CPHA 的检查依据。[docs/deep/i2c-spi-uart-timing.md:199](/tmp/eval-old/docs/deep/i2c-spi-uart-timing.md:199) · [原理深入，第 122 行](/tmp/eval-old/docs/deep/i2c-spi-uart-timing.md:122)
+
+3. **最小复现与测量**  
+   同一块板、同一固件，先断电再上电，记录现有读 ID 操作的第一帧和返回字节。随后保持供电，用原来触发故障的方式热重启，记录同一操作的第一帧。采集窗口覆盖重启前到首帧结束，保存原始波形。热重启时若 Flash 的 `RESET` 没有边沿，可用首个 `CS` 有效边沿触发，并保留足够的触发前记录。沿用冷启动成功的读 ID 事务，命令字节和读回长度取自现有实现。
+
+4. **如何区分根因**
+
+   | 候选根因 | 区分依据 |
+   |---|---|
+   | Flash 复位或供电时序异常 | 若热重启的 `CS/SCK/MOSI` 与冷启动成功帧一致，但 Flash 供电跌落、复位脉宽不足，或首帧早于器件要求的复位恢复时间，优先查这一路。若 Flash 保持供电且未收到复位，只能先确认这次 MCU 重启没有让它经历与冷启动相同的复位过程。 |
+   | 主控热重启后的 SPI 初始化或采样异常 | 若 Flash 供电和适用的复位时序合格，但热启动首帧缺片选、缺时钟、命令位不同或采样边沿不同，查 SPI 初始化、引脚复用和片选控制。若 Flash 端 `MISO` 已有与冷启动一致的有效数据，而软件仍读到 `0xFF`，对比 MCU 端的 `MISO`，再查输入路径或采样配置。 |
+
+5. **证据边界**  
+   目前只有用户报告的冷热启动差异，复位脚波形尚未测量。库中条目支持上述排查顺序和判据，未找到这个 SPI Flash 热重启现象的专用实测记录。器件型号、复位拓扑和实际波形未知，`0xFF` 本身不足以判定哪一支成立。以上为待执行的测量方案，未进行实板验证，未修改任何文件。
+tokens used
+52,776

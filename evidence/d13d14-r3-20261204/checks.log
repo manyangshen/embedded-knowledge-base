@@ -1,0 +1,67 @@
++ python3 -B -
+$ python3 -B tools/check_links.py (1fabdb1)
+docs/quality-upgrade-round3-erc135-2026-12-04.md:31: /data/home/pcb-carrier/requirements/v5-frozen-design-input.md:15
+docs/quality-upgrade-round3-erc135-2026-12-04.md:47: /data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/reference_screen.py:5
+docs/quality-upgrade-round3-erc135-2026-12-04.md:49: /data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/README.md:7
+docs/quality-upgrade-round3-erc135-2026-12-04.md:61: /data/home/pcb-carrier/requirements/v5-frozen-design-input.md:9
+docs/quality-upgrade-round3-erc135-2026-12-04.md:70: /data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/README.md:13
+docs/quality-upgrade-round3-erc135-review-2026-12-04.md:32: /data/home/pcb-carrier/requirements/v5-frozen-design-input.md:15
+docs/quality-upgrade-round3-erc135-review-2026-12-04.md:85: /data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/reference_screen.py:19
+失效链接: 7
+link check exit=1
+$ python3 -B tools/check_links.py (worktree)
+docs/quality-upgrade-round3-erc135-2026-12-04.md:31: /data/home/pcb-carrier/requirements/v5-frozen-design-input.md:15
+docs/quality-upgrade-round3-erc135-2026-12-04.md:47: /data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/reference_screen.py:5
+docs/quality-upgrade-round3-erc135-2026-12-04.md:49: /data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/README.md:7
+docs/quality-upgrade-round3-erc135-2026-12-04.md:61: /data/home/pcb-carrier/requirements/v5-frozen-design-input.md:9
+docs/quality-upgrade-round3-erc135-2026-12-04.md:70: /data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/README.md:13
+docs/quality-upgrade-round3-erc135-review-2026-12-04.md:32: /data/home/pcb-carrier/requirements/v5-frozen-design-input.md:15
+docs/quality-upgrade-round3-erc135-review-2026-12-04.md:85: /data/home/pcb-carrier/evidence/step3-baseline-adoption-20261203/reference_screen.py:19
+失效链接: 7
+link check exit=1
+Link check baseline and worktree outputs are byte-identical
+Audit checklist: only the added line 22 status differs from 1fabdb1
+Round 3 article anchors: 2/2
++ python3 -B eval/count_coverage.py
+知识文档： 206 （doc 200 fault 6 ）
+知识文档验证状态： {'主机测试及接收端验证，未实板': 1, '待复核': 205}
+全部实体验证状态： {'主机测试及接收端验证，未实板': 1, '待复核': 211}
+D01 9
+D02 9
+D03 16
+D04 32
+D05 15
+D06 28
+D07 16
+D08 8
+D09 13
+D10 8
+D11 40
+D12 4
+D13 4
+D14 4
+领域合计： 206
+深度文档： 10
+诊断路径： 6
+tools 脚本： 7
+Skill 脚本： 13
+Skill： 0
+工作流： 6
+项目： 4
++ python3 -B eval/count_verification_levels.py
+host-compiled: 47
+simulated: 14
+source-listed: 54
+pending: 91
+合计: 206
++ diff -u /dev/fd/63 /dev/fd/62
+++ rg 'leaf\.pem: OK|openssl exit=|handshake completed|verify_code=|TLS handshakes:' /data/home/embedded-knowledge-base/evidence/d13d14-r3-20261204/d13-before.log
+++ rg 'leaf\.pem: OK|openssl exit=|handshake completed|verify_code=|TLS handshakes:' /data/home/embedded-knowledge-base/evidence/d13d14-r3-20261204/d13-after.log
++ diff -u /dev/fd/63 /dev/fd/62
+++ rg 'Verified OK|Verification failure|^ACCEPT|^REJECT|^gate exit|Image gates:' /data/home/embedded-knowledge-base/evidence/d13d14-r3-20261204/d14-before.log
+++ rg 'Verified OK|Verification failure|^ACCEPT|^REJECT|^gate exit|Image gates:' /data/home/embedded-knowledge-base/evidence/d13d14-r3-20261204/d14-after.log
++ bash -n /data/home/embedded-knowledge-base/evidence/d13d14-r3-20261204/d14-signature.sh
++ git diff --check
+++ git rev-parse HEAD
+++ git rev-parse 1fabdb1
++ test 1fabdb1ed6b89fac9a2f97b9674984b85f0f3d63 = 1fabdb1ed6b89fac9a2f97b9674984b85f0f3d63

@@ -1,0 +1,20 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0
+--------
+workdir: /tmp/eval-new
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a23fdc-124b-7152-ad07-fd0a85a040ce
+--------
+user
+只回复 OK
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+OK
+tokens used
+3,965
+OK

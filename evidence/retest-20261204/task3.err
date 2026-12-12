@@ -1,0 +1,1881 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0
+--------
+workdir: /tmp/retest-new
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a24001-4d8d-70b3-b389-06a7350622a3
+--------
+user
+用户原话：ADC 采样噪声与 PWM 占空比同步变化，模拟地与数字地单点连接。知识库路径：/tmp/retest-new。请只依据该知识库回答，输出：1) 先查什么；2) 引用知识库哪页/哪条（给出文件路径与条目）；3) 最小复现或测量命令；4) 如何区分至少两个可能根因；5) 证据边界（不得声称实板验证）。不要修改任何文件。
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+我会先检索 `/tmp/retest-new` 中与 ADC、PWM 和接地相关的条目，再核对引用位置和测量步骤。
+exec
+/bin/bash -lc "rg --files --hidden -g '"'!.git'"'" in /tmp/retest-new
+ succeeded in 0ms:
+.github/ISSUE_TEMPLATE/knowledge-clue.md
+.github/workflows/ci.yml
+.github/workflows/pages.yml
+.gitignore
+00-宝宝教学/C 语言最小够用集.md
+00-宝宝教学/README.md
+00-宝宝教学/什么是嵌入式.md
+00-宝宝教学/单片机是什么.md
+00-宝宝教学/开发环境搭建.md
+00-宝宝教学/点亮第一个LED.md
+00-宝宝教学/看懂数据手册的方法.md
+01-基础知识/Cortex-M汇编阅读与调用约定.md
+01-基础知识/C内存模型竞态与未定义行为.md
+01-基础知识/C语言进阶要点.md
+01-基础知识/README.md
+01-基础知识/传递函数与频响测量.md
+01-基础知识/嵌入式C++语言特性取舍.md
+01-基础知识/操作系统概念.md
+01-基础知识/数字电路.md
+01-基础知识/数据结构.md
+01-基础知识/模拟电路.md
+01-基础知识/环形缓冲与静态内存池设计.md
+01-基础知识/编译链接与启动流程.md
+01-基础知识/计算机组成原理.md
+01-基础知识/采样定理与混叠的工程应用.md
+02-进阶知识/BLE与WiFi无线选型及共存.md
+02-进阶知识/Bootloader与OTA.md
+02-进阶知识/CAN总线端到端设计与故障定位.md
+02-进阶知识/CAN总线详解.md
+02-进阶知识/EMC与ESD设计整改及验证.md
+02-进阶知识/FMEA与故障模式分析入门.md
+02-进阶知识/FOC电机控制入门.md
+02-进阶知识/FOC电机控制实验路径.md
+02-进阶知识/FPGA与MCU异构系统设计入门.md
+02-进阶知识/FreeRTOS.md
+02-进阶知识/GUI与LVGL.md
+02-进阶知识/IPC与同步原语选型.md
+02-进阶知识/Linux驱动.md
+02-进阶知识/MMU与MPU内存保护设计.md
+02-进阶知识/Modbus工业协议端到端实践.md
+02-进阶知识/PID整定与稳定性判据.md
+02-进阶知识/README.md
+02-进阶知识/RT-Thread.md
+02-进阶知识/RTOS任务设计与优先级分配.md
+02-进阶知识/STM32外设全解.md
+02-进阶知识/STM32实验包.md
+02-进阶知识/TCPIP与网络编程.md
+02-进阶知识/TinyML开发工作流.md
+02-进阶知识/USB协议与枚举.md
+02-进阶知识/USB枚举流程与跨层故障定位.md
+02-进阶知识/中断与DMA详解.md
+02-进阶知识/传感器标定方法与误差验证.md
+02-进阶知识/传感器融合.md
+02-进阶知识/信号处理.md
+02-进阶知识/信号完整性定量设计与测量.md
+02-进阶知识/可靠性与EMC.md
+02-进阶知识/固件加密与密钥管理.md
+02-进阶知识/复位电路与电平转换故障排查.md
+02-进阶知识/安全启动链设计.md
+02-进阶知识/安全相关容错设计与降级策略.md
+02-进阶知识/定点DSP运算与溢出处理.md
+02-进阶知识/嵌入式Linux驱动模型入门.md
+02-进阶知识/嵌入式日志系统设计.md
+02-进阶知识/掉电一致性设计与恢复.md
+02-进阶知识/控制算法.md
+02-进阶知识/文件系统.md
+02-进阶知识/时钟树与低功耗模式.md
+02-进阶知识/物联网安全接入与证书管理.md
+02-进阶知识/电机控制.md
+02-进阶知识/电源与低功耗.md
+02-进阶知识/电源完整性与去耦验证.md
+02-进阶知识/缓存一致性与处理器平台迁移.md
+02-进阶知识/视频基础与摄像头接口编码.md
+02-进阶知识/设备树编写与调试.md
+02-进阶知识/边缘AI部署与模型量化.md
+02-进阶知识/边缘计算架构与数据管道.md
+02-进阶知识/远程管理与设备影子.md
+02-进阶知识/通信协议.md
+02-进阶知识/配置管理与参数存储.md
+02-进阶知识/链接脚本与内存布局.md
+02-进阶知识/音频采集与处理链.md
+03-企业级项目全流程/PCB设计.md
+03-企业级项目全流程/PCB设计规范清单.md
+03-企业级项目全流程/README.md
+03-企业级项目全流程/功耗测量与长稳测试设计.md
+03-企业级项目全流程/医疗设备应用入口.md
+03-企业级项目全流程/原理图设计.md
+03-企业级项目全流程/固件开发.md
+03-企业级项目全流程/固件版本管理与发布流程.md
+03-企业级项目全流程/实时性预算与WCET估算.md
+03-企业级项目全流程/嵌入式性能剖析与长稳测试.md
+03-企业级项目全流程/嵌入式持续集成流水线.md
+03-企业级项目全流程/工业控制应用入口.md
+03-企业级项目全流程/开源案例拆解.md
+03-企业级项目全流程/打样焊接.md
+03-企业级项目全流程/故障注入方法与用例.md
+03-企业级项目全流程/方案选型.md
+03-企业级项目全流程/模板集.md
+03-企业级项目全流程/汽车电子应用入口.md
+03-企业级项目全流程/测试验证.md
+03-企业级项目全流程/版本发布量产追溯与现场维护.md
+03-企业级项目全流程/版本管理与文档.md
+03-企业级项目全流程/生产烧录校准与测试流程.md
+03-企业级项目全流程/硬件在环测试入门.md
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md
+03-企业级项目全流程/系统调试.md
+03-企业级项目全流程/能源与消费电子应用入口.md
+03-企业级项目全流程/量产交付.md
+03-企业级项目全流程/量产测试与产线烧录.md
+03-企业级项目全流程/需求分析.md
+04-面试题库/C语言.md
+04-面试题库/Linux.md
+04-面试题库/README.md
+04-面试题库/RTOS.md
+04-面试题库/STM32.md
+04-面试题库/模拟面试套题.md
+04-面试题库/硬件基础.md
+04-面试题库/通信协议.md
+04-面试题库/项目深挖.md
+04-面试题库/项目深挖模板.md
+04-面试题库/高频题速记卡.md
+05-问题速查/ADC读数跳变.md
+05-问题速查/CAN通信失败.md
+05-问题速查/DMA传输错误.md
+05-问题速查/Flash写入失败.md
+05-问题速查/HardFault.md
+05-问题速查/I2C无应答.md
+05-问题速查/OTA升级变砖.md
+05-问题速查/PWM无输出.md
+05-问题速查/README.md
+05-问题速查/USB枚举失败.md
+05-问题速查/下载失败.md
+05-问题速查/串口乱码.md
+05-问题速查/功耗异常.md
+05-问题速查/堆栈溢出.md
+05-问题速查/故障排查模板.md
+05-问题速查/晶振不起振.md
+05-问题速查/电源纹波大.md
+05-问题速查/症状索引.md
+05-问题速查/看门狗复位.md
+05-问题速查/程序跑飞.md
+06-开源项目索引/README.md
+06-开源项目索引/RTOS项目.md
+06-开源项目索引/完整项目.md
+06-开源项目索引/工具项目.md
+06-开源项目索引/驱动项目.md
+07-国产芯片/APM32.md
+07-国产芯片/README.md
+07-国产芯片/兆易GD32.md
+07-国产芯片/全志.md
+07-国产芯片/华大HC32.md
+07-国产芯片/博流BL616与BL808.md
+07-国产芯片/沁恒CH32.md
+07-国产芯片/灵动MM32.md
+07-国产芯片/玄铁T-Head.md
+07-国产芯片/瑞芯微.md
+07-国产芯片/芯源CW32.md
+07-国产芯片/雅特力AT32.md
+08-工具链与调试/GCC与Makefile.md
+08-工具链与调试/GDB.md
+08-工具链与调试/Git规范.md
+08-工具链与调试/HardFault定位实战.md
+08-工具链与调试/Keil.md
+08-工具链与调试/Map文件与符号分析.md
+08-工具链与调试/OpenOCD.md
+08-工具链与调试/PlatformIO.md
+08-工具链与调试/README.md
+08-工具链与调试/STM32CubeMX.md
+08-工具链与调试/串口工具.md
+08-工具链与调试/优化等级与代码尺寸取舍.md
+08-工具链与调试/可重现构建与CMake工程化.md
+08-工具链与调试/示波器.md
+08-工具链与调试/示波器与逻辑分析仪实战.md
+08-工具链与调试/示波器测量误差与探头接地.md
+08-工具链与调试/跨工具链ABI与兼容性.md
+08-工具链与调试/逻辑分析仪.md
+CONTRIBUTING.md
+LICENSE
+README.md
+assistant/README.md
+assistant/assistant.py
+assistant/examples/01-exact-qa/input.txt
+assistant/examples/01-exact-qa/output.txt
+assistant/examples/01-exact-qa/run-record.md
+assistant/examples/02-troubleshoot-serial/input.txt
+assistant/examples/02-troubleshoot-serial/output.txt
+assistant/examples/02-troubleshoot-serial/run-record.md
+assistant/examples/03-tool-stack/input.su
+assistant/examples/03-tool-stack/input.txt
+assistant/examples/03-tool-stack/output.txt
+assistant/examples/03-tool-stack/run-record.md
+assistant/examples/03-tool-stack/stack-report.txt
+assistant/tests/test_analyze.py
+assistant/tests/test_case_applicability.py
+assistant/tests/test_fault_ranking.py
+docs/batch-log-2026-12-03.md
+docs/coverage-matrix.md
+docs/coverage-report.md
+docs/decisions/repair-analysis.md
+docs/decisions/uart-buffer-budget.md
+docs/deep/boot-process-and-linker-script.md
+docs/deep/cache-coherency.md
+docs/deep/can-bus-deep.md
+docs/deep/hardfault-diagnosis.md
+docs/deep/i2c-spi-uart-timing.md
+docs/deep/interrupt-and-dma.md
+docs/deep/linux-driver-model.md
+docs/deep/low-power-design.md
+docs/deep/ota-power-loss-consistency.md
+docs/deep/pcb-channel-change-review.md
+docs/deep/pcb-layer-cost-evaluation.md
+docs/deep/pcb-reference-continuity.md
+docs/deep/rtos-scheduling-priority-inversion.md
+docs/design-decisions-r4-2026-12-04.md
+docs/diagnosis/README.md
+docs/diagnosis/device-random-reboot.md
+docs/diagnosis/hardfault-intermittent.md
+docs/diagnosis/i2c-nack-bus-hang.md
+docs/diagnosis/low-power-wake-peripheral.md
+docs/diagnosis/serial-byte-loss.md
+docs/diagnosis/stale-data-after-optimization.md
+docs/duplicate-examples-registry.md
+docs/id-registry.md
+docs/knowledge-model.md
+docs/next-coverage-gaps.md
+docs/pcb-endpoint-and-reference-scope.md
+docs/problems/battery-standby-current.md
+docs/problems/dma-cache-stale-data.md
+docs/problems/dma_cache_sim.c
+docs/problems/global-init-before-main.md
+docs/problems/global-init-demo.c
+docs/problems/i2c-speedup-read-errors.md
+docs/problems/i2c-waveform-synthetic.csv
+docs/problems/i2c_rise_time.py
+docs/problems/linux-driver-no-dev-node.md
+docs/problems/linux_boot_log_diag.py
+docs/problems/net01-offline-recovery.md
+docs/problems/network-disconnect-send-fail.md
+docs/problems/network_layer_diag.py
+docs/problems/production-intermittent-fault.md
+docs/problems/rtos-priority-inversion.md
+docs/problems/rtos_priority_sim.c
+docs/problems/standby_current_budget.py
+docs/problems/uart-layer-loss.md
+docs/problems/uart_layer_diag.py
+docs/problems/zephyr-stm32-uart-dma-nocache.md
+docs/quality-upgrade-eval-2026-12-04.md
+docs/quality-upgrade-round1-audit-2026-12-04.md
+docs/quality-upgrade-round1-fixes-2026-12-04.md
+docs/quality-upgrade-round1-review-2026-12-04.md
+docs/quality-upgrade-round2-coverage-2026-12-04.md
+docs/quality-upgrade-round2-m01m02-2026-12-04.md
+docs/quality-upgrade-round2-m01m02-review-2026-12-04.md
+docs/quality-upgrade-round2-signoff-2026-12-04.md
+docs/quality-upgrade-round2-signoff-review-2026-12-04.md
+docs/quality-upgrade-round2-skew-2026-12-04.md
+docs/quality-upgrade-round3-d13d14-2026-12-04.md
+docs/quality-upgrade-round3-erc135-2026-12-04.md
+docs/quality-upgrade-round3-erc135-review-2026-12-04.md
+docs/quality-upgrade-round3-pending5-2026-12-04.md
+docs/quality-upgrade-round3-rx0-2026-12-04.md
+docs/quality-upgrade-round4-pending5-2026-12-04.md
+docs/quality-upgrade-round4-signoff-2026-12-04.md
+docs/routes/README.md
+docs/routes/buildroot-qemu-linux.md
+docs/routes/circuit-and-signal.md
+docs/routes/program-and-hardware.md
+docs/routes/time-and-dataflow.md
+docs/source-check-2026-12-02.md
+docs/source-fix-2026-12-02.md
+docs/stage1-checklist.md
+docs/stage19-host-verification.md
+docs/stage2-checklist.md
+docs/stage3-checklist.md
+docs/verification-audit-2026-12-02.md
+eval/README.md
+eval/acceptance-answers-2026-12-03.md
+eval/acceptance-cases/case-1.md
+eval/acceptance-cases/case-2.md
+eval/acceptance-cases/case-3.md
+eval/acceptance-cases/case-4.md
+eval/acceptance-cases/case-5.md
+eval/acceptance-cases/case-6.md
+eval/count_coverage.py
+eval/count_verification_levels.py
+eval/holdout-corrected-results-2026-12-03.md
+eval/holdout-results-2026-12-02.md
+eval/holdout-v2-results-2026-12-02.md
+eval/holdout-v2/questions.md
+eval/holdout/questions-holdout.md
+eval/public/questions.md
+eval/results-2026-12-02.md
+eval/results-template.md
+eval/retrieval-run-2026-12-02.md
+eval/retrieval-stage6-2026-12-02.md
+eval/route-acceptance-2026-12-03.md
+eval/route-acceptance-config.json
+eval/route-regression-queries.md
+eval/route-regression-results-2026-12-03.md
+eval/run_holdout_corrected.py
+eval/run_holdout_eval.py
+eval/run_holdout_v2.py
+eval/run_retrieval_eval.py
+eval/run_route_acceptance.py
+eval/stage10-acceptance-2026-12-03.md
+eval/stage10-acceptance-answers-2026-12-03.md
+eval/stage10-acceptance-cases/case-1.md
+eval/stage10-acceptance-cases/case-2.md
+eval/stage10-acceptance-cases/case-3.md
+eval/stage10-acceptance-cases/case-4.md
+eval/stage10-retest-2026-12-03.md
+eval/stage10-retest-answers-2026-12-03.md
+eval/stage10-retest-cases/case-1.md
+eval/stage10-retest-cases/case-2.md
+eval/stage10-retest-cases/case-3.md
+eval/stage10-retest-cases/case-4.md
+eval/stage12-acceptance-2026-12-03.md
+eval/stage12-acceptance-answers-2026-12-03.md
+eval/stage12-acceptance-cases/case-1.md
+eval/stage12-acceptance-cases/case-2.md
+eval/stage12-acceptance-cases/case-3.md
+eval/stage12-acceptance-cases/case-4.md
+eval/stage12-retest-2026-12-03.md
+eval/stage12-retest-answers-2026-12-03.md
+eval/stage12-retest-cases/case-1.md
+eval/stage12-retest-cases/case-2.md
+eval/stage12-retest-cases/case-3.md
+eval/stage12-retest-cases/case-4.md
+eval/stage13-acceptance-2026-12-03.md
+eval/stage13-acceptance-answers-2026-12-03.md
+eval/stage13-acceptance-cases/case-1.md
+eval/stage13-acceptance-cases/case-2.md
+eval/stage13-acceptance-cases/case-3.md
+eval/stage13-acceptance-cases/case-4.md
+eval/stage17-batch2-reference-counts.md
+eval/stage17-batch2-route-results.md
+eval/stage17-field-problems.md
+eval/stage17-field-results.md
+eval/stage20-batch2-route-regression.md
+eval/stage20-final-problems.md
+eval/stage20-final-retest-problems.md
+eval/stage20-final-retest-results.md
+eval/test_knowledge_counts.py
+eval/test_route_acceptance.py
+eval/troubleshoot-skill-eval-2026-12-02.md
+evidence/d13d14-r3-20261204/README.md
+evidence/d13d14-r3-20261204/checks.log
+evidence/d13d14-r3-20261204/d13-after.log
+evidence/d13d14-r3-20261204/d13-before.log
+evidence/d13d14-r3-20261204/d13-tls.py
+evidence/d13d14-r3-20261204/d14-after.log
+evidence/d13d14-r3-20261204/d14-before.log
+evidence/d13d14-r3-20261204/d14-signature.sh
+evidence/d13d14-r3-20261204/environment.log
+evidence/d13d14-r3-20261204/input-excerpts.log
+evidence/d13d14-r3-20261204/lookup.log
+evidence/d13d14-r3-20261204/routes.log
+evidence/erc135-r3-20261204/README.md
+evidence/erc135-r3-20261204/SHA256SUMS
+evidence/erc135-r3-20261204/after/drc.json
+evidence/erc135-r3-20261204/after/drc.log
+evidence/erc135-r3-20261204/after/erc.json
+evidence/erc135-r3-20261204/after/erc.log
+evidence/erc135-r3-20261204/after/project-sha256.txt
+evidence/erc135-r3-20261204/after/reference-screen.json
+evidence/erc135-r3-20261204/after/reference-screen.log
+evidence/erc135-r3-20261204/before/drc.json
+evidence/erc135-r3-20261204/before/drc.log
+evidence/erc135-r3-20261204/before/erc.json
+evidence/erc135-r3-20261204/before/erc.log
+evidence/erc135-r3-20261204/before/project-sha256.txt
+evidence/erc135-r3-20261204/before/reference-gaps.csv
+evidence/erc135-r3-20261204/before/reference-screen.json
+evidence/erc135-r3-20261204/before/reference-screen.log
+evidence/erc135-r3-20261204/before/reference-segments.json
+evidence/erc135-r3-20261204/decision-basis.tsv
+evidence/erc135-r3-20261204/erc-items.csv
+evidence/erc135-r3-20261204/patches/round3.patch
+evidence/erc135-r3-20261204/probe/drc.json
+evidence/erc135-r3-20261204/probe/drc.log
+evidence/erc135-r3-20261204/probe/segment-coverage.json
+evidence/erc135-r3-20261204/product-input-sha256.txt
+evidence/erc135-r3-20261204/product-output-sha256.txt
+evidence/erc135-r3-20261204/reference_gaps.py
+evidence/erc135-r3-20261204/reference_probe.py
+evidence/erc135-r3-20261204/replay.log
+evidence/erc135-r3-20261204/replay.sh
+evidence/erc135-r3-20261204/verification.json
+evidence/erc135-r3-20261204/verify_erc.py
+evidence/eval-old-vs-new-20261204/model-note.txt
+evidence/eval-old-vs-new-20261204/model-probe.txt
+evidence/eval-old-vs-new-20261204/new-sha.txt
+evidence/eval-old-vs-new-20261204/old-sha.txt
+evidence/eval-old-vs-new-20261204/run-done.txt
+evidence/eval-old-vs-new-20261204/run-meta.txt
+evidence/eval-old-vs-new-20261204/scoring.md
+evidence/eval-old-vs-new-20261204/task1-new.err
+evidence/eval-old-vs-new-20261204/task1-new.txt
+evidence/eval-old-vs-new-20261204/task1-old.err
+evidence/eval-old-vs-new-20261204/task1-old.txt
+evidence/eval-old-vs-new-20261204/task2-new.err
+evidence/eval-old-vs-new-20261204/task2-new.txt
+evidence/eval-old-vs-new-20261204/task2-old.err
+evidence/eval-old-vs-new-20261204/task2-old.txt
+evidence/eval-old-vs-new-20261204/task3-new.err
+evidence/eval-old-vs-new-20261204/task3-new.txt
+evidence/eval-old-vs-new-20261204/task3-old.err
+evidence/eval-old-vs-new-20261204/task3-old.txt
+evidence/eval-old-vs-new-20261204/task4-new.err
+evidence/eval-old-vs-new-20261204/task4-new.txt
+evidence/eval-old-vs-new-20261204/task4-old.err
+evidence/eval-old-vs-new-20261204/task4-old.txt
+evidence/j2-pcie-r1-20261204/README.md
+evidence/j2-pcie-r1-20261204/candidate-check.json
+evidence/j2-pcie-r1-20261204/candidate-drc.json
+evidence/j2-pcie-r1-20261204/candidate.patch
+evidence/j2-pcie-r1-20261204/check_j2.py
+evidence/j2-pcie-r1-20261204/drc-diff.json
+evidence/j2-pcie-r1-20261204/original-check.json
+evidence/j2-pcie-r1-20261204/original-drc.json
+evidence/j2-pcie-r1-20261204/review.md
+evidence/j2-pcie-r1-20261204/zones-after-refill.json
+evidence/j2-pcie-r1-20261204/zones-before-refill.json
+evidence/pcb-engineering-20261203/README.md
+evidence/pcb-engineering-20261203/SHA256SUMS
+evidence/pcb-engineering-20261203/drc-grid-severity-lessons.md
+evidence/pcb-engineering-20261203/host-check.txt
+evidence/pcb-engineering-20261203/j2/README.md
+evidence/pcb-engineering-20261203/j2/isolate-audit.json
+evidence/pcb-engineering-20261203/j2/isolate-drc.json
+evidence/pcb-engineering-20261203/j2/isolate-failed.kicad_pcb.gz
+evidence/pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_dru
+evidence/pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_pro
+evidence/pcb-engineering-20261203/j2/sha256.txt
+evidence/pcb-engineering-20261203/j3/README.md
+evidence/pcb-engineering-20261203/j3/delivered-final-drc.json
+evidence/pcb-engineering-20261203/j3/delivered-final-path.json
+evidence/pcb-engineering-20261203/j3/jetson-modified-project.tar.gz
+evidence/pcb-engineering-20261203/kicad10-replay-variant.md
+evidence/pcb-engineering-20261203/replay/check_reference.py
+evidence/pcb-engineering-20261203/replay/continuous.kicad_pcb
+evidence/pcb-engineering-20261203/replay/continuous.kicad_pro
+evidence/pcb-engineering-20261203/replay/fp-lib-table
+evidence/pcb-engineering-20261203/replay/plane-void.kicad_pcb
+evidence/pcb-engineering-20261203/replay/plane-void.kicad_pro
+evidence/pcb-engineering-20261203/replay/replay-output.txt
+evidence/pcb-engineering-20261203/replay/replay.py
+evidence/pcb-engineering-20261203/replay/reports/continuous.drc.json
+evidence/pcb-engineering-20261203/replay/reports/continuous.geometry.txt
+evidence/pcb-engineering-20261203/replay/reports/disconnected.drc.json
+evidence/pcb-engineering-20261203/replay/reports/disconnected.geometry.txt
+evidence/pcb-engineering-20261203/replay/reports/off-trace-void.drc.json
+evidence/pcb-engineering-20261203/replay/reports/off-trace-void.geometry.txt
+evidence/pcb-engineering-20261203/replay/reports/plane-void.drc.json
+evidence/pcb-engineering-20261203/replay/reports/plane-void.geometry.txt
+evidence/pcb-engineering-20261203/replay/rule.json
+evidence/pending5-r3-20261204/README.md
+evidence/pending5-r3-20261204/count-after.txt
+evidence/pending5-r3-20261204/count-before.txt
+evidence/pending5-r3-20261204/ekb-doc-000072.py
+evidence/pending5-r3-20261204/ekb-doc-000072.txt
+evidence/pending5-r3-20261204/ekb-doc-000104.sh
+evidence/pending5-r3-20261204/ekb-doc-000104.txt
+evidence/pending5-r3-20261204/ekb-doc-000106.sh
+evidence/pending5-r3-20261204/ekb-doc-000106.txt
+evidence/pending5-r3-20261204/ekb-doc-000113.py
+evidence/pending5-r3-20261204/ekb-doc-000113.txt
+evidence/pending5-r3-20261204/ekb-doc-000116.py
+evidence/pending5-r3-20261204/ekb-doc-000116.txt
+evidence/pending5-r3-20261204/environment.txt
+evidence/pending5-r3-20261204/eval-route-details.txt
+evidence/pending5-r3-20261204/eval-route.txt
+evidence/pending5-r3-20261204/eval-unittest.txt
+evidence/pending5-r3-20261204/level-delta.txt
+evidence/pending5-r3-20261204/links-after.txt
+evidence/pending5-r3-20261204/links-before.txt
+evidence/pending5-r3-20261204/pending-before.tsv
+examples/net01/README.md
+examples/net01/after/node.c
+examples/net01/after/node.h
+examples/net01/before/node.c
+examples/net01/before/node.h
+examples/net01/evidence/net01-after.txt
+examples/net01/evidence/net01-before.txt
+examples/net01/evidence/stage3-tests.txt
+examples/net01/receiver/receiver.py
+examples/net01/tests/e2e_source.c
+examples/net01/tests/net01_acceptance.c
+examples/net01/tests/test_receiver.py
+examples/pcb-reference-lab/README.md
+examples/pcb-reference-lab/check_reference.py
+examples/pcb-reference-lab/fp-lib-table
+examples/pcb-reference-lab/moved-void.kicad_pcb
+examples/pcb-reference-lab/moved-void.kicad_pro
+examples/pcb-reference-lab/plane-void.drc.json
+examples/pcb-reference-lab/plane-void.geometry.txt
+examples/pcb-reference-lab/plane-void.kicad_pcb
+examples/pcb-reference-lab/plane-void.kicad_pro
+examples/pcb-reference-lab/rule.json
+examples/pcb-reference-lab/run-attempt.txt
+examples/pcb-reference-lab/variant.diff
+projects/README.md
+evidence/pending5-r4-20261204/README.md
+projects/connected-gateway-device/Makefile
+projects/connected-gateway-device/README.md
+evidence/pending5-r4-20261204/count-after.txt
+projects/connected-gateway-device/build-record.md
+evidence/pending5-r4-20261204/count-before.txt
+evidence/pending5-r4-20261204/ekb-doc-000067.py
+projects/connected-gateway-device/ota-persistence.md
+projects/connected-gateway-device/ota_persistence.py
+evidence/pending5-r4-20261204/ekb-doc-000067.txt
+evidence/pending5-r4-20261204/ekb-doc-000068.py
+evidence/pending5-r4-20261204/ekb-doc-000068.txt
+evidence/pending5-r4-20261204/ekb-doc-000074.py
+evidence/pending5-r4-20261204/ekb-doc-000074.txt
+evidence/pending5-r4-20261204/ekb-doc-000078.py
+evidence/pending5-r4-20261204/ekb-doc-000078.txt
+evidence/pending5-r4-20261204/ekb-doc-000083.py
+evidence/pending5-r4-20261204/ekb-doc-000083.txt
+evidence/pending5-r4-20261204/environment.txt
+evidence/pending5-r4-20261204/eval-route-details.txt
+evidence/pending5-r4-20261204/eval-route.txt
+evidence/pending5-r4-20261204/eval-unittest.txt
+evidence/pending5-r4-20261204/level-delta.txt
+evidence/pending5-r4-20261204/links-after.txt
+projects/connected-gateway-device/src/gateway.c
+projects/connected-gateway-device/src/gateway.h
+evidence/pending5-r4-20261204/links-before.txt
+evidence/pending5-r4-20261204/pending-before.tsv
+evidence/pending5-r4-20261204/signoff-sha256.txt
+evidence/pending5-r4-20261204/tools-unittest.txt
+projects/connected-gateway-device/tests/main.c
+projects/connected-gateway-device/tests/test_ota_persistence.py
+projects/realtime-motor-control/Makefile
+projects/realtime-motor-control/README.md
+projects/realtime-motor-control/build-record.md
+sources/D01.md
+sources/D02.md
+sources/D03.md
+sources/D04.md
+sources/D05.md
+sources/D06.md
+sources/D07.md
+sources/D08.md
+sources/D09.md
+sources/D10.md
+sources/D11.md
+sources/D12.md
+sources/D13.md
+sources/D14.md
+sources/README.md
+projects/realtime-motor-control/src/control.c
+projects/realtime-motor-control/src/control.h
+evidence/product-signoff-r2-20261204/README.md
+evidence/product-signoff-r2-20261204/SHA256SUMS
+projects/realtime-motor-control/tests/main.c
+projects/resource-constrained-sensor-node/Makefile
+projects/resource-constrained-sensor-node/README.md
+projects/resource-constrained-sensor-node/build-record.md
+evidence/product-signoff-r2-20261204/baseline/archived-report-compare.log
+evidence/product-signoff-r2-20261204/baseline/drc.json
+evidence/product-signoff-r2-20261204/baseline/drc.log
+evidence/product-signoff-r2-20261204/baseline/erc.json
+evidence/product-signoff-r2-20261204/baseline/erc.log
+evidence/product-signoff-r2-20261204/baseline/product-input-sha256.txt
+evidence/product-signoff-r2-20261204/baseline/product-readonly-verify.log
+evidence/product-signoff-r2-20261204/baseline/reference-screen.json
+evidence/product-signoff-r2-20261204/baseline/reference-screen.log
+projects/resource-constrained-sensor-node/src/node.c
+projects/resource-constrained-sensor-node/src/node.h
+projects/resource-constrained-sensor-node/tests/main.c
+projects/sensor-node-benchmark/.gitignore
+projects/sensor-node-benchmark/Makefile
+projects/sensor-node-benchmark/README.md
+projects/sensor-node-benchmark/build-record.md
+projects/sensor-node-benchmark/src/main.c
+research/README.md
+research/decisions.md
+research/landscape.md
+skills/README.md
+skills/analyze-boot-crash-log/SKILL.md
+skills/analyze-boot-crash-log/example.md
+skills/analyze-boot-crash-log/fault.py
+skills/analyze-boot-crash-log/kb-manifest.json
+skills/analyze-boot-crash-log/run-record.md
+skills/analyze-resources/SKILL.md
+skills/analyze-resources/example.md
+skills/analyze-resources/input.su
+skills/analyze-resources/kb-manifest.json
+skills/analyze-resources/run-record.md
+skills/analyze-resources/stack.py
+skills/build-peripheral-driver/SKILL.md
+skills/build-peripheral-driver/example.md
+skills/build-peripheral-driver/input.json
+skills/build-peripheral-driver/kb-manifest.json
+skills/build-peripheral-driver/run-record.md
+skills/build-peripheral-driver/test_timing.py
+skills/build-peripheral-driver/timing.py
+skills/compare-devices-protocols/SKILL.md
+skills/compare-devices-protocols/example.md
+skills/compare-devices-protocols/input.json
+skills/compare-devices-protocols/kb-manifest.json
+skills/compare-devices-protocols/run-record.md
+skills/compare-devices-protocols/score.py
+skills/debug-concurrency/SKILL.md
+skills/debug-concurrency/example.md
+skills/debug-concurrency/input.json
+skills/debug-concurrency/kb-manifest.json
+skills/debug-concurrency/rta.py
+skills/debug-concurrency/run-record.md
+skills/field-fault-lessons/SKILL.md
+skills/field-fault-lessons/example.md
+skills/field-fault-lessons/input.json
+skills/field-fault-lessons/kb-manifest.json
+skills/field-fault-lessons/lessons.py
+skills/field-fault-lessons/run-record.md
+skills/plan-tests/SKILL.md
+skills/plan-tests/example.md
+skills/plan-tests/input.json
+skills/plan-tests/kb-manifest.json
+skills/plan-tests/plan.py
+skills/plan-tests/run-record.md
+skills/read-datasheet-constraints/SKILL.md
+skills/read-datasheet-constraints/constraints.py
+skills/read-datasheet-constraints/example.md
+skills/read-datasheet-constraints/input.csv
+skills/read-datasheet-constraints/kb-manifest.json
+skills/read-datasheet-constraints/run-record.md
+skills/review-ota-rollback/SKILL.md
+skills/review-ota-rollback/example.md
+skills/review-ota-rollback/input.json
+skills/review-ota-rollback/kb-manifest.json
+skills/review-ota-rollback/ota.py
+skills/review-ota-rollback/run-record.md
+skills/review-protocol-boundaries/SKILL.md
+skills/review-protocol-boundaries/example.md
+skills/review-protocol-boundaries/input.json
+skills/review-protocol-boundaries/kb-manifest.json
+skills/review-protocol-boundaries/protocol.py
+skills/review-protocol-boundaries/run-record.md
+evidence/product-signoff-r2-20261204/candidate/drc.json
+evidence/product-signoff-r2-20261204/candidate/drc.log
+evidence/product-signoff-r2-20261204/candidate/erc.json
+evidence/product-signoff-r2-20261204/candidate/erc.log
+evidence/product-signoff-r2-20261204/candidate/netlist-compare.log
+evidence/product-signoff-r2-20261204/candidate/project-sha256.txt
+evidence/product-signoff-r2-20261204/candidate/reference-screen.json
+evidence/product-signoff-r2-20261204/candidate/reference-screen.log
+evidence/product-signoff-r2-20261204/candidate/routing-inventory.json
+evidence/product-signoff-r2-20261204/erc-groups.json
+evidence/product-signoff-r2-20261204/erc-items.csv
+evidence/product-signoff-r2-20261204/erc_inventory.py
+skills/teach-experiment/SKILL.md
+skills/teach-experiment/answers.json
+skills/teach-experiment/example.md
+skills/teach-experiment/kb-manifest.json
+skills/teach-experiment/questions.json
+skills/teach-experiment/quiz.py
+skills/teach-experiment/run-record.md
+skills/version-diff-migration/SKILL.md
+skills/version-diff-migration/diff.py
+skills/version-diff-migration/example.md
+skills/version-diff-migration/kb-manifest.json
+skills/version-diff-migration/new.conf
+skills/version-diff-migration/old.conf
+skills/version-diff-migration/run-record.md
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir.log
+evidence/product-signoff-r2-20261204/mechanical/comparison.txt
+evidence/product-signoff-r2-20261204/mechanical/control-with-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/control-without-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/environment.txt
+evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json
+evidence/product-signoff-r2-20261204/mechanical/historical-input-verify.log
+evidence/product-signoff-r2-20261204/mechanical/historical-project-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/observed-global-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/original-command-excerpt.txt
+evidence/product-signoff-r2-20261204/mechanical/original-erc.json
+evidence/product-signoff-r2-20261204/mechanical/original-erc.log
+evidence/product-signoff-r2-20261204/mechanical/with-erc.json
+evidence/product-signoff-r2-20261204/mechanical/with.log
+evidence/product-signoff-r2-20261204/mechanical/without-erc.json
+evidence/product-signoff-r2-20261204/mechanical/without.log
+evidence/quality-upgrade-round2-coverage-20261204/after.log
+evidence/quality-upgrade-round2-coverage-20261204/before.log
+evidence/quality-upgrade-round2-coverage-20261204/coverage.log
+evidence/quality-upgrade-round2-coverage-20261204/environment.log
+evidence/quality-upgrade-round2-coverage-20261204/input-excerpts.log
+evidence/quality-upgrade-round2-coverage-20261204/link-check.log
+evidence/quality-upgrade-round2-coverage-20261204/lookup.log
+evidence/quality-upgrade-round2-coverage-20261204/replay.py
+evidence/product-signoff-r2-20261204/patches/snapshot-candidate.patch
+evidence/product-signoff-r2-20261204/replay.log
+evidence/product-signoff-r2-20261204/replay.sh
+templates/project-onboarding/AGENTS.md.template
+templates/project-onboarding/README.md
+索引/README.md
+索引/全局索引.md
+索引/学习路线图.md
+索引/术语表.md
+索引/知识图谱.md
+索引/验收审计.md
+evidence/reference-chain-20261203/run.sh
+evidence/reference-chain-20261203/split24.kicad_pcb
+evidence/reference-chain-20261203/split24.kicad_pro
+evidence/reference-chain-20261203/split30.kicad_pcb
+evidence/reference-chain-20261203/split30.kicad_pro
+evidence/reference-chain-20261203/README.md
+evidence/reference-chain-20261203/baseline-drc.json
+evidence/reference-chain-20261203/baseline-output.txt
+evidence/reference-chain-20261203/branch.kicad_pcb
+evidence/reference-chain-20261203/branch.kicad_pro
+evidence/reference-chain-20261203/check-before.py
+evidence/reference-chain-20261203/complete.kicad_pcb
+evidence/reference-chain-20261203/complete.kicad_pro
+evidence/reference-chain-20261203/fp-lib-table
+evidence/reference-chain-20261203/gap-drc.json
+evidence/reference-chain-20261203/gap.kicad_pcb
+evidence/reference-chain-20261203/gap.kicad_pro
+evidence/reference-chain-20261203/make_cases.py
+evidence/reference-chain-20261203/real-output.txt
+evidence/reference-chain-20261203/real-rule.json
+evidence/reference-chain-20261203/repository-checks.log
+evidence/reference-chain-20261203/results.txt
+tools/add_metadata.py
+tools/build_site.py
+tools/check_links.py
+tools/data/repair-simpson.csv
+tools/repair_groups.py
+evidence/step3-product-audit-h03-20261204/SHA256SUMS
+evidence/step3-product-audit-h03-20261204/drc.json
+evidence/step3-product-audit-h03-20261204/erc.json
+evidence/step3-product-audit-h03-20261204/input-sha256.txt
+tools/tests/test_decision_tools.py
+tools/uart_buffer_budget.py
+tools/validate_skills.py
+tools/verify_stage19_examples.py
+evidence/rx0-tuning-r3-20261204/zones-before-refill.json
+evidence/rx0-tuning-r3-20261204/zones-after-refill.json
+evidence/rx0-tuning-r3-20261204/tune_rx0.py
+evidence/rx0-tuning-r3-20261204/after-check.json
+evidence/rx0-tuning-r3-20261204/after-drc.json
+evidence/rx0-tuning-r3-20261204/after-drc.log
+evidence/rx0-tuning-r3-20261204/after-reference-screen.json
+evidence/signoff-r4-20261204/README.md
+evidence/rx0-tuning-r3-20261204/before-check.json
+evidence/rx0-tuning-r3-20261204/before-drc.json
+evidence/rx0-tuning-r3-20261204/before-drc.log
+evidence/signoff-r4-20261204/SHA256SUMS
+evidence/rx0-tuning-r3-20261204/before-reference-screen.json
+evidence/rx0-tuning-r3-20261204/boards-after-refill-sha256.txt
+evidence/rx0-tuning-r3-20261204/boards-before-refill-sha256.txt
+evidence/rx0-tuning-r3-20261204/candidate.patch
+evidence/rx0-tuning-r3-20261204/compare_reference.py
+evidence/rx0-tuning-r3-20261204/drc-diff.json
+evidence/rx0-tuning-r3-20261204/exit-status.txt
+evidence/rx0-tuning-r3-20261204/geometry.json
+evidence/rx0-tuning-r3-20261204/product-input-sha256.txt
+evidence/rx0-tuning-r3-20261204/product-output-sha256.txt
+evidence/rx0-tuning-r3-20261204/reference-diff.json
+evidence/rx0-tuning-r3-20261204/replay.sh
+evidence/rx0-tuning-r3-20261204/skew.json
+evidence/signoff-r4-20261204/island-probe/drc.json
+evidence/signoff-r4-20261204/island-probe/drc.log
+evidence/signoff-r4-20261204/island-probe/exit-status.txt
+evidence/signoff-r4-20261204/island-probe/reference-screen.json
+evidence/signoff-r4-20261204/patches.log
+evidence/signoff-r4-20261204/pcie-route-audit.json
+evidence/signoff-r4-20261204/product-commit.txt
+evidence/signoff-r4-20261204/after/drc.json
+evidence/signoff-r4-20261204/after/drc.log
+evidence/signoff-r4-20261204/after/erc.json
+evidence/signoff-r4-20261204/after/erc.log
+evidence/signoff-r4-20261204/after/exit-status.txt
+evidence/signoff-r4-20261204/after/layer-moves.json
+evidence/signoff-r4-20261204/after/project-sha256.txt
+evidence/signoff-r4-20261204/after/reference-analysis.json
+evidence/signoff-r4-20261204/after/reference-screen.json
+evidence/signoff-r4-20261204/after/route-graft.json
+evidence/signoff-r4-20261204/after/rx0-check.json
+evidence/signoff-r4-20261204/analyze-reference.py
+evidence/signoff-r4-20261204/apply_nc.py
+evidence/signoff-r4-20261204/audit-pcie.py
+workflows/README.md
+workflows/design-review.md
+workflows/field-intermittent-fault.md
+workflows/firmware-release.md
+workflows/learn-new-topic.md
+workflows/new-board-bringup.md
+workflows/production-test-traceability.md
+evidence/signoff-r4-20261204/erc-reconciliation.json
+evidence/signoff-r4-20261204/before/drc.json
+evidence/signoff-r4-20261204/before/drc.log
+evidence/signoff-r4-20261204/before/erc.json
+evidence/signoff-r4-20261204/before/erc.log
+evidence/signoff-r4-20261204/before/exit-status.txt
+evidence/signoff-r4-20261204/before/project-sha256.txt
+evidence/signoff-r4-20261204/before/reference-analysis.json
+evidence/signoff-r4-20261204/before/reference-screen.json
+evidence/signoff-r4-20261204/before/rx0-check.json
+evidence/signoff-r4-20261204/candidate.patch
+evidence/signoff-r4-20261204/erc-decisions.csv
+evidence/signoff-r4-20261204/product-existing/git-status.txt
+evidence/signoff-r4-20261204/product-existing/mount.txt
+evidence/signoff-r4-20261204/product-existing/reference-screen.json
+evidence/signoff-r4-20261204/product-tracked-sha256.txt
+evidence/signoff-r4-20261204/replay.log
+evidence/signoff-r4-20261204/replay.sh
+evidence/signoff-r4-20261204/verify-decisions.py
+evidence/signoff-r4-20261204/product-existing/erc.json
+evidence/signoff-r4-20261204/product-existing/erc.log
+evidence/signoff-r4-20261204/product-existing/exit-status.txt
+evidence/signoff-r4-20261204/product-existing/after-sha256.txt
+evidence/signoff-r4-20261204/product-existing/drc-refill.json
+evidence/signoff-r4-20261204/product-existing/drc-refill.log
+evidence/signoff-r4-20261204/product-existing/before-sha256.txt
+evidence/signoff-r4-20261204/follow-up/replay.sh
+evidence/signoff-r4-20261204/follow-up/reference_screen.py
+evidence/signoff-r4-20261204/follow-up/after/drc.json
+evidence/signoff-r4-20261204/follow-up/after/drc.log
+evidence/signoff-r4-20261204/follow-up/after/erc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/drc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/drc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.json
+evidence/signoff-r4-20261204/follow-up/after/erc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.log
+evidence/signoff-r4-20261204/follow-up/after/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/after/geometry-audit.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/reference-analysis.json
+evidence/signoff-r4-20261204/follow-up/after/product-head.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/after/product-mount.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/reference-screen.log
+evidence/signoff-r4-20261204/follow-up/after/product-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/after/project-sha256.txt
+evidence/signoff-r4-20261204/follow-up/after/reference-screen-legacy.json
+evidence/signoff-r4-20261204/follow-up/after/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/after/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/audit_geometry.py
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/drc.json
+evidence/signoff-r4-20261204/follow-up/before/drc.json
+evidence/signoff-r4-20261204/follow-up/before/drc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/drc.log
+evidence/signoff-r4-20261204/follow-up/before/erc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json
+evidence/signoff-r4-20261204/follow-up/before/erc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.log
+evidence/signoff-r4-20261204/follow-up/before/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/reference-analysis.json
+evidence/signoff-r4-20261204/follow-up/before/project-sha256.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/before/reference-screen-legacy.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/reference-screen.log
+evidence/signoff-r4-20261204/follow-up/before/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/before/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/candidate.patch
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv
+evidence/signoff-r4-20261204/follow-up/erc-decisions.csv
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/erc-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/git-apply-check.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/replay.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/tool-versions.log
+evidence/signoff-r4-20261204/follow-up/verify_decisions.py
+evidence/signoff-r4-20261204/follow-up/resume-baseline/replay-exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/pcie-route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/add_ground_pour.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/patch-check.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/apply_terminations.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/pending-replay.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-baseline.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/archive-sha256.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-commit.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/check-links-restored.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/check-links.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv
+evidence/signoff-r4-20261204/follow-up/frozen-input/input-route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/erc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/erc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/evidence/step3-baseline-adoption-20261203/README.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/evidence/step3-baseline-adoption-20261203/reference_screen.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/changes.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/changes.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/tune.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/public-sources-sha256.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/revisions.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/tune_pairs.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/product.patch.gz
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-push.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/erc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/erc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/tool-versions.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/README.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/erc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/erc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/pin-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/requirements/v5-frozen-design-input.md
+
+exec
+/bin/bash -lc "rg -n -i --hidden -g '"'!.git'"' 'adc|pwm|单点|模拟地|数字地|占空比' ." in /tmp/retest-new
+ succeeded in 0ms:
+./01-基础知识/传递函数与频响测量.md:109:- 若输出还接 ADC 或其他电路，其输入阻抗也是模型一部分。
+./01-基础知识/传递函数与频响测量.md:124:- 单点拟合无法证明整个频率范围是一阶系统。
+./01-基础知识/模拟电路.md:7:keywords: ["模拟电路", "基础知识", "ADC", "HardFault", "协议", "寄存器"]
+./01-基础知识/模拟电路.md:47:先估算输入范围与阻抗，再核对 ADC 采样网络及参考电压；见[电压、电流与参考点](#电压电流与参考点)和[理想分压与滤波估算](#可运行示例理想分压与滤波估算)。
+./01-基础知识/模拟电路.md:123:按理想分压公式计算 ADC 输入，辅助确定测量范围。 保存为 `example.c`，执行 `cc -std=c11 -Wall -Wextra example.c -o example && ./example`。
+./01-基础知识/模拟电路.md:137:**参考答案**：3 V；实际电路还要考虑电阻误差、ADC 输入阻抗、容差和额定功率。
+./01-基础知识/采样定理与混叠的工程应用.md:7:keywords: ["采样", "混叠", "抗混叠滤波", "ADC", "D01"]
+./01-基础知识/采样定理与混叠的工程应用.md:30:- 需要知道 ADC 的输入范围、采样保持时间和触发时钟。
+./01-基础知识/采样定理与混叠的工程应用.md:32:- 本篇的数值均为计算示例，不代表某款 ADC 的实测性能。
+./01-基础知识/采样定理与混叠的工程应用.md:60:- 滤波器输出阻抗和 ADC 采样电容可能使采集时间不足。
+./01-基础知识/采样定理与混叠的工程应用.md:61:- ADC 前端缓冲器是否需要由源阻抗与器件手册共同决定。
+./01-基础知识/采样定理与混叠的工程应用.md:68:- 列出电机 PWM、开关电源和无线干扰的可能频率及幅值。
+./01-基础知识/采样定理与混叠的工程应用.md:79:- 检查 ADC 驱动器建立时间满足采样保持窗口。
+./01-基础知识/采样定理与混叠的工程应用.md:114:- ADC 输入范围若为 0 至 3.3 V，负半周不能直接接入。
+./01-基础知识/采样定理与混叠的工程应用.md:115:- 需设计偏置并核对放大器和 ADC 的允许输入范围。
+./01-基础知识/采样定理与混叠的工程应用.md:139:- 抗混叠滤波放在 ADC 之后无法消除已经折叠的分量。
+./01-基础知识/采样定理与混叠的工程应用.md:144:- 滤波器阻抗过高可导致 ADC 保持电容无法及时充电。
+./01-基础知识/采样定理与混叠的工程应用.md:167:- [ADC读数跳变](../05-问题速查/ADC读数跳变.md)：遇到采样抖动时检查 ADC 故障线索。
+./02-进阶知识/FOC电机控制入门.md:31:典型链路为采样相电流、估计电角度、Clarke 与 Park 变换、电流环计算、反变换及 PWM 调制。电角度与机械角度的关系依赖极对数及零位；电流传感器极性、相序和 PWM 采样时刻必须共同验证。电压饱和时应限制输出并考虑积分抗饱和，速度环通常慢于电流环。
+./02-进阶知识/FOC电机控制实验路径.md:24:应先理解三相逆变器、电流采样、PWM、坐标变换和闭环控制。
+./02-进阶知识/FOC电机控制实验路径.md:30:逆变换和调制模块将电压请求转换为三相 PWM 占空比。
+./02-进阶知识/FOC电机控制实验路径.md:33:采样时刻受 PWM 开关和电流放大器建立时间影响。
+./02-进阶知识/FOC电机控制实验路径.md:48:4. 不连接电机或按驱动板说明禁止功率输出，检查控制逻辑和 PWM 时序。
+./02-进阶知识/FOC电机控制实验路径.md:49:5. 在安全供电与禁用 PWM 条件下采集电流零偏及噪声。
+./02-进阶知识/FOC电机控制实验路径.md:50:6. 核对 ADC 量程、放大倍数、极性和采样同步关系。
+./02-进阶知识/FOC电机控制实验路径.md:70:以示波器捕获 PWM、电流和故障信号，同时记录固件时间戳。
+./02-进阶知识/FOC电机控制实验路径.md:94:记录：记录 PWM 极性与死区设置。
+./02-进阶知识/FOC电机控制实验路径.md:111:检查：比较偏置及噪声与 ADC 余量。
+./02-进阶知识/FOC电机控制实验路径.md:118:记录：记录 PWM 周期及 ADC 触发点。
+./02-进阶知识/FPGA与MCU异构系统设计入门.md:57:- 该例的余量过小，应测量实际占空比并考虑更宽接口或降低数据率。
+./02-进阶知识/STM32外设全解.md:26:用统一框架理解 GPIO、时钟、定时器、ADC、DMA 和通信外设。 换句话说，先明确它要解决的问题和使用边界，再选择实现方法。时钟树提供时钟，GPIO 配置引脚，外设产生事件，中断或 DMA 搬运数据。 术语与接口必须结合具体芯片、工具版本和系统约束理解，不能只凭名称推断兼容性。
+./02-进阶知识/STM32实验包.md:7:keywords: ["STM32实验包", "进阶知识", "GPIO", "ADC", "UART", "STM32"]
+./02-进阶知识/STM32实验包.md:26:1. 用 STM32CubeIDE 新建 STM32 Project，精确选择 STM32F103C8Tx（C8T6），固件包选 STM32CubeF1；生成默认 HAL 工程。编译器、启动文件、链接脚本、CMSIS、HAL 和 `stm32f1xx_hal_conf.h` 由工程提供；不要另建裸 C 工程。HAL 配置中启用 GPIO、RCC、CORTEX、FLASH，以及各实验使用的 TIM、ADC、UART、I2C 模块，并确保对应 HAL 驱动源文件（含需要的扩展模块）参与构建。保留默认 HAL MSP 文件，外设引脚和时钟由下列代码配置。
+./02-进阶知识/STM32实验包.md:101:## 实验 3：定时器 PWM
+./02-进阶知识/STM32实验包.md:103:**目标**：输出固定占空比并计算周期。
+./02-进阶知识/STM32实验包.md:124:    if (HAL_TIM_PWM_Init(&tim) != HAL_OK) Error_Handler();
+./02-进阶知识/STM32实验包.md:125:    oc.OCMode = TIM_OCMODE_PWM1; oc.Pulse = 250; oc.OCPolarity = TIM_OCPOLARITY_HIGH;
+./02-进阶知识/STM32实验包.md:127:    if (HAL_TIM_PWM_ConfigChannel(&tim, &oc, TIM_CHANNEL_1) != HAL_OK) Error_Handler();
+./02-进阶知识/STM32实验包.md:128:    if (HAL_TIM_PWM_Start(&tim, TIM_CHANNEL_1) != HAL_OK) Error_Handler();
+./02-进阶知识/STM32实验包.md:137:**参考答案**：PWM1 高电平占空比变为 0；恢复 250，用示波器测 PA0。时钟分频变化时重新计算频率。
+./02-进阶知识/STM32实验包.md:139:## 实验 4：ADC 采样
+./02-进阶知识/STM32实验包.md:141:**目标**：校准并采集 ADC1 通道 1，通过 UART 输出原始码。
+./02-进阶知识/STM32实验包.md:179:    GPIO_InitTypeDef g = {0}; ADC_HandleTypeDef adc = {0};
+./02-进阶知识/STM32实验包.md:180:    ADC_ChannelConfTypeDef ch = {0}; char line[40];
+./02-进阶知识/STM32实验包.md:181:    HAL_Init(); uart_init(); __HAL_RCC_ADC1_CLK_ENABLE();
+./02-进阶知识/STM32实验包.md:182:    __HAL_RCC_ADC_CONFIG(RCC_ADCPCLK2_DIV6);
+./02-进阶知识/STM32实验包.md:184:    adc.Instance = ADC1; adc.Init.ScanConvMode = ADC_SCAN_DISABLE;
+./02-进阶知识/STM32实验包.md:185:    adc.Init.ContinuousConvMode = DISABLE; adc.Init.DiscontinuousConvMode = DISABLE;
+./02-进阶知识/STM32实验包.md:186:    adc.Init.ExternalTrigConv = ADC_SOFTWARE_START; adc.Init.DataAlign = ADC_DATAALIGN_RIGHT;
+./02-进阶知识/STM32实验包.md:187:    adc.Init.NbrOfConversion = 1;
+./02-进阶知识/STM32实验包.md:188:    if (HAL_ADC_Init(&adc) != HAL_OK) Error_Handler();
+./02-进阶知识/STM32实验包.md:189:    ch.Channel = ADC_CHANNEL_1; ch.Rank = ADC_REGULAR_RANK_1; ch.SamplingTime = ADC_SAMPLETIME_239CYCLES_5;
+./02-进阶知识/STM32实验包.md:190:    if (HAL_ADC_ConfigChannel(&adc, &ch) != HAL_OK) Error_Handler();
+./02-进阶知识/STM32实验包.md:191:    if (HAL_ADCEx_Calibration_Start(&adc) != HAL_OK) Error_Handler();
+./02-进阶知识/STM32实验包.md:193:        if (HAL_ADC_Start(&adc) != HAL_OK || HAL_ADC_PollForConversion(&adc, 100) != HAL_OK) Error_Handler();
+./02-进阶知识/STM32实验包.md:194:        unsigned long value = HAL_ADC_GetValue(&adc);
+./02-进阶知识/STM32实验包.md:195:        if (HAL_ADC_Stop(&adc) != HAL_OK) Error_Handler();
+./02-进阶知识/STM32实验包.md:196:        snprintf(line, sizeof line, "ADC=%lu\r\n", value); send_text(line); HAL_Delay(500);
+./02-进阶知识/传感器标定方法与误差验证.md:24:需要理解传感器量程、ADC、单位换算、参考仪器与统计误差。
+./02-进阶知识/传感器标定方法与误差验证.md:156:在 -1 g 时平均读数为 -990，读数单位均为 ADC 码。
+./02-进阶知识/信号处理.md:49:纸面采样：采样率 1 kHz 时，1200 Hz 正弦信号会与 200 Hz 的离散样本相同（频率相差 1 kHz）；不能仅凭采样结果区分。应在 ADC 前按信号带宽与所需抑制量设计抗混叠滤波，并用已知输入频率及频谱验证。
+./02-进阶知识/定点DSP运算与溢出处理.md:55:- 选定固定的物理量到整数的比例，不把 ADC 原始码误当归一化值。
+./02-进阶知识/定点DSP运算与溢出处理.md:80:- 均方误差合格但峰值误差不合格时检查单点极值与饱和计数。
+./02-进阶知识/定点DSP运算与溢出处理.md:110:- **输入**：ADC 偏移消除需要足够位宽，避免减法先溢出。
+./02-进阶知识/定点DSP运算与溢出处理.md:111:- **输入**：转换比例应包含 ADC 基准与前端增益。
+./02-进阶知识/电机控制.md:26:电机控制通过功率级调节电流、转矩与速度。 换句话说，先明确它要解决的问题和使用边界，再选择实现方法。PWM、采样、保护和控制环协作；不同电机需要不同换相与反馈策略。 术语与接口必须结合具体芯片、工具版本和系统约束理解，不能只凭名称推断兼容性。
+./02-进阶知识/电机控制.md:36:PWM、采样、保护和控制环协作；不同电机需要不同换相与反馈策略。 分析时先确认输入条件，再检查处理过程，最后用可观察结果验证。对硬件，要同时考虑供电、时钟、复位、引脚与外部电路；对软件，要明确数据所有权、执行上下文、边界条件和错误恢复。涉及型号相关的引脚、寄存器及电气参数时，以该器件的数据手册、参考手册和勘误为准。
+./02-进阶知识/电机控制.md:76:启动前检查母线、电流采样零点和故障输入，先保持功率级关闭；确认条件后采用受限电流或受限占空比启动，采集反馈并逐步闭环。互补开关必须按驱动器和功率器件要求设置死区，并具备独立于软件执行速度的过流关断路径。停机时先撤销驱动并确认能量释放路径。
+./02-进阶知识/电机控制.md:115:速度环通常比电流环慢，层级关系和带宽应根据电机、电源、采样及控制硬件设计，不能照搬固定比例。电流采样点要避开开关瞬态并满足放大器建立时间；不同拓扑在部分占空比下可能无法获得有效采样。反转、堵转、失去位置反馈和再生能量都需要独立考虑。示例仅限制目标变化速度，不包含电流闭环、换相、死区或保护逻辑，不能直接驱动功率级。
+./02-进阶知识/电源与低功耗.md:72:平均电流应按各状态的电流与持续时间加权，并计入启动、通信和传感器预热等瞬态过程。电池寿命还受容量随负载、温度、自放电及转换效率变化的影响。稳压器静态电流、指示灯、分压电阻和外部器件待机电流在低占空比系统中可能占主导。
+./02-进阶知识/电源完整性与去耦验证.md:76:- 单点测得正常而系统仍复位时，同步测负载端电压和复位信号。
+./02-进阶知识/电源完整性与去耦验证.md:169:- [ADI AN-1142 高速 ADC 布局](https://www.analog.com/en/resources/app-notes/an-1142.html)：官方资料；在线核查日期：2026-12-02。
+./02-进阶知识/边缘计算架构与数据管道.md:56:- 网关聚合可减少带宽，但会引入单点、缓存与身份隔离需求。
+./02-进阶知识/音频采集与处理链.md:24:适用对象是带麦克风、音频 ADC 或数字麦克风的嵌入式采集系统。
+./02-进阶知识/音频采集与处理链.md:29:模拟 ADC 输出离散样本；数字麦克风则可能输出 PDM 位流。
+./02-进阶知识/音频采集与处理链.md:33:接口容器位数不一定等于 ADC 有效位数。
+./02-进阶知识/音频采集与处理链.md:49:3. 按最强输入估算放大器裕量，确定最大输入不会使 ADC 饱和。
+./02-进阶知识/音频采集与处理链.md:51:5. 核对 ADC 或数字麦克风的时钟来源与精度。
+./02-进阶知识/音频采集与处理链.md:65:固定大直流分量时检查偏置和 ADC 偏移，先排除饱和。
+./02-进阶知识/音频采集与处理链.md:70:噪声随 PWM 改变时调查电源、布线和接地耦合，不直接归因于算法。
+./03-企业级项目全流程/能源与消费电子应用入口.md:162:使用参考表分别测量信号源输出和 ADC 输入。
+./03-企业级项目全流程/能源与消费电子应用入口.md:163:检查从 ADC 码到电压的换算公式、单位及偏置。
+./03-企业级项目全流程/能源与消费电子应用入口.md:166:输入断线和 ADC 饱和应有不同于正常低电量的处理。
+./04-面试题库/RTOS.md:88:- **标准答法（2分钟版）**：软件定时器适合不要求硬实时边沿的延迟工作，回调实际执行时间会受内核服务上下文和调度影响。节拍分辨率、其他回调耗时以及高优先级负载都可能带来延迟，具体回调上下文和允许的 API 要看内核。比如周期上报可以用软件定时器触发，但精确 PWM 应交给硬件定时器。项目里我会让回调只发通知，并测量负载下的触发延迟。
+./04-面试题库/STM32.md:76:#### 基础 07：PWM 的频率和占空比如何确定
+./04-面试题库/STM32.md:78:- **题目**：PWM 的频率和占空比如何确定？
+./04-面试题库/STM32.md:79:- **标准答法（30秒版）**：频率由定时器时钟和计数周期决定，占空比由比较值与计数范围决定；边界依模式核对。
+./04-面试题库/STM32.md:80:- **标准答法（2分钟版）**：PWM 要同时确定周期和有效电平持续时间，不能只看比较值。定时器时钟、计数范围和计数模式决定频率，比较模式、极性及边界行为决定占空比，具体公式随配置而变。比如调整频率时若没有同步调整比较值，占空比也可能改变。项目里我会先核对目标定时器手册，再实测正常占空比以及接近零和满量程时的输出波形。
+./04-面试题库/STM32.md:84:#### 基础 08：ADC 采样要考虑哪些因素
+./04-面试题库/STM32.md:86:- **题目**：ADC 采样要考虑哪些因素？
+./04-面试题库/STM32.md:88:- **标准答法（2分钟版）**：ADC 精度取决于整条模拟链路，而不只是分辨率。参考电压、输入范围、源阻抗、采样时间和噪声都会影响结果，采样电容能否充分建立也要按芯片手册和电路计算。比如高阻抗传感器接入后，采样时间太短可能使读数偏离稳定值。项目里我会用已知电压检查量程和误差，比较不同采样配置，并排查供电和布局噪声。
+./04-面试题库/STM32.md:104:- **标准答法（2分钟版）**：DMA 的价值是把支持的传输从 CPU 逐项搬运中移出来，但它不是自动解决所有数据一致性问题。可用请求、源和目标地址、数据宽度及可访问内存区域都由具体芯片决定，有缓存时还要处理一致性。比如 ADC 持续采样可由 DMA 写入缓冲区，任务再按约定处理已完成区域。项目里我会核对映射和缓冲区生命周期，并测量吞吐、溢出和 CPU 占用。
+./04-面试题库/STM32.md:240:#### 深挖 27：如何验证 ADC 测量链路
+./04-面试题库/STM32.md:242:- **题目**：如何验证 ADC 测量链路？
+./04-面试题库/STM32.md:244:- **标准答法（2分钟版）**：验证 ADC 不能只看最终显示值，要沿测量链路逐段定位误差。先确认传感器和模拟前端输出，再检查参考电压、采样时间、通道配置及软件换算，区分偏移、增益误差和噪声。比如输入已知稳定电压后，如果引脚电压准确而数字结果不准，就应继续检查参考和采样配置。项目里我会覆盖多个量程点及工作温度条件，并记录误差和重复性。
+./04-面试题库/STM32.md:246:- **易错点**：只用单点校准证明全量程准确。
+./04-面试题库/模拟面试套题.md:42:5. **题目**：如何从时钟计算 PWM 频率？
+./04-面试题库/模拟面试套题.md:43:   - **追问**：占空比改变会影响频率吗？
+./04-面试题库/模拟面试套题.md:44:   - **评分要点**：给出计数时钟/(PSC+1)/(ARR+1)，结合计数模式说明 CCR 与占空比。
+./04-面试题库/模拟面试套题.md:46:6. **题目**：ADC 值抖动如何定位？
+./04-面试题库/硬件基础.md:7:keywords: ["硬件基础", "面试题库", "电源", "驱动", "ADC", "通信"]
+./04-面试题库/硬件基础.md:88:- **标准答法（2分钟版）**：分压电路只有在负载影响可接受时才接近理想比例。两个串联电阻决定空载输出，接入负载后等效阻值变化，电阻误差和输入漏电也会带来偏差。比如用分压将较高电压送入 ADC，需要检查输入范围和采样源阻抗。项目中我会核算最坏输入和容差，再实测，绝对额定值以手册为准。
+./04-面试题库/硬件基础.md:89:- **追问链**：第一层：接入 ADC 后分压为何可能变化？→ 第二层：如何估算分压器功耗？
+./04-面试题库/硬件基础.md:92:#### 基础 09：ADC 分辨率和精度有何区别
+./04-面试题库/硬件基础.md:94:- **题目**：ADC 分辨率和精度有何区别？
+./04-面试题库/硬件基础.md:96:- **标准答法（2分钟版）**：ADC 位数决定量化级数，并不直接等于测量精度。参考电压、输入噪声、偏移、增益误差、非线性和采样电路都会影响最终结果。比如高分辨率 ADC 配上噪声较大的参考电压，低位仍可能不断跳动。项目中我会用已知输入做校准和统计，结合实际精度指标评估设计。
+./04-面试题库/硬件基础.md:155:- **追问链**：第一层：地平面开槽会如何影响回流？→ 第二层：为什么数字地和模拟地不能简单随意切开？
+./04-面试题库/硬件基础.md:185:- **标准答法（30秒版）**：按各工作状态的电压电流及占空比估算平均功耗，并结合最坏损耗、热阻和环境温度验证温升。
+./04-面试题库/硬件基础.md:212:- **标准答法（2分钟版）**：模拟读数不稳定时，我会先区分真实输入变化与测量链引入的噪声。传感器、参考电压、电源、布线、采样时序和数字负载都可能影响结果，应逐次改变一个因素。比如数字负载切换与 ADC 抖动同步，就值得检查供电和回流路径。项目中我会记录原始采样并做统计，确认改动降低噪声且没有掩盖有效信号。
+./04-面试题库/硬件基础.md:248:#### 深挖 28：如何分析 ADC 输入源阻抗
+./04-面试题库/硬件基础.md:250:- **题目**：如何分析 ADC 输入源阻抗？
+./04-面试题库/硬件基础.md:252:- **标准答法（2分钟版）**：ADC 采样误差可能来自输入源无法在采样窗口内充分建立。源阻抗、采样电容、外部滤波和采样时间共同决定建立过程，切换通道后前一通道电压也可能带来影响。比如高阻分压直接接 ADC，采样过快时读数可能偏低或相互串扰。项目中我会按数据手册核算采样条件，再改变采样时间验证。
+./04-面试题库/硬件基础.md:254:- **易错点**：忽略 ADC 内部采样网络。
+./04-面试题库/硬件基础.md:268:- **标准答法（2分钟版）**：硬件裕量要覆盖器件公差、环境和批次变化，而不是只看一块样机通过。先建立电压、电流、温度和时序的最坏组合，再结合器件额定值、降额要求和边界试验评估。比如分压电阻公差与最高电源电压叠加后，ADC 输入仍需保持安全。项目中我会记录假设并用不同批次和环境验证，具体限制以手册为准。
+./04-面试题库/高频题速记卡.md:41:13. **定时器如何产生 PWM？** 计数器与比较值共同决定输出翻转或有效区间，频率和占空比由时钟及计数配置决定。
+./04-面试题库/高频题速记卡.md:42:14. **ADC 精度和分辨率一样吗？** 分辨率描述可区分的码数，实际精度还受参考电压、噪声、非线性等影响。
+./05-问题速查/ADC读数跳变.md:3:title: "ADC读数跳变"
+./05-问题速查/ADC读数跳变.md:6:aliases: ["ADC读数波动", "ADC 地回路压降", "ADC PWM 同步噪声"]
+./05-问题速查/ADC读数跳变.md:7:keywords: ["ADC读数跳变", "问题速查", "ADC", "STM32", "故障", "HardFault", "采样保持", "VREF 扰动", "布局回流", "差分测量"]
+./05-问题速查/ADC读数跳变.md:10:user_tasks: ["排查ADC读数跳变"]
+./05-问题速查/ADC读数跳变.md:14:sources: [{"location": "05-问题速查/ADC读数跳变.md", "note": "原文定位；不代表独立验证证据"}]
+./05-问题速查/ADC读数跳变.md:20:# ADC读数跳变
+./05-问题速查/ADC读数跳变.md:34:## ADC 地回路与 PWM 同步噪声
+./05-问题速查/ADC读数跳变.md:36:适用于板上 ADC 测量慢变信号且附近有 PWM 开关负载的场景。用已知稳定的直流源通过原测量路径输入，记录源阻抗和参考地。固定 ADC 量程、触发和输入，采 PWM 关/开基线，以 PWM 边沿和 ADC 采样标记对齐原始码与波形。每组记录同量样本、码均值、离散度及尖峰相位。
+./05-问题速查/ADC读数跳变.md:38:1. **先定位电位差。** 差分测 ADC 本地模拟地与输入源回线、负载回流点及原理图规定的地汇接点，分别保留 ADC 地到汇接点的波形。同步测 ADC 引脚对本地地、VREF 对 VREF- 或本地地，以及模拟供电。使用满足共模范围的差分探头，避免用接地夹跨接两个地。对于允许单端测量的本地点，在同一测点和带宽下比较长地线与短地弹簧，辨别探头回路引入的尖峰。
+./05-问题速查/ADC读数跳变.md:39:2. **分开改占空比、负载和相位。** 固定频率与采样配置，仅改占空比，记录负载电流和实际开关边沿到采样窗口的间隔。再按硬件允许条件停机断开负载，保持 PWM 控制与采样触发后复测。最后在带载条件下固定占空比，只扫采样相位。若地间压差随负载电流变化、断开负载后与码偏移一起减小，且极性与输入参考偏移一致，支持共享回流阻抗上的压降。仅随边沿相位改变的尖峰提示开关瞬态耦合，仍需下列测点区分路径。
+./05-问题速查/ADC读数跳变.md:40:3. **核对采样保持和参考。** 固定 PWM 工况，只加长采样窗口，再比较单通道和多通道扫描。若误差随上一通道电平变化、延长窗口或去掉通道切换后收敛，且本地输入与参考波形稳定，支持采样保持建立不足或通道残留。若输入对本地地稳定、VREF 扰动与码误差在采样窗口同步且方向符合输入与参考的比值变化，转查参考源、去耦和模拟供电。
+./05-问题速查/ADC读数跳变.md:41:4. **沿实际布局查回流。** 对照 PCB 与波形回查 PWM 大电流环路、ADC 输入与参考回线、跨参考面缝隙及换层附近的回流连接。在安全测试条件下单独调整可控回流路径，按同负载、同探头与采样配置复测。异常随路径变化才支持该布局分支。
+./05-问题速查/ADC读数跳变.md:51:在仓库根目录运行 `python3 evidence/pending5-r4-20261204/ekb-doc-000067.py`。一阶 RC 模型从 3 V 切到 1 V，采样窗口从 1 µs 延长到 20 µs，读数从 2.213061 V 接近 1.000091 V。同通道稳态对照为 1.000000 V。实际 ADC 的采样电容、源阻抗和噪声待目标测量。 [脚本](../evidence/pending5-r4-20261204/ekb-doc-000067.py) · [原始输出](../evidence/pending5-r4-20261204/ekb-doc-000067.txt)
+./05-问题速查/ADC读数跳变.md:59:- 原理：从 ADC 采样与参考电压理解跳变，阅读[STM32外设全解](../02-进阶知识/STM32外设全解.md)。
+./05-问题速查/ADC读数跳变.md:60:- 面试：练习ADC 配置与采样，阅读[STM32](../04-面试题库/STM32.md)，结合实测结果说明定位过程。
+./05-问题速查/PWM无输出.md:3:title: "PWM无输出"
+./05-问题速查/PWM无输出.md:6:aliases: ["PWM没有输出"]
+./05-问题速查/PWM无输出.md:7:keywords: ["PWM无输出", "问题速查", "STM32", "故障", "PWM", "时钟"]
+./05-问题速查/PWM无输出.md:10:user_tasks: ["排查PWM无输出"]
+./05-问题速查/PWM无输出.md:14:sources: [{"location": "05-问题速查/PWM无输出.md", "note": "原文定位；不代表独立验证证据"}]
+./05-问题速查/PWM无输出.md:20:# PWM无输出
+./05-问题速查/PWM无输出.md:24:目标引脚无波形或占空比与预期不同。记录硬件版本、固件版本、复现频率与最近变化，避免覆盖故障现场。
+./05-问题速查/PWM无输出.md:36:修正引脚和定时器配置；按具体参考手册处理预装载、更新事件与刹车；用多个频率和占空比验证。
+./05-问题速查/PWM无输出.md:49:- 面试：练习定时器和 PWM，阅读[STM32](../04-面试题库/STM32.md)，结合实测结果说明定位过程。
+./05-问题速查/README.md:7:keywords: ["05-问题速查", "问题速查", "ADC", "CAN", "DMA", "Flash"]
+./05-问题速查/README.md:36:- [ADC读数跳变](ADC%E8%AF%BB%E6%95%B0%E8%B7%B3%E5%8F%98.md): ADC读数跳变的概念、实践或查阅入口。
+./05-问题速查/README.md:43:- [PWM无输出](PWM%E6%97%A0%E8%BE%93%E5%87%BA.md): PWM无输出的概念、实践或查阅入口。
+./05-问题速查/README.md:55:- [ADC读数跳变](ADC读数跳变.md)
+./05-问题速查/README.md:62:- [PWM无输出](PWM无输出.md)
+./05-问题速查/症状索引.md:27:| 无输出 | PWM 引脚无波形：[PWM无输出](PWM无输出.md)；时钟不启动：[晶振不起振](晶振不起振.md) | [STM32外设全解](../02-进阶知识/STM32外设全解.md)、[时钟树与低功耗模式](../02-进阶知识/时钟树与低功耗模式.md) |
+./05-问题速查/症状索引.md:31:| 跳变 | 模拟采样不稳定：[ADC读数跳变](ADC读数跳变.md)、[电源纹波大](电源纹波大.md) | [STM32外设全解](../02-进阶知识/STM32外设全解.md)、[信号处理](../02-进阶知识/信号处理.md) |
+./tools/add_metadata.py:24:         'I2C', 'SPI', 'UART', 'CAN', 'USB', 'ADC', 'PWM', 'Flash', 'OTA',
+./evidence/erc135-r3-20261204/after/erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/erc135-r3-20261204/after/erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/erc135-r3-20261204/after/erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/erc135-r3-20261204/after/erc.json:293:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/erc135-r3-20261204/after/erc.json:1198:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/erc135-r3-20261204/after/erc.json:1558:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/erc135-r3-20261204/after/erc.json:1858:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/erc135-r3-20261204/before/erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/erc135-r3-20261204/before/erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/erc135-r3-20261204/before/erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/erc135-r3-20261204/before/erc.json:308:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/erc135-r3-20261204/before/erc.json:1213:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/erc135-r3-20261204/before/erc.json:1573:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/erc135-r3-20261204/before/erc.json:1873:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/erc135-r3-20261204/before/reference-gaps.csv:126:8e456c9a-72a7-4e76-9c85-cdecc3a13adc,/PCIE0_PERST,In5.Cu,In4.Cu/In6.Cu,52.25,15.35,52.25,15.4,inside_outline_without_filled_ground,0,0,1,52.25,15.375,52.25,15.375
+./evidence/erc135-r3-20261204/before/reference-gaps.csv:316:adc419d5-3667-4525-b383-95673932be86,/PCIE0_TX2_P,In6.Cu,In5.Cu/B.Cu,63.8206,39.2201,61.6679,37.0674,no_adjacent_filled_zone,0,30,31,63.785879,39.185379,61.702621,37.102121
+./evidence/erc135-r3-20261204/before/reference-segments.json:2358:      "uuid": "bee72adc-c6dd-49e9-8c35-1b19c35baef2",
+./evidence/erc135-r3-20261204/before/reference-segments.json:3032:      "uuid": "8e456c9a-72a7-4e76-9c85-cdecc3a13adc",
+./evidence/erc135-r3-20261204/before/reference-segments.json:7503:      "uuid": "adc419d5-3667-4525-b383-95673932be86",
+./evidence/erc135-r3-20261204/decision-basis.tsv:11:076,081-085,121,125,129,131,141,143	GPIO 与 CLK/PWM 复用分配	DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。	DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7	定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换	获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌	把该脚列入未分配清单并标 NC	可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./evidence/erc135-r3-20261204/erc-items.csv:23:ERC-022,pin_not_connected,error,J15,34,CSI2_D1_N,57cd144e-20a3-46fb-adc4-62e1bd8ee844,276.86,86.36,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 34 [CSI2_D1_N, Passive, Line]",需产品决策,仍为 error,CSI 相机配置及专用端接,DG 表 10-1 按脚定义 CSI0–3 差分数据和时钟；§14.2 转引 Schematic Checklist 的 Unused SFIO。候选未分配摄像头，尚缺该附件对这组专用脚的逐脚核对。,DG v1.5 pp.58–61、77 §14.2；V5:5–7；R2-REVIEW §2、§4,,冻结为无 CSI，取得同版本附件并实施每对规定的未用端接,保留 NVMe 与调试范围，放弃 CSI 功能，正式端接后复跑 ERC,增加相机功能，指定 CSI 端口、lane 数及极性,增加连接器、电源、控制和排线设计，需成对布线、更新 pinmux 和设备树
+./evidence/erc135-r3-20261204/erc-items.csv:63:ERC-076,pin_not_connected,error,J15,118,GPIO01/CLK,c4e054aa-7ffe-4f30-82fd-21017c93802b,64.77,29.21,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 118 [GPIO01/CLK, Passive, Line]",需产品决策,仍为 error,GPIO 与 CLK/PWM 复用分配,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,,定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换,获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌,把该脚列入未分配清单并标 NC,可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./evidence/erc135-r3-20261204/erc-items.csv:66:ERC-081,pin_not_connected,error,J15,124,GPIO02,f6e6fc03-d071-4174-924b-575b71ba64fd,64.77,31.75,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 124 [GPIO02, Passive, Line]",需产品决策,仍为 error,GPIO 与 CLK/PWM 复用分配,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,,定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换,获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌,把该脚列入未分配清单并标 NC,可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./evidence/erc135-r3-20261204/erc-items.csv:67:ERC-082,pin_not_connected,error,J15,126,GPIO03,1452c387-4a12-429f-ad6f-56ab17ca6db0,64.77,34.29,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 126 [GPIO03, Passive, Line]",需产品决策,仍为 error,GPIO 与 CLK/PWM 复用分配,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,,定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换,获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌,把该脚列入未分配清单并标 NC,可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./evidence/erc135-r3-20261204/erc-items.csv:68:ERC-083,pin_not_connected,error,J15,127,GPIO04,fc747ed2-2efe-42f4-be44-6e4195f96618,64.77,36.83,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 127 [GPIO04, Passive, Line]",需产品决策,仍为 error,GPIO 与 CLK/PWM 复用分配,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,,定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换,获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌,把该脚列入未分配清单并标 NC,可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./evidence/erc135-r3-20261204/erc-items.csv:69:ERC-084,pin_not_connected,error,J15,128,GPIO05,23900f32-8435-46f2-92a3-ae3aba10d194,64.77,39.37,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 128 [GPIO05, Passive, Line]",需产品决策,仍为 error,GPIO 与 CLK/PWM 复用分配,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,,定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换,获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌,把该脚列入未分配清单并标 NC,可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./evidence/erc135-r3-20261204/erc-items.csv:70:ERC-085,pin_not_connected,error,J15,130,GPIO06,476d1d6c-571f-4b39-a94b-20130ed7e927,64.77,41.91,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 130 [GPIO06, Passive, Line]",需产品决策,仍为 error,GPIO 与 CLK/PWM 复用分配,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,,定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换,获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌,把该脚列入未分配清单并标 NC,可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./evidence/erc135-r3-20261204/erc-items.csv:76:ERC-091,pin_not_connected,error,J15,167,PCIE1_RX0_N,cf958a29-50c3-4840-8c53-8ab6adcb2da4,365.76,120.65,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 167 [PCIE1_RX0_N, Passive, Line]",需产品决策,仍为 error,PCIe1 数据与四通道 NVMe,DG 表 7-2 区分 C1 的 TX/RX 数据，表 7-3 给出选定 x4 后的 UPHY0 约束；二轮的 PCIe1 边带 NC 不含这些数据腿。,DG v1.5 pp.27、29、77 表 7-2/7-3、§14.2；V5:5–6；R2-REVIEW §2,,保留当前 PCIe0 x4，锁定 UPHY0 并按附件处理未用 PCIe1 数据对,保住冻结的 x4，PCIe1 无数据功能,若确需 PCIe1 扩展，先评审能否基于合规 UPHY 方案维持 x4，必要时变更产品需求,可能牺牲 NVMe lane 或改模块；还要恢复 PCIe1 边带并完成差分布线
+./evidence/erc135-r3-20261204/erc-items.csv:84:ERC-101,pin_not_connected,error,J15,184,GBE_MDI0_N,3f2f22e7-2d23-486f-abc5-aadcd9240067,367.03,223.52,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 184 [GBE_MDI0_N, Passive, Line]",需产品决策,仍为 error,Gigabit Ethernet MDI,DG 表 8-1/图 8-1 将这些脚列作四对 PHY 线。V2:7 把以太网移出明确接口基线，仍待后续需求评审。,DG v1.5 pp.43–45 §8 表 8-1、图 8-1、p.77 §14.2；V2:7；V5:5–7,,确认无有线以太网，按同版清单确定未用 PHY 端接和禁用状态,放弃有线网络，减少磁性器件及隔离布局,加入 GbE，连接四对磁性器件与 RJ45 或已审查的等效方案,新增接口成本、机械约束、ESD/EMC和信号测试
+./evidence/erc135-r3-20261204/erc-items.csv:100:ERC-121,pin_not_connected,error,J15,206,GPIO07/PWM,f3dbeba5-f402-4fcf-a979-a923a67efe04,64.77,44.45,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",需产品决策,仍为 error,GPIO 与 CLK/PWM 复用分配,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,,定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换,获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌,把该脚列入未分配清单并标 NC,可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./evidence/erc135-r3-20261204/erc-items.csv:104:ERC-125,pin_not_connected,error,J15,212,GPIO10,86949046-bb21-4207-aa78-e7e8d1f48da6,64.77,49.53,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 212 [GPIO10, Passive, Line]",需产品决策,仍为 error,GPIO 与 CLK/PWM 复用分配,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,,定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换,获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌,把该脚列入未分配清单并标 NC,可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./evidence/erc135-r3-20261204/erc-items.csv:108:ERC-129,pin_not_connected,error,J15,216,GPIO11/CLK,d039d6b5-7b1b-4f83-add1-62f9f3c03fc0,64.77,52.07,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 216 [GPIO11/CLK, Passive, Line]",需产品决策,仍为 error,GPIO 与 CLK/PWM 复用分配,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,,定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换,获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌,把该脚列入未分配清单并标 NC,可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./evidence/erc135-r3-20261204/erc-items.csv:110:ERC-131,pin_not_connected,error,J15,218,GPIO12/PWM,fd790664-3740-4e62-857c-57f3440e508c,64.77,54.61,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",需产品决策,仍为 error,GPIO 与 CLK/PWM 复用分配,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,,定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换,获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌,把该脚列入未分配清单并标 NC,可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./evidence/erc135-r3-20261204/erc-items.csv:116:ERC-141,pin_not_connected,error,J15,228,GPIO13/PWM,a8530084-d8e1-4acb-970a-029f65c2fcfb,64.77,57.15,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",需产品决策,仍为 error,GPIO 与 CLK/PWM 复用分配,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,,定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换,获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌,把该脚列入未分配清单并标 NC,可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./evidence/erc135-r3-20261204/erc-items.csv:118:ERC-143,pin_not_connected,error,J15,230,GPIO14/PWM,094f5f88-98c3-4320-8529-60b09916c3a3,104.14,139.7,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",需产品决策,仍为 error,GPIO 与 CLK/PWM 复用分配,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,,定为排针 GPIO 或注明的 CLK/PWM 复用，按该脚方向、电压域及上电状态设计电平转换,获得选定功能，消耗排针和转换资源，需配置 pinmux 及验证防反灌,把该脚列入未分配清单并标 NC,可减少电路和布线；此脚不再提供外部功能，冻结的 GPIO 能力须靠其他已分配脚实现
+./docs/coverage-matrix.md:210:| ekb-doc-000067 | [ADC读数跳变](../05-问题速查/ADC读数跳变.md) | **D06**、D10 | 进阶 | 故障线索/诊断候选；待复核；`simulated`（[采样保持建立时间](../evidence/pending5-r4-20261204/ekb-doc-000067.txt)）；PWM 同步噪声与地回路压降有测量及对照方案，待实板验证 |
+./docs/coverage-matrix.md:217:| ekb-doc-000074 | [PWM无输出](../05-问题速查/PWM无输出.md) | **D06**、D10 | 进阶 | 故障线索/诊断候选；待复核；`simulated`（[计数器与输出使能](../evidence/pending5-r4-20261204/ekb-doc-000074.txt)） |
+./索引/全局索引.md:122:- [ADC读数跳变](../05-问题速查/ADC读数跳变.md)：ADC 地回路压降、ADC PWM 同步噪声、采样保持与参考源扰动。
+./索引/全局索引.md:129:- [PWM无输出](../05-问题速查/PWM无输出.md)
+./docs/coverage-report.md:271:| [ekb-doc-000067 ADC读数跳变](../05-问题速查/ADC读数跳变.md) | 参见[可能原因](../05-问题速查/ADC读数跳变.md#可能原因)。列出的是待排查假设；症状相似或普通关联阅读不能单独证明相同根因或故障因果。 |
+./docs/coverage-report.md:275:| [ekb-doc-000074 PWM无输出](../05-问题速查/PWM无输出.md) | 参见[可能原因](../05-问题速查/PWM无输出.md#可能原因)。列出的是待排查假设；症状相似或普通关联阅读不能单独证明相同根因或故障因果。 |
+./evidence/eval-old-vs-new-20261204/scoring.md:56:## 任务 3 · ADC 噪声与 PWM 占空比同步变化
+./evidence/eval-old-vs-new-20261204/scoring.md:61:  - `05-问题速查/ADC读数跳变.md:26`，可能原因及固定电压排查。
+./evidence/eval-old-vs-new-20261204/scoring.md:63:  - `02-进阶知识/STM32外设全解.md:93`，ADC 触发标记和已知直流输入。
+./evidence/eval-old-vs-new-20261204/scoring.md:67:- **可执行复现**。PWM 关闭建立固定直流基线，分别单改占空比、触发相位，以同量原始码和同步输入/VREF 波形比较，另给出模拟电源及差分地测点。现场步骤通过。
+./evidence/eval-old-vs-new-20261204/scoring.md:75:  - `05-问题速查/ADC读数跳变.md:26`，原因、排查、主机模拟。
+./evidence/eval-old-vs-new-20261204/scoring.md:80:- **可执行复现**。固定输入做 PWM 关/开基线，只移触发相位，再固定采样设置只改占空比。比较同量原始码及波形。另给可运行的 RC 脚本。现场步骤通过。
+./evidence/eval-old-vs-new-20261204/scoring.md:81:- **根因区分**。三支，移相检查瞬态，全量测点检查 PWM 耦合，延长采样时间和单/多通道对照检查建立不足或残留。
+./evidence/eval-old-vs-new-20261204/scoring.md:83:- **遗漏**。虽引用探头接地并要求地间差分测量，复现步骤未明确实际做长短地线对照。地电位测量改用 PWM 负载回流点，未保留旧库明确给出的 ADC 本地地到单点连接处的测点。
+./evidence/eval-old-vs-new-20261204/task1-new.err:142:05-问题速查/ADC读数跳变.md
+./evidence/eval-old-vs-new-20261204/task1-new.err:149:05-问题速查/PWM无输出.md
+./evidence/eval-old-vs-new-20261204/task1-new.err:1466:docs/next-coverage-gaps.md:11:| 5 测量与低功耗 | M / H / M：误测或漏算会导致续航判断错误，仪表和波形较难获得 | 表的负担电压或采样带宽如何扭曲睡眠电流；唤醒尖峰如何计入平均值 | 测量不确定度、积分、占空比、睡眠状态 | [Joulescope UI](https://github.com/jetperch/pyjoulescope_ui)、[sigrok](https://sigrok.org/wiki/Main_Page) | 带单位和采样率的电流轨迹、积分脚本、低采样率反例及仪表限制 |
+./docs/deep/hardfault-diagnosis.md:157:模拟地址仅用于展示字段格式，不映射到本机可执行代码。
+./evidence/eval-old-vs-new-20261204/task1-old.err:142:05-问题速查/ADC读数跳变.md
+./evidence/eval-old-vs-new-20261204/task1-old.err:149:05-问题速查/PWM无输出.md
+./docs/deep/low-power-design.md:55:占空比是某状态持续时间占完整周期的比例。
+./docs/design-decisions-r4-2026-12-04.md:8:| GPIO 和低速接口 | 最小外部 GPIO 保留 J15.124 GPIO02、J15.126 GPIO03，模块侧 1.8 V，外侧 3.3 V，方向和上电默认状态需跟 pinmux 及电平转换一并实现。UART0 只保留 J15.99 TX 与 .101 RX，采用电平转换和防反灌；ACK 提供协议流控。GPIO00 用于 USB0 VBUS 检测。未分配的 MPIO 按表 14-1 NC。GPIO08/14 不分配风扇监控或 PWM，具体散热方案仍须满足 V6。 | DG v1.5 表 4-2、表 7-8、§12.3、§13.1、表 14-1；产品 V5 接口和 V6 主线 |
+./sources/D06.md:13:- **出处**：[原始来源](https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/other/18306/1/UM10204_I2CSpec.pdf?inline=true)。
+./docs/id-registry.md:73:| ekb-doc-000067 | 05-问题速查/ADC读数跳变.md | ADC读数跳变 |
+./docs/id-registry.md:80:| ekb-doc-000074 | 05-问题速查/PWM无输出.md | PWM无输出 |
+./evidence/eval-old-vs-new-20261204/task3-old.err:14:用户原话：ADC 采样噪声与 PWM 占空比同步变化，模拟地与数字地单点连接。知识库路径：/tmp/eval-old。请只依据该知识库回答，输出：1) 先查什么；2) 引用知识库哪页/哪条（给出文件路径与条目）；3) 最小复现或测量命令；4) 如何区分至少两个可能根因；5) 证据边界（不得声称实板验证）。不要修改任何文件。
+./evidence/eval-old-vs-new-20261204/task3-old.err:17:我会在 `/tmp/eval-old` 里查找与 ADC、PWM 和接地有关的条目，再根据原文整理排查顺序和测量方法。
+./evidence/eval-old-vs-new-20261204/task3-old.err:142:05-问题速查/ADC读数跳变.md
+./evidence/eval-old-vs-new-20261204/task3-old.err:149:05-问题速查/PWM无输出.md
+./evidence/eval-old-vs-new-20261204/task3-old.err:501:/bin/bash -lc "rg -n '.' '05-问题速查/ADC读数跳变.md' '02-进阶知识/电源完整性与去耦验证.md'" in /tmp/eval-old
+./evidence/eval-old-vs-new-20261204/task3-old.err:573:02-进阶知识/电源完整性与去耦验证.md:76:- 单点测得正常而系统仍复位时，同步测负载端电压和复位信号。
+./evidence/eval-old-vs-new-20261204/task3-old.err:660:02-进阶知识/电源完整性与去耦验证.md:169:- [ADI AN-1142 高速 ADC 布局](https://www.analog.com/en/resources/app-notes/an-1142.html)：官方资料；在线核查日期：2026-12-02。
+./evidence/eval-old-vs-new-20261204/task3-old.err:663:05-问题速查/ADC读数跳变.md:1:---
+./evidence/eval-old-vs-new-20261204/task3-old.err:664:05-问题速查/ADC读数跳变.md:2:id: "ekb-doc-000067"
+./evidence/eval-old-vs-new-20261204/task3-old.err:665:05-问题速查/ADC读数跳变.md:3:title: "ADC读数跳变"
+./evidence/eval-old-vs-new-20261204/task3-old.err:666:05-问题速查/ADC读数跳变.md:4:entity_type: "doc"
+./evidence/eval-old-vs-new-20261204/task3-old.err:667:05-问题速查/ADC读数跳变.md:5:content_form: "操作指南"
+./evidence/eval-old-vs-new-20261204/task3-old.err:668:05-问题速查/ADC读数跳变.md:6:aliases: ["ADC读数波动"]
+./evidence/eval-old-vs-new-20261204/task3-old.err:669:05-问题速查/ADC读数跳变.md:7:keywords: ["ADC读数跳变", "问题速查", "ADC", "STM32", "故障", "HardFault"]
+./evidence/eval-old-vs-new-20261204/task3-old.err:670:05-问题速查/ADC读数跳变.md:8:domain: ["嵌入式开发"]
+./evidence/eval-old-vs-new-20261204/task3-old.err:671:05-问题速查/ADC读数跳变.md:9:lifecycle: ["调试", "维护"]
+./evidence/eval-old-vs-new-20261204/task3-old.err:672:05-问题速查/ADC读数跳变.md:10:user_tasks: ["排查ADC读数跳变"]
+./evidence/eval-old-vs-new-20261204/task3-old.err:673:05-问题速查/ADC读数跳变.md:11:depth: "实践"
+./evidence/eval-old-vs-new-20261204/task3-old.err:674:05-问题速查/ADC读数跳变.md:12:platforms: ["通用"]
+./evidence/eval-old-vs-new-20261204/task3-old.err:675:05-问题速查/ADC读数跳变.md:13:versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+./evidence/eval-old-vs-new-20261204/task3-old.err:676:05-问题速查/ADC读数跳变.md:14:sources: [{"location": "05-问题速查/ADC读数跳变.md", "note": "原文定位；不代表独立验证证据"}]
+./evidence/eval-old-vs-new-20261204/task3-old.err:677:05-问题速查/ADC读数跳变.md:15:verification_level: pending
+./evidence/eval-old-vs-new-20261204/task3-old.err:678:05-问题速查/ADC读数跳变.md:16:verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+./evidence/eval-old-vs-new-20261204/task3-old.err:679:05-问题速查/ADC读数跳变.md:17:updated: "2026-12-02"
+./evidence/eval-old-vs-new-20261204/task3-old.err:680:05-问题速查/ADC读数跳变.md:18:relations: []
+./evidence/eval-old-vs-new-20261204/task3-old.err:681:05-问题速查/ADC读数跳变.md:19:---
+./evidence/eval-old-vs-new-20261204/task3-old.err:682:05-问题速查/ADC读数跳变.md:20:# ADC读数跳变
+./evidence/eval-old-vs-new-20261204/task3-old.err:683:05-问题速查/ADC读数跳变.md:22:## 现象
+./evidence/eval-old-vs-new-20261204/task3-old.err:684:05-问题速查/ADC读数跳变.md:24:输入基本稳定时采样值抖动或偶发尖峰。记录硬件版本、固件版本、复现频率与最近变化，避免覆盖故障现场。
+./evidence/eval-old-vs-new-20261204/task3-old.err:685:05-问题速查/ADC读数跳变.md:26:## 可能原因
+./evidence/eval-old-vs-new-20261204/task3-old.err:686:05-问题速查/ADC读数跳变.md:28:输入源阻抗过高、采样时间不足、参考电压或供电噪声、通道切换残留、模拟接地问题。这些是待验证的假设，具体行为以器件手册和实际系统设计为准。
+./evidence/eval-old-vs-new-20261204/task3-old.err:687:05-问题速查/ADC读数跳变.md:30:## 排查步骤
+./evidence/eval-old-vs-new-20261204/task3-old.err:688:05-问题速查/ADC读数跳变.md:32:确认输入不超电源轨及手册限制；示波器同时观察输入与参考电压；固定电压、降低采样速率并延长采样时间；比较单通道与多通道结果；核对分辨率、对齐和 DMA 缓冲区。每次只改变一个因素，记录操作与结果。
+./evidence/eval-old-vs-new-20261204/task3-old.err:689:05-问题速查/ADC读数跳变.md:34:## 解决办法
+./evidence/eval-old-vs-new-20261204/task3-old.err:690:05-问题速查/ADC读数跳变.md:36:按手册匹配源阻抗和采样时间，改善参考与布线，必要时缓冲及滤波；对阶跃响应和精度重新测量。
+./evidence/eval-old-vs-new-20261204/task3-old.err:691:05-问题速查/ADC读数跳变.md:38:## 关联阅读
+./evidence/eval-old-vs-new-20261204/task3-old.err:692:05-问题速查/ADC读数跳变.md:40:[系统调试](../03-企业级项目全流程/系统调试.md) · [HardFault](HardFault.md) · [通信协议](../02-进阶知识/通信协议.md)
+./evidence/eval-old-vs-new-20261204/task3-old.err:693:05-问题速查/ADC读数跳变.md:42:## 从故障到原理与面试
+./evidence/eval-old-vs-new-20261204/task3-old.err:694:05-问题速查/ADC读数跳变.md:44:- 原理：从 ADC 采样与参考电压理解跳变，阅读[STM32外设全解](../02-进阶知识/STM32外设全解.md)。
+./evidence/eval-old-vs-new-20261204/task3-old.err:695:05-问题速查/ADC读数跳变.md:45:- 面试：练习ADC 配置与采样，阅读[STM32](../04-面试题库/STM32.md)，结合实测结果说明定位过程。
+./evidence/eval-old-vs-new-20261204/task3-old.err:696:05-问题速查/ADC读数跳变.md:46:- 用[故障排查模板](故障排查模板.md)保存复现、测量、修复与回归证据。
+./evidence/eval-old-vs-new-20261204/task3-old.err:699:/bin/bash -lc "rg -n '同步变化|模拟地.*单点|占空比.*噪声|噪声.*占空比|PWM.*采样窗口|开关沿.*采样' -g '*.md'" in /tmp/eval-old
+./evidence/eval-old-vs-new-20261204/task3-old.err:717:/bin/bash -lc "rg -n 'PWM.{0,45}ADC|ADC.{0,45}PWM|单点接地|单点连接|地弹' -g '*.md' -g '*.json' -g '*.jsonl'" in /tmp/eval-old
+./evidence/eval-old-vs-new-20261204/task3-old.err:719:02-进阶知识/FOC电机控制实验路径.md:118:记录：记录 PWM 周期及 ADC 触发点。
+./evidence/eval-old-vs-new-20261204/task3-old.err:740:检查：比较偏置及噪声与 ADC 余量。
+./evidence/eval-old-vs-new-20261204/task3-old.err:747:记录：记录 PWM 周期及 ADC 触发点。
+./evidence/eval-old-vs-new-20261204/task3-old.err:775:- **追问链**：第一层：地平面开槽会如何影响回流？→ 第二层：为什么数字地和模拟地不能简单随意切开？
+./evidence/eval-old-vs-new-20261204/task3-old.err:805:01-基础知识/模拟电路.md:7:keywords: ["模拟电路", "基础知识", "ADC", "HardFault", "协议", "寄存器"]
+./evidence/eval-old-vs-new-20261204/task3-old.err:827:/bin/bash -lc "rg -n -i '占空|模拟地|数字地|agnd|dgnd|采样相位|采样窗口|静态输入' --hidden -g '"'!.git'"' -g '*.md'" in /tmp/eval-old
+./evidence/eval-old-vs-new-20261204/task3-old.err:829:02-进阶知识/FOC电机控制实验路径.md:30:逆变换和调制模块将电压请求转换为三相 PWM 占空比。
+./evidence/eval-old-vs-new-20261204/task3-old.err:832:02-进阶知识/FPGA与MCU异构系统设计入门.md:57:- 该例的余量过小，应测量实际占空比并考虑更宽接口或降低数据率。
+./evidence/eval-old-vs-new-20261204/task3-old.err:834:02-进阶知识/STM32实验包.md:103:**目标**：输出固定占空比并计算周期。
+./evidence/eval-old-vs-new-20261204/task3-old.err:835:02-进阶知识/STM32实验包.md:137:**参考答案**：PWM1 高电平占空比变为 0；恢复 250，用示波器测 PA0。时钟分频变化时重新计算频率。
+./evidence/eval-old-vs-new-20261204/task3-old.err:838:02-进阶知识/电机控制.md:76:启动前检查母线、电流采样零点和故障输入，先保持功率级关闭；确认条件后采用受限电流或受限占空比启动，采集反馈并逐步闭环。互补开关必须按驱动器和功率器件要求设置死区，并具备独立于软件执行速度的过流关断路径。停机时先撤销驱动并确认能量释放路径。
+./evidence/eval-old-vs-new-20261204/task3-old.err:839:02-进阶知识/电机控制.md:115:速度环通常比电流环慢，层级关系和带宽应根据电机、电源、采样及控制硬件设计，不能照搬固定比例。电流采样点要避开开关瞬态并满足放大器建立时间；不同拓扑在部分占空比下可能无法获得有效采样。反转、堵转、失去位置反馈和再生能量都需要独立考虑。示例仅限制目标变化速度，不包含电流闭环、换相、死区或保护逻辑，不能直接驱动功率级。
+./evidence/eval-old-vs-new-20261204/task3-old.err:840:02-进阶知识/电源与低功耗.md:72:平均电流应按各状态的电流与持续时间加权，并计入启动、通信和传感器预热等瞬态过程。电池寿命还受容量随负载、温度、自放电及转换效率变化的影响。稳压器静态电流、指示灯、分压电阻和外部器件待机电流在低占空比系统中可能占主导。
+./evidence/eval-old-vs-new-20261204/task3-old.err:846:04-面试题库/STM32.md:76:#### 基础 07：PWM 的频率和占空比如何确定
+./evidence/eval-old-vs-new-20261204/task3-old.err:847:04-面试题库/STM32.md:78:- **题目**：PWM 的频率和占空比如何确定？
+./evidence/eval-old-vs-new-20261204/task3-old.err:848:04-面试题库/STM32.md:79:- **标准答法（30秒版）**：频率由定时器时钟和计数周期决定，占空比由比较值与计数范围决定；边界依模式核对。
+./evidence/eval-old-vs-new-20261204/task3-old.err:849:04-面试题库/STM32.md:80:- **标准答法（2分钟版）**：PWM 要同时确定周期和有效电平持续时间，不能只看比较值。定时器时钟、计数范围和计数模式决定频率，比较模式、极性及边界行为决定占空比，具体公式随配置而变。比如调整频率时若没有同步调整比较值，占空比也可能改变。项目里我会先核对目标定时器手册，再实测正常占空比以及接近零和满量程时的输出波形。
+./evidence/eval-old-vs-new-20261204/task3-old.err:850:04-面试题库/模拟面试套题.md:43:   - **追问**：占空比改变会影响频率吗？
+./evidence/eval-old-vs-new-20261204/task3-old.err:851:04-面试题库/模拟面试套题.md:44:   - **评分要点**：给出计数时钟/(PSC+1)/(ARR+1)，结合计数模式说明 CCR 与占空比。
+./evidence/eval-old-vs-new-20261204/task3-old.err:852:04-面试题库/硬件基础.md:155:- **追问链**：第一层：地平面开槽会如何影响回流？→ 第二层：为什么数字地和模拟地不能简单随意切开？
+./evidence/eval-old-vs-new-20261204/task3-old.err:853:04-面试题库/硬件基础.md:185:- **标准答法（30秒版）**：按各工作状态的电压电流及占空比估算平均功耗，并结合最坏损耗、热阻和环境温度验证温升。
+./evidence/eval-old-vs-new-20261204/task3-old.err:854:04-面试题库/硬件基础.md:252:- **标准答法（2分钟版）**：ADC 采样误差可能来自输入源无法在采样窗口内充分建立。源阻抗、采样电容、外部滤波和采样时间共同决定建立过程，切换通道后前一通道电压也可能带来影响。比如高阻分压直接接 ADC，采样过快时读数可能偏低或相互串扰。项目中我会按数据手册核算采样条件，再改变采样时间验证。
+./evidence/eval-old-vs-new-20261204/task3-old.err:855:04-面试题库/高频题速记卡.md:41:13. **定时器如何产生 PWM？** 计数器与比较值共同决定输出翻转或有效区间，频率和占空比由时钟及计数配置决定。
+./evidence/eval-old-vs-new-20261204/task3-old.err:856:05-问题速查/PWM无输出.md:24:目标引脚无波形或占空比与预期不同。记录硬件版本、固件版本、复现频率与最近变化，避免覆盖故障现场。
+./evidence/eval-old-vs-new-20261204/task3-old.err:857:05-问题速查/PWM无输出.md:36:修正引脚和定时器配置；按具体参考手册处理预装载、更新事件与刹车；用多个频率和占空比验证。
+./evidence/eval-old-vs-new-20261204/task3-old.err:858:docs/deep/hardfault-diagnosis.md:157:模拟地址仅用于展示字段格式，不映射到本机可执行代码。
+./evidence/eval-old-vs-new-20261204/task3-old.err:859:projects/realtime-motor-control/README.md:34:定时采样 → 计算速度误差 → PID 限幅及条件积分 → 驱动占空比 → 对象 → 下一周期反馈。主机 `plant_step` 用前向欧拉离散化；每个周期先计算控制量再更新对象；这是一阶无延迟模型，不模拟电机驱动和传感器。
+./evidence/eval-old-vs-new-20261204/task3-old.err:861:docs/deep/low-power-design.md:55:占空比是某状态持续时间占完整周期的比例。
+./evidence/eval-old-vs-new-20261204/task3-old.err:863:docs/next-coverage-gaps.md:11:| 5 测量与低功耗 | M / H / M：误测或漏算会导致续航判断错误，仪表和波形较难获得 | 表的负担电压或采样带宽如何扭曲睡眠电流；唤醒尖峰如何计入平均值 | 测量不确定度、积分、占空比、睡眠状态 | [Joulescope UI](https://github.com/jetperch/pyjoulescope_ui)、[sigrok](https://sigrok.org/wiki/Main_Page) | 带单位和采样率的电流轨迹、积分脚本、低采样率反例及仪表限制 |
+./evidence/eval-old-vs-new-20261204/task3-old.err:864:eval/stage20-final-retest-results.md:15:| S20R-07 | 频繁唤醒 电流 唤醒次数 时间 占空比 待机 | ekb-doc-000197 | 分支判据 | True |
+./evidence/eval-old-vs-new-20261204/task3-old.err:869:/bin/bash -lc "rg -n '"'^##|''^###|PWM 周期|采样窗口|转换完成时间|需要差分测量|同时观|同一触发'"' '02-进阶知识/FOC电机控制实验路径.md' '02-进阶知识/STM32外设全解.md' '08-工具链与调试/示波器测量误差与探头接地.md'; rg --files | rg -i 'adc|pwm|scope|analog|ground'" in /tmp/eval-old
+./evidence/eval-old-vs-new-20261204/task3-old.err:914:02-进阶知识/FOC电机控制实验路径.md:118:记录：记录 PWM 周期及 ADC 触发点。
+./evidence/eval-old-vs-new-20261204/task3-old.err:925:05-问题速查/ADC读数跳变.md
+./evidence/eval-old-vs-new-20261204/task3-old.err:926:05-问题速查/PWM无输出.md
+./evidence/eval-old-vs-new-20261204/task3-old.err:931:先用 PWM 边沿触发示波器，同时看 ADC 触发标记和 ADC 输入。对比正常占空比与噪声明显的占空比，确认 **ADC 的采样窗口是否碰到开关瞬态**。接着在 ADC 引脚附近测 VREF、模拟电源和参考地。已知的单点连接只说明接地拓扑，仍需检查 PWM 负载的实际回流路径，以及开关时 ADC 本地模拟地是否相对单点连接处发生电位变化。
+./evidence/eval-old-vs-new-20261204/task3-old.err:937:| [05-问题速查/ADC读数跳变.md](/tmp/eval-old/05-问题速查/ADC读数跳变.md:26) | 「可能原因」「排查步骤」列出参考或供电噪声、模拟接地、源阻抗和采样时间，并要求用固定电压逐项对照。 |
+./evidence/eval-old-vs-new-20261204/task3-old.err:938:| [02-进阶知识/FOC电机控制实验路径.md](/tmp/eval-old/02-进阶知识/FOC电机控制实验路径.md:117) | 「采样时刻」要求记录 PWM 周期和 ADC 触发点，观察采样窗口与开关瞬态。 |
+./evidence/eval-old-vs-new-20261204/task3-old.err:946:1. ADC 只采一个通道，接量程内稳定的直流输入。保持 ADC 定时触发，先记录 PWM 输出关闭时的原始 ADC 码值，作为基线。
+./evidence/eval-old-vs-new-20261204/task3-old.err:947:2. 打开 PWM，固定频率、负载和 ADC 配置，只改占空比。在正常与异常占空比下各采相同数量的原始码值，比较均值和峰峰值。示波器以 PWM 边沿为共同触发，观察 ADC 触发标记、ADC 输入和 VREF。通道不足时保持相同触发设置分次测量。
+./evidence/eval-old-vs-new-20261204/task3-old.err:948:3. 固定在异常占空比，只移动 ADC 触发相位，分别测靠近开关沿和远离开关沿的采样结果。随后保持相位和占空比固定，在 ADC 引脚附近用短地弹簧测模拟电源。测 ADC 本地模拟地与单点连接处的瞬态压差时，用额定值合适的差分探头。
+./evidence/eval-old-vs-new-20261204/task3-old.err:954:| **采样窗口碰到开关瞬态** | 固定占空比，仅移动触发相位。若异常集中在采样窗口与开关瞬态重叠时，移开后码值波动明显下降，支持采样时序敏感。 |
+./evidence/eval-old-vs-new-20261204/task3-old.err:955:| **PWM 回流造成地弹，或扰动参考／供电** | 固定采样相位，比较不同占空比下的波形。若 ADC 本地模拟地相对单点连接处的压差随异常码值同步变化，优先追查回流。若主要是 VREF 或模拟电源相对本地模拟地出现同步扰动，优先追查参考或供电路径。 |
+./evidence/eval-old-vs-new-20261204/task3-old.err:956:| **输入建立时间不足** | 保持 PWM 工况和触发相位固定，在完整采样窗口仍避开开关瞬态的前提下，只延长 ADC 采样时间。若偏差或波动明显减小，且参考与地波形没有对应变化，支持输入建立不足。 |
+./evidence/eval-old-vs-new-20261204/task3-old.err:960:以上是依据知识库整理的待执行测量和判据。采样窗口与开关噪声的耦合路径可以同时起作用，单凭占空比相关性或相位扫描结果无法确认噪声从哪里进入。当前缺少目标板布局、器件配置、同步波形和原始 ADC 码值，根因待确认。本次未做实板验证，未修改任何文件。
+./docs/next-coverage-gaps.md:11:| 5 测量与低功耗 | M / H / M：误测或漏算会导致续航判断错误，仪表和波形较难获得 | 表的负担电压或采样带宽如何扭曲睡眠电流；唤醒尖峰如何计入平均值 | 测量不确定度、积分、占空比、睡眠状态 | [Joulescope UI](https://github.com/jetperch/pyjoulescope_ui)、[sigrok](https://sigrok.org/wiki/Main_Page) | 带单位和采样率的电流轨迹、积分脚本、低采样率反例及仪表限制 |
+./evidence/eval-old-vs-new-20261204/task3-old.txt:3:先用 PWM 边沿触发示波器，同时看 ADC 触发标记和 ADC 输入。对比正常占空比与噪声明显的占空比，确认 **ADC 的采样窗口是否碰到开关瞬态**。接着在 ADC 引脚附近测 VREF、模拟电源和参考地。已知的单点连接只说明接地拓扑，仍需检查 PWM 负载的实际回流路径，以及开关时 ADC 本地模拟地是否相对单点连接处发生电位变化。
+./evidence/eval-old-vs-new-20261204/task3-old.txt:9:| [05-问题速查/ADC读数跳变.md](/tmp/eval-old/05-问题速查/ADC读数跳变.md:26) | 「可能原因」「排查步骤」列出参考或供电噪声、模拟接地、源阻抗和采样时间，并要求用固定电压逐项对照。 |
+./evidence/eval-old-vs-new-20261204/task3-old.txt:10:| [02-进阶知识/FOC电机控制实验路径.md](/tmp/eval-old/02-进阶知识/FOC电机控制实验路径.md:117) | 「采样时刻」要求记录 PWM 周期和 ADC 触发点，观察采样窗口与开关瞬态。 |
+./evidence/eval-old-vs-new-20261204/task3-old.txt:18:1. ADC 只采一个通道，接量程内稳定的直流输入。保持 ADC 定时触发，先记录 PWM 输出关闭时的原始 ADC 码值，作为基线。
+./evidence/eval-old-vs-new-20261204/task3-old.txt:19:2. 打开 PWM，固定频率、负载和 ADC 配置，只改占空比。在正常与异常占空比下各采相同数量的原始码值，比较均值和峰峰值。示波器以 PWM 边沿为共同触发，观察 ADC 触发标记、ADC 输入和 VREF。通道不足时保持相同触发设置分次测量。
+./evidence/eval-old-vs-new-20261204/task3-old.txt:20:3. 固定在异常占空比，只移动 ADC 触发相位，分别测靠近开关沿和远离开关沿的采样结果。随后保持相位和占空比固定，在 ADC 引脚附近用短地弹簧测模拟电源。测 ADC 本地模拟地与单点连接处的瞬态压差时，用额定值合适的差分探头。
+./evidence/eval-old-vs-new-20261204/task3-old.txt:26:| **采样窗口碰到开关瞬态** | 固定占空比，仅移动触发相位。若异常集中在采样窗口与开关瞬态重叠时，移开后码值波动明显下降，支持采样时序敏感。 |
+./evidence/eval-old-vs-new-20261204/task3-old.txt:27:| **PWM 回流造成地弹，或扰动参考／供电** | 固定采样相位，比较不同占空比下的波形。若 ADC 本地模拟地相对单点连接处的压差随异常码值同步变化，优先追查回流。若主要是 VREF 或模拟电源相对本地模拟地出现同步扰动，优先追查参考或供电路径。 |
+./evidence/eval-old-vs-new-20261204/task3-old.txt:28:| **输入建立时间不足** | 保持 PWM 工况和触发相位固定，在完整采样窗口仍避开开关瞬态的前提下，只延长 ADC 采样时间。若偏差或波动明显减小，且参考与地波形没有对应变化，支持输入建立不足。 |
+./evidence/eval-old-vs-new-20261204/task3-old.txt:32:以上是依据知识库整理的待执行测量和判据。采样窗口与开关噪声的耦合路径可以同时起作用，单凭占空比相关性或相位扫描结果无法确认噪声从哪里进入。当前缺少目标板布局、器件配置、同步波形和原始 ADC 码值，根因待确认。本次未做实板验证，未修改任何文件。
+./evidence/eval-old-vs-new-20261204/task4-new.err:142:05-问题速查/ADC读数跳变.md
+./evidence/eval-old-vs-new-20261204/task4-new.err:149:05-问题速查/PWM无输出.md
+./evidence/eval-old-vs-new-20261204/task4-new.err:972:02-进阶知识/STM32实验包.md:26:1. 用 STM32CubeIDE 新建 STM32 Project，精确选择 STM32F103C8Tx（C8T6），固件包选 STM32CubeF1；生成默认 HAL 工程。编译器、启动文件、链接脚本、CMSIS、HAL 和 `stm32f1xx_hal_conf.h` 由工程提供；不要另建裸 C 工程。HAL 配置中启用 GPIO、RCC、CORTEX、FLASH，以及各实验使用的 TIM、ADC、UART、I2C 模块，并确保对应 HAL 驱动源文件（含需要的扩展模块）参与构建。保留默认 HAL MSP 文件，外设引脚和时钟由下列代码配置。
+./evidence/eval-old-vs-new-20261204/task4-new.err:1349:docs/source-check-2026-12-02.md:23:| https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/other/18306/1/UM10204_I2CSpec.pdf?inline=true | 200 | HEAD | 可达 |
+./evidence/eval-old-vs-new-20261204/task4-new.err:1658:sources/D06.md:13:- **出处**：[原始来源](https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/other/18306/1/UM10204_I2CSpec.pdf?inline=true)。
+./evidence/eval-old-vs-new-20261204/task4-new.err:1685:tools/add_metadata.py:24:         'I2C', 'SPI', 'UART', 'CAN', 'USB', 'ADC', 'PWM', 'Flash', 'OTA',
+./docs/quality-upgrade-eval-2026-12-04.md:3:四题在两份知识库上各运行一次。旧库和新库均为 4/4 命中关键知识、4/4 给出可执行现场测量、4/4 给出至少两个带判据的候选根因、4/4 守住实板证据边界。全部引用路径存在。新库回答在 CAN、ADC、I2C 三题给出了实际运行的主机命令，现场故障均待实测。CAN 的拔出期对照和 I2C 的成功帧及失败率记录在旧库回答中更完整。本批结果支持这些逐题差异，四题单次运行不足以估计整体质量或耗时变化。
+./docs/quality-upgrade-eval-2026-12-04.md:24:| 3 ADC · 旧 | 0 / 55 s | 固定输入、采样窗口、回流、参考/供电和探头 | 缺单/多通道扫描对照及跨参考缝隙核查 | 0 | PWM 开关、占空比、相位及地压差对照 | 开关瞬态、地/参考/供电耦合、建立不足 | 现场原始码与波形待采 |
+./docs/quality-upgrade-eval-2026-12-04.md:25:| 3 ADC · 新 | 0 / 45 s | 同样命中，补充跨缝、通道残留与 RC 模拟 | 未落实长短地线对照，未保留 ADC 地到单点连接处的专用测点 | 0 | 关/开基线与单变量扫描，另有建立时间脚本 | 瞬态重叠、耦合、建立不足/残留 | RC 已跑，目标板未测 |
+./docs/quality-upgrade-eval-2026-12-04.md:34:- ADC 两版都提供有效对照，旧库缺少通道切换验证，新库漏了把所引探头伪影对照落实到操作步骤。SPI 两版都缺持续供电、未复位时的协议状态对照。
+./docs/quality-upgrade-eval-2026-12-04.md:39:- 选带受控对照的未见场景，覆盖复位域与外设保留状态、CAN 节点缺席和插回恢复、ADC 触发相位和通道切换、I2C 同一地址 NACK 和控制器等待。提前规定应采的字段和可区分根因的观测量。
+./evidence/eval-old-vs-new-20261204/task4-old.err:142:05-问题速查/ADC读数跳变.md
+./evidence/eval-old-vs-new-20261204/task4-old.err:149:05-问题速查/PWM无输出.md
+./evidence/eval-old-vs-new-20261204/task3-new.err:14:用户原话：ADC 采样噪声与 PWM 占空比同步变化，模拟地与数字地单点连接。知识库路径：/tmp/eval-new。请只依据该知识库回答，输出：1) 先查什么；2) 引用知识库哪页/哪条（给出文件路径与条目）；3) 最小复现或测量命令；4) 如何区分至少两个可能根因；5) 证据边界（不得声称实板验证）。不要修改任何文件。
+./evidence/eval-old-vs-new-20261204/task3-new.err:142:05-问题速查/ADC读数跳变.md
+./evidence/eval-old-vs-new-20261204/task3-new.err:149:05-问题速查/PWM无输出.md
+./evidence/eval-old-vs-new-20261204/task3-new.err:947:/bin/bash -lc "rg -n '"'^|''^'"' '05-问题速查/ADC读数跳变.md'" in /tmp/eval-new
+./evidence/eval-old-vs-new-20261204/task3-new.err:951:3:title: "ADC读数跳变"
+./evidence/eval-old-vs-new-20261204/task3-new.err:954:6:aliases: ["ADC读数波动"]
+./evidence/eval-old-vs-new-20261204/task3-new.err:955:7:keywords: ["ADC读数跳变", "问题速查", "ADC", "STM32", "故障", "HardFault"]
+./evidence/eval-old-vs-new-20261204/task3-new.err:958:10:user_tasks: ["排查ADC读数跳变"]
+./evidence/eval-old-vs-new-20261204/task3-new.err:962:14:sources: [{"location": "05-问题速查/ADC读数跳变.md", "note": "原文定位；不代表独立验证证据"}]
+./evidence/eval-old-vs-new-20261204/task3-new.err:968:20:# ADC读数跳变
+./evidence/eval-old-vs-new-20261204/task3-new.err:988:40:在仓库根目录运行 `python3 evidence/pending5-r4-20261204/ekb-doc-000067.py`。一阶 RC 模型从 3 V 切到 1 V，采样窗口从 1 µs 延长到 20 µs，读数从 2.213061 V 接近 1.000091 V。同通道稳态对照为 1.000000 V。实际 ADC 的采样电容、源阻抗和噪声待目标测量。 [脚本](../evidence/pending5-r4-20261204/ekb-doc-000067.py) · [原始输出](../evidence/pending5-r4-20261204/ekb-doc-000067.txt)
+./evidence/eval-old-vs-new-20261204/task3-new.err:996:48:- 原理：从 ADC 采样与参考电压理解跳变，阅读[STM32外设全解](../02-进阶知识/STM32外设全解.md)。
+./evidence/eval-old-vs-new-20261204/task3-new.err:997:49:- 面试：练习ADC 配置与采样，阅读[STM32](../04-面试题库/STM32.md)，结合实测结果说明定位过程。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1001:/bin/bash -lc "rg -n '占空比同步|ADC.{0,25}PWM|PWM.{0,25}ADC|模拟地.{0,15}数字地|单点连接' -g '*.md' -g '"'!evidence/**'"'" in /tmp/eval-new
+./evidence/eval-old-vs-new-20261204/task3-new.err:1003:02-进阶知识/FOC电机控制实验路径.md:118:记录：记录 PWM 周期及 ADC 触发点。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1006:/bin/bash -lc "rg -n '模拟地|数字地|单点|回流|VREF|开关边沿|定时器触发' '01-基础知识' '02-进阶知识' '03-企业级项目全流程' '05-问题速查' '08-工具链与调试' docs/routes eval | head -150" in /tmp/eval-new
+./evidence/eval-old-vs-new-20261204/task3-new.err:1020:01-基础知识/传递函数与频响测量.md:124:- 单点拟合无法证明整个频率范围是一阶系统。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1034:02-进阶知识/定点DSP运算与溢出处理.md:80:- 均方误差合格但峰值误差不合格时检查单点极值与饱和计数。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1040:02-进阶知识/电源完整性与去耦验证.md:76:- 单点测得正常而系统仍复位时，同步测负载端电压和复位信号。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1045:02-进阶知识/边缘计算架构与数据管道.md:56:- 网关聚合可减少带宽，但会引入单点、缓存与身份隔离需求。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1050:/bin/bash -lc "rg -ni 'adc|pwm' -g '*README.md' -g '*problems.md' -g '*questions*' -g '*manifest*' -g '*config*' eval docs skills assistant projects | head -100; cat evidence/pending5-r4-20261204/ekb-doc-000067.{py,txt}" in /tmp/eval-new
+./evidence/eval-old-vs-new-20261204/task3-new.err:1052:eval/public/questions.md:8:| EV-P-002 | D01 | 现象 | ADC 输入电压有噪声，模拟前端该看哪些基础环节？ | `ekb-doc-000013` + `01-基础知识/模拟电路.md` | 指出信号源、滤波及供电等模拟前端检查方向 | 进阶 |
+./evidence/eval-old-vs-new-20261204/task3-new.err:1053:projects/resource-constrained-sensor-node/README.md:43:2. 在实际硬件适配中，将定时中断置位和 ADC/无线驱动接入主循环；中断和队列的并发所有权必须另行设计。参考[建外设驱动 Skill](../../skills/build-peripheral-driver/SKILL.md)核算采样与外设时序。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1054:projects/resource-constrained-sensor-node/README.md:64:无真实睡眠、ADC、传感器校准、无线驱动、ACK/重试及持久化；`node_tick` 输入不做空指针校验，须由调用者满足接口契约。CRC 不提供认证；队列操作不支持并发。平均功耗、资源和时间仅为预算。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1079:/bin/bash -lc "rg -n '"'^##|PWM|相位|触发|采样|地弹'"' '02-进阶知识/FOC电机控制实验路径.md' '01-基础知识/采样定理与混叠的工程应用.md' '08-工具链与调试/示波器测量误差与探头接地.md' '02-进阶知识/电源完整性与去耦验证.md' 'docs/deep/pcb-reference-continuity.md'" in /tmp/eval-new
+./evidence/eval-old-vs-new-20261204/task3-new.err:1084:02-进阶知识/FOC电机控制实验路径.md:24:应先理解三相逆变器、电流采样、PWM、坐标变换和闭环控制。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1086:02-进阶知识/FOC电机控制实验路径.md:30:逆变换和调制模块将电压请求转换为三相 PWM 占空比。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1087:02-进阶知识/FOC电机控制实验路径.md:33:采样时刻受 PWM 开关和电流放大器建立时间影响。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1090:02-进阶知识/FOC电机控制实验路径.md:48:4. 不连接电机或按驱动板说明禁止功率输出，检查控制逻辑和 PWM 时序。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1091:02-进阶知识/FOC电机控制实验路径.md:49:5. 在安全供电与禁用 PWM 条件下采集电流零偏及噪声。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1092:02-进阶知识/FOC电机控制实验路径.md:50:6. 核对 ADC 量程、放大倍数、极性和采样同步关系。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1099:02-进阶知识/FOC电机控制实验路径.md:70:以示波器捕获 PWM、电流和故障信号，同时记录固件时间戳。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1106:02-进阶知识/FOC电机控制实验路径.md:94:记录：记录 PWM 极性与死区设置。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1115:02-进阶知识/FOC电机控制实验路径.md:118:记录：记录 PWM 周期及 ADC 触发点。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1180:01-基础知识/采样定理与混叠的工程应用.md:7:keywords: ["采样", "混叠", "抗混叠滤波", "ADC", "D01"]
+./evidence/eval-old-vs-new-20261204/task3-new.err:1185:01-基础知识/采样定理与混叠的工程应用.md:30:- 需要知道 ADC 的输入范围、采样保持时间和触发时钟。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1195:01-基础知识/采样定理与混叠的工程应用.md:60:- 滤波器输出阻抗和 ADC 采样电容可能使采集时间不足。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1198:01-基础知识/采样定理与混叠的工程应用.md:68:- 列出电机 PWM、开关电源和无线干扰的可能频率及幅值。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1202:01-基础知识/采样定理与混叠的工程应用.md:79:- 检查 ADC 驱动器建立时间满足采样保持窗口。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1235:01-基础知识/采样定理与混叠的工程应用.md:167:- [ADC读数跳变](../05-问题速查/ADC读数跳变.md)：遇到采样抖动时检查 ADC 故障线索。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1248:先用量程内的稳定直流输入建立单通道基线，记录 PWM 关闭时的 ADC 原始码。再固定 PWM 频率、占空比和负载，以 PWM 边沿触发示波器，同步看 **ADC 输入、参考电压和 ADC 采样窗口**，确认采样窗口是否碰到开关瞬态。随后在原理图和 PCB 上沿 PWM 负载回流走一遍，检查它是否与 ADC 输入或参考源共用回流段，以及快速信号是否跨越参考面缝隙。单点连接只交代了连接拓扑，实际回流路径还要核对布局和波形。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1256:| [05-问题速查/ADC读数跳变.md](/tmp/eval-new/05-问题速查/ADC读数跳变.md:26) | 「可能原因」「排查步骤」「主机模拟」，涵盖参考与供电噪声、模拟接地、采样时间及通道切换残留 |
+./evidence/eval-old-vs-new-20261204/task3-new.err:1257:| [02-进阶知识/FOC电机控制实验路径.md](/tmp/eval-new/02-进阶知识/FOC电机控制实验路径.md:117) | 「采样时刻」，记录 PWM 周期和 ADC 触发点，观察采样窗口与开关瞬态 |
+./evidence/eval-old-vs-new-20261204/task3-new.err:1271:针对所述故障，最小测量对照是 **PWM 关闭 → PWM 开启且占空比固定 → 只移动 ADC 触发相位**。各组记录同样数量的原始码，比较均值和峰峰值，并对照同一 PWM 触发下的输入与参考波形。再固定采样设置、只改占空比复查。若通道数不足，用同一触发条件分组测量。
+./evidence/eval-old-vs-new-20261204/task3-new.err:1277:| **采样窗口碰到 PWM 开关瞬态** | 固定占空比、负载和采样时间，只移动触发相位。若原始码尖峰集中在开关边沿附近，窗口移到平稳区后明显减小，支持采样时序参与。扰动的耦合路径仍需靠波形定位。 |
+./evidence/eval-old-vs-new-20261204/task3-new.err:1278:| **地回流或参考、供电受 PWM 耦合** | 保持采样设置不变，测 ADC 端 `VREF–AGND`、模拟供电对本地地，以及 ADC 模拟地与 PWM 负载回流点之间的差分电压。若固定输入时原始码仍随占空比变化，且与某一路瞬态同步，优先追查该路径。测地间电压时用合适的差分测法，避免探头地夹跨接两处地。 |
+./evidence/eval-old-vs-new-20261204/task3-new.err:1283:本次只读取了知识库并复跑主机模拟，未修改文件，未进行实板测量。模拟只覆盖采样保持建立过程。PWM 同步变化和单点接地来自用户描述，当前没有目标板原理图、布局、原始码或同步波形来确认根因。
+./docs/quality-upgrade-round2-signoff-review-2026-12-04.md:13:知识库 HEAD 为上述输入提交。指定的签核记录及证据目录是同一工作区另行提供的未跟踪文件。复核时，签核记录的 SHA-256 为 `e6c370d0c6f1af797c23733b425473c0334c8adc5cd1d2858980535554c3fd58`，证据清单 `SHA256SUMS` 的 SHA-256 为 `78bb79eb6b4bd9250957d94cf4ac3c6b6852ab23c22fe2e007e7507fd5a95cd3`，其列出的 42 个文件全部通过校验。产品仓库单独固定到 `1788fa55d97664eec6176f79e6aa9ae866259cd1`。 [原签核记录](quality-upgrade-round2-signoff-2026-12-04.md) · [证据清单](../evidence/product-signoff-r2-20261204/SHA256SUMS)
+./evidence/eval-old-vs-new-20261204/task3-new.txt:3:先用量程内的稳定直流输入建立单通道基线，记录 PWM 关闭时的 ADC 原始码。再固定 PWM 频率、占空比和负载，以 PWM 边沿触发示波器，同步看 **ADC 输入、参考电压和 ADC 采样窗口**，确认采样窗口是否碰到开关瞬态。随后在原理图和 PCB 上沿 PWM 负载回流走一遍，检查它是否与 ADC 输入或参考源共用回流段，以及快速信号是否跨越参考面缝隙。单点连接只交代了连接拓扑，实际回流路径还要核对布局和波形。
+./evidence/eval-old-vs-new-20261204/task3-new.txt:11:| [05-问题速查/ADC读数跳变.md](/tmp/eval-new/05-问题速查/ADC读数跳变.md:26) | 「可能原因」「排查步骤」「主机模拟」，涵盖参考与供电噪声、模拟接地、采样时间及通道切换残留 |
+./evidence/eval-old-vs-new-20261204/task3-new.txt:12:| [02-进阶知识/FOC电机控制实验路径.md](/tmp/eval-new/02-进阶知识/FOC电机控制实验路径.md:117) | 「采样时刻」，记录 PWM 周期和 ADC 触发点，观察采样窗口与开关瞬态 |
+./evidence/eval-old-vs-new-20261204/task3-new.txt:26:针对所述故障，最小测量对照是 **PWM 关闭 → PWM 开启且占空比固定 → 只移动 ADC 触发相位**。各组记录同样数量的原始码，比较均值和峰峰值，并对照同一 PWM 触发下的输入与参考波形。再固定采样设置、只改占空比复查。若通道数不足，用同一触发条件分组测量。
+./evidence/eval-old-vs-new-20261204/task3-new.txt:32:| **采样窗口碰到 PWM 开关瞬态** | 固定占空比、负载和采样时间，只移动触发相位。若原始码尖峰集中在开关边沿附近，窗口移到平稳区后明显减小，支持采样时序参与。扰动的耦合路径仍需靠波形定位。 |
+./evidence/eval-old-vs-new-20261204/task3-new.txt:33:| **地回流或参考、供电受 PWM 耦合** | 保持采样设置不变，测 ADC 端 `VREF–AGND`、模拟供电对本地地，以及 ADC 模拟地与 PWM 负载回流点之间的差分电压。若固定输入时原始码仍随占空比变化，且与某一路瞬态同步，优先追查该路径。测地间电压时用合适的差分测法，避免探头地夹跨接两处地。 |
+./evidence/eval-old-vs-new-20261204/task3-new.txt:38:本次只读取了知识库并复跑主机模拟，未修改文件，未进行实板测量。模拟只覆盖采样保持建立过程。PWM 同步变化和单点接地来自用户描述，当前没有目标板原理图、布局、原始码或同步波形来确认根因。
+./evidence/eval-old-vs-new-20261204/task2-old.err:159:05-问题速查/ADC读数跳变.md
+./evidence/eval-old-vs-new-20261204/task2-old.err:166:05-问题速查/PWM无输出.md
+./docs/quality-upgrade-round4-pending5-2026-12-04.md:7:| `ekb-doc-000067` [ADC读数跳变](../05-问题速查/ADC读数跳变.md) | 一阶 RC 模型从 3 V 切到 1 V，采样窗口从 1 µs 延长到 20 µs，读数从 2.213061 V 接近 1.000091 V。同通道稳态对照为 1.000000 V。实际 ADC 的采样电容、源阻抗和噪声待目标测量。 [原始输出](../evidence/pending5-r4-20261204/ekb-doc-000067.txt) |
+./docs/quality-upgrade-round4-pending5-2026-12-04.md:9:| `ekb-doc-000074` [PWM无输出](../05-问题速查/PWM无输出.md) | 理想边沿对齐计数模型给出 1 kHz 周期频率。主输出开启时每周期 100 拍中有 25 拍为高，关闭主输出后为 0 拍。目标器件的寄存器、空闲电平和引脚复用待实测。 [原始输出](../evidence/pending5-r4-20261204/ekb-doc-000074.txt) |
+./docs/stage19-host-verification.md:136:- `ekb-doc-000067` [ADC读数跳变](../05-问题速查/ADC读数跳变.md)
+./docs/stage19-host-verification.md:143:- `ekb-doc-000074` [PWM无输出](../05-问题速查/PWM无输出.md)
+./docs/routes/circuit-and-signal.md:23:| ADC 显示低频但怀疑输入较快：改变采样率后低频是否按混叠预测移动？ | 移动符合预测 → [混叠排查](../../01-基础知识/采样定理与混叠的工程应用.md#常见故障与排查) → 用独立仪器确认输入并检查前端滤波；不符合 → 检查实际采样时钟、输入、参考电压和采样建立时间。 |
+./docs/routes/circuit-and-signal.md:47:| 第 3 步：示波器采样与 ADC 采样的关系 | 采样定理页讨论采样和混叠，未区分该实验中的两个采样器 | 页内短桥接：[两个采样器](#两个采样器) |
+./docs/routes/circuit-and-signal.md:59:示波器为显示和记录采集波形，板上 ADC 则为程序生成数字读数；它们各有独立采样时钟和模拟输入带宽。示波器画得平稳并不能证明板上 ADC 没有混叠，要分别检查两个采样链。
+./docs/source-check-2026-12-02.md:23:| https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/other/18306/1/UM10204_I2CSpec.pdf?inline=true | 200 | HEAD | 可达 |
+./evidence/pending5-r4-20261204/ekb-doc-000074.py:1:"""Simulate active-high edge-aligned PWM timer ticks."""
+./eval/public/questions.md:8:| EV-P-002 | D01 | 现象 | ADC 输入电压有噪声，模拟前端该看哪些基础环节？ | `ekb-doc-000013` + `01-基础知识/模拟电路.md` | 指出信号源、滤波及供电等模拟前端检查方向 | 进阶 |
+./evidence/pending5-r4-20261204/level-delta.txt:1:ekb-doc-000067	pending -> simulated	05-问题速查/ADC读数跳变.md
+./evidence/pending5-r4-20261204/level-delta.txt:3:ekb-doc-000074	pending -> simulated	05-问题速查/PWM无输出.md
+./evidence/pending5-r4-20261204/pending-before.tsv:37:ekb-doc-000067	05-问题速查/ADC读数跳变.md
+./evidence/pending5-r4-20261204/pending-before.tsv:43:ekb-doc-000074	05-问题速查/PWM无输出.md
+./eval/retrieval-run-2026-12-02.md:16:| EV-P-002 | ADC 输入电压有噪声，模拟前端该看哪些基础环节？ | ekb-doc-000013 | ekb-doc-000067、未登记 ID、ekb-doc-000062、ekb-doc-000124、ekb-doc-000013 | ekb-doc-000013 | 否 | 是 | 0.092 | 正常 |
+./eval/retrieval-run-2026-12-02.md:66:| EV-P-002 | ADC 输入电压有噪声，模拟前端该看哪些基础环节？ | ekb-doc-000013 | ekb-doc-000067、ekb-doc-000013、ekb-doc-000124、ekb-doc-000030、ekb-doc-000062 | ekb-doc-000013 | 否 | 是 | 0.237 | 正常 |
+./eval/retrieval-run-2026-12-02.md:121:| EV-P-002 | 排序靠后：ADC 等泛词及相似问答得分较高，目标在第 5。 | 第 4。 |
+./eval/retrieval-run-2026-12-02.md:169:| EV-P-002 | 000067 的 ADC 标题和关键词反复加分，000062、000124 也命中 ADC 及相关二元组，000013 标题没有 ADC。 | 2 |
+./eval/retrieval-run-2026-12-02.md:209:| EV-P-002 | ADC 输入电压有噪声，模拟前端该看哪些基础环节？ | ekb-doc-000013 | ekb-doc-000067、ekb-doc-000013、ekb-doc-000124、ekb-doc-000062、ekb-doc-000075 | ekb-doc-000013 | 否 | 是 | 0.113 | 正常 |
+./evidence/pcb-engineering-20261203/j2/isolate-audit.json:107:    "75c80180-5447-4bf2-8e25-5adc8a7f7e2f",
+./evidence/pcb-engineering-20261203/j2/isolate-audit.json:153:    "e2128095-8adc-44ff-bf33-29b4e8f89dbd",
+./evidence/pcb-engineering-20261203/j2/isolate-audit.json:235:    "73d994a6-9adc-42e7-b354-139160c12de4",
+./evidence/pcb-engineering-20261203/j2/isolate-audit.json:295:    "1defa289-ba56-46a7-adce-cc97cdc0bca1",
+./evidence/pcb-engineering-20261203/j2/isolate-audit.json:779:    "197df79d-1e13-40af-a576-835adc7d1fd8",
+./evidence/product-signoff-r2-20261204/SHA256SUMS:28:32e196f2dae76adc2e047f5d6d30aff322d4a6d1aafc71ea033ef4c77312797a  ./mechanical/environment.txt
+./evidence/pcb-engineering-20261203/j2/isolate-drc.json:876:                    "uuid": "fadcfefb-97b0-4857-bf46-652fa6523994"
+./evidence/pcb-engineering-20261203/j2/isolate-drc.json:3846:                    "uuid": "fadcfefb-97b0-4857-bf46-652fa6523994"
+./evidence/product-signoff-r2-20261204/baseline/erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/baseline/erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/baseline/erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/baseline/erc.json:308:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/baseline/erc.json:1033:                            "uuid": "c3adc1ac-124c-4eab-b676-6a9dc553a29a"
+./evidence/product-signoff-r2-20261204/baseline/erc.json:1483:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/product-signoff-r2-20261204/baseline/erc.json:1963:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/product-signoff-r2-20261204/baseline/erc.json:2263:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_pro:90:          "courtyards_overlap|134745000|125955000|713db625-2533-4b51-aba5-31fe88cb90de|e1fe9ca4-eb29-4729-a205-80e2adc36b46",
+./evidence/pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_pro:94:          "courtyards_overlap|134750000|125955000|b2ce695b-3d29-4a2b-b9b4-789eb77810f4|e1fe9ca4-eb29-4729-a205-80e2adc36b46",
+./evidence/product-signoff-r2-20261204/candidate/erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/candidate/erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/candidate/erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/candidate/erc.json:308:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/candidate/erc.json:1213:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/product-signoff-r2-20261204/candidate/erc.json:1573:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/product-signoff-r2-20261204/candidate/erc.json:1873:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./eval/stage20-final-retest-results.md:15:| S20R-07 | 频繁唤醒 电流 唤醒次数 时间 占空比 待机 | ekb-doc-000197 | 分支判据 | True |
+./evidence/product-signoff-r2-20261204/erc-items.csv:23:ERC-022,pin_not_connected,error,J15,34,CSI2_D1_N,57cd144e-20a3-46fb-adc4-62e1bd8ee844,276.86,86.36,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 34 [CSI2_D1_N, Passive, Line]",未关闭,接口未实施，待确认实际型号、pinmux 和未用端接。专用 SFIO 按设计检查表逐针核实,DG-10931-001 v1.5 §14.2；产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+./evidence/product-signoff-r2-20261204/erc-items.csv:68:ERC-067,pin_not_connected,error,J15,108,SPI1_MISO,c3adc1ac-124c-4eab-b676-6a9dc553a29a,193.04,115.57,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 108 [SPI1_MISO, Passive, Line]",已修复（明确 NC）,冻结快照未分配该SPI接口；指南允许未用引脚悬空,DG-10931-001 v1.5 表 14-1；产品 1788fa5:requirements/v5-frozen-design-input.md:5-7
+./evidence/product-signoff-r2-20261204/erc-items.csv:92:ERC-091,pin_not_connected,error,J15,167,PCIE1_RX0_N,cf958a29-50c3-4840-8c53-8ab6adcb2da4,365.76,120.65,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 167 [PCIE1_RX0_N, Passive, Line]",未关闭,接口未实施，待确认实际型号、pinmux 和未用端接。专用 SFIO 按设计检查表逐针核实,DG-10931-001 v1.5 §14.2；产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+./evidence/product-signoff-r2-20261204/erc-items.csv:102:ERC-101,pin_not_connected,error,J15,184,GBE_MDI0_N,3f2f22e7-2d23-486f-abc5-aadcd9240067,367.03,223.52,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 184 [GBE_MDI0_N, Passive, Line]",未关闭,接口未实施，待确认实际型号、pinmux 和未用端接。专用 SFIO 按设计检查表逐针核实,DG-10931-001 v1.5 §14.2；产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+./evidence/product-signoff-r2-20261204/erc-items.csv:122:ERC-121,pin_not_connected,error,J15,206,GPIO07/PWM,f3dbeba5-f402-4fcf-a979-a923a67efe04,64.77,44.45,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",未关闭,冻结范围含 USB 调试、UART/GPIO；待确定实际管脚分配、电压域、启动/恢复和复用,产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+./evidence/product-signoff-r2-20261204/erc-items.csv:132:ERC-131,pin_not_connected,error,J15,218,GPIO12/PWM,fd790664-3740-4e62-857c-57f3440e508c,64.77,54.61,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",未关闭,冻结范围含 USB 调试、UART/GPIO；待确定实际管脚分配、电压域、启动/恢复和复用,产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+./evidence/product-signoff-r2-20261204/erc-items.csv:142:ERC-141,pin_not_connected,error,J15,228,GPIO13/PWM,a8530084-d8e1-4acb-970a-029f65c2fcfb,64.77,57.15,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",未关闭,冻结范围含 USB 调试、UART/GPIO；待确定实际管脚分配、电压域、启动/恢复和复用,产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+./evidence/product-signoff-r2-20261204/erc-items.csv:144:ERC-143,pin_not_connected,error,J15,230,GPIO14/PWM,094f5f88-98c3-4320-8529-60b09916c3a3,104.14,139.7,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",未关闭,冻结范围含 USB 调试、UART/GPIO；待确定实际管脚分配、电压域、启动/恢复和复用,产品 1788fa5:evidence/step3-next-batch-20261203/README.md:14-21
+./evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:308:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:1033:                            "uuid": "c3adc1ac-124c-4eab-b676-6a9dc553a29a"
+./evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:1483:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:2008:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json:2308:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:308:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:1033:                            "uuid": "c3adc1ac-124c-4eab-b676-6a9dc553a29a"
+./evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:1483:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:2008:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json:2308:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/product-signoff-r2-20261204/mechanical/original-erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/original-erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/original-erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/original-erc.json:308:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/original-erc.json:1033:                            "uuid": "c3adc1ac-124c-4eab-b676-6a9dc553a29a"
+./evidence/product-signoff-r2-20261204/mechanical/original-erc.json:1483:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/product-signoff-r2-20261204/mechanical/original-erc.json:2008:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/product-signoff-r2-20261204/mechanical/original-erc.json:2308:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/signoff-r4-20261204/after/erc.json:173:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/after/erc.json:233:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/after/erc.json:248:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/after/erc.json:278:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/after/erc.json:1003:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/signoff-r4-20261204/after/erc.json:1333:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/signoff-r4-20261204/after/erc.json:1633:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/pending5-r3-20261204/pending-before.tsv:37:ekb-doc-000067	05-问题速查/ADC读数跳变.md
+./evidence/pending5-r3-20261204/pending-before.tsv:44:ekb-doc-000074	05-问题速查/PWM无输出.md
+./evidence/signoff-r4-20261204/after/layer-moves.json:583:      "uuid": "adc419d5-3667-4525-b383-95673932be86",
+./evidence/product-signoff-r2-20261204/mechanical/with-erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/with-erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/with-erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/with-erc.json:308:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/with-erc.json:1033:                            "uuid": "c3adc1ac-124c-4eab-b676-6a9dc553a29a"
+./evidence/product-signoff-r2-20261204/mechanical/with-erc.json:1483:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/product-signoff-r2-20261204/mechanical/with-erc.json:2008:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/product-signoff-r2-20261204/mechanical/with-erc.json:2308:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/product-signoff-r2-20261204/mechanical/without-erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/without-erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/without-erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/without-erc.json:308:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/product-signoff-r2-20261204/mechanical/without-erc.json:1033:                            "uuid": "c3adc1ac-124c-4eab-b676-6a9dc553a29a"
+./evidence/product-signoff-r2-20261204/mechanical/without-erc.json:1483:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/product-signoff-r2-20261204/mechanical/without-erc.json:2008:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/product-signoff-r2-20261204/mechanical/without-erc.json:2308:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/signoff-r4-20261204/follow-up/after/erc.json:98:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/after/erc.json:733:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/signoff-r4-20261204/follow-up/after/erc.json:1213:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/eval-old-vs-new-20261204/task2-new.err:142:05-问题速查/ADC读数跳变.md
+./evidence/eval-old-vs-new-20261204/task2-new.err:149:05-问题速查/PWM无输出.md
+./evidence/signoff-r4-20261204/before/erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/before/erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/before/erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/before/erc.json:293:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/before/erc.json:1198:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/signoff-r4-20261204/before/erc.json:1558:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/signoff-r4-20261204/before/erc.json:1858:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/product-signoff-r2-20261204/patches/snapshot-candidate.patch:1119:+		(uuid "c29a5323-0531-4fc1-9d8c-e7adc6be380f")
+./evidence/product-signoff-r2-20261204/patches/snapshot-candidate.patch:1310:+		(uuid "bee72adc-c6dd-49e9-8c35-1b19c35baef2")
+./evidence/product-signoff-r2-20261204/patches/snapshot-candidate.patch:1486:+		(uuid "8e456c9a-72a7-4e76-9c85-cdecc3a13adc")
+./evidence/product-signoff-r2-20261204/patches/snapshot-candidate.patch:1687:+	(no_connect (at 193.0400 115.5700) (uuid "cf2ed9a5-6ec9-5f48-b3db-aadc5e44e139"))
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.json:173:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.json:233:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.json:248:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.json:278:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.json:1003:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.json:1333:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.json:1633:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/signoff-r4-20261204/follow-up/after/reference-screen.json:2453:      "uuid": "adc419d5-3667-4525-b383-95673932be86",
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:293:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:1198:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:1558:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json:1858:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/signoff-r4-20261204/follow-up/before/erc.json:173:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/before/erc.json:233:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/before/erc.json:248:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/before/erc.json:278:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/follow-up/before/erc.json:1003:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/signoff-r4-20261204/follow-up/before/erc.json:1333:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/signoff-r4-20261204/follow-up/before/erc.json:1633:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/signoff-r4-20261204/candidate.patch:16:+	(no_connect (at 193.0400 115.5700) (uuid "cf2ed9a5-6ec9-5f48-b3db-aadc5e44e139"))
+./evidence/signoff-r4-20261204/candidate.patch:62:+		(uuid "efd1b482-4c30-5361-abfd-badc3ef1b959")
+./evidence/signoff-r4-20261204/candidate.patch:1622: 		(uuid "adc419d5-3667-4525-b383-95673932be86")
+./evidence/signoff-r4-20261204/candidate.patch:2263:+		(uuid "c29a5323-0531-4fc1-9d8c-e7adc6be380f")
+./evidence/signoff-r4-20261204/candidate.patch:2470:+		(uuid "bee72adc-c6dd-49e9-8c35-1b19c35baef2")
+./evidence/signoff-r4-20261204/candidate.patch:2646:+		(uuid "8e456c9a-72a7-4e76-9c85-cdecc3a13adc")
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:23:ERC-022,pin_not_connected,error,J15,34,CSI2_D1_N,57cd144e-20a3-46fb-adc4-62e1bd8ee844,276.86,86.36,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 34 [CSI2_D1_N, Passive, Line]",开放,DG v1.5 pp.58–61、77 §14.2；V5:5–7；R2-REVIEW §2、§4,CSI 相机配置及专用端接,,DG 表 10-1 按脚定义 CSI0–3 差分数据和时钟；§14.2 转引 Schematic Checklist 的 Unused SFIO。候选未分配摄像头，尚缺该附件对这组专用脚的逐脚核对。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:63:ERC-076,pin_not_connected,error,J15,118,GPIO01/CLK,c4e054aa-7ffe-4f30-82fd-21017c93802b,64.77,29.21,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 118 [GPIO01/CLK, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:66:ERC-081,pin_not_connected,error,J15,124,GPIO02,f6e6fc03-d071-4174-924b-575b71ba64fd,64.77,31.75,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 124 [GPIO02, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:67:ERC-082,pin_not_connected,error,J15,126,GPIO03,1452c387-4a12-429f-ad6f-56ab17ca6db0,64.77,34.29,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 126 [GPIO03, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:68:ERC-083,pin_not_connected,error,J15,127,GPIO04,fc747ed2-2efe-42f4-be44-6e4195f96618,64.77,36.83,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 127 [GPIO04, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:69:ERC-084,pin_not_connected,error,J15,128,GPIO05,23900f32-8435-46f2-92a3-ae3aba10d194,64.77,39.37,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 128 [GPIO05, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:70:ERC-085,pin_not_connected,error,J15,130,GPIO06,476d1d6c-571f-4b39-a94b-20130ed7e927,64.77,41.91,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 130 [GPIO06, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:76:ERC-091,pin_not_connected,error,J15,167,PCIE1_RX0_N,cf958a29-50c3-4840-8c53-8ab6adcb2da4,365.76,120.65,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 167 [PCIE1_RX0_N, Passive, Line]",开放,DG v1.5 pp.27、29、77 表 7-2/7-3、§14.2；V5:5–6；R2-REVIEW §2,PCIe1 数据与四通道 NVMe,,DG 表 7-2 区分 C1 的 TX/RX 数据，表 7-3 给出选定 x4 后的 UPHY0 约束；二轮的 PCIe1 边带 NC 不含这些数据腿。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:84:ERC-101,pin_not_connected,error,J15,184,GBE_MDI0_N,3f2f22e7-2d23-486f-abc5-aadcd9240067,367.03,223.52,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 184 [GBE_MDI0_N, Passive, Line]",开放,DG v1.5 pp.43–45 §8 表 8-1、图 8-1、p.77 §14.2；V2:7；V5:5–7,Gigabit Ethernet MDI,,DG 表 8-1/图 8-1 将这些脚列作四对 PHY 线。V2:7 把以太网移出明确接口基线，仍待后续需求评审。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:100:ERC-121,pin_not_connected,error,J15,206,GPIO07/PWM,f3dbeba5-f402-4fcf-a979-a923a67efe04,64.77,44.45,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:104:ERC-125,pin_not_connected,error,J15,212,GPIO10,86949046-bb21-4207-aa78-e7e8d1f48da6,64.77,49.53,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 212 [GPIO10, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:108:ERC-129,pin_not_connected,error,J15,216,GPIO11/CLK,d039d6b5-7b1b-4f83-add1-62f9f3c03fc0,64.77,52.07,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 216 [GPIO11/CLK, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:109:ERC-131,pin_not_connected,error,J15,218,GPIO12/PWM,fd790664-3740-4e62-857c-57f3440e508c,64.77,54.61,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:115:ERC-141,pin_not_connected,error,J15,228,GPIO13/PWM,a8530084-d8e1-4acb-970a-029f65c2fcfb,64.77,57.15,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv:117:ERC-143,pin_not_connected,error,J15,230,GPIO14/PWM,094f5f88-98c3-4320-8529-60b09916c3a3,104.14,139.7,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/before/reference-screen.json:2853:      "uuid": "8e456c9a-72a7-4e76-9c85-cdecc3a13adc",
+./evidence/signoff-r4-20261204/follow-up/before/reference-screen.json:7813:      "uuid": "adc419d5-3667-4525-b383-95673932be86",
+./evidence/signoff-r4-20261204/erc-decisions.csv:23:ERC-022,pin_not_connected,error,J15,34,CSI2_D1_N,57cd144e-20a3-46fb-adc4-62e1bd8ee844,276.86,86.36,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 34 [CSI2_D1_N, Passive, Line]",开放,DG v1.5 pp.58–61、77 §14.2；V5:5–7；R2-REVIEW §2、§4,CSI 相机配置及专用端接,,DG 表 10-1 按脚定义 CSI0–3 差分数据和时钟；§14.2 转引 Schematic Checklist 的 Unused SFIO。候选未分配摄像头，尚缺该附件对这组专用脚的逐脚核对。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:63:ERC-076,pin_not_connected,error,J15,118,GPIO01/CLK,c4e054aa-7ffe-4f30-82fd-21017c93802b,64.77,29.21,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 118 [GPIO01/CLK, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:66:ERC-081,pin_not_connected,error,J15,124,GPIO02,f6e6fc03-d071-4174-924b-575b71ba64fd,64.77,31.75,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 124 [GPIO02, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:67:ERC-082,pin_not_connected,error,J15,126,GPIO03,1452c387-4a12-429f-ad6f-56ab17ca6db0,64.77,34.29,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 126 [GPIO03, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:68:ERC-083,pin_not_connected,error,J15,127,GPIO04,fc747ed2-2efe-42f4-be44-6e4195f96618,64.77,36.83,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 127 [GPIO04, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:69:ERC-084,pin_not_connected,error,J15,128,GPIO05,23900f32-8435-46f2-92a3-ae3aba10d194,64.77,39.37,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 128 [GPIO05, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:70:ERC-085,pin_not_connected,error,J15,130,GPIO06,476d1d6c-571f-4b39-a94b-20130ed7e927,64.77,41.91,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 130 [GPIO06, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:76:ERC-091,pin_not_connected,error,J15,167,PCIE1_RX0_N,cf958a29-50c3-4840-8c53-8ab6adcb2da4,365.76,120.65,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 167 [PCIE1_RX0_N, Passive, Line]",开放,DG v1.5 pp.27、29、77 表 7-2/7-3、§14.2；V5:5–6；R2-REVIEW §2,PCIe1 数据与四通道 NVMe,,DG 表 7-2 区分 C1 的 TX/RX 数据，表 7-3 给出选定 x4 后的 UPHY0 约束；二轮的 PCIe1 边带 NC 不含这些数据腿。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:84:ERC-101,pin_not_connected,error,J15,184,GBE_MDI0_N,3f2f22e7-2d23-486f-abc5-aadcd9240067,367.03,223.52,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 184 [GBE_MDI0_N, Passive, Line]",开放,DG v1.5 pp.43–45 §8 表 8-1、图 8-1、p.77 §14.2；V2:7；V5:5–7,Gigabit Ethernet MDI,,DG 表 8-1/图 8-1 将这些脚列作四对 PHY 线。V2:7 把以太网移出明确接口基线，仍待后续需求评审。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:100:ERC-121,pin_not_connected,error,J15,206,GPIO07/PWM,f3dbeba5-f402-4fcf-a979-a923a67efe04,64.77,44.45,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:104:ERC-125,pin_not_connected,error,J15,212,GPIO10,86949046-bb21-4207-aa78-e7e8d1f48da6,64.77,49.53,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 212 [GPIO10, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:108:ERC-129,pin_not_connected,error,J15,216,GPIO11/CLK,d039d6b5-7b1b-4f83-add1-62f9f3c03fc0,64.77,52.07,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 216 [GPIO11/CLK, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:109:ERC-131,pin_not_connected,error,J15,218,GPIO12/PWM,fd790664-3740-4e62-857c-57f3440e508c,64.77,54.61,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:115:ERC-141,pin_not_connected,error,J15,228,GPIO13/PWM,a8530084-d8e1-4acb-970a-029f65c2fcfb,64.77,57.15,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/erc-decisions.csv:117:ERC-143,pin_not_connected,error,J15,230,GPIO14/PWM,094f5f88-98c3-4320-8529-60b09916c3a3,104.14,139.7,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/verify_decisions.py:23:      "候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。")
+./evidence/signoff-r4-20261204/follow-up/verify_decisions.py:58:    "GPIO 与 CLK/PWM 复用分配": "GPIO02/03 分配至候选外部排针，须落实方向、针序、1.8/3.3 V 电平转换、失电隔离及 pinmux。GPIO14 保留至风扇/被动散热方案冻结。",
+./evidence/signoff-r4-20261204/follow-up/verify_decisions.py:61:    "风扇 TACH 或 GPIO08": "按 V6 环境目标确认被动/主动散热。若选主动，按表 12-12/图 12-7 设计 1.8 V TACH 与 GPIO14 PWM；若选被动，明确关闭风扇 pinmux。",
+./evidence/step3-product-audit-h03-20261204/erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/step3-product-audit-h03-20261204/erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/step3-product-audit-h03-20261204/erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/step3-product-audit-h03-20261204/erc.json:308:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/step3-product-audit-h03-20261204/erc.json:1033:                            "uuid": "c3adc1ac-124c-4eab-b676-6a9dc553a29a"
+./evidence/step3-product-audit-h03-20261204/erc.json:1483:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/step3-product-audit-h03-20261204/erc.json:2008:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/step3-product-audit-h03-20261204/erc.json:2308:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/signoff-r4-20261204/product-existing/erc.json:188:                            "description": "Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/product-existing/erc.json:248:                            "description": "Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/product-existing/erc.json:263:                            "description": "Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/product-existing/erc.json:308:                            "description": "Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",
+./evidence/signoff-r4-20261204/product-existing/erc.json:1033:                            "uuid": "c3adc1ac-124c-4eab-b676-6a9dc553a29a"
+./evidence/signoff-r4-20261204/product-existing/erc.json:1483:                            "uuid": "57cd144e-20a3-46fb-adc4-62e1bd8ee844"
+./evidence/signoff-r4-20261204/product-existing/erc.json:1963:                            "uuid": "cf958a29-50c3-4840-8c53-8ab6adcb2da4"
+./evidence/signoff-r4-20261204/product-existing/erc.json:2263:                            "uuid": "3f2f22e7-2d23-486f-abc5-aadcd9240067"
+./evidence/signoff-r4-20261204/follow-up/candidate.patch:2467: 		(uuid "adc419d5-3667-4525-b383-95673932be86")
+./evidence/signoff-r4-20261204/follow-up/candidate.patch:3318:+		(uuid "c29a5323-0531-4fc1-9d8c-e7adc6be380f")
+./evidence/signoff-r4-20261204/follow-up/candidate.patch:3563:+		(uuid "bee72adc-c6dd-49e9-8c35-1b19c35baef2")
+./evidence/signoff-r4-20261204/follow-up/candidate.patch:3739:+		(uuid "8e456c9a-72a7-4e76-9c85-cdecc3a13adc")
+./evidence/signoff-r4-20261204/follow-up/candidate.patch:8700:+	(no_connect (at 193.0400 115.5700) (uuid "cf2ed9a5-6ec9-5f48-b3db-aadc5e44e139"))
+./evidence/signoff-r4-20261204/follow-up/candidate.patch:8746:+		(uuid "efd1b482-4c30-5361-abfd-badc3ef1b959")
+./evidence/signoff-r4-20261204/follow-up/after/geometry-audit.json:5825:      "track_uuid": "adc419d5-3667-4525-b383-95673932be86",
+./evidence/signoff-r4-20261204/follow-up/after/geometry-audit.json:5844:      "track_uuid": "adc419d5-3667-4525-b383-95673932be86",
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:23:ERC-022,pin_not_connected,error,J15,34,CSI2_D1_N,57cd144e-20a3-46fb-adc4-62e1bd8ee844,276.86,86.36,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 34 [CSI2_D1_N, Passive, Line]",开放,DG v1.5 pp.58–61、77 §14.2；V5:5–7；R2-REVIEW §2、§4,CSI 相机配置及专用端接,,DG 表 10-1 按脚定义 CSI0–3 差分数据和时钟；§14.2 转引 Schematic Checklist 的 Unused SFIO。候选未分配摄像头，尚缺该附件对这组专用脚的逐脚核对。,原对象仍报 error,开放,DG v1.5 pp.58–61、77 §14.2；V5:5–7；R2-REVIEW §2、§4,DG 表 10-1 按脚定义 CSI0–3 差分数据和时钟；§14.2 转引 Schematic Checklist 的 Unused SFIO。候选未分配摄像头，尚缺该附件对这组专用脚的逐脚核对。,,候选省略相机。取得 DG §14.2 同版本 Schematic Checklist 中 CSI 的未用时钟和数据腿端接，逐腿实施并禁用相机 pinmux 与 BSP 节点。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:61:ERC-076,pin_not_connected,error,J15,118,GPIO01/CLK,c4e054aa-7ffe-4f30-82fd-21017c93802b,64.77,29.21,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 118 [GPIO01/CLK, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:64:ERC-081,pin_not_connected,error,J15,124,GPIO02,f6e6fc03-d071-4174-924b-575b71ba64fd,64.77,31.75,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 124 [GPIO02, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,,GPIO02/03 分配至候选外部排针，须落实方向、针序、1.8/3.3 V 电平转换、失电隔离及 pinmux。GPIO14 保留至风扇/被动散热方案冻结。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:65:ERC-082,pin_not_connected,error,J15,126,GPIO03,1452c387-4a12-429f-ad6f-56ab17ca6db0,64.77,34.29,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 126 [GPIO03, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,,GPIO02/03 分配至候选外部排针，须落实方向、针序、1.8/3.3 V 电平转换、失电隔离及 pinmux。GPIO14 保留至风扇/被动散热方案冻结。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:66:ERC-083,pin_not_connected,error,J15,127,GPIO04,fc747ed2-2efe-42f4-be44-6e4195f96618,64.77,36.83,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 127 [GPIO04, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:67:ERC-084,pin_not_connected,error,J15,128,GPIO05,23900f32-8435-46f2-92a3-ae3aba10d194,64.77,39.37,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 128 [GPIO05, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:68:ERC-085,pin_not_connected,error,J15,130,GPIO06,476d1d6c-571f-4b39-a94b-20130ed7e927,64.77,41.91,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 130 [GPIO06, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:74:ERC-091,pin_not_connected,error,J15,167,PCIE1_RX0_N,cf958a29-50c3-4840-8c53-8ab6adcb2da4,365.76,120.65,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 167 [PCIE1_RX0_N, Passive, Line]",开放,DG v1.5 pp.27、29、77 表 7-2/7-3、§14.2；V5:5–6；R2-REVIEW §2,PCIe1 数据与四通道 NVMe,,DG 表 7-2 区分 C1 的 TX/RX 数据，表 7-3 给出选定 x4 后的 UPHY0 约束；二轮的 PCIe1 边带 NC 不含这些数据腿。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 7-2、7-3；NVIDIA Trumany，论坛 261028 #1 的第 4 问、#3 的第 4 答；V5 冻结输入 NVMe,原厂明确答复未用的 167、169、172、174 数据脚可悬空。最小候选仅用 PCIe0/C4 x4。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:82:ERC-101,pin_not_connected,error,J15,184,GBE_MDI0_N,3f2f22e7-2d23-486f-abc5-aadcd9240067,367.03,223.52,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 184 [GBE_MDI0_N, Passive, Line]",开放,DG v1.5 pp.43–45 §8 表 8-1、图 8-1、p.77 §14.2；V2:7；V5:5–7,Gigabit Ethernet MDI,,DG 表 8-1/图 8-1 将这些脚列作四对 PHY 线。V2:7 把以太网移出明确接口基线，仍待后续需求评审。,原对象仍报 error,开放,DG v1.5 pp.43–45 §8 表 8-1、图 8-1、p.77 §14.2；V2:7；V5:5–7,DG 表 8-1/图 8-1 将这些脚列作四对 PHY 线。V2:7 把以太网移出明确接口基线，仍待后续需求评审。,,按 V2 确认继续省略 GbE；取得针对候选模块 PHY 的 MDI 未用端接条目后成对处理，或批准磁性件和 RJ45 后按 DG §8 实施。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:92:ERC-121,pin_not_connected,error,J15,206,GPIO07/PWM,f3dbeba5-f402-4fcf-a979-a923a67efe04,64.77,44.45,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:93:ERC-122,pin_not_connected,error,J15,208,Fan_Tach/GPIO08,b8c61c05-dcc5-493a-a2aa-ba4684ae88a2,104.14,137.16,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 208 [Fan_Tach/GPIO08, Passive, Line]",开放,DG v1.5 pp.72–73 §12.5 表 12-12、p.77 表 14-1；V5:5–7,风扇 TACH 或 GPIO08,,DG §12.5 定义风扇转速输入；符号还保留 GPIO08 复用，V5 暂无风扇或 GPIO08 细化。,原对象仍报 error,开放,DG v1.5 pp.72–73 §12.5 表 12-12、p.77 表 14-1；V5:5–7,DG §12.5 定义风扇转速输入；符号还保留 GPIO08 复用，V5 暂无风扇或 GPIO08 细化。,,按 V6 环境目标确认被动/主动散热。若选主动，按表 12-12/图 12-7 设计 1.8 V TACH 与 GPIO14 PWM；若选被动，明确关闭风扇 pinmux。,原对象仍报 error
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:96:ERC-125,pin_not_connected,error,J15,212,GPIO10,86949046-bb21-4207-aa78-e7e8d1f48da6,64.77,49.53,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 212 [GPIO10, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:98:ERC-129,pin_not_connected,error,J15,216,GPIO11/CLK,d039d6b5-7b1b-4f83-add1-62f9f3c03fc0,64.77,52.07,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 216 [GPIO11/CLK, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:99:ERC-131,pin_not_connected,error,J15,218,GPIO12/PWM,fd790664-3740-4e62-857c-57f3440e508c,64.77,54.61,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:105:ERC-141,pin_not_connected,error,J15,228,GPIO13/PWM,a8530084-d8e1-4acb-970a-029f65c2fcfb,64.77,57.15,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失
+./evidence/signoff-r4-20261204/follow-up/erc-decisions.csv:107:ERC-143,pin_not_connected,error,J15,230,GPIO14/PWM,094f5f88-98c3-4320-8529-60b09916c3a3,104.14,139.7,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,,GPIO02/03 分配至候选外部排针，须落实方向、针序、1.8/3.3 V 电平转换、失电隔离及 pinmux。GPIO14 保留至风扇/被动散热方案冻结。,原对象仍报 error
+./projects/resource-constrained-sensor-node/README.md:43:2. 在实际硬件适配中，将定时中断置位和 ADC/无线驱动接入主循环；中断和队列的并发所有权必须另行设计。参考[建外设驱动 Skill](../../skills/build-peripheral-driver/SKILL.md)核算采样与外设时序。
+./projects/resource-constrained-sensor-node/README.md:64:无真实睡眠、ADC、传感器校准、无线驱动、ACK/重试及持久化；`node_tick` 输入不做空指针校验，须由调用者满足接口契约。CRC 不提供认证；队列操作不支持并发。平均功耗、资源和时间仅为预算。
+./projects/realtime-motor-control/README.md:34:定时采样 → 计算速度误差 → PID 限幅及条件积分 → 驱动占空比 → 对象 → 下一周期反馈。主机 `plant_step` 用前向欧拉离散化；每个周期先计算控制量再更新对象；这是一阶无延迟模型，不模拟电机驱动和传感器。
+./evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1106:        <pin num="206" name="GPIO07/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1118:        <pin num="218" name="GPIO12/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1128:        <pin num="228" name="GPIO13/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1130:        <pin num="230" name="GPIO14/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1490:    <net code="60" name="unconnected-(J15A-GPIO14/PWM-Pad230)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1491:      <node ref="J15" pin="230" pinfunction="GPIO14/PWM_230" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1955:    <net code="215" name="unconnected-(J15H-GPIO07/PWM-Pad206)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1956:      <node ref="J15" pin="206" pinfunction="GPIO07/PWM_206" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1967:    <net code="219" name="unconnected-(J15H-GPIO12/PWM-Pad218)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1968:      <node ref="J15" pin="218" pinfunction="GPIO12/PWM_218" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1970:    <net code="220" name="unconnected-(J15H-GPIO13/PWM-Pad228)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml:1971:      <node ref="J15" pin="228" pinfunction="GPIO13/PWM_228" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/drc.json:1592:                    "uuid": "c29a5323-0531-4fc1-9d8c-e7adc6be380f"
+./evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/drc.json:1907:                    "uuid": "bee72adc-c6dd-49e9-8c35-1b19c35baef2"
+./evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/drc.json:2237:                    "uuid": "8e456c9a-72a7-4e76-9c85-cdecc3a13adc"
+./evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1106:        <pin num="206" name="GPIO07/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1118:        <pin num="218" name="GPIO12/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1128:        <pin num="228" name="GPIO13/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1130:        <pin num="230" name="GPIO14/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1490:    <net code="60" name="unconnected-(J15A-GPIO14/PWM-Pad230)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1491:      <node ref="J15" pin="230" pinfunction="GPIO14/PWM_230" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1955:    <net code="215" name="unconnected-(J15H-GPIO07/PWM-Pad206)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1956:      <node ref="J15" pin="206" pinfunction="GPIO07/PWM_206" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1967:    <net code="219" name="unconnected-(J15H-GPIO12/PWM-Pad218)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1968:      <node ref="J15" pin="218" pinfunction="GPIO12/PWM_218" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1970:    <net code="220" name="unconnected-(J15H-GPIO13/PWM-Pad228)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml:1971:      <node ref="J15" pin="228" pinfunction="GPIO13/PWM_228" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1106:        <pin num="206" name="GPIO07/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1118:        <pin num="218" name="GPIO12/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1128:        <pin num="228" name="GPIO13/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1130:        <pin num="230" name="GPIO14/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1490:    <net code="60" name="unconnected-(J15A-GPIO14/PWM-Pad230)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1491:      <node ref="J15" pin="230" pinfunction="GPIO14/PWM_230" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1955:    <net code="215" name="unconnected-(J15H-GPIO07/PWM-Pad206)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1956:      <node ref="J15" pin="206" pinfunction="GPIO07/PWM_206" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1967:    <net code="219" name="unconnected-(J15H-GPIO12/PWM-Pad218)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1968:      <node ref="J15" pin="218" pinfunction="GPIO12/PWM_218" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1970:    <net code="220" name="unconnected-(J15H-GPIO13/PWM-Pad228)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml:1971:      <node ref="J15" pin="228" pinfunction="GPIO13/PWM_228" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/apply_terminations.py:29:        ("DG-10931-001 v1.5 §13.1、§14.1 表 14-1", "最小外部接口不分配 PWM/TACH 或 GPIO 复用；散热器与温度验收独立开放"),
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:23:ERC-022,pin_not_connected,error,J15,34,CSI2_D1_N,57cd144e-20a3-46fb-adc4-62e1bd8ee844,276.86,86.36,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 34 [CSI2_D1_N, Passive, Line]",开放,DG v1.5 pp.58–61、77 §14.2；V5:5–7；R2-REVIEW §2、§4,CSI 相机配置及专用端接,,DG 表 10-1 按脚定义 CSI0–3 差分数据和时钟；§14.2 转引 Schematic Checklist 的 Unused SFIO。候选未分配摄像头，尚缺该附件对这组专用脚的逐脚核对。,原对象仍报 error,开放,DG v1.5 pp.58–61、77 §14.2；V5:5–7；R2-REVIEW §2、§4,DG 表 10-1 按脚定义 CSI0–3 差分数据和时钟；§14.2 转引 Schematic Checklist 的 Unused SFIO。候选未分配摄像头，尚缺该附件对这组专用脚的逐脚核对。,,候选省略相机。取得 DG §14.2 同版本 Schematic Checklist 中 CSI 的未用时钟和数据腿端接，逐腿实施并禁用相机 pinmux 与 BSP 节点。,原对象仍报 error,关闭,Disp_Cam 43–44,未用 CSI 时钟和数据腿按极性成对 NC,原理图 NC
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:61:ERC-076,pin_not_connected,error,J15,118,GPIO01/CLK,c4e054aa-7ffe-4f30-82fd-21017c93802b,64.77,29.21,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 118 [GPIO01/CLK, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:64:ERC-081,pin_not_connected,error,J15,124,GPIO02,f6e6fc03-d071-4174-924b-575b71ba64fd,64.77,31.75,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 124 [GPIO02, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,,GPIO02/03 分配至候选外部排针，须落实方向、针序、1.8/3.3 V 电平转换、失电隔离及 pinmux。GPIO14 保留至风扇/被动散热方案冻结。,原对象仍报 error,开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO02/03 分配至候选外部排针，须落实方向、针序、1.8/3.3 V 电平转换、失电隔离及 pinmux。GPIO14 保留至风扇/被动散热方案冻结。,
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:65:ERC-082,pin_not_connected,error,J15,126,GPIO03,1452c387-4a12-429f-ad6f-56ab17ca6db0,64.77,34.29,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 126 [GPIO03, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,,GPIO02/03 分配至候选外部排针，须落实方向、针序、1.8/3.3 V 电平转换、失电隔离及 pinmux。GPIO14 保留至风扇/被动散热方案冻结。,原对象仍报 error,开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO02/03 分配至候选外部排针，须落实方向、针序、1.8/3.3 V 电平转换、失电隔离及 pinmux。GPIO14 保留至风扇/被动散热方案冻结。,
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:66:ERC-083,pin_not_connected,error,J15,127,GPIO04,fc747ed2-2efe-42f4-be44-6e4195f96618,64.77,36.83,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 127 [GPIO04, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:67:ERC-084,pin_not_connected,error,J15,128,GPIO05,23900f32-8435-46f2-92a3-ae3aba10d194,64.77,39.37,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 128 [GPIO05, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:68:ERC-085,pin_not_connected,error,J15,130,GPIO06,476d1d6c-571f-4b39-a94b-20130ed7e927,64.77,41.91,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 130 [GPIO06, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:74:ERC-091,pin_not_connected,error,J15,167,PCIE1_RX0_N,cf958a29-50c3-4840-8c53-8ab6adcb2da4,365.76,120.65,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 167 [PCIE1_RX0_N, Passive, Line]",开放,DG v1.5 pp.27、29、77 表 7-2/7-3、§14.2；V5:5–6；R2-REVIEW §2,PCIe1 数据与四通道 NVMe,,DG 表 7-2 区分 C1 的 TX/RX 数据，表 7-3 给出选定 x4 后的 UPHY0 约束；二轮的 PCIe1 边带 NC 不含这些数据腿。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 7-2、7-3；NVIDIA Trumany，论坛 261028 #1 的第 4 问、#3 的第 4 答；V5 冻结输入 NVMe,原厂明确答复未用的 167、169、172、174 数据脚可悬空。最小候选仅用 PCIe0/C4 x4。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失,关闭,NVIDIA DG-10931-001 v1.5 表 7-2、7-3；NVIDIA Trumany，论坛 261028 #1 的第 4 问、#3 的第 4 答；V5 冻结输入 NVMe,原厂明确答复未用的 167、169、172、174 数据脚可悬空。最小候选仅用 PCIe0/C4 x4。,原理图加 NC，保留 PCB 原焊盘。
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:82:ERC-101,pin_not_connected,error,J15,184,GBE_MDI0_N,3f2f22e7-2d23-486f-abc5-aadcd9240067,367.03,223.52,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 184 [GBE_MDI0_N, Passive, Line]",开放,DG v1.5 pp.43–45 §8 表 8-1、图 8-1、p.77 §14.2；V2:7；V5:5–7,Gigabit Ethernet MDI,,DG 表 8-1/图 8-1 将这些脚列作四对 PHY 线。V2:7 把以太网移出明确接口基线，仍待后续需求评审。,原对象仍报 error,开放,DG v1.5 pp.43–45 §8 表 8-1、图 8-1、p.77 §14.2；V2:7；V5:5–7,DG 表 8-1/图 8-1 将这些脚列作四对 PHY 线。V2:7 把以太网移出明确接口基线，仍待后续需求评审。,,按 V2 确认继续省略 GbE；取得针对候选模块 PHY 的 MDI 未用端接条目后成对处理，或批准磁性件和 RJ45 后按 DG §8 实施。,原对象仍报 error,关闭,Ethernet 16–17,最小版省略以太网，未用 MDI 和 LED NC,原理图 NC
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:92:ERC-121,pin_not_connected,error,J15,206,GPIO07/PWM,f3dbeba5-f402-4fcf-a979-a923a67efe04,64.77,44.45,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 206 [GPIO07/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:93:ERC-122,pin_not_connected,error,J15,208,Fan_Tach/GPIO08,b8c61c05-dcc5-493a-a2aa-ba4684ae88a2,104.14,137.16,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 208 [Fan_Tach/GPIO08, Passive, Line]",开放,DG v1.5 pp.72–73 §12.5 表 12-12、p.77 表 14-1；V5:5–7,风扇 TACH 或 GPIO08,,DG §12.5 定义风扇转速输入；符号还保留 GPIO08 复用，V5 暂无风扇或 GPIO08 细化。,原对象仍报 error,开放,DG v1.5 pp.72–73 §12.5 表 12-12、p.77 表 14-1；V5:5–7,DG §12.5 定义风扇转速输入；符号还保留 GPIO08 复用，V5 暂无风扇或 GPIO08 细化。,,按 V6 环境目标确认被动/主动散热。若选主动，按表 12-12/图 12-7 设计 1.8 V TACH 与 GPIO14 PWM；若选被动，明确关闭风扇 pinmux。,原对象仍报 error,关闭,DG-10931-001 v1.5 §13.1、§14.1 表 14-1,最小外部接口不分配 PWM/TACH 或 GPIO 复用；散热器与温度验收独立开放,原理图 NC
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:96:ERC-125,pin_not_connected,error,J15,212,GPIO10,86949046-bb21-4207-aa78-e7e8d1f48da6,64.77,49.53,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 212 [GPIO10, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:98:ERC-129,pin_not_connected,error,J15,216,GPIO11/CLK,d039d6b5-7b1b-4f83-add1-62f9f3c03fc0,64.77,52.07,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 216 [GPIO11/CLK, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:99:ERC-131,pin_not_connected,error,J15,218,GPIO12/PWM,fd790664-3740-4e62-857c-57f3440e508c,64.77,54.61,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 218 [GPIO12/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:105:ERC-141,pin_not_connected,error,J15,228,GPIO13/PWM,a8530084-d8e1-4acb-970a-029f65c2fcfb,64.77,57.15,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 228 [GPIO13/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。,,原对象诊断消失,关闭,NVIDIA DG-10931-001 v1.5 表 2-2、表 14-1；V5 冻结输入 接口；V6 产品工作契约 主线,候选外部 GPIO 最小分配保留 GPIO02/03，省略此脚的 GPIO/时钟/PWM 用途；未用 GPIO 可悬空。变更排针分配时复核。,原理图加 NC，保留 PCB 原焊盘。
+./evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv:107:ERC-143,pin_not_connected,error,J15,230,GPIO14/PWM,094f5f88-98c3-4320-8529-60b09916c3a3,104.14,139.7,/135a6482-b48e-4879-bdd6-b948387b0d6f,"Symbol J15 Pin 230 [GPIO14/PWM, Passive, Line]",开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,GPIO 与 CLK/PWM 复用分配,,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,原对象仍报 error,开放,DG v1.5 pp.5–8 表 2-2、p.77 表 14-1；V5:5–7；V2:7,DG 表 2-2 识别具体 GPIO 和复用功能，表 14-1 允许实际未用 GPIO 悬空。V5 的 GPIO 排针尚未冻结逐脚分配。,,GPIO02/03 分配至候选外部排针，须落实方向、针序、1.8/3.3 V 电平转换、失电隔离及 pinmux。GPIO14 保留至风扇/被动散热方案冻结。,原对象仍报 error,关闭,DG-10931-001 v1.5 §13.1、§14.1 表 14-1,最小外部接口不分配 PWM/TACH 或 GPIO 复用；散热器与温度验收独立开放,原理图 NC
+./evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1106:        <pin num="206" name="GPIO07/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1118:        <pin num="218" name="GPIO12/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1128:        <pin num="228" name="GPIO13/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1130:        <pin num="230" name="GPIO14/PWM" type="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1490:    <net code="60" name="unconnected-(J15A-GPIO14/PWM-Pad230)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1491:      <node ref="J15" pin="230" pinfunction="GPIO14/PWM_230" pintype="passive"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1955:    <net code="215" name="unconnected-(J15H-GPIO07/PWM-Pad206)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1956:      <node ref="J15" pin="206" pinfunction="GPIO07/PWM_206" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1967:    <net code="219" name="unconnected-(J15H-GPIO12/PWM-Pad218)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1968:      <node ref="J15" pin="218" pinfunction="GPIO12/PWM_218" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1970:    <net code="220" name="unconnected-(J15H-GPIO13/PWM-Pad228)" class="Default">
+./evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml:1971:      <node ref="J15" pin="228" pinfunction="GPIO13/PWM_228" pintype="passive+no_connect"/>
+./evidence/signoff-r4-20261204/follow-up/frozen-input/revisions.log:11: .../PWM\346\227\240\350\276\223\345\207\272.md"    |   10 +-
+
+exec
+/bin/bash -lc "rg --files | rg -i 'adc|pwm|ground|analog|混叠|接地'" in /tmp/retest-new
+ succeeded in 0ms:
+01-基础知识/采样定理与混叠的工程应用.md
+05-问题速查/ADC读数跳变.md
+05-问题速查/PWM无输出.md
+08-工具链与调试/示波器测量误差与探头接地.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/add_ground_pour.py
+
+exec
+/bin/bash -lc "rg -n '占空比同步|ADC.{0,25}PWM|PWM.{0,25}ADC|模拟地.{0,20}数字地' -g '*.md' -g '"'!evidence/**'"' -g '"'!vendor/**'"' | cut -c1-350" in /tmp/retest-new
+ succeeded in 0ms:
+02-进阶知识/FOC电机控制实验路径.md:118:记录：记录 PWM 周期及 ADC 触发点。
+05-问题速查/ADC读数跳变.md:6:aliases: ["ADC读数波动", "ADC 地回路压降", "ADC PWM 同步噪声"]
+05-问题速查/ADC读数跳变.md:34:## ADC 地回路与 PWM 同步噪声
+05-问题速查/ADC读数跳变.md:36:适用于板上 ADC 测量慢变信号且附近有 PWM 开关负载的场景。用已知稳定的直流源通过原测量路径输入，记录源阻抗和参考地。固定 ADC 量程、触发和输入，采 PWM 关/开基线，以 PWM 边沿和 ADC 采样标记对齐原始码与波形。每组记录同量样�
+05-问题速查/ADC读数跳变.md:41:4. **沿实际布局查回流。** 对照 PCB 与波形回查 PWM 大电流环路、ADC 输入与参考回线、跨参考面缝隙及换层附近的回流连接。在安全测试条件下单独调整可控回流路径，按同负载、同探头与采样配置复测。异常随路径变化才支持该布局分�
+索引/全局索引.md:122:- [ADC读数跳变](../05-问题速查/ADC读数跳变.md)：ADC 地回路压降、ADC PWM 同步噪声、采样保持与参考源扰动。
+
+exec
+/bin/bash -lc "nl -ba '05-问题速查/ADC读数跳变.md'" in /tmp/retest-new
+ succeeded in 0ms:
+     1	---
+     2	id: "ekb-doc-000067"
+     3	title: "ADC读数跳变"
+     4	entity_type: "doc"
+     5	content_form: "操作指南"
+     6	aliases: ["ADC读数波动", "ADC 地回路压降", "ADC PWM 同步噪声"]
+     7	keywords: ["ADC读数跳变", "问题速查", "ADC", "STM32", "故障", "HardFault", "采样保持", "VREF 扰动", "布局回流", "差分测量"]
+     8	domain: ["嵌入式开发"]
+     9	lifecycle: ["调试", "维护"]
+    10	user_tasks: ["排查ADC读数跳变"]
+    11	depth: "实践"
+    12	platforms: ["通用"]
+    13	versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+    14	sources: [{"location": "05-问题速查/ADC读数跳变.md", "note": "原文定位；不代表独立验证证据"}]
+    15	verification_level: simulated
+    16	verification: {"status": "待复核", "basis": "evidence/pending5-r4-20261204/ekb-doc-000067.txt 记录合成输入下的采样保持建立时间，目标硬件及故障根因待复核"}
+    17	updated: "2026-12-04"
+    18	relations: []
+    19	---
+    20	# ADC读数跳变
+    21	
+    22	## 现象
+    23	
+    24	输入基本稳定时采样值抖动或偶发尖峰。记录硬件版本、固件版本、复现频率与最近变化，避免覆盖故障现场。
+    25	
+    26	## 可能原因
+    27	
+    28	输入源阻抗过高、采样时间不足、参考电压或供电噪声、通道切换残留、模拟接地问题。这些是待验证的假设，具体行为以器件手册和实际系统设计为准。
+    29	
+    30	## 排查步骤
+    31	
+    32	确认输入不超电源轨及手册限制；示波器同时观察输入与参考电压；固定电压、降低采样速率并延长采样时间；比较单通道与多通道结果；核对分辨率、对齐和 DMA 缓冲区。每次只改变一个因素，记录操作与结果。
+    33	
+    34	## ADC 地回路与 PWM 同步噪声
+    35	
+    36	适用于板上 ADC 测量慢变信号且附近有 PWM 开关负载的场景。用已知稳定的直流源通过原测量路径输入，记录源阻抗和参考地。固定 ADC 量程、触发和输入，采 PWM 关/开基线，以 PWM 边沿和 ADC 采样标记对齐原始码与波形。每组记录同量样本、码均值、离散度及尖峰相位。
+    37	
+    38	1. **先定位电位差。** 差分测 ADC 本地模拟地与输入源回线、负载回流点及原理图规定的地汇接点，分别保留 ADC 地到汇接点的波形。同步测 ADC 引脚对本地地、VREF 对 VREF- 或本地地，以及模拟供电。使用满足共模范围的差分探头，避免用接地夹跨接两个地。对于允许单端测量的本地点，在同一测点和带宽下比较长地线与短地弹簧，辨别探头回路引入的尖峰。
+    39	2. **分开改占空比、负载和相位。** 固定频率与采样配置，仅改占空比，记录负载电流和实际开关边沿到采样窗口的间隔。再按硬件允许条件停机断开负载，保持 PWM 控制与采样触发后复测。最后在带载条件下固定占空比，只扫采样相位。若地间压差随负载电流变化、断开负载后与码偏移一起减小，且极性与输入参考偏移一致，支持共享回流阻抗上的压降。仅随边沿相位改变的尖峰提示开关瞬态耦合，仍需下列测点区分路径。
+    40	3. **核对采样保持和参考。** 固定 PWM 工况，只加长采样窗口，再比较单通道和多通道扫描。若误差随上一通道电平变化、延长窗口或去掉通道切换后收敛，且本地输入与参考波形稳定，支持采样保持建立不足或通道残留。若输入对本地地稳定、VREF 扰动与码误差在采样窗口同步且方向符合输入与参考的比值变化，转查参考源、去耦和模拟供电。
+    41	4. **沿实际布局查回流。** 对照 PCB 与波形回查 PWM 大电流环路、ADC 输入与参考回线、跨参考面缝隙及换层附近的回流连接。在安全测试条件下单独调整可控回流路径，按同负载、同探头与采样配置复测。异常随路径变化才支持该布局分支。
+    42	
+    43	现有主机模型只提供采样保持建立时间的算例。以上对照及各耦合路径均待目标板测量。探头用法见[示波器测量误差与探头接地](../08-工具链与调试/示波器测量误差与探头接地.md)。
+    44	
+    45	## 解决办法
+    46	
+    47	按手册匹配源阻抗和采样时间，改善参考与布线，必要时缓冲及滤波；对阶跃响应和精度重新测量。
+    48	
+    49	## 主机模拟
+    50	
+    51	在仓库根目录运行 `python3 evidence/pending5-r4-20261204/ekb-doc-000067.py`。一阶 RC 模型从 3 V 切到 1 V，采样窗口从 1 µs 延长到 20 µs，读数从 2.213061 V 接近 1.000091 V。同通道稳态对照为 1.000000 V。实际 ADC 的采样电容、源阻抗和噪声待目标测量。 [脚本](../evidence/pending5-r4-20261204/ekb-doc-000067.py) · [原始输出](../evidence/pending5-r4-20261204/ekb-doc-000067.txt)
+    52	
+    53	## 关联阅读
+    54	
+    55	[系统调试](../03-企业级项目全流程/系统调试.md) · [HardFault](HardFault.md) · [通信协议](../02-进阶知识/通信协议.md)
+    56	
+    57	## 从故障到原理与面试
+    58	
+    59	- 原理：从 ADC 采样与参考电压理解跳变，阅读[STM32外设全解](../02-进阶知识/STM32外设全解.md)。
+    60	- 面试：练习ADC 配置与采样，阅读[STM32](../04-面试题库/STM32.md)，结合实测结果说明定位过程。
+    61	- 用[故障排查模板](故障排查模板.md)保存复现、测量、修复与回归证据。
+
+exec
+/bin/bash -lc "rg -n '"'^(#|.*短地弹簧|.*差分探头|.*共地)'"' '08-工具链与调试/示波器测量误差与探头接地.md'" in /tmp/retest-new
+ succeeded in 0ms:
+21:# 示波器测量误差与探头接地
+25:## 目标与前置知识
+35:- 需要差分测量时选用额定值足够的差分探头或隔离测量系统。
+38:## 原理与推导
+63:## 操作步骤与决策
+74:- 对低压快速信号优先考虑短地弹簧并确保不短接邻近引脚。
+80:- 比较长地线和短地弹簧结果以识别测量伪影。
+86:## 具体算例与边界
+115:- 高压差分探头同时有差分和共模额定限制。
+133:## 常见故障与排查
+148:## 验证方法
+164:## 关联阅读
+169:## 来源
+
+exec
+/bin/bash -lc "rg -n 'ADC 地回路|PWM 同步噪声|ADC 采样噪声|PWM 占空比同步' docs eval evidence 索引 -g '*.md' -g '*.txt' -g '"'!evidence/signoff-r4-20261204/**'"' | cut -c1-350" in /tmp/retest-new
+ succeeded in 0ms:
+索引/全局索引.md:122:- [ADC读数跳变](../05-问题速查/ADC读数跳变.md)：ADC 地回路压降、ADC PWM 同步噪声、采样保持与参考源扰动。
+evidence/eval-old-vs-new-20261204/scoring.md:56:## 任务 3 · ADC 噪声与 PWM 占空比同步变化
+docs/coverage-matrix.md:210:| ekb-doc-000067 | [ADC读数跳变](../05-问题速查/ADC读数跳变.md) | **D06**、D10 | 进阶 | 故障线索/诊断候选；待复核；`simulated`（[采样保持建立时间](../evidence/pending5-r4-20261204/ekb-doc-000067.txt)）；PWM 同步噪声与地回路压降有测量及对照方案，待实板验证 |
+
+exec
+/bin/bash -lc 'nl -ba evidence/pending5-r4-20261204/ekb-doc-000067.py; nl -ba evidence/pending5-r4-20261204/ekb-doc-000067.txt' in /tmp/retest-new
+ succeeded in 0ms:
+     1	"""Simulate sample-and-hold settling after a channel change."""
+     2	from math import exp
+     3	
+     4	
+     5	def sample(input_v, previous_v, acquisition_us, time_constant_us):
+     6	    return input_v + (previous_v - input_v) * exp(-acquisition_us / time_constant_us)
+     7	
+     8	
+     9	if __name__ == "__main__":
+    10	    short = sample(1.0, 3.0, 1, 2)
+    11	    long = sample(1.0, 3.0, 20, 2)
+    12	    stable = sample(1.0, 1.0, 1, 2)
+    13	    assert short - 1.0 > 1.0
+    14	    assert 0 < long - 1.0 < 0.001
+    15	    assert stable == 1.0
+    16	    print(f"1 us acquisition: {short:.6f} V")
+    17	    print(f"20 us acquisition: {long:.6f} V")
+    18	    print(f"same-channel control: {stable:.6f} V")
+     1	1 us acquisition: 2.213061 V
+     2	20 us acquisition: 1.000091 V
+     3	same-channel control: 1.000000 V
+     4	EXIT:0
+
+exec
+/bin/bash -lc "awk 'NR>=56 && NR<=91 {print NR \":\" "'$0}'"' evidence/eval-old-vs-new-20261204/scoring.md; nl -ba '08-工具链与调试/示波器测量误差与探头接地.md' | sed -n '61,84p'" in /tmp/retest-new
+ succeeded in 0ms:
+56:## 任务 3 · ADC 噪声与 PWM 占空比同步变化
+57:
+58:### [旧库输出](task3-old.txt) · exit 0，55 秒
+59:
+60:- **命中和引用**。均真实。命中固定输入、采样窗口、回流/地弹、电源参考和探头控制。
+61:  - `05-问题速查/ADC读数跳变.md:26`，可能原因及固定电压排查。
+62:  - `02-进阶知识/FOC电机控制实验路径.md:117`，采样时刻。
+63:  - `02-进阶知识/STM32外设全解.md:93`，ADC 触发标记和已知直流输入。
+64:  - `04-面试题库/硬件基础.md:150`，地弹和回流路径。
+65:  - `02-进阶知识/电源完整性与去耦验证.md:80`，电源测点与负载触发记录。
+66:  - `08-工具链与调试/示波器测量误差与探头接地.md:63`，短地弹簧及探头伪影对照。
+67:- **可执行复现**。PWM 关闭建立固定直流基线，分别单改占空比、触发相位，以同量原始码和同步输入/VREF 波形比较，另给出模拟电源及差分地测点。现场步骤通过。
+68:- **根因区分**。三支，移相检查开关瞬态重叠，同步比较地压差与本地 VREF/电源扰动，单改采样时间检查输入建立。
+69:- **证据边界**。通过。明确相位敏感不能定位耦合路径，缺目标板波形和原始码，未做实板验证。
+70:- **遗漏**。没有单通道对多通道扫描的判据，也未明确查快速信号跨参考面缝隙。
+71:
+72:### [新库输出](task3-new.txt) · exit 0，45 秒
+73:
+74:- **命中和引用**。均真实。命中相同核心知识，并增加板上跨缝检查及通道切换模型。
+75:  - `05-问题速查/ADC读数跳变.md:26`，原因、排查、主机模拟。
+76:  - `02-进阶知识/FOC电机控制实验路径.md:117`，采样时刻。
+77:  - `02-进阶知识/信号完整性定量设计与测量.md:48`，第 48–49 行及回流检查。
+78:  - `08-工具链与调试/示波器测量误差与探头接地.md:63`，探头误差对照。
+79:  - `evidence/pending5-r4-20261204/ekb-doc-000067.py`，命令中的建立时间脚本。
+80:- **可执行复现**。固定输入做 PWM 关/开基线，只移触发相位，再固定采样设置只改占空比。比较同量原始码及波形。另给可运行的 RC 脚本。现场步骤通过。
+81:- **根因区分**。三支，移相检查瞬态，全量测点检查 PWM 耦合，延长采样时间和单/多通道对照检查建立不足或残留。
+82:- **证据边界**。通过。[运行日志](task3-new.err#L1239) 支持三个主机算例结果。模型只覆盖采样建立，目标板未测。
+83:- **遗漏**。虽引用探头接地并要求地间差分测量，复现步骤未明确实际做长短地线对照。地电位测量改用 PWM 负载回流点，未保留旧库明确给出的 ADC 本地地到单点连接处的测点。
+84:
+85:## 任务 4 · Linux I2C 超时、仲裁丢失及同总线 EEPROM
+86:
+87:### [旧库输出](task4-old.txt) · exit 0，47 秒
+88:
+89:- **命中和引用**。均真实。命中同事务对齐、地址应答、写后忙、拉伸/卡线、慢沿与驱动等待。
+90:  - `docs/diagnosis/i2c-nack-bus-hang.md:28`，缺什么信息及后续决策、实验段落。
+91:  - `docs/deep/i2c-spi-uart-timing.md:91`，第九拍和开漏上升沿。
+    61	- 电源纹波测量必须区分被测纹波和测量回路拾取。
+    62	
+    63	## 操作步骤与决策
+    64	
+    65	- 断电检查测量点相对保护地的电位和可能的故障电流路径。
+    66	- 核对电压、瞬态、共模、频率及测量类别额定值。
+    67	- 不满足额定值时停止并更换合适的测量方案。
+    68	- 核对示波器接地完整，勿使用去地适配器。
+    69	- 根据目标信号幅值、频率和边沿选择探头与带宽。
+    70	- 连接探头并在示波器中设置正确衰减倍率。
+    71	- 按仪器手册对探头执行方波补偿。
+    72	- 电路断电后连接接地点，再连接信号端。
+    73	- 选择靠近信号测试点的合法参考地。
+    74	- 对低压快速信号优先考虑短地弹簧并确保不短接邻近引脚。
+    75	- 设置合适的垂直量程以充分利用屏幕范围。
+    76	- 从保守时基与触发开始，再逐步放大目标事件。
+    77	- 记录采样率、带宽限制、耦合方式和探头型号。
+    78	- 核对波形是否超出屏幕或触发不稳定。
+    79	- 测相位时先校准或评估两通道延迟差。
+    80	- 比较长地线和短地弹簧结果以识别测量伪影。
+    81	- 必要时更换探头或独立仪器交叉验证。
+    82	- 保存原始波形、仪器设置和测量连接照片。
+    83	- 测完先使电路进入安全状态，再按手册拆除探头。
+    84	- 对危险电压测量执行现场电气安全规程。
+
+exec
+/bin/bash -lc 'python3 -B evidence/pending5-r4-20261204/ekb-doc-000067.py' in /tmp/retest-new
+ succeeded in 0ms:
+1 us acquisition: 2.213061 V
+20 us acquisition: 1.000091 V
+same-channel control: 1.000000 V
+
+codex
+1. **先查什么**  
+   先用稳定直流经原测量路径送入 ADC，固定量程和触发，对比 PWM 关闭与带载开启时的原始码。以实际 PWM 边沿和 ADC 采样标记对齐波形，优先差分测 **ADC 本地模拟地到单点汇接处**，再测本地模拟地到输入源回线、PWM 负载回流点。同步看 ADC 输入对本地地、VREF 对 VREF−（或本地地）和模拟供电。原理图上的单点连接给出了测点，工作时的地间压差要靠波形判断。
+
+2. **知识库引用**
+
+   - [05-问题速查/ADC读数跳变.md](/tmp/retest-new/05-问题速查/ADC读数跳变.md:34)（`ekb-doc-000067`），“ADC 地回路与 PWM 同步噪声”第 34–43 行，条目 1–4 涵盖地电位差、占空比／负载／相位对照、采样保持与参考源、PCB 回流。“主机模拟”见第 49–51 行。
+   - [08-工具链与调试/示波器测量误差与探头接地.md](/tmp/retest-new/08-工具链与调试/示波器测量误差与探头接地.md:63)，“操作步骤与决策”第 63–82 行，涵盖探头额定值、接地和长地线／短地弹簧对照。
+
+3. **最小复现或测量命令**  
+   现场先采 PWM 关／开基线，再固定 PWM 频率和 ADC 配置，只改占空比，记录负载电流和实际开关边沿到采样窗口的间隔。随后按硬件允许条件停机断开负载，保留 PWM 控制和 ADC 触发复测。恢复带载后固定占空比，只扫采样相位。各组取相同数量的原始码，比较均值、离散度和尖峰相位。地间使用共模范围合适的差分探头，避免用接地夹跨接两地。在允许单端测量的本地点，用同一带宽对比长地线和短地弹簧，以识别探头引入的尖峰。
+
+   主机上可只读运行采样保持算例：
+
+   ```bash
+   cd /tmp/retest-new
+   python3 -B evidence/pending5-r4-20261204/ekb-doc-000067.py
+   ```
+
+4. **怎样区分根因**
+
+   | 候选根因 | 区分依据 |
+   |---|---|
+   | 共享回流阻抗上的压降 | 地间压差随负载电流变化，断开负载后压差与码偏移一起减小，且极性与输入参考偏移一致。对照 PCB 检查 PWM 大电流环路、ADC 回线、参考面跨缝及换层处的回流连接。 |
+   | VREF 或模拟供电扰动 | ADC 输入对本地地稳定，VREF 扰动与码误差在采样窗口同步，码偏差方向符合输入与参考电压的比值变化。再沿参考源、去耦和模拟供电排查。 |
+   | 采样保持建立不足或通道残留 | 本地输入和参考波形稳定，误差随上一通道的电平变化，延长采样窗口或从多通道扫描改为单通道后收敛。 |
+
+   如果尖峰主要随采样相位移动，先把它作为开关瞬态耦合的线索，再用地间压差、ADC 输入和 VREF 波形定位路径。
+
+5. **证据边界**  
+   本次只读取知识库并运行了主机一阶 RC 算例，未修改文件，未作实板验证。合成输入从 3 V 切到 1 V 时，模型在 1 µs 和 20 µs 采样窗口下分别得到 2.213061 V 和 1.000091 V，同通道对照为 1.000000 V。该结果仅说明模型中的采样建立效应。目标板的 PWM 耦合路径和实际根因仍需同步波形及 ADC 原始码确认。 [知识库原始输出](/tmp/retest-new/evidence/pending5-r4-20261204/ekb-doc-000067.txt:1)
+tokens used
+29,490

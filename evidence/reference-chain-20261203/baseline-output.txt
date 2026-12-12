@@ -1,0 +1,11 @@
+10.0.8
+Found 0 violations
+Found 0 unconnected items
+Saved DRC Report to evidence/reference-chain-20261203/baseline-drc.json
+drc_exit=0
+evidence/reference-chain-20261203/check-before.py
+FAIL 受检走线投影缺铜 1.400 mm²，缺铜范围 x=35.000…39.000 mm
+exit=1
+examples/pcb-reference-lab/check_reference.py
+FAIL 受检走线投影缺铜 1.400 mm²，缺铜范围 x=35.000…39.000 mm
+exit=1

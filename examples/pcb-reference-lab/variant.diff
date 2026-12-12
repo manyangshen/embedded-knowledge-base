@@ -1,0 +1,5 @@
+--- plane-void.kicad_pcb
++++ moved-void.kicad_pcb
+@@ -591 +591 @@
+-				(xy 28 10) (xy 28 21) (xy 32 21) (xy 32 10)
++				(xy 35 10) (xy 35 21) (xy 39 21) (xy 39 10)

@@ -1,0 +1,113 @@
+{
+  "kicad_version": "10.0.8",
+  "coordinate_units": "mm",
+  "included_severities": [
+    "error",
+    "warning",
+    "exclusion"
+  ],
+  "ignored_checks": [],
+  "violations": {
+    "original_counts": [],
+    "candidate_counts": [],
+    "unchanged": [],
+    "added": [],
+    "removed": []
+  },
+  "unconnected_items": {
+    "original_counts": [
+      {
+        "type": "unconnected_items",
+        "severity": "error",
+        "count": 3
+      }
+    ],
+    "candidate_counts": [
+      {
+        "type": "unconnected_items",
+        "severity": "error",
+        "count": 3
+      }
+    ],
+    "unchanged": [
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Pad 139 [/PCIE0_RX1_P] of J15 on F.Cu",
+            "pos": {
+              "x": 48.869,
+              "y": 1.974
+            },
+            "uuid": "58d3e13e-bf6f-4477-b280-a664b0a888ed"
+          },
+          {
+            "description": "Pad 31 [/PCIE0_RX1_P] of J2 on B.Cu",
+            "pos": {
+              "x": 82.775,
+              "y": 35.752
+            },
+            "uuid": "b3ab5ecb-c262-4990-a769-7e13d57b7dfd"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items"
+      },
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Pad 179 [/PCIE_WAKE] of J15 on F.Cu",
+            "pos": {
+              "x": 36.869,
+              "y": 1.974
+            },
+            "uuid": "86c2c322-77f1-48a1-b672-49d8346ef91f"
+          },
+          {
+            "description": "Pad 54 [/PCIE_WAKE] of J2 on B.Cu",
+            "pos": {
+              "x": 75.227,
+              "y": 30.001
+            },
+            "uuid": "f4530428-9326-4420-9506-fefcec1c95ea"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items"
+      },
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Pad 181 [/PCIE0_PERST] of J15 on F.Cu",
+            "pos": {
+              "x": 36.369,
+              "y": 1.974
+            },
+            "uuid": "2e748c88-b52e-4c68-8718-483d0d9af15d"
+          },
+          {
+            "description": "Pad 50 [/PCIE0_PERST] of J2 on B.Cu",
+            "pos": {
+              "x": 75.227,
+              "y": 31.001
+            },
+            "uuid": "c3eeee9d-033d-4a5f-b51f-e710030723d9"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items"
+      }
+    ],
+    "added": [],
+    "removed": []
+  },
+  "schematic_parity": {
+    "original_counts": [],
+    "candidate_counts": [],
+    "unchanged": [],
+    "added": [],
+    "removed": []
+  }
+}

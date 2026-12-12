@@ -1,0 +1,2 @@
+(sym_lib_table (version 7)
+  (lib (name "Device") (type "KiCad") (uri "${KIPRJMOD}/Device-local.kicad_sym") (options "") (descr "KiCad standard capacitor symbol")))

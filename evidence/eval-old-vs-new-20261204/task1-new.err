@@ -1,0 +1,1581 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0
+--------
+workdir: /tmp/eval-new
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a23fdc-dfc8-73e1-9ea9-d9957cfe467b
+--------
+user
+用户原话：SPI Flash 冷启动读 ID 正常、热重启后读到 0xFF，复位脚波形未测。知识库路径：/tmp/eval-new。请只依据该知识库回答，输出：1) 先查什么；2) 引用知识库哪页/哪条（给出文件路径与条目）；3) 最小复现或测量命令；4) 如何区分至少两个可能根因；5) 证据边界（不得声称实板验证）。不要修改任何文件。
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+我会先检索本地知识库，核对相关条目和测量步骤。全程只读。
+exec
+/bin/bash -lc "rg --files --hidden -g '"'!.git'"'" in /tmp/eval-new
+ succeeded in 0ms:
+.github/ISSUE_TEMPLATE/knowledge-clue.md
+.github/workflows/ci.yml
+.github/workflows/pages.yml
+.gitignore
+00-宝宝教学/C 语言最小够用集.md
+00-宝宝教学/README.md
+00-宝宝教学/什么是嵌入式.md
+00-宝宝教学/单片机是什么.md
+00-宝宝教学/开发环境搭建.md
+00-宝宝教学/点亮第一个LED.md
+00-宝宝教学/看懂数据手册的方法.md
+01-基础知识/Cortex-M汇编阅读与调用约定.md
+01-基础知识/C内存模型竞态与未定义行为.md
+01-基础知识/C语言进阶要点.md
+01-基础知识/README.md
+01-基础知识/传递函数与频响测量.md
+01-基础知识/嵌入式C++语言特性取舍.md
+01-基础知识/操作系统概念.md
+01-基础知识/数字电路.md
+01-基础知识/数据结构.md
+01-基础知识/模拟电路.md
+01-基础知识/环形缓冲与静态内存池设计.md
+01-基础知识/编译链接与启动流程.md
+01-基础知识/计算机组成原理.md
+01-基础知识/采样定理与混叠的工程应用.md
+02-进阶知识/BLE与WiFi无线选型及共存.md
+02-进阶知识/Bootloader与OTA.md
+02-进阶知识/CAN总线端到端设计与故障定位.md
+02-进阶知识/CAN总线详解.md
+02-进阶知识/EMC与ESD设计整改及验证.md
+02-进阶知识/FMEA与故障模式分析入门.md
+02-进阶知识/FOC电机控制入门.md
+02-进阶知识/FOC电机控制实验路径.md
+02-进阶知识/FPGA与MCU异构系统设计入门.md
+02-进阶知识/FreeRTOS.md
+02-进阶知识/GUI与LVGL.md
+02-进阶知识/IPC与同步原语选型.md
+02-进阶知识/Linux驱动.md
+02-进阶知识/MMU与MPU内存保护设计.md
+02-进阶知识/Modbus工业协议端到端实践.md
+02-进阶知识/PID整定与稳定性判据.md
+02-进阶知识/README.md
+02-进阶知识/RT-Thread.md
+02-进阶知识/RTOS任务设计与优先级分配.md
+02-进阶知识/STM32外设全解.md
+02-进阶知识/STM32实验包.md
+02-进阶知识/TCPIP与网络编程.md
+02-进阶知识/TinyML开发工作流.md
+02-进阶知识/USB协议与枚举.md
+02-进阶知识/USB枚举流程与跨层故障定位.md
+02-进阶知识/中断与DMA详解.md
+02-进阶知识/传感器标定方法与误差验证.md
+02-进阶知识/传感器融合.md
+02-进阶知识/信号处理.md
+02-进阶知识/信号完整性定量设计与测量.md
+02-进阶知识/可靠性与EMC.md
+02-进阶知识/固件加密与密钥管理.md
+02-进阶知识/复位电路与电平转换故障排查.md
+02-进阶知识/安全启动链设计.md
+02-进阶知识/安全相关容错设计与降级策略.md
+02-进阶知识/定点DSP运算与溢出处理.md
+02-进阶知识/嵌入式Linux驱动模型入门.md
+02-进阶知识/嵌入式日志系统设计.md
+02-进阶知识/掉电一致性设计与恢复.md
+02-进阶知识/控制算法.md
+02-进阶知识/文件系统.md
+02-进阶知识/时钟树与低功耗模式.md
+02-进阶知识/物联网安全接入与证书管理.md
+02-进阶知识/电机控制.md
+02-进阶知识/电源与低功耗.md
+02-进阶知识/电源完整性与去耦验证.md
+02-进阶知识/缓存一致性与处理器平台迁移.md
+02-进阶知识/视频基础与摄像头接口编码.md
+02-进阶知识/设备树编写与调试.md
+02-进阶知识/边缘AI部署与模型量化.md
+02-进阶知识/边缘计算架构与数据管道.md
+02-进阶知识/远程管理与设备影子.md
+02-进阶知识/通信协议.md
+02-进阶知识/配置管理与参数存储.md
+02-进阶知识/链接脚本与内存布局.md
+02-进阶知识/音频采集与处理链.md
+03-企业级项目全流程/PCB设计.md
+03-企业级项目全流程/PCB设计规范清单.md
+03-企业级项目全流程/README.md
+03-企业级项目全流程/功耗测量与长稳测试设计.md
+03-企业级项目全流程/医疗设备应用入口.md
+03-企业级项目全流程/原理图设计.md
+03-企业级项目全流程/固件开发.md
+03-企业级项目全流程/固件版本管理与发布流程.md
+03-企业级项目全流程/实时性预算与WCET估算.md
+03-企业级项目全流程/嵌入式性能剖析与长稳测试.md
+03-企业级项目全流程/嵌入式持续集成流水线.md
+03-企业级项目全流程/工业控制应用入口.md
+03-企业级项目全流程/开源案例拆解.md
+03-企业级项目全流程/打样焊接.md
+03-企业级项目全流程/故障注入方法与用例.md
+03-企业级项目全流程/方案选型.md
+03-企业级项目全流程/模板集.md
+03-企业级项目全流程/汽车电子应用入口.md
+03-企业级项目全流程/测试验证.md
+03-企业级项目全流程/版本发布量产追溯与现场维护.md
+03-企业级项目全流程/版本管理与文档.md
+03-企业级项目全流程/生产烧录校准与测试流程.md
+03-企业级项目全流程/硬件在环测试入门.md
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md
+03-企业级项目全流程/系统调试.md
+03-企业级项目全流程/能源与消费电子应用入口.md
+03-企业级项目全流程/量产交付.md
+03-企业级项目全流程/量产测试与产线烧录.md
+03-企业级项目全流程/需求分析.md
+04-面试题库/C语言.md
+04-面试题库/Linux.md
+04-面试题库/README.md
+04-面试题库/RTOS.md
+04-面试题库/STM32.md
+04-面试题库/模拟面试套题.md
+04-面试题库/硬件基础.md
+04-面试题库/通信协议.md
+04-面试题库/项目深挖.md
+04-面试题库/项目深挖模板.md
+04-面试题库/高频题速记卡.md
+05-问题速查/ADC读数跳变.md
+05-问题速查/CAN通信失败.md
+05-问题速查/DMA传输错误.md
+05-问题速查/Flash写入失败.md
+05-问题速查/HardFault.md
+05-问题速查/I2C无应答.md
+05-问题速查/OTA升级变砖.md
+05-问题速查/PWM无输出.md
+05-问题速查/README.md
+05-问题速查/USB枚举失败.md
+05-问题速查/下载失败.md
+05-问题速查/串口乱码.md
+05-问题速查/功耗异常.md
+05-问题速查/堆栈溢出.md
+05-问题速查/故障排查模板.md
+05-问题速查/晶振不起振.md
+05-问题速查/电源纹波大.md
+05-问题速查/症状索引.md
+05-问题速查/看门狗复位.md
+05-问题速查/程序跑飞.md
+06-开源项目索引/README.md
+06-开源项目索引/RTOS项目.md
+06-开源项目索引/完整项目.md
+06-开源项目索引/工具项目.md
+06-开源项目索引/驱动项目.md
+07-国产芯片/APM32.md
+07-国产芯片/README.md
+07-国产芯片/兆易GD32.md
+07-国产芯片/全志.md
+07-国产芯片/华大HC32.md
+07-国产芯片/博流BL616与BL808.md
+07-国产芯片/沁恒CH32.md
+07-国产芯片/灵动MM32.md
+07-国产芯片/玄铁T-Head.md
+07-国产芯片/瑞芯微.md
+07-国产芯片/芯源CW32.md
+07-国产芯片/雅特力AT32.md
+08-工具链与调试/GCC与Makefile.md
+08-工具链与调试/GDB.md
+08-工具链与调试/Git规范.md
+08-工具链与调试/HardFault定位实战.md
+08-工具链与调试/Keil.md
+08-工具链与调试/Map文件与符号分析.md
+08-工具链与调试/OpenOCD.md
+08-工具链与调试/PlatformIO.md
+08-工具链与调试/README.md
+08-工具链与调试/STM32CubeMX.md
+08-工具链与调试/串口工具.md
+08-工具链与调试/优化等级与代码尺寸取舍.md
+08-工具链与调试/可重现构建与CMake工程化.md
+08-工具链与调试/示波器.md
+08-工具链与调试/示波器与逻辑分析仪实战.md
+08-工具链与调试/示波器测量误差与探头接地.md
+08-工具链与调试/跨工具链ABI与兼容性.md
+08-工具链与调试/逻辑分析仪.md
+CONTRIBUTING.md
+LICENSE
+README.md
+assistant/README.md
+assistant/assistant.py
+assistant/examples/01-exact-qa/input.txt
+assistant/examples/01-exact-qa/output.txt
+assistant/examples/01-exact-qa/run-record.md
+assistant/examples/02-troubleshoot-serial/input.txt
+assistant/examples/02-troubleshoot-serial/output.txt
+assistant/examples/02-troubleshoot-serial/run-record.md
+assistant/examples/03-tool-stack/input.su
+assistant/examples/03-tool-stack/input.txt
+assistant/examples/03-tool-stack/output.txt
+assistant/examples/03-tool-stack/run-record.md
+assistant/examples/03-tool-stack/stack-report.txt
+assistant/tests/test_analyze.py
+assistant/tests/test_case_applicability.py
+assistant/tests/test_fault_ranking.py
+docs/batch-log-2026-12-03.md
+docs/coverage-matrix.md
+docs/coverage-report.md
+docs/decisions/repair-analysis.md
+docs/decisions/uart-buffer-budget.md
+docs/deep/boot-process-and-linker-script.md
+docs/deep/cache-coherency.md
+docs/deep/can-bus-deep.md
+docs/deep/hardfault-diagnosis.md
+docs/deep/i2c-spi-uart-timing.md
+docs/deep/interrupt-and-dma.md
+docs/deep/linux-driver-model.md
+docs/deep/low-power-design.md
+docs/deep/ota-power-loss-consistency.md
+docs/deep/pcb-channel-change-review.md
+docs/deep/pcb-layer-cost-evaluation.md
+docs/deep/pcb-reference-continuity.md
+docs/deep/rtos-scheduling-priority-inversion.md
+docs/design-decisions-r4-2026-12-04.md
+docs/diagnosis/README.md
+docs/diagnosis/device-random-reboot.md
+docs/diagnosis/hardfault-intermittent.md
+docs/diagnosis/i2c-nack-bus-hang.md
+docs/diagnosis/low-power-wake-peripheral.md
+docs/diagnosis/serial-byte-loss.md
+docs/diagnosis/stale-data-after-optimization.md
+docs/duplicate-examples-registry.md
+docs/id-registry.md
+docs/knowledge-model.md
+docs/next-coverage-gaps.md
+docs/pcb-endpoint-and-reference-scope.md
+docs/problems/battery-standby-current.md
+docs/problems/dma-cache-stale-data.md
+docs/problems/dma_cache_sim.c
+docs/problems/global-init-before-main.md
+docs/problems/global-init-demo.c
+docs/problems/i2c-speedup-read-errors.md
+docs/problems/i2c-waveform-synthetic.csv
+docs/problems/i2c_rise_time.py
+docs/problems/linux-driver-no-dev-node.md
+docs/problems/linux_boot_log_diag.py
+docs/problems/net01-offline-recovery.md
+docs/problems/network-disconnect-send-fail.md
+docs/problems/network_layer_diag.py
+docs/problems/production-intermittent-fault.md
+docs/problems/rtos-priority-inversion.md
+docs/problems/rtos_priority_sim.c
+docs/problems/standby_current_budget.py
+docs/problems/uart-layer-loss.md
+docs/problems/uart_layer_diag.py
+docs/problems/zephyr-stm32-uart-dma-nocache.md
+docs/quality-upgrade-round1-audit-2026-12-04.md
+docs/quality-upgrade-round1-fixes-2026-12-04.md
+docs/quality-upgrade-round1-review-2026-12-04.md
+docs/quality-upgrade-round2-coverage-2026-12-04.md
+docs/quality-upgrade-round2-m01m02-2026-12-04.md
+docs/quality-upgrade-round2-m01m02-review-2026-12-04.md
+docs/quality-upgrade-round2-signoff-2026-12-04.md
+docs/quality-upgrade-round2-signoff-review-2026-12-04.md
+docs/quality-upgrade-round2-skew-2026-12-04.md
+docs/quality-upgrade-round3-d13d14-2026-12-04.md
+docs/quality-upgrade-round3-erc135-2026-12-04.md
+docs/quality-upgrade-round3-erc135-review-2026-12-04.md
+docs/quality-upgrade-round3-pending5-2026-12-04.md
+docs/quality-upgrade-round3-rx0-2026-12-04.md
+docs/quality-upgrade-round4-pending5-2026-12-04.md
+docs/quality-upgrade-round4-signoff-2026-12-04.md
+docs/routes/README.md
+docs/routes/buildroot-qemu-linux.md
+docs/routes/circuit-and-signal.md
+docs/routes/program-and-hardware.md
+docs/routes/time-and-dataflow.md
+docs/source-check-2026-12-02.md
+docs/source-fix-2026-12-02.md
+docs/stage1-checklist.md
+docs/stage19-host-verification.md
+docs/stage2-checklist.md
+docs/stage3-checklist.md
+docs/verification-audit-2026-12-02.md
+eval/README.md
+eval/acceptance-answers-2026-12-03.md
+eval/acceptance-cases/case-1.md
+eval/acceptance-cases/case-2.md
+eval/acceptance-cases/case-3.md
+eval/acceptance-cases/case-4.md
+eval/acceptance-cases/case-5.md
+eval/acceptance-cases/case-6.md
+eval/count_coverage.py
+eval/count_verification_levels.py
+eval/holdout-corrected-results-2026-12-03.md
+eval/holdout-results-2026-12-02.md
+eval/holdout-v2-results-2026-12-02.md
+eval/holdout-v2/questions.md
+eval/holdout/questions-holdout.md
+eval/public/questions.md
+eval/results-2026-12-02.md
+eval/results-template.md
+eval/retrieval-run-2026-12-02.md
+eval/retrieval-stage6-2026-12-02.md
+eval/route-acceptance-2026-12-03.md
+eval/route-acceptance-config.json
+eval/route-regression-queries.md
+eval/route-regression-results-2026-12-03.md
+eval/run_holdout_corrected.py
+eval/run_holdout_eval.py
+eval/run_holdout_v2.py
+eval/run_retrieval_eval.py
+eval/run_route_acceptance.py
+eval/stage10-acceptance-2026-12-03.md
+eval/stage10-acceptance-answers-2026-12-03.md
+eval/stage10-acceptance-cases/case-1.md
+eval/stage10-acceptance-cases/case-2.md
+eval/stage10-acceptance-cases/case-3.md
+eval/stage10-acceptance-cases/case-4.md
+eval/stage10-retest-2026-12-03.md
+eval/stage10-retest-answers-2026-12-03.md
+eval/stage10-retest-cases/case-1.md
+eval/stage10-retest-cases/case-2.md
+eval/stage10-retest-cases/case-3.md
+eval/stage10-retest-cases/case-4.md
+eval/stage12-acceptance-2026-12-03.md
+eval/stage12-acceptance-answers-2026-12-03.md
+eval/stage12-acceptance-cases/case-1.md
+eval/stage12-acceptance-cases/case-2.md
+eval/stage12-acceptance-cases/case-3.md
+eval/stage12-acceptance-cases/case-4.md
+eval/stage12-retest-2026-12-03.md
+eval/stage12-retest-answers-2026-12-03.md
+eval/stage12-retest-cases/case-1.md
+eval/stage12-retest-cases/case-2.md
+eval/stage12-retest-cases/case-3.md
+eval/stage12-retest-cases/case-4.md
+eval/stage13-acceptance-2026-12-03.md
+eval/stage13-acceptance-answers-2026-12-03.md
+eval/stage13-acceptance-cases/case-1.md
+eval/stage13-acceptance-cases/case-2.md
+eval/stage13-acceptance-cases/case-3.md
+eval/stage13-acceptance-cases/case-4.md
+eval/stage17-batch2-reference-counts.md
+eval/stage17-batch2-route-results.md
+eval/stage17-field-problems.md
+eval/stage17-field-results.md
+eval/stage20-batch2-route-regression.md
+eval/stage20-final-problems.md
+eval/stage20-final-retest-problems.md
+eval/stage20-final-retest-results.md
+eval/test_knowledge_counts.py
+eval/test_route_acceptance.py
+eval/troubleshoot-skill-eval-2026-12-02.md
+evidence/d13d14-r3-20261204/README.md
+evidence/d13d14-r3-20261204/checks.log
+evidence/d13d14-r3-20261204/d13-after.log
+evidence/d13d14-r3-20261204/d13-before.log
+evidence/d13d14-r3-20261204/d13-tls.py
+evidence/d13d14-r3-20261204/d14-after.log
+evidence/d13d14-r3-20261204/d14-before.log
+evidence/d13d14-r3-20261204/d14-signature.sh
+evidence/d13d14-r3-20261204/environment.log
+evidence/d13d14-r3-20261204/input-excerpts.log
+evidence/d13d14-r3-20261204/lookup.log
+evidence/d13d14-r3-20261204/routes.log
+evidence/erc135-r3-20261204/README.md
+evidence/erc135-r3-20261204/SHA256SUMS
+evidence/erc135-r3-20261204/after/drc.json
+evidence/erc135-r3-20261204/after/drc.log
+evidence/erc135-r3-20261204/after/erc.json
+evidence/erc135-r3-20261204/after/erc.log
+evidence/erc135-r3-20261204/after/project-sha256.txt
+evidence/erc135-r3-20261204/after/reference-screen.json
+evidence/erc135-r3-20261204/after/reference-screen.log
+evidence/erc135-r3-20261204/before/drc.json
+evidence/erc135-r3-20261204/before/drc.log
+evidence/erc135-r3-20261204/before/erc.json
+evidence/erc135-r3-20261204/before/erc.log
+evidence/erc135-r3-20261204/before/project-sha256.txt
+evidence/erc135-r3-20261204/before/reference-gaps.csv
+evidence/erc135-r3-20261204/before/reference-screen.json
+evidence/erc135-r3-20261204/before/reference-screen.log
+evidence/erc135-r3-20261204/before/reference-segments.json
+evidence/erc135-r3-20261204/decision-basis.tsv
+evidence/erc135-r3-20261204/erc-items.csv
+evidence/erc135-r3-20261204/patches/round3.patch
+evidence/erc135-r3-20261204/probe/drc.json
+evidence/erc135-r3-20261204/probe/drc.log
+evidence/erc135-r3-20261204/probe/segment-coverage.json
+evidence/erc135-r3-20261204/product-input-sha256.txt
+evidence/erc135-r3-20261204/product-output-sha256.txt
+evidence/erc135-r3-20261204/reference_gaps.py
+evidence/erc135-r3-20261204/reference_probe.py
+evidence/erc135-r3-20261204/replay.log
+evidence/erc135-r3-20261204/replay.sh
+evidence/erc135-r3-20261204/verification.json
+evidence/erc135-r3-20261204/verify_erc.py
+evidence/j2-pcie-r1-20261204/README.md
+evidence/j2-pcie-r1-20261204/candidate-check.json
+evidence/j2-pcie-r1-20261204/candidate-drc.json
+evidence/j2-pcie-r1-20261204/candidate.patch
+evidence/j2-pcie-r1-20261204/check_j2.py
+evidence/j2-pcie-r1-20261204/drc-diff.json
+evidence/j2-pcie-r1-20261204/original-check.json
+evidence/j2-pcie-r1-20261204/original-drc.json
+evidence/j2-pcie-r1-20261204/review.md
+evidence/j2-pcie-r1-20261204/zones-after-refill.json
+evidence/j2-pcie-r1-20261204/zones-before-refill.json
+evidence/pcb-engineering-20261203/README.md
+evidence/pcb-engineering-20261203/SHA256SUMS
+evidence/pcb-engineering-20261203/drc-grid-severity-lessons.md
+evidence/pcb-engineering-20261203/host-check.txt
+evidence/pcb-engineering-20261203/j2/README.md
+evidence/pcb-engineering-20261203/j2/isolate-audit.json
+evidence/pcb-engineering-20261203/j2/isolate-drc.json
+evidence/pcb-engineering-20261203/j2/isolate-failed.kicad_pcb.gz
+evidence/pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_dru
+evidence/pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_pro
+evidence/pcb-engineering-20261203/j2/sha256.txt
+evidence/pcb-engineering-20261203/j3/README.md
+evidence/pcb-engineering-20261203/j3/delivered-final-drc.json
+evidence/pcb-engineering-20261203/j3/delivered-final-path.json
+evidence/pcb-engineering-20261203/j3/jetson-modified-project.tar.gz
+evidence/pcb-engineering-20261203/kicad10-replay-variant.md
+evidence/pcb-engineering-20261203/replay/check_reference.py
+evidence/pcb-engineering-20261203/replay/continuous.kicad_pcb
+evidence/pcb-engineering-20261203/replay/continuous.kicad_pro
+evidence/pcb-engineering-20261203/replay/fp-lib-table
+evidence/pcb-engineering-20261203/replay/plane-void.kicad_pcb
+evidence/pcb-engineering-20261203/replay/plane-void.kicad_pro
+evidence/pcb-engineering-20261203/replay/replay-output.txt
+evidence/pcb-engineering-20261203/replay/replay.py
+evidence/pcb-engineering-20261203/replay/reports/continuous.drc.json
+evidence/pcb-engineering-20261203/replay/reports/continuous.geometry.txt
+evidence/pcb-engineering-20261203/replay/reports/disconnected.drc.json
+evidence/pcb-engineering-20261203/replay/reports/disconnected.geometry.txt
+evidence/pcb-engineering-20261203/replay/reports/off-trace-void.drc.json
+evidence/pcb-engineering-20261203/replay/reports/off-trace-void.geometry.txt
+evidence/pcb-engineering-20261203/replay/reports/plane-void.drc.json
+evidence/pcb-engineering-20261203/replay/reports/plane-void.geometry.txt
+evidence/pcb-engineering-20261203/replay/rule.json
+evidence/pending5-r3-20261204/README.md
+evidence/pending5-r3-20261204/count-after.txt
+evidence/pending5-r3-20261204/count-before.txt
+evidence/pending5-r3-20261204/ekb-doc-000072.py
+evidence/pending5-r3-20261204/ekb-doc-000072.txt
+evidence/pending5-r3-20261204/ekb-doc-000104.sh
+evidence/pending5-r3-20261204/ekb-doc-000104.txt
+evidence/pending5-r3-20261204/ekb-doc-000106.sh
+evidence/pending5-r3-20261204/ekb-doc-000106.txt
+evidence/pending5-r3-20261204/ekb-doc-000113.py
+evidence/pending5-r3-20261204/ekb-doc-000113.txt
+evidence/pending5-r3-20261204/ekb-doc-000116.py
+evidence/pending5-r3-20261204/ekb-doc-000116.txt
+evidence/pending5-r3-20261204/environment.txt
+evidence/pending5-r3-20261204/eval-route-details.txt
+evidence/pending5-r3-20261204/eval-route.txt
+evidence/pending5-r3-20261204/eval-unittest.txt
+evidence/pending5-r3-20261204/level-delta.txt
+evidence/pending5-r3-20261204/links-after.txt
+evidence/pending5-r3-20261204/links-before.txt
+evidence/pending5-r3-20261204/pending-before.tsv
+evidence/pending5-r4-20261204/README.md
+evidence/pending5-r4-20261204/count-after.txt
+evidence/pending5-r4-20261204/count-before.txt
+evidence/pending5-r4-20261204/ekb-doc-000067.py
+evidence/pending5-r4-20261204/ekb-doc-000067.txt
+evidence/pending5-r4-20261204/ekb-doc-000068.py
+evidence/pending5-r4-20261204/ekb-doc-000068.txt
+evidence/pending5-r4-20261204/ekb-doc-000074.py
+evidence/pending5-r4-20261204/ekb-doc-000074.txt
+evidence/pending5-r4-20261204/ekb-doc-000078.py
+evidence/pending5-r4-20261204/ekb-doc-000078.txt
+evidence/pending5-r4-20261204/ekb-doc-000083.py
+evidence/pending5-r4-20261204/ekb-doc-000083.txt
+evidence/pending5-r4-20261204/environment.txt
+evidence/pending5-r4-20261204/eval-route-details.txt
+evidence/pending5-r4-20261204/eval-route.txt
+evidence/pending5-r4-20261204/eval-unittest.txt
+evidence/pending5-r4-20261204/level-delta.txt
+evidence/pending5-r4-20261204/links-after.txt
+evidence/pending5-r4-20261204/links-before.txt
+evidence/pending5-r4-20261204/pending-before.tsv
+evidence/pending5-r4-20261204/signoff-sha256.txt
+evidence/pending5-r4-20261204/tools-unittest.txt
+evidence/product-signoff-r2-20261204/README.md
+evidence/product-signoff-r2-20261204/SHA256SUMS
+evidence/product-signoff-r2-20261204/baseline/archived-report-compare.log
+evidence/product-signoff-r2-20261204/baseline/drc.json
+evidence/product-signoff-r2-20261204/baseline/drc.log
+evidence/product-signoff-r2-20261204/baseline/erc.json
+evidence/product-signoff-r2-20261204/baseline/erc.log
+evidence/product-signoff-r2-20261204/baseline/product-input-sha256.txt
+evidence/product-signoff-r2-20261204/baseline/product-readonly-verify.log
+evidence/product-signoff-r2-20261204/baseline/reference-screen.json
+evidence/product-signoff-r2-20261204/baseline/reference-screen.log
+evidence/product-signoff-r2-20261204/candidate/drc.json
+evidence/product-signoff-r2-20261204/candidate/drc.log
+evidence/product-signoff-r2-20261204/candidate/erc.json
+evidence/product-signoff-r2-20261204/candidate/erc.log
+evidence/product-signoff-r2-20261204/candidate/netlist-compare.log
+evidence/product-signoff-r2-20261204/candidate/project-sha256.txt
+evidence/product-signoff-r2-20261204/candidate/reference-screen.json
+evidence/product-signoff-r2-20261204/candidate/reference-screen.log
+evidence/product-signoff-r2-20261204/candidate/routing-inventory.json
+evidence/product-signoff-r2-20261204/erc-groups.json
+evidence/product-signoff-r2-20261204/erc-items.csv
+evidence/product-signoff-r2-20261204/erc_inventory.py
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir-erc.json
+evidence/product-signoff-r2-20261204/mechanical/bad-symbol-dir.log
+evidence/product-signoff-r2-20261204/mechanical/comparison.txt
+evidence/product-signoff-r2-20261204/mechanical/control-with-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/control-without-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/environment.txt
+evidence/product-signoff-r2-20261204/mechanical/h03-replay-erc.json
+evidence/product-signoff-r2-20261204/mechanical/historical-input-verify.log
+evidence/product-signoff-r2-20261204/mechanical/historical-project-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/observed-global-sym-lib-table
+evidence/product-signoff-r2-20261204/mechanical/original-command-excerpt.txt
+evidence/product-signoff-r2-20261204/mechanical/original-erc.json
+evidence/product-signoff-r2-20261204/mechanical/original-erc.log
+evidence/product-signoff-r2-20261204/mechanical/with-erc.json
+evidence/product-signoff-r2-20261204/mechanical/with.log
+evidence/product-signoff-r2-20261204/mechanical/without-erc.json
+evidence/product-signoff-r2-20261204/mechanical/without.log
+evidence/product-signoff-r2-20261204/patches/snapshot-candidate.patch
+evidence/product-signoff-r2-20261204/replay.log
+evidence/product-signoff-r2-20261204/replay.sh
+evidence/quality-upgrade-round2-coverage-20261204/after.log
+evidence/quality-upgrade-round2-coverage-20261204/before.log
+evidence/quality-upgrade-round2-coverage-20261204/coverage.log
+evidence/quality-upgrade-round2-coverage-20261204/environment.log
+evidence/quality-upgrade-round2-coverage-20261204/input-excerpts.log
+evidence/quality-upgrade-round2-coverage-20261204/link-check.log
+evidence/quality-upgrade-round2-coverage-20261204/lookup.log
+evidence/quality-upgrade-round2-coverage-20261204/replay.py
+evidence/reference-chain-20261203/README.md
+evidence/reference-chain-20261203/baseline-drc.json
+evidence/reference-chain-20261203/baseline-output.txt
+evidence/reference-chain-20261203/branch.kicad_pcb
+evidence/reference-chain-20261203/branch.kicad_pro
+evidence/reference-chain-20261203/check-before.py
+evidence/reference-chain-20261203/complete.kicad_pcb
+evidence/reference-chain-20261203/complete.kicad_pro
+evidence/reference-chain-20261203/fp-lib-table
+evidence/reference-chain-20261203/gap-drc.json
+evidence/reference-chain-20261203/gap.kicad_pcb
+evidence/reference-chain-20261203/gap.kicad_pro
+evidence/reference-chain-20261203/make_cases.py
+evidence/reference-chain-20261203/real-output.txt
+evidence/reference-chain-20261203/real-rule.json
+evidence/reference-chain-20261203/repository-checks.log
+evidence/reference-chain-20261203/results.txt
+evidence/reference-chain-20261203/run.sh
+evidence/reference-chain-20261203/split24.kicad_pcb
+evidence/reference-chain-20261203/split24.kicad_pro
+evidence/reference-chain-20261203/split30.kicad_pcb
+evidence/reference-chain-20261203/split30.kicad_pro
+evidence/rx0-tuning-r3-20261204/after-check.json
+evidence/rx0-tuning-r3-20261204/after-drc.json
+evidence/rx0-tuning-r3-20261204/after-drc.log
+evidence/rx0-tuning-r3-20261204/after-reference-screen.json
+evidence/rx0-tuning-r3-20261204/before-check.json
+evidence/rx0-tuning-r3-20261204/before-drc.json
+evidence/rx0-tuning-r3-20261204/before-drc.log
+evidence/rx0-tuning-r3-20261204/before-reference-screen.json
+evidence/rx0-tuning-r3-20261204/boards-after-refill-sha256.txt
+evidence/rx0-tuning-r3-20261204/boards-before-refill-sha256.txt
+evidence/rx0-tuning-r3-20261204/candidate.patch
+evidence/rx0-tuning-r3-20261204/compare_reference.py
+evidence/rx0-tuning-r3-20261204/drc-diff.json
+evidence/rx0-tuning-r3-20261204/exit-status.txt
+evidence/rx0-tuning-r3-20261204/geometry.json
+evidence/rx0-tuning-r3-20261204/product-input-sha256.txt
+evidence/rx0-tuning-r3-20261204/product-output-sha256.txt
+evidence/rx0-tuning-r3-20261204/reference-diff.json
+evidence/rx0-tuning-r3-20261204/replay.sh
+evidence/rx0-tuning-r3-20261204/skew.json
+evidence/rx0-tuning-r3-20261204/tune_rx0.py
+evidence/rx0-tuning-r3-20261204/zones-after-refill.json
+evidence/rx0-tuning-r3-20261204/zones-before-refill.json
+evidence/signoff-r4-20261204/README.md
+evidence/signoff-r4-20261204/SHA256SUMS
+evidence/signoff-r4-20261204/after/drc.json
+evidence/signoff-r4-20261204/after/drc.log
+evidence/signoff-r4-20261204/after/erc.json
+evidence/signoff-r4-20261204/after/erc.log
+evidence/signoff-r4-20261204/after/exit-status.txt
+evidence/signoff-r4-20261204/after/layer-moves.json
+evidence/signoff-r4-20261204/after/project-sha256.txt
+evidence/signoff-r4-20261204/after/reference-analysis.json
+evidence/signoff-r4-20261204/after/reference-screen.json
+evidence/signoff-r4-20261204/after/route-graft.json
+evidence/signoff-r4-20261204/after/rx0-check.json
+evidence/signoff-r4-20261204/analyze-reference.py
+evidence/signoff-r4-20261204/apply_nc.py
+evidence/signoff-r4-20261204/audit-pcie.py
+evidence/signoff-r4-20261204/before/drc.json
+evidence/signoff-r4-20261204/before/drc.log
+evidence/signoff-r4-20261204/before/erc.json
+evidence/signoff-r4-20261204/before/erc.log
+evidence/signoff-r4-20261204/before/exit-status.txt
+evidence/signoff-r4-20261204/before/project-sha256.txt
+evidence/signoff-r4-20261204/before/reference-analysis.json
+evidence/signoff-r4-20261204/before/reference-screen.json
+evidence/signoff-r4-20261204/before/rx0-check.json
+evidence/signoff-r4-20261204/candidate.patch
+evidence/signoff-r4-20261204/erc-decisions.csv
+evidence/signoff-r4-20261204/erc-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/after/drc.json
+evidence/signoff-r4-20261204/follow-up/after/drc.log
+evidence/signoff-r4-20261204/follow-up/after/erc.json
+evidence/signoff-r4-20261204/follow-up/after/erc.log
+evidence/signoff-r4-20261204/follow-up/after/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/after/geometry-audit.json
+evidence/signoff-r4-20261204/follow-up/after/product-head.txt
+evidence/signoff-r4-20261204/follow-up/after/product-mount.txt
+evidence/signoff-r4-20261204/follow-up/after/product-status.txt
+evidence/signoff-r4-20261204/follow-up/after/project-sha256.txt
+evidence/signoff-r4-20261204/follow-up/after/reference-screen-legacy.json
+evidence/signoff-r4-20261204/follow-up/after/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/after/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/audit_geometry.py
+evidence/signoff-r4-20261204/follow-up/before/drc.json
+evidence/signoff-r4-20261204/follow-up/before/drc.log
+evidence/signoff-r4-20261204/follow-up/before/erc.json
+evidence/signoff-r4-20261204/follow-up/before/erc.log
+evidence/signoff-r4-20261204/follow-up/before/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/before/project-sha256.txt
+evidence/signoff-r4-20261204/follow-up/before/reference-screen-legacy.json
+evidence/signoff-r4-20261204/follow-up/before/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/before/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/candidate.patch
+evidence/signoff-r4-20261204/follow-up/erc-decisions.csv
+evidence/signoff-r4-20261204/follow-up/erc-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/erc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/erc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/01-terminations/schematic.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/changes.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/02-tuning/route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/changes.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/03-tuning-corrected/tune.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In4.Cu_In5.Cu/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In2.Cu_In4.Cu_In5.Cu_F.Cu_B.Cu/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/pour.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/04-reference/In7.Cu_In4.Cu_In5.Cu/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/erc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/erc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/pin-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/05-final/schematic.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/drc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/drc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/erc.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/erc.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/schematic.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/tool-versions.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/README.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/add_ground_pour.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/apply_terminations.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/archive-sha256.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/check-links-restored.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/check-links.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv
+evidence/signoff-r4-20261204/follow-up/frozen-input/input-route-audit.json
+evidence/signoff-r4-20261204/follow-up/frozen-input/input.xml
+evidence/signoff-r4-20261204/follow-up/frozen-input/patch-check.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/pending-replay.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-baseline.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-commit.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/evidence/step3-baseline-adoption-20261203/README.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/evidence/step3-baseline-adoption-20261203/reference_screen.py
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/requirements/v5-frozen-design-input.md
+evidence/signoff-r4-20261204/follow-up/frozen-input/product-push.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/product.patch.gz
+evidence/signoff-r4-20261204/follow-up/frozen-input/public-sources-sha256.txt
+evidence/signoff-r4-20261204/follow-up/frozen-input/revisions.log
+evidence/signoff-r4-20261204/follow-up/frozen-input/tune_pairs.py
+evidence/signoff-r4-20261204/follow-up/reference_screen.py
+evidence/signoff-r4-20261204/follow-up/replay.sh
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/drc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/drc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/erc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/reference-analysis.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/reference-screen.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/after/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/drc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/drc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/erc.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/reference-analysis.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/reference-screen.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/reference-screen.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/before/rx0-check.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-decisions.csv
+evidence/signoff-r4-20261204/follow-up/resume-baseline/erc-reconciliation.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/git-apply-check.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/pcie-route-audit.json
+evidence/signoff-r4-20261204/follow-up/resume-baseline/replay-exit-status.txt
+evidence/signoff-r4-20261204/follow-up/resume-baseline/replay.log
+evidence/signoff-r4-20261204/follow-up/resume-baseline/tool-versions.log
+evidence/signoff-r4-20261204/follow-up/verify_decisions.py
+evidence/signoff-r4-20261204/island-probe/drc.json
+evidence/signoff-r4-20261204/island-probe/drc.log
+evidence/signoff-r4-20261204/island-probe/exit-status.txt
+evidence/signoff-r4-20261204/island-probe/reference-screen.json
+evidence/signoff-r4-20261204/patches.log
+evidence/signoff-r4-20261204/pcie-route-audit.json
+evidence/signoff-r4-20261204/product-commit.txt
+evidence/signoff-r4-20261204/product-existing/after-sha256.txt
+evidence/signoff-r4-20261204/product-existing/before-sha256.txt
+evidence/signoff-r4-20261204/product-existing/drc-refill.json
+evidence/signoff-r4-20261204/product-existing/drc-refill.log
+evidence/signoff-r4-20261204/product-existing/erc.json
+evidence/signoff-r4-20261204/product-existing/erc.log
+evidence/signoff-r4-20261204/product-existing/exit-status.txt
+evidence/signoff-r4-20261204/product-existing/git-status.txt
+evidence/signoff-r4-20261204/product-existing/mount.txt
+evidence/signoff-r4-20261204/product-existing/reference-screen.json
+evidence/signoff-r4-20261204/product-tracked-sha256.txt
+evidence/signoff-r4-20261204/replay.log
+evidence/signoff-r4-20261204/replay.sh
+evidence/signoff-r4-20261204/verify-decisions.py
+evidence/step3-product-audit-h03-20261204/SHA256SUMS
+evidence/step3-product-audit-h03-20261204/drc.json
+evidence/step3-product-audit-h03-20261204/erc.json
+evidence/step3-product-audit-h03-20261204/input-sha256.txt
+examples/net01/README.md
+examples/net01/after/node.c
+examples/net01/after/node.h
+examples/net01/before/node.c
+examples/net01/before/node.h
+examples/net01/evidence/net01-after.txt
+examples/net01/evidence/net01-before.txt
+examples/net01/evidence/stage3-tests.txt
+skills/README.md
+skills/analyze-boot-crash-log/SKILL.md
+skills/analyze-boot-crash-log/example.md
+skills/analyze-boot-crash-log/fault.py
+skills/analyze-boot-crash-log/kb-manifest.json
+skills/analyze-boot-crash-log/run-record.md
+skills/analyze-resources/SKILL.md
+skills/analyze-resources/example.md
+skills/analyze-resources/input.su
+skills/analyze-resources/kb-manifest.json
+skills/analyze-resources/run-record.md
+skills/analyze-resources/stack.py
+examples/net01/receiver/receiver.py
+skills/build-peripheral-driver/SKILL.md
+skills/build-peripheral-driver/example.md
+skills/build-peripheral-driver/input.json
+skills/build-peripheral-driver/kb-manifest.json
+skills/build-peripheral-driver/run-record.md
+skills/build-peripheral-driver/test_timing.py
+skills/build-peripheral-driver/timing.py
+examples/net01/tests/e2e_source.c
+skills/compare-devices-protocols/SKILL.md
+examples/net01/tests/net01_acceptance.c
+skills/compare-devices-protocols/example.md
+skills/compare-devices-protocols/input.json
+skills/compare-devices-protocols/kb-manifest.json
+skills/compare-devices-protocols/run-record.md
+skills/compare-devices-protocols/score.py
+examples/net01/tests/test_receiver.py
+skills/debug-concurrency/SKILL.md
+skills/debug-concurrency/example.md
+skills/debug-concurrency/input.json
+skills/debug-concurrency/kb-manifest.json
+skills/debug-concurrency/rta.py
+skills/debug-concurrency/run-record.md
+skills/field-fault-lessons/SKILL.md
+skills/field-fault-lessons/example.md
+skills/field-fault-lessons/input.json
+skills/field-fault-lessons/kb-manifest.json
+skills/field-fault-lessons/lessons.py
+skills/field-fault-lessons/run-record.md
+examples/pcb-reference-lab/README.md
+skills/plan-tests/SKILL.md
+skills/plan-tests/example.md
+skills/plan-tests/input.json
+skills/plan-tests/kb-manifest.json
+skills/plan-tests/plan.py
+skills/plan-tests/run-record.md
+examples/pcb-reference-lab/check_reference.py
+examples/pcb-reference-lab/fp-lib-table
+skills/read-datasheet-constraints/SKILL.md
+examples/pcb-reference-lab/moved-void.kicad_pcb
+examples/pcb-reference-lab/moved-void.kicad_pro
+examples/pcb-reference-lab/plane-void.drc.json
+examples/pcb-reference-lab/plane-void.geometry.txt
+examples/pcb-reference-lab/plane-void.kicad_pcb
+examples/pcb-reference-lab/plane-void.kicad_pro
+examples/pcb-reference-lab/rule.json
+examples/pcb-reference-lab/run-attempt.txt
+examples/pcb-reference-lab/variant.diff
+skills/read-datasheet-constraints/constraints.py
+skills/read-datasheet-constraints/example.md
+skills/read-datasheet-constraints/input.csv
+skills/read-datasheet-constraints/kb-manifest.json
+skills/read-datasheet-constraints/run-record.md
+skills/review-ota-rollback/SKILL.md
+skills/review-ota-rollback/example.md
+skills/review-ota-rollback/input.json
+skills/review-ota-rollback/kb-manifest.json
+skills/review-ota-rollback/ota.py
+skills/review-ota-rollback/run-record.md
+sources/D01.md
+projects/README.md
+sources/D02.md
+sources/D03.md
+sources/D04.md
+sources/D05.md
+sources/D06.md
+sources/D07.md
+sources/D08.md
+sources/D09.md
+sources/D10.md
+sources/D11.md
+sources/D12.md
+sources/D13.md
+sources/D14.md
+sources/README.md
+skills/review-protocol-boundaries/SKILL.md
+skills/review-protocol-boundaries/example.md
+skills/review-protocol-boundaries/input.json
+skills/review-protocol-boundaries/kb-manifest.json
+skills/review-protocol-boundaries/protocol.py
+skills/review-protocol-boundaries/run-record.md
+templates/project-onboarding/AGENTS.md.template
+skills/teach-experiment/SKILL.md
+skills/teach-experiment/answers.json
+templates/project-onboarding/README.md
+skills/teach-experiment/example.md
+skills/teach-experiment/kb-manifest.json
+skills/teach-experiment/questions.json
+skills/teach-experiment/quiz.py
+skills/teach-experiment/run-record.md
+skills/version-diff-migration/SKILL.md
+skills/version-diff-migration/diff.py
+skills/version-diff-migration/example.md
+skills/version-diff-migration/kb-manifest.json
+skills/version-diff-migration/new.conf
+skills/version-diff-migration/old.conf
+skills/version-diff-migration/run-record.md
+tools/add_metadata.py
+tools/build_site.py
+tools/check_links.py
+projects/connected-gateway-device/Makefile
+tools/data/repair-simpson.csv
+projects/connected-gateway-device/tests/main.c
+projects/connected-gateway-device/tests/test_ota_persistence.py
+projects/connected-gateway-device/README.md
+tools/repair_groups.py
+projects/connected-gateway-device/build-record.md
+projects/realtime-motor-control/Makefile
+projects/realtime-motor-control/README.md
+projects/realtime-motor-control/build-record.md
+projects/connected-gateway-device/ota-persistence.md
+tools/tests/test_decision_tools.py
+projects/connected-gateway-device/ota_persistence.py
+projects/realtime-motor-control/src/control.c
+projects/realtime-motor-control/src/control.h
+tools/uart_buffer_budget.py
+tools/validate_skills.py
+tools/verify_stage19_examples.py
+projects/connected-gateway-device/src/gateway.c
+projects/realtime-motor-control/tests/main.c
+projects/connected-gateway-device/src/gateway.h
+workflows/README.md
+workflows/new-board-bringup.md
+workflows/design-review.md
+projects/resource-constrained-sensor-node/Makefile
+workflows/production-test-traceability.md
+projects/resource-constrained-sensor-node/README.md
+projects/resource-constrained-sensor-node/build-record.md
+workflows/field-intermittent-fault.md
+workflows/firmware-release.md
+workflows/learn-new-topic.md
+projects/resource-constrained-sensor-node/src/node.c
+projects/resource-constrained-sensor-node/src/node.h
+projects/resource-constrained-sensor-node/tests/main.c
+research/README.md
+research/decisions.md
+research/landscape.md
+索引/术语表.md
+索引/知识图谱.md
+索引/验收审计.md
+索引/全局索引.md
+索引/学习路线图.md
+索引/README.md
+projects/sensor-node-benchmark/.gitignore
+projects/sensor-node-benchmark/Makefile
+projects/sensor-node-benchmark/README.md
+projects/sensor-node-benchmark/build-record.md
+projects/sensor-node-benchmark/src/main.c
+
+exec
+/bin/bash -lc "rg -n --hidden -g '"'!.git'"' -i 'SPI Flash|0xFF|热重启|冷启动|JEDEC|RDID' ." in /tmp/eval-new
+ succeeded in 0ms:
+./docs/deep/boot-process-and-linker-script.md:242:- 仅调试启动正常而冷启动失败时，检查复位状态与调试器预初始化差异
+./docs/deep/boot-process-and-linker-script.md:254:- 修复后执行冷启动、软复位、看门狗复位及升级回滚等适用场景
+./docs/deep/boot-process-and-linker-script.md:278:- 冷启动后停在复位入口，核对 SP、PC、数据复制前后及 bss 范围
+./02-进阶知识/复位电路与电平转换故障排查.md:82:- 覆盖冷启动、热启动、缓慢上电、短暂跌落和掉电再上电。
+./docs/diagnosis/stale-data-after-optimization.md:49:| 地址变化、冷启动异常或 DMA 不可达 | 链接段、初始化、内存属性或变量放置错误 | 对照 map、链接脚本、启动复制/清零及硬件映射 | 地址越界、重叠、未初始化或 DMA 不可访问 | 实际映像、地址和初始化在所有测试配置均符合约束 |
+./02-进阶知识/边缘AI部署与模型量化.md:72:- 在目标平台用真实输入量测冷启动、稳态延迟和功耗；确认频率及缓存设置。
+./docs/problems/global-init-before-main.md:115:| 单步正常而冷启动异常 | 检查调试器是否预装载 RAM、复位路径、栈与内存初始化顺序，再从真实复位入口观察。 |
+./docs/problems/global-init-before-main.md:117:修复后保存对应 ELF、map、镜像、脚本和启动文件版本。在目标板以真实冷启动及项目适用的复位方式，从 `Reset_Handler` 观察复制/清零前后，核对范围边界、源内容、目的内容和保留区；到 `main` 首行检查示例变量和需要动态初始化的对象，并多次复测。比较烧录地址与镜像内容，记录编译器、板卡和实际结果；主机成功不能替代这些目标验证。
+./docs/quality-upgrade-round4-pending5-2026-12-04.md:10:| `ekb-doc-000078` [串口乱码](../05-问题速查/串口乱码.md) | 对同一帧合成 8N1 波形，115200 baud 的理想位宽为 8.680556 µs。匹配时读取 0x55，按 9600 baud 的理想采样点读取 0xFF。具体 UART 的起始位判定和采样策略可能产生其他字节或报错。 [原始输出](../evidence/pending5-r4-20261204/ekb-doc-000078.txt) |
+./eval/acceptance-answers-2026-12-03.md:40:- **下一步**：检查 ELF/map 中 `g_count` 的实际地址和烧录镜像中的初值，从真实复位入口单步核对复制是否执行；按链接脚本将 `_sidata` 起的初值复制到 `[_sdata, _edata)`，并按工程约定检查 `.bss` 清零与运行库初始化。冷启动后在 `main` 首行检查变量为 42，并核对复制前后的源和目标内容。
+./05-问题速查/串口乱码.md:51:在仓库根目录运行 `python3 evidence/pending5-r4-20261204/ekb-doc-000078.py`。对同一帧合成 8N1 波形，115200 baud 的理想位宽为 8.680556 µs。匹配时读取 0x55，按 9600 baud 的理想采样点读取 0xFF。具体 UART 的起始位判定和采样策略可能产生其他字节或报错。 [脚本](../evidence/pending5-r4-20261204/ekb-doc-000078.py) · [原始输出](../evidence/pending5-r4-20261204/ekb-doc-000078.txt)
+./05-问题速查/晶振不起振.md:36:按厂商设计指南修正器件与布局，重测冷启动、温度和电源边界；不应凭示波器普通探头未见波形就断定晶振损坏。
+./examples/net01/after/node.c:15:/* CRC-16/CCITT-FALSE：多项式 0x1021，初值 0xffff，无反射，无异或。 */
+./examples/net01/after/node.c:17:    uint16_t crc = 0xffff;
+./examples/net01/before/node.c:15:/* CRC-16/CCITT-FALSE：多项式 0x1021，初值 0xffff，无反射，无异或。 */
+./examples/net01/before/node.c:17:    uint16_t crc = 0xffff;
+./examples/net01/receiver/receiver.py:9:    crc = 0xffff
+./examples/net01/receiver/receiver.py:13:            crc = ((crc << 1) ^ (0x1021 if crc & 0x8000 else 0)) & 0xffff
+./evidence/pending5-r4-20261204/ekb-doc-000078.py:23:    assert mismatched == 0xFF
+./examples/net01/tests/net01_acceptance.c:12:    uint16_t crc = 0xffff;
+./examples/net01/tests/net01_acceptance.c:129:    static const uint16_t alternate[] = {0xffff, 0, 0x1234, 0xa502};
+./evidence/pending5-r4-20261204/ekb-doc-000078.txt:2:9600 baud: decoded 0xFF from the same frame
+./projects/resource-constrained-sensor-node/README.md:38:`node_tick(n, timer, sample, link_ready, out, len)` 的 `len` 输入为缓冲容量、输出为生成字节数，`n` 和 `len` 必须有效，状态初始化全零。`sample` 在 SAMPLE 步读取；生成帧仅表示交给调用方，**不表示无线链路送达**。帧为 `A5 02 数据高字节 数据低字节 CRC高字节 CRC低字节`，CRC-16/CCITT-FALSE 覆盖前四字节，初值 `0xffff`、多项式 `0x1021`、无反射及末尾异或。`ring_push` 满时返回 0，`ring_pop` 空时返回 0。
+./projects/resource-constrained-sensor-node/src/node.c:15:/* CRC-16/CCITT-FALSE：多项式 0x1021，初值 0xffff，无反射，无异或。 */
+./projects/resource-constrained-sensor-node/src/node.c:17:    uint16_t crc = 0xffff;
+./skills/analyze-boot-crash-log/fault.py:14:        if not 0 <= n <= 0xffffffff:
+./skills/review-protocol-boundaries/protocol.py:8:    crc = 0xFFFF
+
+exec
+/bin/bash -lc "nl -ba '02-进阶知识/复位电路与电平转换故障排查.md'" in /tmp/eval-new
+ succeeded in 0ms:
+     1	---
+     2	id: "ekb-doc-000143"
+     3	title: "复位电路与电平转换故障排查"
+     4	entity_type: "doc"
+     5	content_form: "操作指南"
+     6	aliases: ["复位电路与电平转换问题排查"]
+     7	keywords: ["复位", "电平转换", "上拉电阻", "上电时序"]
+     8	domain: ["嵌入式开发"]
+     9	lifecycle: ["学习", "设计", "调试", "验证"]
+    10	user_tasks: ["设计并排查复位电路与电平转换故障排查"]
+    11	depth: "实践"
+    12	platforms: ["未知"]
+    13	versions: [{"component": "目标硬件与软件", "scope": "未知"}]
+    14	sources: [{"location": "https://www.ti.com/lit/an/scea035a/scea035a.pdf", "note": "官方资料，在线核查入口及相关内容；目标器件仍需查手册"}, {"location": "https://www.ti.com/product/TPS3820", "note": "复位监控器实例；不代表目标产品选型"}]
+    15	verification_level: source-listed
+    16	verification: {"status": "待复核", "basis": "文档分析及待执行验证方案；未进行编译、仿真或目标硬件测试"}
+    17	updated: "2026-12-02"
+    18	relations: []
+    19	---
+    20	# 复位电路与电平转换故障排查
+    21	
+    22	> 领域：D05。适用范围：MCU与数字外设，具体型号未知。
+    23	> 版本边界：芯片及转换器版本未知。本文为文档分析和验证方案，非硬件实测结果。
+    24	
+    25	## 目标与前置知识
+    26	- 目标是区分供电、复位、时钟和跨电压接口导致的启动或通信失败。
+    27	- 前提是阅读 MCU 和转换器数据手册，能使用双通道示波器。
+    28	- 输入为两侧电源、复位极性、电路图、负载和上电时序。
+    29	- 输出为电压门限预算、复位时序图和带判定的故障记录。
+    30	- 断电后再更换连接或电阻，并确认仪器接地不会短路供电。
+    31	- 不同器件的绝对最大值和允许上电顺序必须单独核对。
+    32	
+    33	## 原理与边界
+    34	- 上电复位通常在电源达到检测条件后保持一段时间再释放。
+    35	- 阈值、滞回、传播延迟和上电斜率限制均由具体器件规定。
+    36	- 复位线可能为开漏或推挽输出，多源连接方式必须匹配。
+    37	- 开漏线需要上拉，电阻与总电容共同决定上升时间。
+    38	- 单纯 RC 网络不能自动保证慢电源斜坡下的可靠复位。
+    39	- 电平转换须同时满足源端 VOH/VOL 和接收端 VIH/VIL 最坏值。
+    40	- 电源未上电时输入电压可能通过钳位结构反向供电。
+    41	- 部分器件具备断电隔离或 Ioff 特性，需核对型号和条件。
+    42	- 推挽、开漏、单向和双向总线需要不同类型的转换器。
+    43	- 自动方向转换器对负载电容、驱动能力和边沿有具体限制。
+    44	- 开漏上拉电阻的下限受最大灌电流和低电平约束。
+    45	- 上拉电阻的上限受总电容、上升时间及协议限制。
+    46	- 简单 RC 近似中 30% 到 70% 上升时间约为 0.8473RC。
+    47	- 电压合格仍可能因时序、方向控制、引脚复用而无法通信。
+    48	- 地电位差和参考方式也会改变接收端看到的电平。
+    49	
+    50	## 操作步骤与决策
+    51	- 列出每条电源的额定范围、上升时间、上电先后和有效门限。
+    52	- 读取复位芯片的阈值容差、释放延迟、最小工作电压及输出类型。
+    53	- 在 MCU 引脚同时测供电与复位，触发选择上电或掉电事件。
+    54	- 确认电源进入有效范围后复位仍保持足够时间。
+    55	- 检查复位释放到时钟稳定、启动采样的时间关系。
+    56	- 若复位持续有效，测监控电压并排查上拉或外部拉低。
+    57	- 若复位提前释放，检查检测门限、延迟和负载电源是否全部有效。
+    58	- 读取 MCU 的复位原因，结合波形区分掉电、外部复位和看门狗。
+    59	- 对每个信号标记方向、驱动类型、电压域及未上电状态。
+    60	- 比较发送端最坏 VOH 最小值与接收端 VIH 最小要求。
+    61	- 比较发送端最坏 VOL 最大值与接收端 VIL 最大允许值。
+    62	- 例如 3.3 V 上拉、总电容 100 pF、上升时间目标 300 ns。
+    63	- 按 0.8473RC 估算上拉电阻上限约 3.54 kΩ。
+    64	- 若最大上拉电压 3.3 V、允许低电平 0.4 V、保证灌电流 3 mA。
+    65	- 对应电阻下限约 (3.3-0.4)/0.003=967 Ω，仍需纳入容差。
+    66	- 选候选阻值后核对所有器件灌电流、电压和协议边界。
+    67	- 对自动方向转换器检查 OE、电源顺序、负载及禁止状态。
+    68	
+    69	## 常见故障与排查
+    70	- 电源正常但复位始终低，断电检查短路、上拉及所有复位源。
+    71	- 复位已释放但无启动活动，检查启动脚、时钟与固件入口。
+    72	- 热插拔后异常，比较两域上电顺序及断电侧反向供电电流。
+    73	- 低速通信正常高速失败，测上升时间、边沿和双侧波形。
+    74	- 高电平不足时测上拉电压、泄漏电流和接收器输入阈值。
+    75	- 低电平过高时检查上拉过强、驱动能力和地电位差。
+    76	- 方向反转时总线卡死，检查两侧推挽冲突和自动方向器适用范围。
+    77	- 仅一个方向失败时检查方向控制、引脚模式和转换器使能。
+    78	- 复位线上的窄脉冲须结合器件最小脉宽判定是否有效。
+    79	- 单靠逻辑分析仪显示的零一不能证明电压裕量。
+    80	
+    81	## 验证方法
+    82	- 覆盖冷启动、热启动、缓慢上电、短暂跌落和掉电再上电。
+    83	- 同步记录每条电源、复位、时钟就绪及接口使能的相对时刻。
+    84	- 测量两端高低电平、上升下降时间和最大负载条件。
+    85	- 对开漏总线记录总电容估计、上拉实测值及器件容差。
+    86	- 分别测试两侧先上电和一侧断电，观察漏电与反向供电。
+    87	- 在允许范围内改变温度和电源，检查最坏时序裕量。
+    88	- 制造断线、复位保持及使能关闭，确认诊断分支。
+    89	- 以数据手册门限和项目启动时间为预先约定的判据。
+    90	- 保存原始波形、测量位置、探头、板号和固件版本。
+    91	- 本文未进行实际测量或硬件验证。
+    92	
+    93	## 工程边界补充
+    94	- 核对复位监控器输出在极低供电时是否具有确定状态。
+    95	- 复位监控门限需要覆盖目标芯片最低可靠工作电压及容差。
+    96	- 对于共享总线，逐一核对所有设备的灌电流能力。
+    97	- 两个电压域之间的地参考差应纳入输入电平预算。
+    98	- 实际上拉设计还应检查静态电流与器件功耗。
+    99	- 通过波形确认时序后再对照设备所需的具体协议参数。
+   100	
+   101	## 专项设计与检查清单
+   102	- **供电**：列出所有电压域的允许范围和上电顺序。
+   103	- **供电**：在芯片引脚而非仅电源输出端测量电压。
+   104	- **供电**：记录缓慢上电、快速上电与短时跌落的波形。
+   105	- **复位**：核对有效极性、开漏或推挽输出类型。
+   106	- **复位**：确认上拉连接到可用电压域及负载电容。
+   107	- **复位**：检查上电检测门限的最小和最大容差。
+   108	- **复位**：检查复位脉冲宽度和释放延迟满足芯片要求。
+   109	- **复位**：复位线连接多个源时检查是否允许并联。
+   110	- **复位**：结合复位原因寄存器判断实际复位来源。
+   111	- **复位**：监控器检测的电源轨不一定覆盖所有关键电源。
+   112	- **时钟**：确认振荡器和锁相环稳定后再进入相关工作模式。
+   113	- **时钟**：时钟不存在时不能凭复位释放推断固件正常。
+   114	- **启动**：测量启动配置脚在采样窗口内的电平。
+   115	- **启动**：确保外部设备不会在采样期间改变启动脚。
+   116	- **转换**：列出每个信号的发送端、接收端和方向。
+   117	- **转换**：比较发送端最小 VOH 与接收端最小 VIH。
+   118	- **转换**：比较发送端最大 VOL 与接收端最大 VIL。
+   119	- **转换**：比较两侧绝对最大输入电压与电源时序。
+   120	- **转换**：检查 OE、方向控制及上电默认状态。
+   121	- **转换**：断电一侧是否容忍输入由器件 Ioff 等条件决定。
+   122	- **转换**：推挽输出对接必须防止两侧同时驱动相反电平。
+   123	- **开漏**：电阻下限由最大上拉电压与保证灌电流计算。
+   124	- **开漏**：电阻上限由总电容和允许上升时间估算。
+   125	- **开漏**：计算时纳入电阻容差和输入漏电。
+   126	- **开漏**：若上下限没有交集，需调整电容、速度或器件。
+   127	- **示例**：3.3 V、100 pF、300 ns 得到约 3.54 kΩ 上限。
+   128	- **示例**：3.3 V、0.4 V、3 mA 得到约 967 Ω 下限。
+   129	- **示例**：示例边界不是任意芯片的通用推荐值。
+   130	- **排障**：无电平变化先查驱动使能和引脚复用。
+   131	- **排障**：只有高电平异常先查上拉、负载和泄漏。
+   132	- **排障**：只有低电平异常先查灌电流和接地偏移。
+   133	- **排障**：高速才失败时测实际边沿而非只测直流电压。
+   134	- **验证**：同步捕获两侧电源、复位及关键总线波形。
+   135	- **验证**：覆盖两侧不同上电顺序和一侧断电场景。
+   136	- **验证**：记录探头、测点、板号、温度及元件容差。
+   137	
+   138	## 典型场景与判定分支
+   139	- 低电压先上电：检查另一侧输入是否发生反向供电。
+   140	- 高电压先上电：确认转换器的供电和输入耐压。
+   141	- 一侧断电：测量未上电电源轨与泄漏电流。
+   142	- 两侧同时上电：核对使能默认值和电源斜率。
+   143	- 电源下降后恢复：检查复位是否重新有效及延迟。
+   144	- 电源缓慢上升：检查监控器最小有效电压和门限。
+   145	- 外部复位按键按下：确认复位极性和最小脉宽。
+   146	- 复位按键松开：检查上升沿和接触抖动。
+   147	- 上拉电阻断开：开漏复位可能无法形成有效高电平。
+   148	- 上拉电阻过小：驱动器可能不能拉到规定低电平。
+   149	- 上拉电阻过大：总电容可能使上升时间超限。
+   150	- 复位线上多器件：确认没有推挽输出互相冲突。
+   151	- 外设长时间拉低：逐一隔离复位源以定位。
+   152	- MCU 复位后立刻再次复位：读取看门狗与掉电原因。
+   153	- 启动脚电平异常：检查采样时刻的外部驱动。
+   154	- 晶振尚未稳定：确认启动时序和时钟源切换策略。
+   155	- 方向脚配置错误：检查单向转换方向与控制电平。
+   156	- 自动方向器负载过重：核对总电容和驱动器限制。
+   157	- 单边高电平不够：对照 VOH、VIH 和上拉电压。
+   158	- 单边低电平不够：对照 VOL、VIL 和灌电流。
+   159	- 波形存在过冲：检查额定值、探头负载和端接。
+   160	- 两端逻辑正确但数据错误：转向采样边沿和协议帧。
+   161	- 改阻值后：复测低电平与上升时间两个边界。
+   162	- 环境变化：在指定温度和供电范围重复启动。
+   163	- 记录结果：保存各域波形及第一条异常时序。
+   164	
+   165	## 关联文档
+   166	- [晶振不起振](../05-问题速查/晶振不起振.md)：排除时钟导致的启动失败。
+   167	- [串口乱码](../05-问题速查/串口乱码.md)：继续诊断电平正常后的串口帧问题。
+   168	
+   169	## 来源与核查
+   170	- [TI SCEA035A 电平转换选型](https://www.ti.com/lit/an/scea035a/scea035a.pdf)：官方资料；在线核查日期：2026-12-02。
+   171	- [TI TPS3820 电压监控器资料](https://www.ti.com/product/TPS3820)：复位阈值、输出和延迟实例；在线核查日期：2026-12-02，具体项目须另核对所选型号。
+   172	- 来源支持相关机制或规范入口；具体数值、器件限制及测试判据需再查项目所用版本的手册和勘误。
+   173	- 本文的计算示例和实验步骤是设计分析，不表示已经进行编译、仿真或目标硬件实测。
+
+exec
+/bin/bash -lc "rg -n -i 'flash|spi|复位|触发' '08-工具链与调试/示波器与逻辑分析仪实战.md' '08-工具链与调试/逻辑分析仪.md' '05-问题速查/Flash写入失败.md' '05-问题速查/症状索引.md' workflows/new-board-bringup.md '02-进阶知识/通信协议.md'" in /tmp/eval-new
+ succeeded in 0ms:
+05-问题速查/症状索引.md:29:| 复位 | 周期复位或喂狗失败：[看门狗复位](看门狗复位.md)；异常跳转：[程序跑飞](程序跑飞.md) | [可靠性与EMC](../02-进阶知识/可靠性与EMC.md)、[电源与低功耗](../02-进阶知识/电源与低功耗.md) |
+05-问题速查/症状索引.md:30:| 复位 | 堆栈耗尽或异常：[堆栈溢出](堆栈溢出.md)、[HardFault](HardFault.md) | [链接脚本与内存布局](../02-进阶知识/链接脚本与内存布局.md)、[FreeRTOS](../02-进阶知识/FreeRTOS.md) |
+05-问题速查/症状索引.md:34:| 失败 | 无法下载、写 Flash 或升级后不启动：[下载失败](下载失败.md)、[Flash写入失败](Flash写入失败.md)、[OTA升级变砖](OTA升级变砖.md) | [Bootloader与OTA](../02-进阶知识/Bootloader与OTA.md)、[链接脚本与内存布局](../02-进阶知识/链接脚本与内存布局.md) |
+02-进阶知识/通信协议.md:22:UART、SPI、I2C 和 CAN 的电气层、帧结构及仲裁规则不同。协议设计要同时明确定界、长度、字节序、完整性检查、超时和错误后的重同步。
+02-进阶知识/通信协议.md:69:I2C 初学者可从[两根线读到应答](../docs/deep/i2c-spi-uart-timing.md#从两根线读到应答)开始，按 SCL 数出地址和第九个应答时钟。
+08-工具链与调试/示波器与逻辑分析仪实战.md:31:测量前确认信号电压范围、参考地、探头衰减和仪器输入限制。示波器设置合适量程、触发和时基，缩短接地回路，并核对探头补偿；分析仪选择兼容的逻辑阈值及足够采样率，先看原始边沿再相信解码。电源纹波测量应控制探头回路，不能把仪器噪声直接当作产品纹波。
+08-工具链与调试/示波器与逻辑分析仪实战.md:32:实施时先写明前提：具体器件和板卡版本、供电与时钟条件、工具版本、连接方式、输入范围及预期输出。然后建立可重复的操作步骤，记录正常条件下的基线，再逐项改变条件观察差异。对并发或异步系统，应明确事件何时发生、数据由谁拥有、状态何时有效以及失败后如何恢复。边界条件包括启动、停止、超时、复位、断电和资源耗尽，而不仅是稳定运行时的成功路径。
+08-工具链与调试/示波器与逻辑分析仪实战.md:37:触发设置决定能否捕获真正的问题：可以先用稳定边沿建立基线，再依据异常脉宽、超时或协议条件选择仪器支持的触发方式。示波器采样率与记录长度共同影响时间窗口，放大后的波形不一定包含足够的原始采样点；分析仪的时间分辨率也会影响脉宽测量。比较两个通道时，注意探头延迟差和连接位置；协议分析时同时观察时钟与数据，检查建立保持关系。保存原始波形、量程、探头设置和接线照片，才能让其他人复核结论并重复测量。
+08-工具链与调试/示波器与逻辑分析仪实战.md:62:协议解码错误可能来自采样率不足、阈值错误、触发位置或参数设置错误。测量高压、隔离域或非共地系统时，必须按仪器和探头手册选择适当隔离及连接方式；普通接地夹可能造成短路。
+workflows/new-board-bringup.md:24:有待启动的新板及负责人，允许在隔离环境调试。输入板卡序列号、PCB/BOM/原理图修订、芯片完整型号及手册和勘误、供电与调试接口、上电限流及保护要求、目标功能和可测验收值、编译器及调试器版本、已知安全镜像及其哈希；缺少关键电气边界、接线图或安全镜像时停止。准备具备校准状态的电源、万用表、示波器及调试器。按[启动与链接脚本](../docs/deep/boot-process-and-linker-script.md)核对复位向量、内存映射和启动流程。
+workflows/new-board-bringup.md:30:| 1，无依赖 | 固定基线；调用[读数据手册提取约束](../skills/read-datasheet-constraints/SKILL.md)提取电源、复位和引脚约束。 | 01-基线.md、约束输入及输出 | 每个限值有型号、条件、单位和手册位置；限流和测点已确认。 |
+workflows/new-board-bringup.md:31:| 2，依赖 1 | 操作者执行下述 1–4，断电检查后分阶段上电。 | 02-电源记录.csv、照片和波形 | 各轨和复位波形满足步骤 1 已批准的正常工作范围；异常立即断电。 |
+workflows/new-board-bringup.md:32:| 3，依赖 2；可与步骤 4 的离线构建并行 | 按下述 5–6 连接调试器并烧录、采集启动信息；若 Cortex-M 有有效故障快照，调用[分析启动失败与崩溃日志](../skills/analyze-boot-crash-log/SKILL.md)。 | 03-烧录日志.txt、镜像哈希、复位及异常快照 | 目标识别、写入校验、复位向量和启动标志符合目标设计；故障寄存器有效性需核实。 |
+workflows/new-board-bringup.md:33:| 4，依赖 1；目标测试依赖 3 | 构建最小外设验证，适用 I2C/SPI/UART 时调用[建外设驱动并验证时序](../skills/build-peripheral-driver/SKILL.md)；执行下述 7。 | 04-构建日志.txt、代码版本、04-功能记录.csv 和波形 | 构建无错误；目标功能、频率、建立/保持等在双方手册及预设范围内；工具输出不代替实测。 |
+workflows/new-board-bringup.md:41:4. 开启输出，先观察电流，再按测点表测各电源轨；以合适探头同步捕获复位脚及电源上升波形；超限立即关闭输出。
+workflows/new-board-bringup.md:42:5. 断电连接调试器，复核接口电平和接地后重新上电；读取芯片标识与复位状态，必要时先保存已有数据。
+workflows/new-board-bringup.md:43:6. 核对安全镜像路径和哈希，按项目烧录工具执行写入及读回校验，记录完整日志；复位后记录启动输出。
+workflows/new-board-bringup.md:49:| 电源/复位波形、总线时序 | V、ms、ns、Hz | 两端手册及项目时序上下限 | 测点、触发、探头、采样率、实测、限值 | 板号_步骤4或7_信号_时间.png，原始波形同名 |
+08-工具链与调试/逻辑分析仪.md:36:采样率、电平阈值和缓冲深度决定观测范围；解码器不能替代电气测量。 分析时先确认输入条件，再检查处理过程，最后用可观察结果验证。对硬件，要同时考虑供电、时钟、复位、引脚与外部电路；对软件，要明确数据所有权、执行上下文、边界条件和错误恢复。涉及型号相关的引脚、寄存器及电气参数时，以该器件的数据手册、参考手册和勘误为准。
+08-工具链与调试/逻辑分析仪.md:43:| 边界 | 超时、复位、溢出或掉电时会怎样？ |
+05-问题速查/Flash写入失败.md:3:title: "Flash写入失败"
+05-问题速查/Flash写入失败.md:7:keywords: ["Flash写入失败", "问题速查", "故障", "Flash", "HardFault", "STM32"]
+05-问题速查/Flash写入失败.md:10:user_tasks: ["排查Flash写入失败"]
+05-问题速查/Flash写入失败.md:14:sources: [{"location": "05-问题速查/Flash写入失败.md", "note": "原文定位；不代表独立验证证据"}]
+05-问题速查/Flash写入失败.md:20:# Flash写入失败
+05-问题速查/Flash写入失败.md:45:- 面试：练习Flash 与存储布局，阅读[STM32](../04-面试题库/STM32.md)，结合实测结果说明定位过程。
+
+exec
+/bin/bash -lc "rg -n -i 'spi.?flash|nor flash|w25q|qspi|热复位|热启动|spidev|sigrok' -g '*.md' -g '"'!evidence/**'"'" in /tmp/eval-new
+exec
+/bin/bash -lc 'nl -ba docs/deep/i2c-spi-uart-timing.md' in /tmp/eval-new
+ succeeded in 0ms:
+     1	---
+     2	id: ekb-doc-000183
+     3	title: "I2C/SPI/UART 时序深度"
+     4	entity_type: doc
+     5	content_form: 教程
+     6	aliases: ["串行总线时序"]
+     7	keywords: ["I2C", "SPI", "UART", "波特率", "时序"]
+     8	domain: ["通信协议"]
+     9	lifecycle: ["学习", "设计", "开发", "调试", "验证"]
+    10	user_tasks: ["分析I2C/SPI/UART 时序原理与工程取舍", "设计故障定位和验证实验"]
+    11	depth: 深入
+    12	platforms: ["未知"]
+    13	versions:
+    14	  - component: "目标硬件与固件"
+    15	    scope: "未知"
+    16	  - component: "主机 GCC"
+    17	    scope: "Debian 14.2.0-19，版本 14.2.0"
+    18	sources:
+    19	  - location: "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+    20	    note: "NXP UM10204 I²C 规范与用户手册第 7 版；适用边界见正文来源"
+    21	  - location: "docs/deep/i2c-spi-uart-timing.md"
+    22	    note: "本文主机示例、实验方案和记录"
+    23	verification_level: host-compiled
+    24	verification:
+    25	  status: 待复核
+    26	  basis: "主机 GCC 14.2.0 示例编译运行记录见 docs/deep/i2c-spi-uart-timing.md 的验证实验及 eval/results-2026-12-02.md；仅覆盖主机固定示例，目标硬件、目标工具链和独立评审仍待验证"
+    27	updated: "2026-12-02"
+    28	relations: [{"type": "used_by", "target": "ekb-skill-000003", "evidence": "skills/build-peripheral-driver/SKILL.md#先读什么：引用本知识文档作为任务前阅读"}]
+    29	---
+    30	
+    31	# I2C/SPI/UART 时序深度
+    32	
+    33	## 学习地图
+    34	
+    35	- 从线上的电平变化推导一笔传输的时间和有效数据率
+    36	
+    37	- 读完能识别 I2C 起止、SPI 模式与 UART 帧格式
+    38	
+    39	- 读完能列出计时预算并用波形区分协议错误和电气问题
+    40	
+    41	- 计算示例仅给理想线速，不包含设备和软件额外等待
+    42	
+    43	### 延伸阅读与跳转理由
+    44	
+    45	- [I2C无应答](../../05-问题速查/I2C无应答.md)：按地址、供电和上拉逐项定位无应答。
+    46	
+    47	- [serial-byte-loss](../../docs/diagnosis/serial-byte-loss.md)：排查 UART 接收路径中的丢字节。
+    48	
+    49	- [信号完整性定量设计与测量](../../02-进阶知识/信号完整性定量设计与测量.md)：评估探头、边沿与布线对时序的影响。
+    50	
+    51	关系字段为空：上述导航与扩展阅读不自动构成规范中规定的强前置或验证关系。
+    52	
+    53	## 零基础概念
+    54	
+    55	- 比特是二进制位，字节通常由八个比特组成
+    56	
+    57	- 周期是重复信号的时间间隔，频率是周期的倒数
+    58	
+    59	- 总线上的额外控制位使有效载荷速率低于原始位速率
+    60	
+    61	- I2C 通常使用 SDA 数据线和 SCL 时钟线，常见模式依靠上拉形成高电平
+    62	
+    63	- 开漏输出主动拉低，释放后由上拉电阻使线电压上升
+    64	
+    65	- I2C 的 START、地址、应答、数据和 STOP 共同组成事务
+    66	
+    67	- 每个普通地址或数据字节后有一个应答时钟，第九位为 ACK 或 NACK
+    68	
+    69	- 七位地址与包含读写位的线上八位地址字段不是同一个数字
+    70	
+    71	- 重复 START 可在不释放总线的情况下开始下一地址阶段
+    72	
+    73	- SPI 常见信号为 SCK、控制器输出、控制器输入和片选
+    74	
+    75	- SPI 使用同步时钟；每次时钟移位时两个方向可同时传输
+    76	
+    77	- CPOL 定义空闲时钟电平，CPHA 定义采样相位，双方必须匹配
+    78	
+    79	- SPI 器件各自规定命令、字长、片选间隔和读写顺序
+    80	
+    81	- UART 通常没有共享时钟，双方按照预先约定波特率采样
+    82	
+    83	- 常见 8N1 表示八个数据位、无校验位、一个停止位
+    84	
+    85	- 8N1 加起始位合计十个位时间，起始和停止位不是有效载荷
+    86	
+    87	- 波特率误差、噪声和时钟偏差会减小采样裕量
+    88	
+    89	- 逻辑分析仪用于观察数字协议，示波器还可观察模拟边沿
+    90	
+    91	### 从两根线读到应答
+    92	
+    93	先看单主机、七位地址的普通 I2C 事务：SCL 是时钟，SDA 是数据；空闲时两线均释放并被上拉为高，连接设备还需要共同的电压参考地。释放不等于主动输出高电平。
+    94	
+    95	1. SCL 为高时 SDA 从高变低是 START；从此向后数 SCL 的高电平。前 7 位是地址，第 8 位是方向（0 写、1 读），高位先传。地址字段之后的第 9 个时钟是应答位：发送方释放 SDA，接收方拉低为 ACK，保持高为 NACK。
+    96	2. 后续每 8 位数据也有第 9 个应答时钟。读数据时发送方是从机、接收方是主机；主机在最后一个读取字节后发 NACK 通常是正常结束，不是地址 NACK。SCL 高时 SDA 从低变高是 STOP；重复 START 则重新开始地址阶段。
+    97	3. 例：七位地址 `0x50` 读时，线上地址与方向是 `10100001`（`0xA1`），第九位为 0 表示地址 ACK。数位时看 SCL 高电平内稳定的 SDA，起止条件除外；若电压处于接收门限的不确定区间，不能可靠判 0 或 1。
+    98	4. 第九位高且是地址阶段：核对地址表示、供电和复位，继续走[无应答分支](../diagnosis/i2c-nack-bus-hang.md#分支决策表)；地址 ACK 但读值不符：先核对寄存器顺序和预期数据，并测边沿及建立保持时间。上升沿慢时到[提速后偶发读错](../problems/i2c-speedup-read-errors.md)对照三类证据。
+    99	
+   100	## 原理深入
+   101	
+   102	- I2C 普通模式下数据通常在 SCL 高电平期间稳定，起止条件除外
+   103	
+   104	- 开放漏极需要根据总线电容、供电和器件灌电流限制选择上拉
+   105	
+   106	- 近似 RC 上升时间 tr ≈ 0.8473 × R × C 对应常用 30% 到 70% 定义
+   107	
+   108	- 上拉过大使上升慢，上拉过小则增大低电平灌电流
+   109	
+   110	- 以 4.7 kΩ 和 100 pF 估算 tr 约 398 ns，仅为理想一阶近似
+   111	
+   112	- 计算后还需对照选用模式的上升时间上限及所有器件电气规格
+   113	
+   114	- 仲裁和时钟拉伸改变实际耗时，设备可能不支持某些功能
+   115	
+   116	- 发送地址加两个数据字节，忽略起止和拉伸时需 27 个 SCL 周期
+   117	
+   118	- 100 kHz 下仅这 27 个周期为 270 µs，实际事务至少还需考虑额外时间
+   119	
+   120	- 地址读写可能要求寄存器地址阶段和重复 START，不能只计算数据字节
+   121	
+   122	- SPI 片选有效后需要满足器件规定的建立时间才能发第一个时钟
+   123	
+   124	- CPOL=0 时空闲为低，CPOL=1 时空闲为高
+   125	
+   126	- CPHA=0 在第一个有效边沿采样，CPHA=1 在第二个有效边沿采样
+   127	
+   128	- 有效边沿是离开空闲电平的边沿，并非固定上升沿
+   129	
+   130	- SPI 模式还需匹配位序、数据字长和片选有效电平
+   131	
+   132	- 以 1 MHz 传 24 位理想用时 24 µs，不含片选延时与字间间隙
+   133	
+   134	- SPI 读操作通常需要发送命令或虚拟数据来产生时钟
+   135	
+   136	- 控制器 FIFO、DMA 和软件切换片选可能制造额外间隙
+   137	
+   138	- UART 115200 baud 的位时间约 8.68 µs，8N1 一帧约 86.81 µs
+   139	
+   140	- UART 最大理想有效字节率为 baud 除以每帧位数
+   141	
+   142	- 两端实际波特率来自时钟及分频，必须比较双方误差和容忍范围
+   143	
+   144	- 停止位过短或采样偏移可能引起帧错误；不能仅靠测量平均波特率排除
+   145	
+   146	- 串口 FIFO 深度和中断延迟共同决定允许的服务间隔
+   147	
+   148	- 总线频率不等于应用采样率，软件排队和设备内部转换还会增加延时
+   149	
+   150	- 数字解码正确不保证电压、建立保持时间和过冲均满足规格
+   151	
+   152	- 上拉电压、输入阈值和共地也必须与每个器件兼容
+   153	
+   154	- I2C 异常恢复脉冲数和时序应遵循具体器件及控制器文档
+   155	
+   156	## 工程取舍
+   157	
+   158	| 方案 | 优点 | 代价或风险 | 适用条件 |
+   159	| --- | --- | --- | --- |
+   160	| I2C | 少引脚、可寻址多器件 | 上拉与电容限制边沿，协议开销较大 | 低速板级配置和传感器 |
+   161	| SPI | 高吞吐、全双工灵活 | 片选和引脚多，协议由器件定义 | 高速短距离外设 |
+   162	| UART | 异步、点对点接线简单 | 帧开销、时钟误差和流控需管理 | 调试口或模块通信 |
+   163	| 软件模拟总线 | 引脚选择灵活 | 时序受中断与软件执行影响 | 低速且已验证时序裕量 |
+   164	
+   165	表中的选择要结合目标芯片手册、资源预算和实测结果；不存在适用于所有项目的唯一最优方案。
+   166	
+   167	## 可运行代码示例
+   168	
+   169	下面是完整的主机 C11 程序；代码仅演示文中说明的模型，不访问目标硬件。
+   170	
+   171	将代码保存为下方命令中的文件路径；必要时先执行 `mkdir -p /tmp/ekb-stage2`。
+   172	
+   173	```c
+   174	#include <stdio.h>
+   175	#include <stdlib.h>
+   176	int main(void) {
+   177	    const double i2c_hz = 100000, spi_hz = 1000000, baud = 115200;
+   178	    /* I2C 地址+2 字节，每字节含 ACK；不含起止和拉伸。 */
+   179	    double i2c_us = 27.0 / i2c_hz * 1e6;
+   180	    double spi_us = 24.0 / spi_hz * 1e6;
+   181	    double uart_us = 10.0 / baud * 1e6; /* 8N1 一帧 */
+   182	    printf("I2C=%.1f us SPI=%.1f us UART_8N1=%.2f us\n",
+   183	           i2c_us, spi_us, uart_us);
+   184	    return (i2c_us > 269.9 && i2c_us < 270.1 && spi_us == 24.0 &&
+   185	            uart_us > 86.80 && uart_us < 86.81) ? EXIT_SUCCESS : EXIT_FAILURE;
+   186	}
+   187	```
+   188	
+   189	## 常见故障案例与定位
+   190	
+   191	- I2C 地址无 ACK：先确认供电、共地、七位地址和读写位约定
+   192	
+   193	- 测量 SDA 与 SCL 的高低电平和上升时间，再检查设备复位和使能
+   194	
+   195	- 地址 ACK 但数据错误：核对寄存器地址宽度、重复 START 和字节顺序
+   196	
+   197	- SCL 长期为低：区分设备拉伸、短路与控制器配置，不能立即强制驱动高
+   198	
+   199	- SPI 返回全 0 或全 1：检查片选、MISO 驱动、供电和空闲电平
+   200	
+   201	- SPI 数据按位错位：核对 CPOL、CPHA、首位建立和采样边沿
+   202	
+   203	- SPI 偶发错误：降低速率对照，测量片选建立保持和边沿完整性
+   204	
+   205	- UART 乱码：核对两端时钟、波特率、位数、校验、停止位与地线
+   206	
+   207	- UART 丢字节：读取溢出标志，分析 FIFO 服务延迟与流控
+   208	
+   209	- 协议解码器设置错误也会产生假象，先对照原始波形
+   210	
+   211	- 只改一个变量并保存前后波形，避免把多个因素同时改变
+   212	
+   213	- 修复后在最大电容、温度和速率边界按项目要求回归
+   214	
+   215	## 验证实验
+   216	
+   217	- 主机实验输入：I2C 100 kHz、SPI 1 MHz、UART 115200 baud
+   218	
+   219	- 工具：GCC 与终端；示例计算 I2C 三字节、SPI 24 位和 UART 一帧
+   220	
+   221	- 保存代码到 /tmp/ekb-stage2/bus.c 并执行下方命令
+   222	
+   223	- 成功判据：分别约 270.0 µs、24.0 µs、86.81 µs，退出码为 0
+   224	
+   225	- I2C 计算不含起止、时钟拉伸与软件间隔，不能当作事务最坏时间
+   226	
+   227	- SPI 结果不含片选和设备等待；UART 结果不含帧间空闲
+   228	
+   229	- 负向方案：将速率设为另一已知值，手算后比较结果
+   230	
+   231	- 负向方案尚未执行；实际运行仅覆盖固定输入
+   232	
+   233	- 目标实验方案：准备对应开发板、器件、示波器与逻辑分析仪
+   234	
+   235	- 记录探头接地位置、电压、线长、电容估计、采样率及设备型号
+   236	
+   237	- 在器件引脚测 I2C 上升时间、SPI 采样边沿与 UART 位周期
+   238	
+   239	- 对照实际手册规定的阈值、建立保持和允许误差，保存原始波形
+   240	
+   241	- 目标硬件实验未执行；协议计算不证明实际波形合规
+   242	
+   243	### 已执行的主机编译与运行
+   244	
+   245	环境：Linux 主机，`gcc (Debian 14.2.0-19) 14.2.0`；核查与运行日期：2026-12-02。
+   246	
+   247	```sh
+   248	gcc -std=c11 -Wall -Wextra -Werror -O2 /tmp/ekb-stage2/bus.c -o /tmp/ekb-stage2/bus
+   249	/tmp/ekb-stage2/bus
+   250	```
+   251	
+   252	实际标准输出：
+   253	
+   254	```text
+   255	I2C=270.0 us SPI=24.0 us UART_8N1=86.81 us
+   256	```
+   257	
+   258	编译与运行均成功，程序退出码为 0；结果只覆盖示例输入和此主机环境。
+   259	
+   260	## 来源
+   261	
+   262	- [NXP UM10204 I²C 规范与用户手册第 7 版](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)：用于理解本篇相关机制；在线核查日期 2026-12-02。具体设备参数仍以对应型号和修订版手册为准。
+   263	
+   264	- [Linux 内核 SPI 概述](https://docs.kernel.org/spi/spi-summary.html)：SPI 信号与模式背景；在线核查日期 2026-12-02。
+   265	
+   266	- [Linux 串口驱动接口](https://docs.kernel.org/driver-api/serial/driver.html)：用于了解串口驱动和中断处理范围；在线核查日期 2026-12-02。
+   267	
+   268	规格及应用说明不能替代所用器件的数据手册、参考手册、勘误和实际系统验证。
+
+ succeeded in 0ms:
+02-进阶知识/复位电路与电平转换故障排查.md:82:- 覆盖冷启动、热启动、缓慢上电、短暂跌落和掉电再上电。
+06-开源项目索引/工具项目.md:47:以 OpenOCD 和 sigrok 为起点，核对目标与采集设备支持列表。
+06-开源项目索引/工具项目.md:71:- [sigrok](https://github.com/sigrokproject)：信号采集与协议分析项目集合；分析逻辑波形时查阅。
+06-开源项目索引/工具项目.md:81:| [sigrokproject/pulseview](https://github.com/sigrokproject/pulseview) | 待核实 | 待核实（查看提交与发布） | GPL-3.0-or-later | 查看和分析逻辑波形 | [相关文档](../03-企业级项目全流程/系统调试.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/sigrokproject/pulseview/commits/)） |
+06-开源项目索引/工具项目.md:82:| [sigrokproject/libsigrok](https://github.com/sigrokproject/libsigrok) | 待核实 | 待核实（查看提交与发布） | GPL-3.0-or-later | 开发信号采集工具 | [相关文档](../03-企业级项目全流程/系统调试.md) | 待核实 | 待核实（[提交记录核查入口](https://github.com/sigrokproject/libsigrok/commits/)） |
+docs/source-check-2026-12-02.md:82:| https://www.winbond.com/resource-files/w25q128jv%20revf%2003272018%20plus.pdf | 200 | HEAD | 可达 |
+docs/next-coverage-gaps.md:7:| 1 通信 | H / M-H / H：丢包与超时常见，计数和抓包较易获取，错判可能掩盖数据丢失 | UART ORE 与队列溢出如何分层；I2C NACK 发生在哪一拍 | 帧时序、缓冲与中断、上拉和采样 | [Zephyr](https://github.com/zephyrproject-rtos/zephyr)、[sigrok](https://sigrok.org/wiki/Main_Page) | 含原错、反例和逐层计数的案例；题集要求指出缺失层及可复现实验 |
+docs/next-coverage-gaps.md:11:| 5 测量与低功耗 | M / H / M：误测或漏算会导致续航判断错误，仪表和波形较难获得 | 表的负担电压或采样带宽如何扭曲睡眠电流；唤醒尖峰如何计入平均值 | 测量不确定度、积分、占空比、睡眠状态 | [Joulescope UI](https://github.com/jetperch/pyjoulescope_ui)、[sigrok](https://sigrok.org/wiki/Main_Page) | 带单位和采样率的电流轨迹、积分脚本、低采样率反例及仪表限制 |
+索引/全局索引.md:324:- [D08 存储启动与生命周期来源索引](../sources/D08.md)：D08，无独立 ID，5 条；MCUboot 文档、littlefs、U-Boot 文档、Winbond W25Q128JV 数据手册、STM32F103 中容量器件勘误 ES096。
+sources/D08.md:41:## Winbond W25Q128JV 数据手册
+sources/D08.md:43:- **名称**：Winbond W25Q128JV 数据手册
+sources/D08.md:45:- **用途**：核对 NOR Flash 擦写、状态与耐久性约束。
+sources/D08.md:46:- **适用版本**：W25Q128JV；具体订货型号及手册修订版需核对。
+sources/D08.md:49:- **出处**：[原始来源](https://www.winbond.com/resource-files/w25q128jv%20revf%2003272018%20plus.pdf)。
+
+exec
+/bin/bash -lc "nl -ba workflows/new-board-bringup.md | sed -n '35,52p'" in /tmp/eval-new
+exec
+/bin/bash -lc "nl -ba '08-工具链与调试/示波器与逻辑分析仪实战.md' | sed -n '20,75p'" in /tmp/eval-new
+ succeeded in 0ms:
+    35	
+    36	## 操作者操作与返回格式
+    37	
+    38	1. 断开所有电源和调试器，核对板号、极性、接线图、探头接地方式及供电范围；拍照并记录。
+    39	2. 万用表在断电状态检查供电与地之间阻值及意外短路；与项目基线比较，不合格停止。
+    40	3. 将电源调到批准的电压与限流值并关闭输出；连接电源和地，由第二人按图复核。
+    41	4. 开启输出，先观察电流，再按测点表测各电源轨；以合适探头同步捕获复位脚及电源上升波形；超限立即关闭输出。
+    42	5. 断电连接调试器，复核接口电平和接地后重新上电；读取芯片标识与复位状态，必要时先保存已有数据。
+    43	6. 核对安全镜像路径和哈希，按项目烧录工具执行写入及读回校验，记录完整日志；复位后记录启动输出。
+    44	7. 按测试表连接外设，捕获指定引脚波形并记录功能；测量结束先断电再改线。
+    45	
+    46	| 测量项 | 单位 | 合格范围 | 记录格式 | 附件命名规则 |
+    47	| --- | --- | --- | --- | --- |
+    48	| 断电电阻、各轨电压和电流 | Ω、V、A | 项目断电基线及该板手册工作范围，事先填写具体上下限 | 测点、数值、上下限、仪表、时间 | 板号_步骤2或4_测点_时间.扩展名 |
+    49	| 电源/复位波形、总线时序 | V、ms、ns、Hz | 两端手册及项目时序上下限 | 测点、触发、探头、采样率、实测、限值 | 板号_步骤4或7_信号_时间.png，原始波形同名 |
+    50	| 识别、写入校验、启动与功能 | 无量纲 | 设备 ID、哈希、校验与预期一致；测试逐项通过 | 命令、返回码、期望/实际、日志路径 | 板号_步骤5至7_项目_时间.txt |
+    51	
+    52	## 条件分支
+
+ succeeded in 0ms:
+    20	# 示波器与逻辑分析仪实战
+    21	
+    22	## 核心概念
+    23	
+    24	示波器显示模拟电压随时间变化，适合检查边沿、振铃、纹波和过冲；逻辑分析仪按阈值记录数字状态，适合长时间捕获多通道时序和协议解码。两者的探头、带宽、采样和接地都会影响结论。
+    25	理解这个主题时，先画出数据或能量经过的路径，并在每个边界写清输入、输出、所有者和限制。硬件文档中的典型值、最大值与测试条件有不同用途；设计余量应根据最差情况、容差和工作环境确定。任何示例数字只用于说明计算方法，不能直接作为产品的电气限制或验收标准。先用最小可复现系统验证关键假设，再逐步加入复杂功能，能让问题定位保持清晰。
+    26	
+    27	实践中还要区分配置成功和实际行为正确：工具生成的配置、编译通过的代码以及界面上的状态提示都只是证据的一部分。应根据需求选择可观察的信号、日志或测量结果，并将其与预期比较。若结果不一致，保留原始数据和环境信息，避免反复修改多个变量后失去因果关系。芯片特定寄存器、引脚、时序与电气参数均以对应版本的数据手册、参考手册和勘误为准。
+    28	
+    29	## 原理详解
+    30	
+    31	测量前确认信号电压范围、参考地、探头衰减和仪器输入限制。示波器设置合适量程、触发和时基，缩短接地回路，并核对探头补偿；分析仪选择兼容的逻辑阈值及足够采样率，先看原始边沿再相信解码。电源纹波测量应控制探头回路，不能把仪器噪声直接当作产品纹波。
+    32	实施时先写明前提：具体器件和板卡版本、供电与时钟条件、工具版本、连接方式、输入范围及预期输出。然后建立可重复的操作步骤，记录正常条件下的基线，再逐项改变条件观察差异。对并发或异步系统，应明确事件何时发生、数据由谁拥有、状态何时有效以及失败后如何恢复。边界条件包括启动、停止、超时、复位、断电和资源耗尽，而不仅是稳定运行时的成功路径。
+    33	
+    34	验证应从单元层扩展到系统层：先确认输入输出的基本关系，再检查实际硬件、软件和外部设备组合，最后在规定环境下重复执行。对测量值记录单位、采样条件和误差来源，对日志记录固件及配置版本。若需求涉及可靠性或安全，验收条件需要由项目负责人依据适用标准和产品风险确定；本文给出的是分析方法，不能替代产品认证和完整设计评审。
+    35	
+    36	
+    37	触发设置决定能否捕获真正的问题：可以先用稳定边沿建立基线，再依据异常脉宽、超时或协议条件选择仪器支持的触发方式。示波器采样率与记录长度共同影响时间窗口，放大后的波形不一定包含足够的原始采样点；分析仪的时间分辨率也会影响脉宽测量。比较两个通道时，注意探头延迟差和连接位置；协议分析时同时观察时钟与数据，检查建立保持关系。保存原始波形、量程、探头设置和接线照片，才能让其他人复核结论并重复测量。
+    38	
+    39	验证时应事先写下观察点和预期，再对正常流程、边界条件与失败恢复分别取证。若某项结果依赖外部设备、操作系统或测试环境，要把这些依赖写入记录，确保其他人能够复现。对于无法直接测量的内部状态，可以设计受控输入并观察输出变化，但必须说明这种间接证据的局限。发现差异后，先检查测量链路和配置，再对照实际资料逐项缩小范围。
+    40	
+    41	## 实战示例
+    42	
+    43	以下程序根据捕获的示例时间戳计算周期和频率；真实测量还要考虑仪器分辨率、抖动及统计窗口。
+    44	
+    45	环境：Linux 与支持 C11 的 GCC；保存为 `demo.c`，运行 `gcc -std=c11 -Wall -Wextra -Werror demo.c -lm -o demo && ./demo`。
+    46	
+    47	```c
+    48	#include <stdio.h>
+    49	int main(void) {
+    50	    double first_s = 0.001, second_s = 0.003;
+    51	    double period = second_s - first_s;
+    52	    if (period <= 0) return 1;
+    53	    printf("period=%.6f s frequency=%.1f Hz\n", period, 1.0 / period);
+    54	    return 0;
+    55	}
+    56	```
+    57	
+    58	两个假设时间戳相差 0.002 s，预期 `period=0.002000 s frequency=500.0 Hz`；这不是仪器采集数据，真实测量需记录采样条件。
+    59	
+    60	## 常见坑与排查
+    61	
+    62	协议解码错误可能来自采样率不足、阈值错误、触发位置或参数设置错误。测量高压、隔离域或非共地系统时，必须按仪器和探头手册选择适当隔离及连接方式；普通接地夹可能造成短路。
+    63	一个有效的排查记录至少包括现象、复现步骤、期望结果、实际结果、版本、测量方法和原始证据。每次只改变一个可控因素，并记录修改前后结果；如果问题消失，还要恢复原条件确认它可以再次出现。对间歇性问题，记录发生频率和运行时间，考虑温度、电源、并发负载与连接接触状态。不要因为一次成功就假定问题已经解决。
+    64	
+    65	调试结束后把根因、修复和回归验证关联起来，并检查类似模块是否存在同类假设。能自动检查的约束放进构建或测试流程；需要人工判断的项目保留明确的责任人和证据。涉及目标平台的行为必须在目标硬件上再次验证，主机上的仿真只能验证其中与平台无关的逻辑。
+    66	
+    67	## 面试怎么问
+    68	
+    69	
+    70	问：为什么不能只看一次成功运行？答：一次运行没有覆盖启动时序、边界输入、环境变化和竞争条件，需要设计可重复测试并记录覆盖范围。
+    71	
+    72	问：如何判断问题出在软件还是硬件？答：先明确接口两侧的预期，再用日志、波形或可控替代输入分别观察；根据证据逐步缩小范围，不把未经验证的假设当结论。
+    73	
+    74	问：如何确定参数？答：追溯到产品需求、芯片和器件手册、适用标准以及实际测量，注明条件和余量；资料不足时保留待确认项，不凭经验填入具体数值。
+    75	
+
+exec
+/bin/bash -lc "rg -n --hidden --no-ignore -i -g '"'!.git/**'"' -g '*.{md,txt,json,yaml,yml,py,c,sh}' '热重启|SPI[ -]?Flash|读[取 ]*ID|JEDEC|RDID|sigrok-cli' ." in /tmp/eval-new
+ succeeded in 0ms:
+./docs/coverage-report.md:72:当时在仓库根目录运行 `python3 eval/count_verification_levels.py`，脚本读取 ID 登记表列出的 195 个实体文件，检查 ID、层级枚举及重复项；统计结果如下（退出码 0）：
+./docs/quality-upgrade-round2-m01m02-review-2026-12-04.md:59:用 grep 提取登记表的全部 ID，再筛出 doc 和 fault。前 123 篇按矩阵中的粗体主属取值，其余行直接取主领域列。用 find 查找 Markdown 文件，从首部字段读取 ID、层级和实际路径。排序时保留重复行，逐行核对矩阵 ID，再以 ID 和路径双重核对文件来源。复算不调用两个计数脚本。下列 Bash 命令在仓库根目录运行，中间清单写入临时目录。
+./05-问题速查/下载失败.md:49:纸面案例：假设下载器能读取目标 ID，但擦除时报错：记录完整料号、供电、电压、接口速度及错误日志，检查芯片保护状态和擦除配置；能读 ID 只证明调试链路部分可用，不证明 Flash 可写。
+
+codex
+1. **先查 Flash 引脚上的供电和复位。** 用冷启动成功的波形作基线，在 Flash 芯片端同步测 `VCC`、`RESET`（若有独立复位脚）和首次读 ID 的 `CS`。看热重启时 `VCC` 是否跌落、复位是否按板级设计生效、有效脉宽是否足够，以及复位释放到首次片选的间隔是否满足器件要求。同时记录 MCU 的复位原因，核对这次热重启走的是哪条复位路径。
+
+2. **知识库条目**
+   - 《复位电路与电平转换故障排查》“操作步骤与决策”“常见故障与排查”“验证方法”分别给出供电与复位同步测量、最小复位脉宽判定和冷热启动对照。 [02-进阶知识/复位电路与电平转换故障排查.md](/tmp/eval-new/02-进阶知识/复位电路与电平转换故障排查.md:50)
+   - 《I2C/SPI/UART 时序深度》“常见故障案例与定位”的 SPI 全 0／全 1 条目要求检查片选、MISO 驱动、供电和空闲电平，并用原始波形复核解码。 [docs/deep/i2c-spi-uart-timing.md](/tmp/eval-new/docs/deep/i2c-spi-uart-timing.md:189)
+
+3. **最小复现与测量。** 同一块板、同一固件，先断电再上电，记录启动后的第一笔读 ID。随后用原故障的方式热重启，记录同一笔事务。示波器冷启动用上电边沿触发，热重启可用首次 `CS` 有效边沿触发，留足预触发窗口覆盖重启过程。逻辑分析仪采集 `CS/SCK/MOSI/MISO`，先对照原始波形，再按实际 SPI 模式解码，记录命令、返回字节和复位释放到首个 `CS` 的间隔。 [08-工具链与调试/示波器与逻辑分析仪实战.md](/tmp/eval-new/08-工具链与调试/示波器与逻辑分析仪实战.md:29)
+
+4. **用第一处波形差异区分根因。**
+
+   | 候选根因 | 区分证据 |
+   |---|---|
+   | Flash 供电或复位时序异常 | 热重启时出现 `VCC` 跌落、设计要求的复位脉冲缺失或过短，或首笔 `CS` 早于器件规定的复位恢复时间。若只把首笔读 ID 延后到规定窗口后就恢复，支持访问过早这一分支。 |
+   | 热重启后的 SPI 初始化或事务异常 | 供电和复位符合要求，但 Flash 端出现 `CS` 未有效、`SCK` 缺失、`MOSI` 命令与冷启动不同，或采样边沿不匹配。若命令和时钟均正常，再比较 Flash 端与 MCU 端的 `MISO`。Flash 端有返回跳变、MCU 端没有时，优先检查回读路径及板上转换器的方向和使能（如有）。 |
+
+5. **证据边界。** 当前只有用户报告的冷热启动差异，复位脚波形尚未测量。`0xFF` 本身无法区分 MISO 未驱动与主机读回异常。知识库给出了通用排查方法，SPI 页的主机实验只验证固定输入的时序计算。具体读 ID 操作码、复位门限和等待时间取决于实际料号。本次未做实板验证，根因待测。 [docs/deep/i2c-spi-uart-timing.md](/tmp/eval-new/docs/deep/i2c-spi-uart-timing.md:215)
+tokens used
+33,509

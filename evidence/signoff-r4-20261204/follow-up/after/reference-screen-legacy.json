@@ -1,0 +1,28 @@
+{
+  "result": "FAIL",
+  "track_segments": 357,
+  "arcs_skipped": 0,
+  "layers": {
+    "F.Cu": {
+      "samples": 1823,
+      "covered": 1647
+    },
+    "In2.Cu": {
+      "samples": 3470,
+      "covered": 3354
+    },
+    "In5.Cu": {
+      "samples": 2776,
+      "covered": 2668
+    },
+    "B.Cu": {
+      "samples": 1621,
+      "covered": 1515
+    },
+    "In4.Cu": {
+      "samples": 3454,
+      "covered": 3355
+    }
+  },
+  "method": "<=0.1 mm centerline midpoint samples; at least one adjacent filled /GND zone. Does not check ground connectivity, width, pads, vias, coupling, impedance, or SI. A pass is not signoff."
+}

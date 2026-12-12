@@ -1,0 +1,51 @@
+{
+  "baseline_diagnostics": 134,
+  "closed": 16,
+  "waived": 0,
+  "open": 118,
+  "new_diagnostics": 0,
+  "closed_ids": [
+    "ERC-063",
+    "ERC-065",
+    "ERC-102",
+    "ERC-104",
+    "ERC-106",
+    "ERC-108",
+    "ERC-118",
+    "ERC-120",
+    "ERC-126",
+    "ERC-128",
+    "ERC-144",
+    "ERC-146",
+    "ERC-147",
+    "ERC-148",
+    "ERC-150",
+    "ERC-156"
+  ],
+  "open_types": {
+    "pin_not_connected": 116,
+    "pin_not_driven": 1,
+    "power_pin_not_driven": 1
+  },
+  "matching_round3_objects": true,
+  "nets_unchanged": 220,
+  "pin_members_unchanged": 347,
+  "only_pin_type_changes": {
+    "J15.103": "passive+no_connect",
+    "J15.105": "passive+no_connect",
+    "J15.185": "passive+no_connect",
+    "J15.187": "passive+no_connect",
+    "J15.189": "passive+no_connect",
+    "J15.191": "passive+no_connect",
+    "J15.203": "passive+no_connect",
+    "J15.205": "passive+no_connect",
+    "J15.213": "passive+no_connect",
+    "J15.215": "passive+no_connect",
+    "J15.232": "passive+no_connect",
+    "J15.234": "passive+no_connect",
+    "J15.235": "passive+no_connect",
+    "J15.236": "passive+no_connect",
+    "J15.238": "passive+no_connect",
+    "J2.10": "passive+no_connect"
+  }
+}
