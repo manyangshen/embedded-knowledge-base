@@ -26,6 +26,8 @@ jobs:
         run: python3 tools/build_site.py
       - name: 传感器节点基准主机测试
         run: make -C projects/sensor-node-benchmark test
+      - name: 低功耗传感器节点与 NET-01 重连补发
+        run: make -C projects/resource-constrained-sensor-node test test-net01
       - name: 电机速度闭环主机测试
         run: make -C projects/realtime-motor-control test
       - name: 联网网关主机测试

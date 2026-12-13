@@ -29,23 +29,31 @@ size_t make_frame(uint16_t value, uint8_t *out, size_t cap) {
     out[4] = (uint8_t)(c >> 8); out[5] = (uint8_t)c;
     return 6;
 }
-/* 每次只执行一个状态；len 输入为容量、输出为长度。链路未就绪时保留队列。 */
+/* 仅在输出空间足够时出队，生成的帧交由调用方发送。 */
+static size_t report_one(Node *n, int link_ready, uint8_t *out, size_t cap) {
+    if (link_ready && n->ring.count && out && cap >= 6) {
+        uint16_t value;
+        (void)ring_pop(&n->ring, &value);
+        return make_frame(value, out, cap);
+    }
+    return 0;
+}
+/* 一次最多发送一帧；采样流程优先，空闲时可独立排空队列。 */
 void node_tick(Node *n, int timer, uint16_t sample, int link_ready,
                uint8_t *out, size_t *len) {
     size_t cap = *len;
     *len = 0;
     switch (n->state) {
-    case NODE_SLEEP: if (timer) n->state = NODE_SAMPLE; break;
+    case NODE_SLEEP:
+        if (timer) n->state = NODE_SAMPLE;
+        else *len = report_one(n, link_ready, out, cap);
+        break;
     case NODE_SAMPLE:
         if (!ring_push(&n->ring, sample)) ++n->dropped;
         n->state = NODE_REPORT;
         break;
     case NODE_REPORT:
-        if (link_ready && n->ring.count && out && cap >= 6) {
-            uint16_t value;
-            (void)ring_pop(&n->ring, &value);
-            *len = make_frame(value, out, cap);
-        }
+        *len = report_one(n, link_ready, out, cap);
         n->state = NODE_SLEEP;
         break;
     }
