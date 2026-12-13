@@ -402,3 +402,16 @@ sed -n '79,84p' "$E/repair-20261211/check.py"
 | 坑 | 只看几何计数容易漏掉连接失败，只看接入探针容易漏掉长差回退，只看正文字符串容易把哈希拼写误当成文件身份。 |
 | 查询方式 | 步骤②读取 `drc.command`、`drc.exit` 和 `unconnected_items[].items[].description`。步骤④用 `watch.RX3_access`、`pairs.RX3.mate` 的层和 UUID 定位铜对象，用 `pairs.RX3.P`、`pairs.RX3.N` 重算长差。步骤①、③将读数绑定到板身份。 |
 | 决策记录 | 第 01 簇 RX3 接入越过 0.140 mm 门限，长差仍高于 0.020 mm，因此第 02 簇给 N 腿补长，再查其余分段与整 TX。第 08 簇确认两组长差均无超限。交接后仅将实际写入候选的布线纳入主轨迹，终验留存三类 DRC、逐页 ERC、退出码和量测。保留该版本用于主机 CAD 复核，签核停点仍适用。 |
+
+## 重新运行 CAD 并绑定工程与报告
+
+补齐取证后，从指定产品提交或独立归档导出专用、自包含的工程目录，包含对应的 PCB、原理图、项目文件及存在的规则和本地库。不要用另一份工程的原理图来验证同名 PCB。先将导出记录与提交／归档绑定，再用 KiCad 10.0.8 从全新目录运行：
+
+```bash
+python3 tools/kicad_evidence.py run "$INPUT_DIR" carrier-clean-sheet "$NEW_OUTPUT"
+python3 tools/kicad_evidence.py verify "$INPUT_DIR" "$NEW_OUTPUT" "$PINNED_MANIFEST_SHA256"
+```
+
+[检查器](../tools/kicad_evidence.py)锁定输入文件和 JSON 报告的 SHA-256、命令参数及退出码，并列出实际启用严重度和忽略的检查。把首条命令打印的 manifest 哈希独立记录到受审版本；不要用待验文件自己给自己发证。对系统库或外部模型另做版本锁定。用[回归测试](../tools/tests/test_kicad_evidence.py)检查漏文件、输入变更和报告篡改等反例。
+
+退出码 0 仅表示该自包含工程的主机 CAD 四项计数为零；1 表示有发现或 KiCad 报违规；2 表示证据不可验证。几何专用探针、规则覆盖、外部依赖和工程签核仍要单独核查。该流程没有找到历史 TXB_1 P 原探针或证明产品仓等于候选板，不解除制造、装配或上电停点。
