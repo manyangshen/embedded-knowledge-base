@@ -40,6 +40,8 @@
 
 这只是默认检索入口的语料过滤，不是权限隔离。能读整个仓库或历史提交的 Agent 仍可看到旧题与评分；这些旧题只作回归。盲测前须另备无题库、答案、历史评分与版本历史的受限副本，由独立评测者在副本之外封存新题和判据。
 
+对真实改代码的任务，使用 [工程执行对照流程](execution-trial-protocol.md)，将公开冒烟和隐藏验收分开。
+
 ## 路线回归门槛
 
 运行 `python3 eval/run_route_acceptance.py`，普通题组默认是承诺路线：每题前五条必须有文档 ID 和全部小节关键词均匹配的结果，否则退出码非零；CLI 断言失败也会使退出码非零。探索性题组在 `route-acceptance-config.json` 中使用 `{"route": "exploratory", "accepted": [{"id": "文档ID", "section_keywords": ["小节关键词"]}]}`，与承诺路线分开报告，不计入退出码门槛。题集和配置的组名必须一致。可用 `--queries`、`--config` 和 `--output` 指定独立文件。默认报告写入新的系统临时目录，控制台会打印完整路径，不会覆盖已提交的历史快照。需长期保留本次报告时，显式指定 `--output /path/to/routes.md`；`python3 -m unittest discover -s eval -p 'test_route_acceptance.py'` 运行退出码反例测试。
