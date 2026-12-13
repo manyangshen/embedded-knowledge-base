@@ -8,11 +8,11 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 QUERIES = ROOT / "eval/route-regression-queries.md"
 CONFIG = ROOT / "eval/route-acceptance-config.json"
-DEFAULT_OUTPUT = ROOT / "eval/route-regression-results-2026-12-03.md"
 REFERENCE = re.compile(r"^\s*引用：(.+?) / (.+?) / (.+?)\s*$", re.M)
 EXCERPT = re.compile(r"^\s*答案摘录：(.+?)\s*$", re.M)
 
@@ -73,7 +73,7 @@ def judge_cli(results, output, config):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="结果文件路径")
+    parser.add_argument("--output", type=Path, help="结果文件路径（省略时写入新的临时目录）")
     parser.add_argument("--config", type=Path, default=CONFIG, help="答案配置路径")
     parser.add_argument("--queries", type=Path, default=QUERIES, help="题集路径")
     args = parser.parse_args()
@@ -94,7 +94,7 @@ def main():
                                any(not isinstance(k, str) or not k for k in x["section_keywords"])
                                for x in accepted):
             raise ValueError(f"答案配置无效：{group}")
-    lines = ["# 路线检索回归结果（指定文件日期 2026-12-03）", "",
+    lines = ["# 路线检索回归结果", "",
              f"实际运行时间：{datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S UTC}。", "",
              "方法：每条原句单独作为 `search` 的查询参数，取前 5 条；答案配置与题集分离，检索参数不含答案配置。新增 CLI 三题分别检查所有结果摘录、否定约束下首位及后缀查询首位；原有 30 题按前五条中最佳匹配判定：文档 ID 和该配置的全部小节关键词匹配为正确小节；只有可接受文档 ID 为命中文章但错小节；否则未命中。结果反映检索输出，不代表人工已经验证答案或故障原因。", "", "未命中表示未命中配置中的答案，并不表示知识库没有相关内容。原九题按阶段8/9三个问题组的前三条统计，其余为阶段9新增题；DMA 和 RTOS 组各前三条为阶段10子集，其后新增题单独统计；阶段12原有六题单独统计；Linux 组第四题为阶段13修复问法。阶段13两组为新增子集；全部旧回归包括旧23题及修复问法。", ""]
     counts = Counter()
@@ -186,9 +186,13 @@ def main():
                  f"新增 CLI 三类：通过 {cli_counts['通过']} 题；失败 {cli_counts['失败']} 题。" + '；'.join(f'{name} {result}' for name, result in cli_by_group.items()) + '。',
                  distribution('NET-01 案例', net01_counts), distribution('本批迁移案例', batch2_counts), distribution('阶段13新增子集', stage13_counts), distribution('全部旧回归（含阶段13修复问法）', old_counts), distribution('旧23题', prior_counts), distribution('阶段13修复问法', repair_counts), distribution('阶段12子集', stage12_counts), distribution('阶段8/9子集', stage89_counts), distribution('原九题', original_counts), distribution('阶段9新增题', added_counts), distribution('阶段10子集', stage10_counts), distribution('阶段10组后续新增题', stage11_counts)]
     lines[8:8] = [*summaries, ""]
-    args.output.write_text("\n".join(lines), encoding="utf-8")
+    # 未显式指定路径时，保留报告但不改写检入仓库的历史快照。
+    output = args.output
+    if output is None:
+        output = Path(tempfile.mkdtemp(prefix="ekb-route-")) / "route-regression-results.md"
+    output.write_text("\n".join(lines), encoding="utf-8")
     print('\n'.join(summaries))
-    print(f"结果已写入 {args.output}")
+    print(f"结果已写入 {output}")
     return 1 if cli_counts['失败'] or counts['命中文章但错小节'] or counts['未命中'] else 0
 
 

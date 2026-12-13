@@ -2,7 +2,9 @@
 """检验路线验收的进程退出码和探索性题目的门槛。"""
 import copy
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -35,6 +37,37 @@ class RouteAcceptanceTest(unittest.TestCase):
                  '--output', str(output)], cwd=ROOT, capture_output=True, text=True)
             self.assertTrue(output.exists(), proc.stderr)
             return proc, output.read_text(encoding='utf-8')
+
+    def test_default_report_preserves_historical_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'checkout'
+            eval_dir = root / 'eval'
+            eval_dir.mkdir(parents=True)
+            runner = eval_dir / 'run_route_acceptance.py'
+            shutil.copyfile(acceptance.__file__, runner)
+            history = eval_dir / 'route-regression-results-2026-12-03.md'
+            snapshot = '不可覆盖的历史快照\n'.encode()
+            history.write_bytes(snapshot)
+            (eval_dir / 'route-regression-queries.md').write_text(
+                '## 测试路线\n- 测试查询\n', encoding='utf-8')
+            (eval_dir / 'route-acceptance-config.json').write_text(json.dumps({
+                '测试路线': [{'id': 'fixture', 'section_keywords': ['判据']}],
+            }, ensure_ascii=False), encoding='utf-8')
+            (root / 'assistant').mkdir()
+            (root / 'assistant' / 'assistant.py').write_text(
+                'print("引用：fixture / 判据 / fixture.md")\n', encoding='utf-8')
+            reports = Path(tmp) / 'reports'
+            reports.mkdir()
+            proc = subprocess.run([sys.executable, str(runner)], cwd=root,
+                                  env={**os.environ, 'TMPDIR': str(reports),
+                                       'TEMP': str(reports), 'TMP': str(reports)},
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            self.assertEqual(history.read_bytes(), snapshot)
+            generated = list(reports.glob('*/route-regression-results.md'))
+            self.assertEqual(len(generated), 1, proc.stdout)
+            self.assertIn(f'结果已写入 {generated[0]}', proc.stdout)
+            self.assertIn('判定：**正确小节**', generated[0].read_text(encoding='utf-8'))
 
     def test_all_wrong_document_ids_fail(self):
         config = copy.deepcopy(self.config)
