@@ -293,6 +293,105 @@ printf '复跑产物目录 %s\n' "$recheck"
 | TXB_1 J2 端部铜边距 | 原始值 **0.24271287790885732 mm**，门限 0.24 mm，余约 **+2.713 μm** | `watch.J2.mm`。昨日任务给值 **0.242712678 mm** 的归属待核。 |
 | TXB_1 P 端接入替代探针 | **0.244399180 mm**，门限 0.24 mm，余 **+0.004399180 mm** | `watch.access.mm`。原零余量未独立核实，原探针和适用板版本待核。 |
 
+### TXB_1 P 端接入原零余量如何独立核实
+
+在新开的 Bash 中按顺序执行以下命令，后续步骤沿用步骤①设置的路径。证据等级为**主机 CAD，非实板**。可从终验板复算 J2 铜边距和 P 端替代探针，历史 P 端原零余量仍未独立核实。
+
+**① 锁定终验板**
+
+- **作用**　对实际 PCB 文件计算 SHA-256，与 `$E/repair2-sol-20261211.md` 第 125 行的候选板哈希核对。
+- **命令**
+
+```bash
+set -eo pipefail
+R=/data/home/pcb-pcie-20261206
+E="$R/fix5-inputs"
+F="$E/repair2-20261211/final-verification"
+pcb="$F/carrier-clean-sheet.kicad_pcb"
+sha=baf10a6ef58f4b2b4a0ecfa514b8ee9812b88524f6934909bf750ba5dd116c04
+printf '%s  %s\n' "$sha" "$pcb" | sha256sum -c -
+```
+
+- **预期输出**　终验 PCB 路径后显示 `OK`。
+- **判读**　哈希不匹配或文件不可读时，停在版本归属，不引用终验量测。当前 `fix3-inputs/candidate` 下的 PCB 与终验板同哈希，该目录名还曾用于其他版本。初修交接板和诊断时的交付板哈希前缀分别是 `a14da17a` 和 `4c0066a8`，见 `$E/repair-sol-20261211.md` 和 `$E/diagnosis-astra.md`。
+
+**② 从终验 PCB 重算两个已知探针**
+
+- **作用**　只调用归档检查器的内存量测函数 `measure()`，核对读数、层、UUID、限制对象和接入段集合。检查器的主程序会写回 `checks.json`，归档目录只用于读取。
+- **命令**
+
+```bash
+PYTHONPATH=/tmp/AppDir/shared/lib/python3.11/dist-packages \
+  /tmp/AppDir/bin/python3.11 -B - "$E" "$F" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+evidence, final = map(Path, sys.argv[1:])
+sys.path.insert(0, str(evidence / 'repair-20261211'))
+from check import measure
+
+saved = json.loads((final / 'checks.json').read_text())['watch']
+actual = json.loads(json.dumps(measure(final)['watch']))
+for key in ('J2', 'access', 'access_ids'):
+    assert actual[key] == saved[key], key
+print(actual['J2']['mm'], actual['access']['mm'], len(actual['access_ids']))
+PY
+```
+
+- **预期输出**　`0.24271287790885732 0.24439918027136742 8`。前两项单位为 mm，最后一项是替代探针选取的铜段数。
+- **判读**　输出对应 `$F/checks.json` 的 `watch.J2`、`watch.access` 和 `watch.access_ids`。若比对失败，停在报错字段。若缺少该 KiCad/Python 环境，停止 PCB 重算。需要继续查历史记录时，在新 Bash 重跑步骤①，再执行步骤③和④，并将从 JSON 取得的终验读数记为“仅回读归档，未从 PCB 重算”。
+
+两个已知探针的门限来自 `$E/repair-20261211/check.py` 中 `threshold` 的 `J2` 和 `access` 项，均为 `0.240 mm`。先用原值减门限，再换单位和舍入。
+
+| 读数归属 | 限制对象与余量 |
+|---|---|
+| 终验 J2 端部铜边距 `0.24271287790885732 mm` | `watch.J2` 为 F.Cu 上 P 线对 N 线。余 `+0.00271287790885732 mm`，即 `+2.71287790885732 μm`，显示为 `+2.713 μm`。摘要的 `0.242712878 mm` 是净距取九位小数的显示值。 |
+| 昨日任务给出的 J2 值 `0.242712678 mm` | 按昨日状态页所列 `0.240 mm` 门限计算，余 `+2.712678 μm`，取三位小数也为 `+2.713 μm`。原始量测、探针和板版本待核。 [昨日状态页](pcb-fix5-cad-status-2026-12-11.md) |
+| 终验 P 端接入替代探针 `0.24439918027136742 mm` | `watch.access` 为 F.Cu 上 P 线对 J2.33 地线。余 `+0.00439918027136742 mm`，显示为 `+0.004399180 mm`。`$E/repair2-sol-20261211.md` 的“TXB_1 P 端”行指此替代探针。 |
+
+**③ 查历史零值的来源**
+
+- **作用**　读取历史题给余量、指定基线的量测列表和原项复现标记。
+- **命令**
+
+```bash
+python3 - "$R/tune2-inputs/abc6777e-tight-watch.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+d = json.loads(Path(sys.argv[1]).read_text())
+print(d['required_reference']['TXB1_P_access_margin_mm'],
+      d['required_baseline_measurements'],
+      d['archive_diagnostic_only'][0]['TXB1_P_access_user_reference_reproduced'])
+PY
+```
+
+- **预期输出**　`0.0 [] False`。
+- **判读**　历史题给参考余量是 `0.0 mm`，归档里指定基线的量测列表为空，原项复现标记为假。按 `$R/evid-20261208-tune2.md` 的输入身份记录，`abc6777e` 仅用于核对历史任务所指定的 `pairs20.txt` MD5 前缀。原零余量的门限及其适用板仍待查。
+
+**④ 对照选段规则，确定原项的补证停点**
+
+- **作用**　查清两个已知探针各自选了哪些铜对象、如何计算净距，以及复算历史原项要找回哪些资料。
+- **命令**
+
+```bash
+sed -n '119,125p' "$E/diagnosis-astra.md"
+sed -n '89,104p;120,130p' "$R/fix4-inputs/measure.py"
+sed -n '79,84p' "$E/repair-20261211/check.py"
+```
+
+- **预期输出**　诊断表和 `watch()` 显示 J2 逐段比对 P/N 两组 F.Cu 端线。替代探针取 7 条 F.Cu P 接入段及 R21 首条 B.Cu P 段，排除本对 P/N，求到同层其他网铜的最小边距。检查器列出两项已知探针的门限。
+- **判读**　找回可识别的原板、原预检测点或可重建的选取规则、原门限及比较条件后，才在匹配的板上按原规则复算。缺任一项就逐项记录缺口。复算须输出限制对象、层、未舍入净距、门限和有符号余量。若确实算得零，记录“在该板、该原探针下恰达门限，余量为零”，再按找回的比较条件判定局部检查。
+
+**资深复核依据。** 用 `watch.J2` 和 `watch.access` 各自的 `ids` 对应 `objects` 定位限制线段。`objects[].ends_nm` 是端点坐标，`width_nm` 是线宽，单位均为 nm。对这两组线段，`Scene.measured()` 用中心线间最短距离减去两段各自的半线宽，再换算为 mm，得到铜边净距。`watch.access_ids` 可逐个核对替代探针的选段。
+
+**反例**
+
+- 从替代探针的正余量确认历史原零余量。两个探针的选取规则和适用门限需要各自的证据。`$R/evid-20261208-fix4.md` 中相对 R21 的 `0.000000000 mm` 仅表示同一替代探针的读数变化。
+- 从零余量直接作出通过或放行判断。恰达门限时，局部判定取决于原比较条件，整体和实板签核还需要下列证据。
+
 待补齐的四项签核证据为 **J2 采购来料凭证、受控客户图、装配书面许可、SSD 端链路训练**。当前停在归档候选工程的主机 CAD 复核阶段。**整体签核、实板签核均未通过，禁止制造、装配、上电。**
 
 ## 经验四层
