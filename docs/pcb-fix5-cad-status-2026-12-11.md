@@ -15,7 +15,7 @@
 
 | 来源 | 文件身份及适用范围 |
 |---|---|
-| fix5 终验候选板 | 本机 `repair2-20261211/final-verification/carrier-clean-sheet.kicad_pcb`，实测 SHA-256 `baf10a6ef58f4b2b4a0efca514b8ee9812b88524f6934909bf750ba5dd116c04`。终验 DRC（含原理图与 PCB 一致性）及下述可核实的板图量测对应这份板图。ERC 对应同目录的 `carrier-clean-sheet.kicad_sch`，SHA-256 为 `f49ead19694c19428e83b4a447d8e5ddde877e3c7e12f5cecb5a6660d555c378`。 |
+| fix5 终验候选板 | 本机 `repair2-20261211/final-verification/carrier-clean-sheet.kicad_pcb`，实测 SHA-256 `baf10a6ef58f4b2b4a0ecfa514b8ee9812b88524f6934909bf750ba5dd116c04`。终验 DRC（含原理图与 PCB 一致性）及下述可核实的板图量测对应这份板图。ERC 对应同目录的 `carrier-clean-sheet.kicad_sch`，SHA-256 为 `f49ead19694c19428e83b4a447d8e5ddde877e3c7e12f5cecb5a6660d555c378`。 |
 | 产品仓提交 | `manyangshen/pcb-carrier` 提交 `8deb0e5adb390cf906e091fac3ead7c5ebf31f85`。该提交实际修改的是 `product/jetson-carrier-v1/CLEAN_SHEET_IN_PROGRESS/carrier-clean-sheet.kicad_pcb`，提交中的该板文件与终验候选板 SHA-256 相同。该目录的原理图及项目文件哈希与终验副本不同，产品仓工程配置下的 DRC/ERC 结果归属待核。 |
 | 产品仓落板文件 | 同一提交的 `product/jetson-carrier-v1/jetson-orin-baseboard.kicad_pcb`，实测 SHA-256 `a715eb59182800d19bd77498ba22dd44a9bae4dad309d7678771b5d37e1c4c75`。它与候选板的 SHA-256 不同，造成内容差异的具体原因未核实。该文件对应的 DRC、板图量测及其配套原理图的 ERC 归属待核，需补充绑定到这些输入的报告和量测。 |
 
