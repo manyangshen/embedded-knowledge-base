@@ -82,6 +82,18 @@ def sections(body):
     return result
 
 
+def is_evaluation_artifact(relative):
+    """按仓库相对路径隔离历史题目、答案及评分，不屏蔽工程验证材料。"""
+    parts = relative.parts
+    if parts[0] == 'eval':
+        return True
+    if parts[0] == 'docs':
+        return relative.name.startswith(('batch-log-', 'quality-upgrade-eval-'))
+    if parts[0] == 'evidence':
+        return relative.name == 'scoring.md' or parts[1].startswith(('eval-', 'retest-'))
+    return parts[:2] == ('assistant', 'examples') and relative.name == 'run-record.md'
+
+
 def index():
     paths = []
     for directory, dirs, files in os.walk(ROOT):
@@ -90,11 +102,9 @@ def index():
                    and not (relative_dir == Path('.') and d == 'eval')]
         paths.extend(Path(directory) / name for name in files if name.endswith('.md'))
     for path in sorted(paths):
-        # 评测题、批次日志及运行记录不是知识文档，也不能作为检索答案。
+        # 在读取正文与建立词表之前过滤，不能只在打印前删掉评分结果。
         relative = path.relative_to(ROOT)
-        if (relative.parts[0] == 'eval' or
-                (relative.parts[0] == 'docs' and path.name.startswith('batch-log-')) or
-                any(part in {'.git', '.venv', 'node_modules', '__pycache__'} for part in path.parts)):
+        if is_evaluation_artifact(relative):
             continue
         try:
             text = path.read_text(encoding='utf-8')
