@@ -23,7 +23,7 @@
 | --- | --- |
 | DG | NVIDIA Jetson Orin NX / Orin Nano Product Design Guide，DG-10931-001 v1.5。 [模块设计指南](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) |
 | SP | NVIDIA Jetson Orin Nano Developer Kit Carrier Board Specification，SP-11324-001 v1.3。J2 的对照对象为 J11 x4，表 2-7。 [开发板规格](https://developer.nvidia.com/downloads/assets/embedded/secure/jetson/orin_nano/docs/jetson_orin_nano_devkit_carrier_board_specification_sp.pdf) |
-| V5、V2 | 产品提交 1788fa5 的 `requirements/v5-frozen-design-input.md` 与 `requirements/v2.md`，冒号后的数字为行号。 [V5](/data/home/pcb-carrier/requirements/v5-frozen-design-input.md) · [V2](/data/home/pcb-carrier/requirements/v2.md) |
+| V5、V2 | 产品提交 1788fa5 的 `requirements/v5-frozen-design-input.md` 与 `requirements/v2.md`，冒号后的数字为行号。 这两份文件属于产品仓库，未随知识库归档。 |
 | TE | TE 2309413-1 官方产品页 « PCB Mount Retention Type » 条目及产品图纸号。 [TE 连接器资料](https://www.te.com/en/product-2309413-1.html) |
 | R2-REVIEW | 输入提交 405e640 的 [第二轮独立复核](../../docs/quality-upgrade-round2-signoff-review-2026-12-04.md) |
 

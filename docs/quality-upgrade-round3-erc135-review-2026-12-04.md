@@ -29,7 +29,7 @@
 
 ## 2. ERC-130 的关闭依据　通过（限 5 V SoM 候选）
 
-DG-10931-001 v1.5 第 18 页 §6.1 规定载板须支持 5 V，支持扩展 VDD_IN 的载板才需要在第 217 脚上拉并按模块标识选择电压。SP-11324-001 v1.3 第 1 页另有固定 5 V、载板不装 MODULE_ID 上拉的实例。产品提交 `1788fa5` 的 V5 第 15 行将 12 V 列为板级输入，拟经转换向 SoM 供 5 V。在该方案下，J15.217 可以标 NC。若引入宽压供电，必须重审识别与切换。实际 5 V 源仍由 ERC-153 追踪。[NVIDIA 模块设计指南](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · [NVIDIA 开发板规格](https://developer.nvidia.com/embedded/downloads#?search=Jetson%20Orin%20Nano%20Developer%20Kit%20Carrier%20Board%20Specification) · [V5 第 15 行](../evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/requirements/v5-frozen-design-input.md#L15)
+DG-10931-001 v1.5 第 18 页 §6.1 规定载板须支持 5 V，支持扩展 VDD_IN 的载板才需要在第 217 脚上拉并按模块标识选择电压。SP-11324-001 v1.3 第 1 页另有固定 5 V、载板不装 MODULE_ID 上拉的实例。产品提交 `1788fa5` 的 V5 第 15 行将 12 V 列为板级输入，拟经转换向 SoM 供 5 V。在该方案下，J15.217 可以标 NC。若引入宽压供电，必须重审识别与切换。实际 5 V 源仍由 ERC-153 追踪。[NVIDIA 模块设计指南](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · [NVIDIA 开发板规格](https://developer.nvidia.com/embedded/downloads#?search=Jetson%20Orin%20Nano%20Developer%20Kit%20Carrier%20Board%20Specification) · [V5 第 15 行](../evidence/signoff-r4-20261204/follow-up/frozen-input/product-input-1788fa5/requirements/v5-frozen-design-input.md)
 
 修复前诊断为 `pin_not_connected`，对象 `db93ce94-1943-4761-a352-76b618680302`，J15.217 `GND(MODULE_ID)`，位置 (104.14, 133.35) mm。三轮补丁只在该坐标增加一个 NC，标记总数 39 → 40。前后 220 个网名及全部引脚成员一致。唯一的类型变化发生在该单端点，由 `passive` 变为 `passive+no_connect`。ERC 对象差集减少 1、增加 0。[三轮补丁](../evidence/erc135-r3-20261204/patches/round3.patch) · [网表对照](../evidence/erc135-r3-20261204/verification.json)
 

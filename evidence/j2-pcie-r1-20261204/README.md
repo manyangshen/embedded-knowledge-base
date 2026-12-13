@@ -50,9 +50,9 @@ RX0 是无串接器件的已布直连对。P 腿从 J15.133（板文件 37965–
 | RX0 / J2 PCIe 专用规则 | **缺失**。无专用差分线宽或间距上下限、未耦合长度上限、等长目标或偏斜上限。严重度字段和调线形状参数未给出限值 | `carrier-clean-sheet.kicad_dru:1–6` 全文；`.kicad_pro:72,85–86,102,120,209–236,273–300,327–332` |
 | 板边和连接器焊盘 | 铜至板边 **1.000 mm**；J2 同一个封装内的焊盘对最小净距 **0.150 mm**。由 KiCad 检查，焊盘对规则的两端都须是 Pad | `carrier-clean-sheet.kicad_dru:2,4–6` |
 
-知识库要求按网络、层、走线、过孔和端点追溯完整路径，披露长度口径，重填后按对象逐条对比 DRC。参考 [通道追踪检查单第 7–10、15–18、24 行](../../docs/deep/pcb-channel-change-review.md#L7) 和 [高速接口端点审计第 3–11 行](../../docs/pcb-endpoint-and-reference-scope.md#L3)。
+知识库要求按网络、层、走线、过孔和端点追溯完整路径，披露长度口径，重填后按对象逐条对比 DRC。参考 [通道追踪检查单第 7–10、15–18、24 行](../../docs/deep/pcb-channel-change-review.md) 和 [高速接口端点审计第 3–11 行](../../docs/pcb-endpoint-and-reference-scope.md)。
 
-早期 J2 边界删线证据来自另一块上游工程，其 `85Ohm-diff_PCIE` 规则内层首选线宽/间距为 0.160/0.138 mm，外层为 0.155/0.144 mm，未耦合 2 mm 上限写在注释中。当前产品没有该网类或规则匹配，所以这组历史值不参与本轮判定。参考 [历史 J2 README 第 3、17–23 行](../pcb-engineering-20261203/j2/README.md#L3) 和 [历史规则第 106–125 行](../pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_dru#L106)。
+早期 J2 边界删线证据来自另一块上游工程，其 `85Ohm-diff_PCIE` 规则内层首选线宽/间距为 0.160/0.138 mm，外层为 0.155/0.144 mm，未耦合 2 mm 上限写在注释中。当前产品没有该网类或规则匹配，所以这组历史值不参与本轮判定。参考 [历史 J2 README 第 3、17–23 行](../pcb-engineering-20261203/j2/README.md) 和 [历史规则第 106–125 行](../pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_dru#L106)。
 
 ## 端点图、长度和候选违规
 

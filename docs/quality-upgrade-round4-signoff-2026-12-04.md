@@ -24,7 +24,7 @@
 | 全严重度重填 DRC 退出码 | 5 | 0 | **0** |
 | 全严重度 ERC 退出码 | 5 | 5 | **5** |
 
-产品原文件的 DRC 在只读目录运行，在内存中重填。该列的参考面筛查读取产品 PCB 已保存的地铜。两组候选的参考面筛查均读取本次重填并保存的 PCB。[产品原文件实测](../evidence/signoff-r4-20261204/product-existing/) · [三补丁基线](../evidence/signoff-r4-20261204/before/) · [第四轮候选实测](../evidence/signoff-r4-20261204/after/)
+产品原文件的 DRC 在只读目录运行，在内存中重填。该列的参考面筛查读取产品 PCB 已保存的地铜。两组候选的参考面筛查均读取本次重填并保存的 PCB。[产品原文件实测](../evidence/signoff-r4-20261204/product-existing/drc-refill.json) · [三补丁基线](../evidence/signoff-r4-20261204/before/exit-status.txt) · [第四轮候选实测](../evidence/signoff-r4-20261204/after/exit-status.txt)
 
 ## ERC 决策
 
@@ -67,7 +67,7 @@
 | 原参考面筛查 | 417 段，跳过圆弧 0，未覆盖 605／13,524，基线 1,852／13,144。FAIL，退出 1 |
 | PCIe 平面长度差，mm | RX0 0、RX1 0、RX2 0.000001、RX3 0.000001、TX0 0.000001、TX1 0.000001、TX2 0、TX3 0.067861、CLK 0.000001。九对均 ≤0.15 |
 
-Astra 的 118 项基线仍可重放。此轮从归档的 90 项、605 个未覆盖点的候选继承已验证的走线与恢复跳线，再按厂商依据关闭 75 项。用户列出的七个差值与本次输入文件的逐焊盘路径测量略有出入，实际输入和最终值已入档。第一轮调长暴露了在无项目文件的临时路径保存会引入 KiCad 默认规则，以及 J2 NPTH 避让不足，已用原项目文件和补充 NPTH 几何约束修正。附加地铜试验未降低未覆盖点，未进入产品提交。原筛查保留全部钻孔采样，仍需改进实物回流。平面等长仅度量连续铜线路径，过孔时延、差分耦合、阻抗、回流与 SI/PI 仍未通过验收。 [逐项 ERC](../evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv) · [落仓版复跑](../evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/) · [原项目差分路径复核](../evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/route-audit.json)
+Astra 的 118 项基线仍可重放。此轮从归档的 90 项、605 个未覆盖点的候选继承已验证的走线与恢复跳线，再按厂商依据关闭 75 项。用户列出的七个差值与本次输入文件的逐焊盘路径测量略有出入，实际输入和最终值已入档。第一轮调长暴露了在无项目文件的临时路径保存会引入 KiCad 默认规则，以及 J2 NPTH 避让不足，已用原项目文件和补充 NPTH 几何约束修正。附加地铜试验未降低未覆盖点，未进入产品提交。原筛查保留全部钻孔采样，仍需改进实物回流。平面等长仅度量连续铜线路径，过孔时延、差分耦合、阻抗、回流与 SI/PI 仍未通过验收。 [逐项 ERC](../evidence/signoff-r4-20261204/follow-up/frozen-input/erc-decisions.csv) · [落仓版复跑](../evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/exit-status.txt) · [原项目差分路径复核](../evidence/signoff-r4-20261204/follow-up/frozen-input/06-committed/route-audit.json)
 
 ### 未决条目
 

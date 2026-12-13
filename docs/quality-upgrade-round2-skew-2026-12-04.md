@@ -15,9 +15,9 @@ J2 的冻结设计为 **PCIe Gen3 x4**。载板数据差分对的对内偏斜上
 | 检索位置 | 核对结果 |
 | --- | --- |
 | 知识库 `877235a` 的 `sources/` 全目录 | 检索 PCIe、PCI Express、Jetson、intra-pair、skew、偏斜、等长，均无命中。 |
-| 知识库 PCIe 条目与工程记录 | [通道追踪检查单第 7–17 行](deep/pcb-channel-change-review.md#L7)要求逐网追踪与度量偏斜。[高速接口端点审计第 3–15 行](pcb-endpoint-and-reference-scope.md#L3)提供端点、参考铜及规则核查方法。[首轮记录](../evidence/j2-pcie-r1-20261204/README.md)记载了原板测量值与项目规则缺口。[上游 PCIe 规则第 106–125 行](../evidence/pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_dru#L106)的 `diff_pair_uncoupled (max 2mm)` 是未耦合长度注释。 |
+| 知识库 PCIe 条目与工程记录 | [通道追踪检查单第 7–17 行](deep/pcb-channel-change-review.md)要求逐网追踪与度量偏斜。[高速接口端点审计第 3–15 行](pcb-endpoint-and-reference-scope.md)提供端点、参考铜及规则核查方法。[首轮记录](../evidence/j2-pcie-r1-20261204/README.md)记载了原板测量值与项目规则缺口。[上游 PCIe 规则第 106–125 行](../evidence/pcb-engineering-20261203/j2/jetson-orin-baseboard.kicad_dru#L106)的 `diff_pair_uncoupled (max 2mm)` 是未耦合长度注释。 |
 | `/data/home/pcb-carrier/`，产品提交 `1788fa55d97664eec6176f79e6aa9ae866259cd1` | 检索 `requirements/`、`product/`、`product-preliminary/`、`evidence/` 和上游参考工程的文档与 KiCad 规则。`requirements/v5-frozen-design-input.md` 第 5–6 行指定 **Jetson Orin Nano 8GB P3767** 及“**M.2 2280 Key M，PCIe Gen3 x4**”。第 3 行说明 v5 取代冲突的旧输入，`requirements/v6-product-contract.md` 第 3 行沿用 v5 硬件配置。 |
-| 产品端点与板级规则 | `evidence/step3-pcie-source-audit-20261203/README.md` 第 7–9 行以开发板规格 SP-11324-001 表 2-7 核对四通道，`evidence/step3-controls-rules-20261203/README.md` 第 5–9 行记录 PCIe0 Root Port。原始 PCB 的 J2 焊盘确认 RX0–3、TX0–3 和 REFCLK 的映射。`carrier-clean-sheet.kicad_dru` 第 1–6 行只有板边与焊盘净距规则，`carrier-clean-sheet.kicad_pro` 第 120 行是偏斜诊断严重度，第 219–226 行是调线几何参数。两者均没有偏斜上限。 [原始 PCB 的 J2 焊盘与网络](../evidence/j2-pcie-r1-20261204/README.md#L27) |
+| 产品端点与板级规则 | `evidence/step3-pcie-source-audit-20261203/README.md` 第 7–9 行以开发板规格 SP-11324-001 表 2-7 核对四通道，`evidence/step3-controls-rules-20261203/README.md` 第 5–9 行记录 PCIe0 Root Port。原始 PCB 的 J2 焊盘确认 RX0–3、TX0–3 和 REFCLK 的映射。`carrier-clean-sheet.kicad_dru` 第 1–6 行只有板边与焊盘净距规则，`carrier-clean-sheet.kicad_pro` 第 120 行是偏斜诊断严重度，第 219–226 行是调线几何参数。两者均没有偏斜上限。 [原始 PCB 的 J2 焊盘与网络（源码第 27 行）](../evidence/j2-pcie-r1-20261204/README.md) |
 | NVIDIA 原厂资料 | 模块指南 §3.1 印刷第 9 页确认 NVMe 可经 PCIe0 x4（C4、UPHY0 lanes 7–4）连接。§7.2.1 表 7-10 给出 Gen3/Gen4 载板布线要求。Jetson Linux r36.3 的 PCIe Controller Features 确认 Orin Nano 支持至 Gen3、C4 支持 x4。核对使用 NVIDIA 官方 PDF 的索引正文和原厂 HTML。 [模块设计指南](https://developer.nvidia.com/downloads/jetson-orin-nx-series-nano-series-design-guide) · [Jetson Linux r36.3](https://docs.nvidia.com/jetson/archives/r36.3/DeveloperGuide/HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html#pcie-controller-features) |
 
 ## 限值原文与检查口径
@@ -41,7 +41,7 @@ NVIDIA `Jetson-Orin-NX-Nano-Design-Guide_DG-10931-001_v1.5.pdf`，§7.2.1 *PCIe 
 
 ## 原始板复跑
 
-在知识库根目录以 Python **3.13.5** 运行。PCB、工程、规则和原理图均逐字节匹配产品提交 `1788fa5`，复跑前后四个源文件的 SHA-256 一致，并与首轮记录相符。原始 PCB SHA-256 为 `5925439af7175d7157183853117303d93822262ad0d08a1a7650ca57b48f99e5`。 [首轮输入散列](../evidence/j2-pcie-r1-20261204/README.md#L17)
+在知识库根目录以 Python **3.13.5** 运行。PCB、工程、规则和原理图均逐字节匹配产品提交 `1788fa5`，复跑前后四个源文件的 SHA-256 一致，并与首轮记录相符。原始 PCB SHA-256 为 `5925439af7175d7157183853117303d93822262ad0d08a1a7650ca57b48f99e5`。 [首轮输入散列（源码第 17 行）](../evidence/j2-pcie-r1-20261204/README.md)
 
 ```bash
 product=/data/home/pcb-carrier/product/jetson-carrier-v1/CLEAN_SHEET_IN_PROGRESS

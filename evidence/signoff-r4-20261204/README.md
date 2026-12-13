@@ -14,11 +14,11 @@
 | --- | --- |
 | [erc-decisions.csv](erc-decisions.csv) | 134 项逐项决策、ERC 对象 UUID、引脚、坐标、出处、实际修改和开放原因 |
 | [erc-reconciliation.json](erc-reconciliation.json) | 逐对象对账、计数和网表变化 |
-| [before/](before/) | 产品 HEAD 加第二轮、第三轮和 RX0 三份补丁后的报告 |
-| [after/](after/) | 16 个新增 NC 和八层专用地层试布后的报告，含换层清单、补接路径和 RX0 复测 |
+| [before/exit-status.txt](before/exit-status.txt) | 产品 HEAD 加第二轮、第三轮和 RX0 三份补丁后的报告 |
+| [after/exit-status.txt](after/exit-status.txt) | 16 个新增 NC 和八层专用地层试布后的报告，含换层清单、补接路径和 RX0 复测 |
 | [pcie-route-audit.json](pcie-route-audit.json) | 29 个 PCIe 数据、时钟、控制网的端点及前后走线几何 |
-| [island-probe/](island-probe/) | 仅在隔离副本保留填充孤岛后的 DRC 和原筛查输出 |
-| [product-existing/](product-existing/) | 原产品目录直接复跑的报告、挂载和文件散列 |
+| [island-probe/reference-screen.json](island-probe/reference-screen.json) | 仅在隔离副本保留填充孤岛后的 DRC 和原筛查输出 |
+| [product-existing/drc-refill.json](product-existing/drc-refill.json) | 原产品目录直接复跑的报告、挂载和文件散列 |
 | [product-commit.txt](product-commit.txt) | 原产品 HEAD 及本轮落盘状态 |
 | [candidate.patch](candidate.patch) | 针对产品原 HEAD 的原理图、PCB 差异 |
 | [SHA256SUMS](SHA256SUMS) | 本目录证据文件清单及散列 |
