@@ -1,0 +1,104 @@
+{
+  "inputs": {
+    "Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod": "66d19a05537470196c6e26ac958d0c87c0477afa132ba4d3ca578c3ec51ffa7f",
+    "Device-local.kicad_sym": "533df5a016c224a83701e2e66b767864f39fc44c972a2a4f821987f1fd99573e",
+    "Jumper-local.kicad_sym": "050bb6e8e4ae1bcd436e72ebf05b142cae5d6a6414e0cde938e0e7a7af526f20",
+    "Jumper.pretty/SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm.kicad_mod": "583bdfa61b7b56e3df937aed02e98a6ff9507205cc10daf93b081b232b7c9b30",
+    "MountingHole.pretty/MountingHole_3.2mm_M3.kicad_mod": "b6bf151c07513b25ba9612fc6f27438167b73eaf646c0988c376a16af782bc2b",
+    "README.md": "e0328dc38ac385ddcf8802d3b08212ea866c8f4c31922aac7cae8723b8e6c160",
+    "antmicro-footprints.pretty/Bus_M.2_Socket_Key_M_TE_1-2199230-6.kicad_mod": "b74835caf6b65f22f5ae2e64c8a538e7b4796ea97851100da5b3e9732efba500",
+    "antmicro-footprints.pretty/TE_2309413.kicad_mod": "4c941ece55f2bdaea5d75f22bb5460c4c74145ae2a78e69f970556e21aeee98c",
+    "antmicroPciConnectors.kicad_sym": "79bcfd61c0a4b05b02929a3a9cd359caca76659e13fe6713bb6bc5e53fa993c3",
+    "antmicroSoMConnectors.kicad_sym": "d86f09a6400cb352238eb0f77ebf7f786465d85ffe36882437b7491af120c242",
+    "board-config.json": "c0659f8e10205ad37df3b8e02656c31b6f0fa3d0bd2960fed6f6e018b578bc84",
+    "bom-incomplete.csv": "94fdb3a71e8c6ace51cd9f19f3f1acd3886f48e1c47dab39c7a3c4ab78650d9b",
+    "carrier-clean-sheet.kicad_dru": "0754d7f6ac16ff73c2f17a1e8dacb951d1c3af3bb20669a88301b97595ddc0dd",
+    "carrier-clean-sheet.kicad_pcb": "baf10a6ef58f4b2b4a0ecfa514b8ee9812b88524f6934909bf750ba5dd116c04",
+    "carrier-clean-sheet.kicad_pro": "e9fe57789e3ab3d1ce3042313831c6f9d96e8ba8cb78830aed9708d23739cc27",
+    "carrier-clean-sheet.kicad_sch": "a33cb27239c7c04ae0398550ff8e6065bb7f57c8e8872559c58dbb131ba0c758",
+    "fp-lib-table": "cccf694381d6fb282a9e9db6d0ef3aee21739e5ae2a54f87256793feb4dde1c7",
+    "r5-local.kicad_sym": "06d97c3488035430a94a8bb698605a2f01a11f186385693323a376c4cd5e82ad",
+    "r5.pretty/BarrelJack_Horizontal.kicad_mod": "dabae1eb824b47f8565afa86ff93f2f5f473e1eaf02cab77eae4090f77e4e6f4",
+    "r5.pretty/CP_Radial_D10.0mm_P5.00mm.kicad_mod": "9d9997d54ed746a52e212af51c3c6a4e3e3e7eba9696d8b5cf606ca29ff429b0",
+    "r5.pretty/C_0603_1608Metric.kicad_mod": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
+    "r5.pretty/C_1206_3216Metric.kicad_mod": "b2e4a08e3aaf40bc587090190c0e3969e962d7ae962c172cce0581ae8327651c",
+    "r5.pretty/D_SMB.kicad_mod": "e25e9f4acef5b55585afebc48c685e151fd0d2f33a5c3c61f9fdf0389e19ae67",
+    "r5.pretty/Fuse_1206_3216Metric.kicad_mod": "8f4307d8c771db71526ed8ccf7c762824636660adec3635905932cc5e1d02280",
+    "r5.pretty/L_Coilcraft_XAL6060-XXX.kicad_mod": "5d27dc6b6b402bcbbe858a0606c8fcb585007cf04b3635392f9e3d253306936a",
+    "r5.pretty/Oscillator_SMD_SeikoEpson_SG210-4Pin_2.5x2.0mm.kicad_mod": "44ded0dfd8f03d196841525350a87de9029021b89c1e86aeadc1a9a21b7dd446",
+    "r5.pretty/PinHeader_1x08_P2.54mm_Vertical.kicad_mod": "a3487a12dc87702385d7c9d219d8e1dff23f5bd4d263be9d8ce0507ebf77b0df",
+    "r5.pretty/R_0603_1608Metric.kicad_mod": "7190ac4a00125b807e54129ef0d87d87f2a658eeb74d025a7028203419b09f23",
+    "r5.pretty/SOIC-14_3.9x8.7mm_P1.27mm.kicad_mod": "a885b619b22880c9559522d2bf865b059d80453b95a98defc9e6ceef284da1fc",
+    "r5.pretty/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm.kicad_mod": "a7971720bdda0353306df93e5fd71765420f318659baa75f0dc1e7a40c1d2eca",
+    "r5.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod": "074ecb2092b24fa4b4b9cdd7c926fc587b0d7d6d21e7341e57935fd42d36894f",
+    "r5.pretty/SOT-23-6.kicad_mod": "f341c73aac9dcb553456f68bf3fee3d26eb14acf6d8a1cae82b50418fe1d71ca",
+    "r5.pretty/SOT-23.kicad_mod": "0d88c86c1b6d8c1aae4aa8c09386264c089d4451a128b6ccd63ed253f4300b15",
+    "r5.pretty/SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010.kicad_mod": "6ce3c37c7de226c62e8b9c16caa68fa5c7ed4e681af43c7aedf7bcd71fc0adcc",
+    "r5.pretty/USB_Micro-B_Molex-105017-0001.kicad_mod": "48779302dd95768f94970b4be6a10499a061feaea33f972a565d7953b0866540",
+    "r5.pretty/VSSOP-8_2.3x2mm_P0.5mm.kicad_mod": "dca72da69de3263affb64fd1abd218db3cf30ff727c784b3f02c8c588a2875a8",
+    "sym-lib-table": "f4b498d621de1fd5cc1245d42eb4cecaf7833f82e4291e3ac9e834e6021bc0ac"
+  },
+  "reports": {
+    "drc": {
+      "args": [
+        "pcb",
+        "drc",
+        "--schematic-parity",
+        "--all-track-errors",
+        "--format",
+        "json",
+        "--severity-all",
+        "--exit-code-violations",
+        "-o",
+        "../drc.json",
+        "carrier-clean-sheet.kicad_pcb"
+      ],
+      "counts": {
+        "schematic_parity": 16,
+        "unconnected_items": 0,
+        "violations": 87
+      },
+      "exit": 5,
+      "ignored_checks": [],
+      "sha256": "beee9ca264ef1aaf00e9dd184f6dfb03a27dfe86a0897d23efe897e993c41971"
+    },
+    "erc": {
+      "args": [
+        "sch",
+        "erc",
+        "--format",
+        "json",
+        "--severity-all",
+        "--exit-code-violations",
+        "-o",
+        "../erc.json",
+        "carrier-clean-sheet.kicad_sch"
+      ],
+      "counts": {
+        "erc": 0
+      },
+      "exit": 0,
+      "ignored_checks": [
+        {
+          "description": "Global label only appears once in the schematic",
+          "key": "single_global_label"
+        },
+        {
+          "description": "Four connection points are joined together",
+          "key": "four_way_junction"
+        },
+        {
+          "description": "SPICE model issue",
+          "key": "simulation_model_issue"
+        },
+        {
+          "description": "Assigned footprint doesn't match footprint filters",
+          "key": "footprint_filter"
+        }
+      ],
+      "sha256": "59151cf3127a890cccd7a98ff014021a5677a1f7b7c5cda4c637e15a64836ca7"
+    }
+  },
+  "stem": "carrier-clean-sheet",
+  "version": "10.0.8"
+}

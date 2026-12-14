@@ -1,0 +1,2259 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-14T02:34:40",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "Pad net (/PCIE0_RX3_P) doesn't match net given by schematic (/PCIE0_RX3_N)",
+            "items": [
+                {
+                    "description": "Pad 5 [/PCIE0_RX3_P] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 42.253
+                    },
+                    "uuid": "1865c62a-9a47-4950-902e-1c1abc7b1393"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/PCIE0_RX3_N) doesn't match net given by schematic (/PCIE0_RX3_P)",
+            "items": [
+                {
+                    "description": "Pad 7 [/PCIE0_RX3_N] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 41.752
+                    },
+                    "uuid": "2c48e994-7dbf-4c94-8e6e-47f5553d333e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/C_PCIE0_TX3_P) doesn't match net given by schematic (/C_PCIE0_TX3_N)",
+            "items": [
+                {
+                    "description": "Pad 11 [/C_PCIE0_TX3_P] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 40.752
+                    },
+                    "uuid": "a699f202-64c8-47dc-aded-bbd412a2aa4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/C_PCIE0_TX3_N) doesn't match net given by schematic (/C_PCIE0_TX3_P)",
+            "items": [
+                {
+                    "description": "Pad 13 [/C_PCIE0_TX3_N] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 40.252
+                    },
+                    "uuid": "f93c79f1-cf7c-4dae-8942-ac5d10a90891"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/PCIE0_RX2_P) doesn't match net given by schematic (/PCIE0_RX2_N)",
+            "items": [
+                {
+                    "description": "Pad 17 [/PCIE0_RX2_P] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 39.252
+                    },
+                    "uuid": "0f53da57-c2f2-4a17-9c84-4721f03f7c5b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/PCIE0_RX2_N) doesn't match net given by schematic (/PCIE0_RX2_P)",
+            "items": [
+                {
+                    "description": "Pad 19 [/PCIE0_RX2_N] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 38.752
+                    },
+                    "uuid": "8afd7329-9945-437d-948d-65733184cf98"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/C_PCIE0_TX2_P) doesn't match net given by schematic (/C_PCIE0_TX2_N)",
+            "items": [
+                {
+                    "description": "Pad 23 [/C_PCIE0_TX2_P] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 37.751
+                    },
+                    "uuid": "02b47bc1-afee-4916-9456-1f16683a0a46"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/C_PCIE0_TX2_N) doesn't match net given by schematic (/C_PCIE0_TX2_P)",
+            "items": [
+                {
+                    "description": "Pad 25 [/C_PCIE0_TX2_N] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 37.251
+                    },
+                    "uuid": "e0e66597-2841-4626-9e8b-518715c6adc6"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/PCIE0_RX1_P) doesn't match net given by schematic (/PCIE0_RX1_N)",
+            "items": [
+                {
+                    "description": "Pad 29 [/PCIE0_RX1_P] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 36.251
+                    },
+                    "uuid": "cd9b9acf-134d-4073-b376-405bf2718315"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/PCIE0_RX1_N) doesn't match net given by schematic (/PCIE0_RX1_P)",
+            "items": [
+                {
+                    "description": "Pad 31 [/PCIE0_RX1_N] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 35.752
+                    },
+                    "uuid": "978309ea-8ccf-4fb4-9388-0358a01e4b59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/C_PCIE0_TX1_P) doesn't match net given by schematic (/C_PCIE0_TX1_N)",
+            "items": [
+                {
+                    "description": "Pad 35 [/C_PCIE0_TX1_P] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 34.751
+                    },
+                    "uuid": "5c603b7d-dfb5-4e94-854d-64ec02aa8198"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/C_PCIE0_TX1_N) doesn't match net given by schematic (/C_PCIE0_TX1_P)",
+            "items": [
+                {
+                    "description": "Pad 37 [/C_PCIE0_TX1_N] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 34.251
+                    },
+                    "uuid": "89345e6b-5970-460d-bc9b-4e482dec1604"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/PCIE0_RX0_P) doesn't match net given by schematic (/PCIE0_RX0_N)",
+            "items": [
+                {
+                    "description": "Pad 41 [/PCIE0_RX0_P] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 33.252
+                    },
+                    "uuid": "98efd223-8b8c-48db-abdb-f2fdb6772fb4"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/PCIE0_RX0_N) doesn't match net given by schematic (/PCIE0_RX0_P)",
+            "items": [
+                {
+                    "description": "Pad 43 [/PCIE0_RX0_N] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 32.751
+                    },
+                    "uuid": "cce44002-ca71-4540-91ea-4a50db359138"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/C_PCIE0_TX0_P) doesn't match net given by schematic (/C_PCIE0_TX0_N)",
+            "items": [
+                {
+                    "description": "Pad 47 [/C_PCIE0_TX0_P] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 31.751
+                    },
+                    "uuid": "9f426426-08cf-437c-b88a-489c6838a7de"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (/C_PCIE0_TX0_N) doesn't match net given by schematic (/C_PCIE0_TX0_P)",
+            "items": [
+                {
+                    "description": "Pad 49 [/C_PCIE0_TX0_N] of J2 on F.Cu",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 31.251
+                    },
+                    "uuid": "d7d1c38b-f263-4c42-98db-26a918db0216"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        }
+    ],
+    "source": "carrier-clean-sheet.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1980 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In2.Cu, length 3.1460 mm",
+                    "pos": {
+                        "x": 41.78,
+                        "y": 8.3
+                    },
+                    "uuid": "67a5ecb2-4d53-43b3-be21-1937bd1d1ebc"
+                },
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In2.Cu, length 3.0428 mm",
+                    "pos": {
+                        "x": 42.23,
+                        "y": 8.3
+                    },
+                    "uuid": "d32e9851-036f-4232-802f-a8ae975104f3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1956 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In2.Cu, length 0.2282 mm",
+                    "pos": {
+                        "x": 59.836253,
+                        "y": 41.997978
+                    },
+                    "uuid": "488b1e16-97f7-47ba-9563-ca8ae169e17b"
+                },
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In2.Cu, length 0.4850 mm",
+                    "pos": {
+                        "x": 60.052781,
+                        "y": 41.666618
+                    },
+                    "uuid": "8adbd6ba-80b1-44cc-a708-60294ddd06c0"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1470 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In2.Cu, length 3.8003 mm",
+                    "pos": {
+                        "x": 69.74975,
+                        "y": 42.2275
+                    },
+                    "uuid": "36c9e0a9-7ed0-46c7-8ee6-121a8c69c922"
+                },
+                {
+                    "description": "Via [/PCIE0_RX3_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 72.95,
+                        "y": 41.752
+                    },
+                    "uuid": "cd202912-5675-43c9-aabc-297d876cc76f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1475 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In2.Cu, length 0.4850 mm",
+                    "pos": {
+                        "x": 60.052781,
+                        "y": 41.666618
+                    },
+                    "uuid": "8adbd6ba-80b1-44cc-a708-60294ddd06c0"
+                },
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In2.Cu, length 35.0847 mm",
+                    "pos": {
+                        "x": 43.247574,
+                        "y": 11.082712
+                    },
+                    "uuid": "e583eef4-c704-485c-a25e-51d328304ee2"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1548 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In2.Cu, length 2.9001 mm",
+                    "pos": {
+                        "x": 42.005,
+                        "y": 4.2
+                    },
+                    "uuid": "6c7f2f1c-b093-41d9-ab52-992b14657682"
+                },
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In2.Cu, length 1.3387 mm",
+                    "pos": {
+                        "x": 41.53,
+                        "y": 4.2
+                    },
+                    "uuid": "f94fe502-8f06-4b2a-891f-15df92c3d949"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1548 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In2.Cu, length 0.6371 mm",
+                    "pos": {
+                        "x": 42.52,
+                        "y": 3.825
+                    },
+                    "uuid": "47f26941-d76a-4126-acf4-3bbf565d3b45"
+                },
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In2.Cu, length 1.3387 mm",
+                    "pos": {
+                        "x": 41.53,
+                        "y": 4.2
+                    },
+                    "uuid": "f94fe502-8f06-4b2a-891f-15df92c3d949"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1492 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In2.Cu, length 0.2077 mm",
+                    "pos": {
+                        "x": 60.232775,
+                        "y": 41.77021
+                    },
+                    "uuid": "3c22a8f2-786e-4501-8584-8cbb0418c1ad"
+                },
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In2.Cu, length 7.4678 mm",
+                    "pos": {
+                        "x": 60.031247,
+                        "y": 42.11657
+                    },
+                    "uuid": "434e3bb0-c79d-415a-a7ce-578fc62efb7f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1956 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In2.Cu, length 0.2077 mm",
+                    "pos": {
+                        "x": 60.232775,
+                        "y": 41.77021
+                    },
+                    "uuid": "3c22a8f2-786e-4501-8584-8cbb0418c1ad"
+                },
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In2.Cu, length 0.2282 mm",
+                    "pos": {
+                        "x": 59.836253,
+                        "y": 41.997978
+                    },
+                    "uuid": "488b1e16-97f7-47ba-9563-ca8ae169e17b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1980 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In2.Cu, length 1.2258 mm",
+                    "pos": {
+                        "x": 41.98,
+                        "y": 7.1
+                    },
+                    "uuid": "0e74235b-b723-45ba-8c20-456881206737"
+                },
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In2.Cu, length 3.1460 mm",
+                    "pos": {
+                        "x": 41.78,
+                        "y": 8.3
+                    },
+                    "uuid": "67a5ecb2-4d53-43b3-be21-1937bd1d1ebc"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1475 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In2.Cu, length 0.2077 mm",
+                    "pos": {
+                        "x": 60.232775,
+                        "y": 41.77021
+                    },
+                    "uuid": "3c22a8f2-786e-4501-8584-8cbb0418c1ad"
+                },
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In2.Cu, length 35.0847 mm",
+                    "pos": {
+                        "x": 43.247574,
+                        "y": 11.082712
+                    },
+                    "uuid": "e583eef4-c704-485c-a25e-51d328304ee2"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1329 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX3_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.52,
+                        "y": 3.825
+                    },
+                    "uuid": "8a39ec18-7403-4098-9c5d-f98f6daf0bcd"
+                },
+                {
+                    "description": "Via [/PCIE0_RX3_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.42,
+                        "y": 3.2
+                    },
+                    "uuid": "e303f5dd-953b-4a07-a01f-03bb23997561"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1492 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on In2.Cu, length 0.4868 mm",
+                    "pos": {
+                        "x": 59.996366,
+                        "y": 41.34463
+                    },
+                    "uuid": "0385c3ac-da18-4fe7-8ce5-9a976b113635"
+                },
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In2.Cu, length 7.4678 mm",
+                    "pos": {
+                        "x": 60.031247,
+                        "y": 42.11657
+                    },
+                    "uuid": "434e3bb0-c79d-415a-a7ce-578fc62efb7f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1627 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on F.Cu, length 0.5657 mm",
+                    "pos": {
+                        "x": 42.92,
+                        "y": 3.425
+                    },
+                    "uuid": "6a4add98-9845-46bf-8e16-14e4ee51aeb4"
+                },
+                {
+                    "description": "Via [/PCIE0_RX3_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.42,
+                        "y": 3.2
+                    },
+                    "uuid": "e303f5dd-953b-4a07-a01f-03bb23997561"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1329 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX3_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.52,
+                        "y": 3.825
+                    },
+                    "uuid": "8a39ec18-7403-4098-9c5d-f98f6daf0bcd"
+                },
+                {
+                    "description": "Via [/PCIE0_RX3_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.42,
+                        "y": 3.2
+                    },
+                    "uuid": "e303f5dd-953b-4a07-a01f-03bb23997561"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1329 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX3_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.52,
+                        "y": 3.825
+                    },
+                    "uuid": "8a39ec18-7403-4098-9c5d-f98f6daf0bcd"
+                },
+                {
+                    "description": "Via [/PCIE0_RX3_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.42,
+                        "y": 3.2
+                    },
+                    "uuid": "e303f5dd-953b-4a07-a01f-03bb23997561"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1420 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on F.Cu, length 1.4519 mm",
+                    "pos": {
+                        "x": 42.87,
+                        "y": 1.974
+                    },
+                    "uuid": "6adcdefd-f360-4783-8478-0b6e7dce9177"
+                },
+                {
+                    "description": "Via [/PCIE0_RX3_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.42,
+                        "y": 3.2
+                    },
+                    "uuid": "e303f5dd-953b-4a07-a01f-03bb23997561"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1329 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX3_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.52,
+                        "y": 3.825
+                    },
+                    "uuid": "8a39ec18-7403-4098-9c5d-f98f6daf0bcd"
+                },
+                {
+                    "description": "Via [/PCIE0_RX3_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.42,
+                        "y": 3.2
+                    },
+                    "uuid": "e303f5dd-953b-4a07-a01f-03bb23997561"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1510 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_N] on F.Cu, length 2.2750 mm",
+                    "pos": {
+                        "x": 75.225,
+                        "y": 41.752
+                    },
+                    "uuid": "1559bde2-90c7-4fde-8f9d-ad290c8755eb"
+                },
+                {
+                    "description": "Via [/PCIE0_RX3_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 73.55,
+                        "y": 42.253
+                    },
+                    "uuid": "914d67a1-b38a-4fc3-b7ef-f8d6518f2775"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1402 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX3_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.52,
+                        "y": 3.825
+                    },
+                    "uuid": "8a39ec18-7403-4098-9c5d-f98f6daf0bcd"
+                },
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In2.Cu, length 1.3387 mm",
+                    "pos": {
+                        "x": 41.53,
+                        "y": 4.2
+                    },
+                    "uuid": "f94fe502-8f06-4b2a-891f-15df92c3d949"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1329 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX3_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.52,
+                        "y": 3.825
+                    },
+                    "uuid": "8a39ec18-7403-4098-9c5d-f98f6daf0bcd"
+                },
+                {
+                    "description": "Via [/PCIE0_RX3_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.42,
+                        "y": 3.2
+                    },
+                    "uuid": "e303f5dd-953b-4a07-a01f-03bb23997561"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1329 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX3_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.52,
+                        "y": 3.825
+                    },
+                    "uuid": "8a39ec18-7403-4098-9c5d-f98f6daf0bcd"
+                },
+                {
+                    "description": "Via [/PCIE0_RX3_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.42,
+                        "y": 3.2
+                    },
+                    "uuid": "e303f5dd-953b-4a07-a01f-03bb23997561"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_TX3_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 43.12,
+                        "y": 6.6
+                    },
+                    "uuid": "11c1af36-b691-4942-901e-0ba0f667aa3e"
+                },
+                {
+                    "description": "Track [/PCIE0_TX3_P] on F.Cu, length 4.1740 mm",
+                    "pos": {
+                        "x": 42.62,
+                        "y": 10.174
+                    },
+                    "uuid": "812ca764-f094-4453-ba45-f12f3f3d5bbc"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1329 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX3_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.52,
+                        "y": 3.825
+                    },
+                    "uuid": "8a39ec18-7403-4098-9c5d-f98f6daf0bcd"
+                },
+                {
+                    "description": "Via [/PCIE0_RX3_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.42,
+                        "y": 3.2
+                    },
+                    "uuid": "e303f5dd-953b-4a07-a01f-03bb23997561"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1329 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX3_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.52,
+                        "y": 3.825
+                    },
+                    "uuid": "8a39ec18-7403-4098-9c5d-f98f6daf0bcd"
+                },
+                {
+                    "description": "Via [/PCIE0_RX3_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 42.42,
+                        "y": 3.2
+                    },
+                    "uuid": "e303f5dd-953b-4a07-a01f-03bb23997561"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1561 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX2_P] on In2.Cu, length 1.1963 mm",
+                    "pos": {
+                        "x": 44.25,
+                        "y": 6.2
+                    },
+                    "uuid": "299006cf-3dcf-4b24-b349-4e4f9d34f642"
+                },
+                {
+                    "description": "Track [/PCIE0_RX2_N] on In2.Cu, length 1.9139 mm",
+                    "pos": {
+                        "x": 44.67,
+                        "y": 5.5
+                    },
+                    "uuid": "3e7011d5-df57-43e5-bf54-2a653a9361fb"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1524 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX2_P] on In2.Cu, length 3.6014 mm",
+                    "pos": {
+                        "x": 64.65,
+                        "y": 40.02
+                    },
+                    "uuid": "252d7a67-b457-4715-a075-9e1a25391e4f"
+                },
+                {
+                    "description": "Track [/PCIE0_RX2_N] on In2.Cu, length 0.8105 mm",
+                    "pos": {
+                        "x": 65.2,
+                        "y": 39.5
+                    },
+                    "uuid": "49b0e35a-3eff-48ae-a861-32e408ad9cf1"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1524 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX2_P] on In2.Cu, length 3.6014 mm",
+                    "pos": {
+                        "x": 64.65,
+                        "y": 40.02
+                    },
+                    "uuid": "252d7a67-b457-4715-a075-9e1a25391e4f"
+                },
+                {
+                    "description": "Track [/PCIE0_RX2_N] on In2.Cu, length 1.5516 mm",
+                    "pos": {
+                        "x": 66.0,
+                        "y": 39.63
+                    },
+                    "uuid": "d035fd1c-b609-4176-a594-5ca8ec5c45df"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1793 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX2_P] on In2.Cu, length 3.6014 mm",
+                    "pos": {
+                        "x": 64.65,
+                        "y": 40.02
+                    },
+                    "uuid": "252d7a67-b457-4715-a075-9e1a25391e4f"
+                },
+                {
+                    "description": "Track [/PCIE0_RX2_N] on In2.Cu, length 0.8559 mm",
+                    "pos": {
+                        "x": 67.55,
+                        "y": 39.56
+                    },
+                    "uuid": "d09fc57a-06a2-4662-853c-5b6ddd510e7f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1765 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX2_P] on In2.Cu, length 1.5955 mm",
+                    "pos": {
+                        "x": 43.995,
+                        "y": 4.625
+                    },
+                    "uuid": "12964436-9c66-4954-85e9-63e184221b92"
+                },
+                {
+                    "description": "Via [/PCIE0_RX2_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 44.67,
+                        "y": 5.5
+                    },
+                    "uuid": "a07039b4-3ad8-4dda-bf19-1c88965a9f47"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1646 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX2_P] on In2.Cu, length 9.3039 mm",
+                    "pos": {
+                        "x": 45.65,
+                        "y": 10.8
+                    },
+                    "uuid": "0b1fe702-a98c-4402-95e6-eebc798360a1"
+                },
+                {
+                    "description": "Track [/PCIE0_RX2_N] on In2.Cu, length 9.6705 mm",
+                    "pos": {
+                        "x": 46.15,
+                        "y": 10.5
+                    },
+                    "uuid": "2b36a53c-d1f4-4ffc-918d-a509733dc2f9"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1309 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX2_P] on F.Cu, length 0.9502 mm",
+                    "pos": {
+                        "x": 74.45,
+                        "y": 39.252
+                    },
+                    "uuid": "298273d7-9719-4f39-acf6-f50ca4543d6c"
+                },
+                {
+                    "description": "Via [/PCIE0_RX2_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 73.55,
+                        "y": 38.752
+                    },
+                    "uuid": "be04f9d9-e384-43f7-9917-783020b7fc04"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1326 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX2_P] on F.Cu, length 2.9684 mm",
+                    "pos": {
+                        "x": 73.5,
+                        "y": 39.232
+                    },
+                    "uuid": "19336f74-d0dd-4145-bd21-bc54b59af429"
+                },
+                {
+                    "description": "Via [/PCIE0_RX2_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 73.55,
+                        "y": 38.752
+                    },
+                    "uuid": "be04f9d9-e384-43f7-9917-783020b7fc04"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1561 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX2_N] on In2.Cu, length 1.9139 mm",
+                    "pos": {
+                        "x": 44.67,
+                        "y": 5.5
+                    },
+                    "uuid": "3e7011d5-df57-43e5-bf54-2a653a9361fb"
+                },
+                {
+                    "description": "Track [/PCIE0_RX2_P] on In2.Cu, length 0.3260 mm",
+                    "pos": {
+                        "x": 45.325,
+                        "y": 6.725
+                    },
+                    "uuid": "a2ac2b76-4174-41cf-8fab-0ad93d4ed060"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1646 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX2_N] on In2.Cu, length 9.6705 mm",
+                    "pos": {
+                        "x": 46.15,
+                        "y": 10.5
+                    },
+                    "uuid": "2b36a53c-d1f4-4ffc-918d-a509733dc2f9"
+                },
+                {
+                    "description": "Track [/PCIE0_RX2_P] on In2.Cu, length 16.5387 mm",
+                    "pos": {
+                        "x": 52.45,
+                        "y": 17.15
+                    },
+                    "uuid": "60e22000-023d-4846-a0c3-94c68522f9ec"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1304 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX2_N] on F.Cu, length 1.4572 mm",
+                    "pos": {
+                        "x": 44.37,
+                        "y": 4.074
+                    },
+                    "uuid": "421ec093-bd22-4c98-ab56-c9fe567b3b7f"
+                },
+                {
+                    "description": "Via [/PCIE0_RX2_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 43.995,
+                        "y": 4.625
+                    },
+                    "uuid": "f72300fa-b91f-4387-9a2f-4fb4a688409c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1726 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_TX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.34,
+                        "y": 11.85
+                    },
+                    "uuid": "18f6002b-ad31-493c-8d81-6d8644c13a96"
+                },
+                {
+                    "description": "Track [/PCIE0_TX1_N] on F.Cu, length 0.5812 mm",
+                    "pos": {
+                        "x": 48.619,
+                        "y": 11.39
+                    },
+                    "uuid": "4d33c61e-1381-4bcc-a880-9c834937e0ea"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1917 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_TX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.34,
+                        "y": 11.85
+                    },
+                    "uuid": "18f6002b-ad31-493c-8d81-6d8644c13a96"
+                },
+                {
+                    "description": "Via [/PCIE0_TX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 49.03,
+                        "y": 11.801
+                    },
+                    "uuid": "5d005ac5-a6d7-44c7-adad-f46854e6b6eb"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1880 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_TX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.34,
+                        "y": 11.85
+                    },
+                    "uuid": "18f6002b-ad31-493c-8d81-6d8644c13a96"
+                },
+                {
+                    "description": "Track [/PCIE0_TX1_N] on F.Cu, length 1.2160 mm",
+                    "pos": {
+                        "x": 48.619,
+                        "y": 10.174
+                    },
+                    "uuid": "ff3f2c4c-ebcb-490a-a20d-103214d18ec9"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1917 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_TX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.34,
+                        "y": 11.85
+                    },
+                    "uuid": "18f6002b-ad31-493c-8d81-6d8644c13a96"
+                },
+                {
+                    "description": "Via [/PCIE0_TX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 49.03,
+                        "y": 11.801
+                    },
+                    "uuid": "5d005ac5-a6d7-44c7-adad-f46854e6b6eb"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1917 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_TX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.34,
+                        "y": 11.85
+                    },
+                    "uuid": "18f6002b-ad31-493c-8d81-6d8644c13a96"
+                },
+                {
+                    "description": "Via [/PCIE0_TX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 49.03,
+                        "y": 11.801
+                    },
+                    "uuid": "5d005ac5-a6d7-44c7-adad-f46854e6b6eb"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1917 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_TX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.34,
+                        "y": 11.85
+                    },
+                    "uuid": "18f6002b-ad31-493c-8d81-6d8644c13a96"
+                },
+                {
+                    "description": "Via [/PCIE0_TX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 49.03,
+                        "y": 11.801
+                    },
+                    "uuid": "5d005ac5-a6d7-44c7-adad-f46854e6b6eb"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1917 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_TX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.34,
+                        "y": 11.85
+                    },
+                    "uuid": "18f6002b-ad31-493c-8d81-6d8644c13a96"
+                },
+                {
+                    "description": "Via [/PCIE0_TX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 49.03,
+                        "y": 11.801
+                    },
+                    "uuid": "5d005ac5-a6d7-44c7-adad-f46854e6b6eb"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1917 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_TX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.34,
+                        "y": 11.85
+                    },
+                    "uuid": "18f6002b-ad31-493c-8d81-6d8644c13a96"
+                },
+                {
+                    "description": "Via [/PCIE0_TX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 49.03,
+                        "y": 11.801
+                    },
+                    "uuid": "5d005ac5-a6d7-44c7-adad-f46854e6b6eb"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1917 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_TX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.34,
+                        "y": 11.85
+                    },
+                    "uuid": "18f6002b-ad31-493c-8d81-6d8644c13a96"
+                },
+                {
+                    "description": "Via [/PCIE0_TX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 49.03,
+                        "y": 11.801
+                    },
+                    "uuid": "5d005ac5-a6d7-44c7-adad-f46854e6b6eb"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1917 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_TX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.34,
+                        "y": 11.85
+                    },
+                    "uuid": "18f6002b-ad31-493c-8d81-6d8644c13a96"
+                },
+                {
+                    "description": "Via [/PCIE0_TX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 49.03,
+                        "y": 11.801
+                    },
+                    "uuid": "5d005ac5-a6d7-44c7-adad-f46854e6b6eb"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1963 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on In2.Cu, length 0.2132 mm",
+                    "pos": {
+                        "x": 65.260774,
+                        "y": 35.325891
+                    },
+                    "uuid": "4ff22573-32e7-491e-8013-003c7008450c"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_N] on In2.Cu, length 0.2132 mm",
+                    "pos": {
+                        "x": 65.639177,
+                        "y": 35.082353
+                    },
+                    "uuid": "e724c2ba-a400-4ef9-9014-0489a91c72ab"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1490 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on In2.Cu, length 25.7363 mm",
+                    "pos": {
+                        "x": 51.332367,
+                        "y": 13.684333
+                    },
+                    "uuid": "4fdca729-8f2c-4381-8b51-1fee254d490b"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_N] on In2.Cu, length 0.2132 mm",
+                    "pos": {
+                        "x": 65.639177,
+                        "y": 35.082353
+                    },
+                    "uuid": "e724c2ba-a400-4ef9-9014-0489a91c72ab"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1490 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on In2.Cu, length 1.9002 mm",
+                    "pos": {
+                        "x": 65.447326,
+                        "y": 35.429106
+                    },
+                    "uuid": "3f755189-cc70-4c12-b572-b52df3ceff7a"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_N] on In2.Cu, length 0.2132 mm",
+                    "pos": {
+                        "x": 65.639177,
+                        "y": 35.082353
+                    },
+                    "uuid": "e724c2ba-a400-4ef9-9014-0489a91c72ab"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1309 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.769,
+                        "y": 3.525
+                    },
+                    "uuid": "5f09eac9-dac6-47ba-aa06-c37bc21ad629"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_N] on F.Cu, length 1.4814 mm",
+                    "pos": {
+                        "x": 49.37,
+                        "y": 1.974
+                    },
+                    "uuid": "ee346ade-85c1-4167-833b-85db51b73746"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1298 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.769,
+                        "y": 3.525
+                    },
+                    "uuid": "5f09eac9-dac6-47ba-aa06-c37bc21ad629"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_N] on F.Cu, length 0.2761 mm",
+                    "pos": {
+                        "x": 49.244,
+                        "y": 3.45
+                    },
+                    "uuid": "c8e3f43c-246e-4eb4-892b-a8ff0a8bc6b3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1295 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.769,
+                        "y": 3.525
+                    },
+                    "uuid": "5f09eac9-dac6-47ba-aa06-c37bc21ad629"
+                },
+                {
+                    "description": "Via [/PCIE0_RX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.844,
+                        "y": 4.15
+                    },
+                    "uuid": "c2db62de-aeeb-46a4-a50b-ec9a4ba6e73c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1299 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on F.Cu, length 0.9502 mm",
+                    "pos": {
+                        "x": 74.45,
+                        "y": 36.251
+                    },
+                    "uuid": "aba7fb4a-33a2-4e5c-bb01-4fb89fd7223b"
+                },
+                {
+                    "description": "Via [/PCIE0_RX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 73.55,
+                        "y": 35.752
+                    },
+                    "uuid": "cb375b7c-8036-403b-a729-073e820ce5ec"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1295 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.769,
+                        "y": 3.525
+                    },
+                    "uuid": "5f09eac9-dac6-47ba-aa06-c37bc21ad629"
+                },
+                {
+                    "description": "Via [/PCIE0_RX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.844,
+                        "y": 4.15
+                    },
+                    "uuid": "c2db62de-aeeb-46a4-a50b-ec9a4ba6e73c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1295 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.769,
+                        "y": 3.525
+                    },
+                    "uuid": "5f09eac9-dac6-47ba-aa06-c37bc21ad629"
+                },
+                {
+                    "description": "Via [/PCIE0_RX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.844,
+                        "y": 4.15
+                    },
+                    "uuid": "c2db62de-aeeb-46a4-a50b-ec9a4ba6e73c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1295 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.769,
+                        "y": 3.525
+                    },
+                    "uuid": "5f09eac9-dac6-47ba-aa06-c37bc21ad629"
+                },
+                {
+                    "description": "Via [/PCIE0_RX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.844,
+                        "y": 4.15
+                    },
+                    "uuid": "c2db62de-aeeb-46a4-a50b-ec9a4ba6e73c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1534 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on In2.Cu, length 3.0503 mm",
+                    "pos": {
+                        "x": 49.3445,
+                        "y": 7.6
+                    },
+                    "uuid": "66bf4488-a91d-4f93-a016-f9b61d6d182c"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_P] on In2.Cu, length 3.8640 mm",
+                    "pos": {
+                        "x": 48.94,
+                        "y": 10.65
+                    },
+                    "uuid": "b576ae69-0d26-4879-a6c0-c7514f25ce7b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1295 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.769,
+                        "y": 3.525
+                    },
+                    "uuid": "5f09eac9-dac6-47ba-aa06-c37bc21ad629"
+                },
+                {
+                    "description": "Via [/PCIE0_RX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.844,
+                        "y": 4.15
+                    },
+                    "uuid": "c2db62de-aeeb-46a4-a50b-ec9a4ba6e73c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1534 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on In2.Cu, length 3.7431 mm",
+                    "pos": {
+                        "x": 49.39,
+                        "y": 10.65
+                    },
+                    "uuid": "795b7f0d-50e2-49b6-8ab3-3659b3b9ebdb"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_P] on In2.Cu, length 3.8640 mm",
+                    "pos": {
+                        "x": 48.94,
+                        "y": 10.65
+                    },
+                    "uuid": "b576ae69-0d26-4879-a6c0-c7514f25ce7b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1295 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.769,
+                        "y": 3.525
+                    },
+                    "uuid": "5f09eac9-dac6-47ba-aa06-c37bc21ad629"
+                },
+                {
+                    "description": "Via [/PCIE0_RX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.844,
+                        "y": 4.15
+                    },
+                    "uuid": "c2db62de-aeeb-46a4-a50b-ec9a4ba6e73c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1490 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on In2.Cu, length 2.4478 mm",
+                    "pos": {
+                        "x": 64.314431,
+                        "y": 33.024001
+                    },
+                    "uuid": "26a15cd3-d646-59bd-9131-179a0d2d12fb"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_P] on In2.Cu, length 1.9002 mm",
+                    "pos": {
+                        "x": 65.447326,
+                        "y": 35.429106
+                    },
+                    "uuid": "3f755189-cc70-4c12-b572-b52df3ceff7a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1963 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on In2.Cu, length 1.9002 mm",
+                    "pos": {
+                        "x": 65.452626,
+                        "y": 34.979138
+                    },
+                    "uuid": "28107136-6c97-459c-b44e-9edb810aa1b0"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_P] on In2.Cu, length 0.2132 mm",
+                    "pos": {
+                        "x": 65.260774,
+                        "y": 35.325891
+                    },
+                    "uuid": "4ff22573-32e7-491e-8013-003c7008450c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1295 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.769,
+                        "y": 3.525
+                    },
+                    "uuid": "5f09eac9-dac6-47ba-aa06-c37bc21ad629"
+                },
+                {
+                    "description": "Via [/PCIE0_RX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.844,
+                        "y": 4.15
+                    },
+                    "uuid": "c2db62de-aeeb-46a4-a50b-ec9a4ba6e73c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1586 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on In2.Cu, length 6.2426 mm",
+                    "pos": {
+                        "x": 73.55,
+                        "y": 35.752
+                    },
+                    "uuid": "1a93f06e-2a8b-469e-bf07-4de60240d856"
+                },
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 70.55,
+                        "y": 35.901
+                    },
+                    "uuid": "62af723c-c680-4288-935c-ba14df2a32cc"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1963 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on In2.Cu, length 2.4478 mm",
+                    "pos": {
+                        "x": 64.314431,
+                        "y": 33.024001
+                    },
+                    "uuid": "26a15cd3-d646-59bd-9131-179a0d2d12fb"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_P] on In2.Cu, length 0.2132 mm",
+                    "pos": {
+                        "x": 65.260774,
+                        "y": 35.325891
+                    },
+                    "uuid": "4ff22573-32e7-491e-8013-003c7008450c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1490 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on In2.Cu, length 1.9002 mm",
+                    "pos": {
+                        "x": 65.452626,
+                        "y": 34.979138
+                    },
+                    "uuid": "28107136-6c97-459c-b44e-9edb810aa1b0"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_P] on In2.Cu, length 25.7363 mm",
+                    "pos": {
+                        "x": 51.332367,
+                        "y": 13.684333
+                    },
+                    "uuid": "4fdca729-8f2c-4381-8b51-1fee254d490b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1295 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.769,
+                        "y": 3.525
+                    },
+                    "uuid": "5f09eac9-dac6-47ba-aa06-c37bc21ad629"
+                },
+                {
+                    "description": "Via [/PCIE0_RX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.844,
+                        "y": 4.15
+                    },
+                    "uuid": "c2db62de-aeeb-46a4-a50b-ec9a4ba6e73c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1316 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 73.55,
+                        "y": 35.752
+                    },
+                    "uuid": "cb375b7c-8036-403b-a729-073e820ce5ec"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_P] on F.Cu, length 2.9684 mm",
+                    "pos": {
+                        "x": 73.5,
+                        "y": 36.231
+                    },
+                    "uuid": "d96f83bc-f3bf-4524-ba49-94c5361aef80"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1753 mm)",
+            "items": [
+                {
+                    "description": "Pad 139 [/PCIE0_RX1_P] of J15 on F.Cu",
+                    "pos": {
+                        "x": 48.869,
+                        "y": 1.974
+                    },
+                    "uuid": "9166cf7b-0118-4e13-8cfd-247fea662626"
+                },
+                {
+                    "description": "Track [/PCIE0_RX1_N] on F.Cu, length 1.4814 mm",
+                    "pos": {
+                        "x": 49.37,
+                        "y": 1.974
+                    },
+                    "uuid": "ee346ade-85c1-4167-833b-85db51b73746"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1450 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on F.Cu, length 0.6010 mm",
+                    "pos": {
+                        "x": 49.269,
+                        "y": 3.725
+                    },
+                    "uuid": "5ba727be-f214-40b2-85b2-8151d294d858"
+                },
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.769,
+                        "y": 3.525
+                    },
+                    "uuid": "5f09eac9-dac6-47ba-aa06-c37bc21ad629"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1480 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_TX0_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.71,
+                        "y": 13.8
+                    },
+                    "uuid": "349b690a-fae2-44c4-915b-ed0a00854f03"
+                },
+                {
+                    "description": "Track [/PCIE0_TX0_P] on B.Cu, length 4.7007 mm",
+                    "pos": {
+                        "x": 50.167959,
+                        "y": 13.38
+                    },
+                    "uuid": "542830fb-4536-4bc7-a529-ea2e89aa0416"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1550 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX0_P] on In2.Cu, length 26.2045 mm",
+                    "pos": {
+                        "x": 50.374393,
+                        "y": 10.769261
+                    },
+                    "uuid": "4a0da1ef-482d-4391-8cc6-586a22c7e356"
+                },
+                {
+                    "description": "Track [/PCIE0_RX0_N] on In2.Cu, length 1.9002 mm",
+                    "pos": {
+                        "x": 65.452626,
+                        "y": 31.979138
+                    },
+                    "uuid": "c13eee11-b54a-41cd-be0c-18396fc90910"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1469 mm)",
+            "items": [
+                {
+                    "description": "Pad 131 [/PCIE0_RX0_N] of J15 on F.Cu",
+                    "pos": {
+                        "x": 50.869,
+                        "y": 1.974
+                    },
+                    "uuid": "5d5ff4f8-ab6b-46db-89d9-20316de1dcf3"
+                },
+                {
+                    "description": "Track [/PCIE0_RX0_P] on F.Cu, length 0.8140 mm",
+                    "pos": {
+                        "x": 50.48,
+                        "y": 2.911
+                    },
+                    "uuid": "f6285d5e-e678-45bd-acaa-707feb1c5f46"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1469 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX0_P] on F.Cu, length 0.1570 mm",
+                    "pos": {
+                        "x": 50.369,
+                        "y": 2.8
+                    },
+                    "uuid": "1b79b930-ef53-4d24-a1af-27cb6e6248a5"
+                },
+                {
+                    "description": "Pad 131 [/PCIE0_RX0_N] of J15 on F.Cu",
+                    "pos": {
+                        "x": 50.869,
+                        "y": 1.974
+                    },
+                    "uuid": "5d5ff4f8-ab6b-46db-89d9-20316de1dcf3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1550 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX0_N] on In2.Cu, length 26.0621 mm",
+                    "pos": {
+                        "x": 50.825607,
+                        "y": 10.630739
+                    },
+                    "uuid": "aad87f8d-65db-450a-ac14-2dd2ba1ecab3"
+                },
+                {
+                    "description": "Track [/PCIE0_RX0_P] on In2.Cu, length 1.9002 mm",
+                    "pos": {
+                        "x": 65.447326,
+                        "y": 32.429106
+                    },
+                    "uuid": "b33b59dd-b36c-40c2-9a5e-a4742da6c5c9"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1550 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX0_N] on In2.Cu, length 0.2067 mm",
+                    "pos": {
+                        "x": 65.63512,
+                        "y": 32.076268
+                    },
+                    "uuid": "3d669b77-b7a2-4aac-b18f-dc1d4a95bc5f"
+                },
+                {
+                    "description": "Track [/PCIE0_RX0_P] on In2.Cu, length 1.9002 mm",
+                    "pos": {
+                        "x": 65.447326,
+                        "y": 32.429106
+                    },
+                    "uuid": "b33b59dd-b36c-40c2-9a5e-a4742da6c5c9"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1550 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX0_N] on In2.Cu, length 0.2067 mm",
+                    "pos": {
+                        "x": 65.63512,
+                        "y": 32.076268
+                    },
+                    "uuid": "3d669b77-b7a2-4aac-b18f-dc1d4a95bc5f"
+                },
+                {
+                    "description": "Track [/PCIE0_RX0_P] on In2.Cu, length 26.2045 mm",
+                    "pos": {
+                        "x": 50.374393,
+                        "y": 10.769261
+                    },
+                    "uuid": "4a0da1ef-482d-4391-8cc6-586a22c7e356"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1387 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX0_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 73.55,
+                        "y": 32.6
+                    },
+                    "uuid": "8bc3fd05-85d0-49f7-bb9d-b41b751f495d"
+                },
+                {
+                    "description": "Track [/PCIE0_RX0_P] on F.Cu, length 1.0657 mm",
+                    "pos": {
+                        "x": 74.45,
+                        "y": 33.252
+                    },
+                    "uuid": "e5151756-40a3-4ce1-b0fa-9631cba892c0"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1434 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX0_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 73.55,
+                        "y": 32.6
+                    },
+                    "uuid": "8bc3fd05-85d0-49f7-bb9d-b41b751f495d"
+                },
+                {
+                    "description": "Track [/PCIE0_RX0_P] on F.Cu, length 2.8549 mm",
+                    "pos": {
+                        "x": 73.4,
+                        "y": 33.07
+                    },
+                    "uuid": "a70622d0-c616-4161-aff4-25690235a443"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1363 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX0_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.994,
+                        "y": 4.1
+                    },
+                    "uuid": "86c2de3d-12cd-46b2-854e-6dd7463f6985"
+                },
+                {
+                    "description": "Via [/PCIE0_RX0_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.48,
+                        "y": 3.725
+                    },
+                    "uuid": "8911f808-7158-48ed-88b8-bc0065cbe5b3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1363 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX0_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.994,
+                        "y": 4.1
+                    },
+                    "uuid": "86c2de3d-12cd-46b2-854e-6dd7463f6985"
+                },
+                {
+                    "description": "Via [/PCIE0_RX0_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.48,
+                        "y": 3.725
+                    },
+                    "uuid": "8911f808-7158-48ed-88b8-bc0065cbe5b3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1363 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX0_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.994,
+                        "y": 4.1
+                    },
+                    "uuid": "86c2de3d-12cd-46b2-854e-6dd7463f6985"
+                },
+                {
+                    "description": "Via [/PCIE0_RX0_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.48,
+                        "y": 3.725
+                    },
+                    "uuid": "8911f808-7158-48ed-88b8-bc0065cbe5b3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1363 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX0_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.994,
+                        "y": 4.1
+                    },
+                    "uuid": "86c2de3d-12cd-46b2-854e-6dd7463f6985"
+                },
+                {
+                    "description": "Via [/PCIE0_RX0_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.48,
+                        "y": 3.725
+                    },
+                    "uuid": "8911f808-7158-48ed-88b8-bc0065cbe5b3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1293 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX0_N] on F.Cu, length 1.4315 mm",
+                    "pos": {
+                        "x": 50.869,
+                        "y": 2.674
+                    },
+                    "uuid": "05a5e010-b67c-4691-aa45-bfb97c4f0841"
+                },
+                {
+                    "description": "Via [/PCIE0_RX0_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.48,
+                        "y": 3.725
+                    },
+                    "uuid": "8911f808-7158-48ed-88b8-bc0065cbe5b3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1363 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX0_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.994,
+                        "y": 4.1
+                    },
+                    "uuid": "86c2de3d-12cd-46b2-854e-6dd7463f6985"
+                },
+                {
+                    "description": "Via [/PCIE0_RX0_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.48,
+                        "y": 3.725
+                    },
+                    "uuid": "8911f808-7158-48ed-88b8-bc0065cbe5b3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1363 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX0_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.994,
+                        "y": 4.1
+                    },
+                    "uuid": "86c2de3d-12cd-46b2-854e-6dd7463f6985"
+                },
+                {
+                    "description": "Via [/PCIE0_RX0_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.48,
+                        "y": 3.725
+                    },
+                    "uuid": "8911f808-7158-48ed-88b8-bc0065cbe5b3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1363 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX0_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.994,
+                        "y": 4.1
+                    },
+                    "uuid": "86c2de3d-12cd-46b2-854e-6dd7463f6985"
+                },
+                {
+                    "description": "Via [/PCIE0_RX0_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.48,
+                        "y": 3.725
+                    },
+                    "uuid": "8911f808-7158-48ed-88b8-bc0065cbe5b3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1363 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX0_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.994,
+                        "y": 4.1
+                    },
+                    "uuid": "86c2de3d-12cd-46b2-854e-6dd7463f6985"
+                },
+                {
+                    "description": "Via [/PCIE0_RX0_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 50.48,
+                        "y": 3.725
+                    },
+                    "uuid": "8911f808-7158-48ed-88b8-bc0065cbe5b3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        }
+    ]
+}
