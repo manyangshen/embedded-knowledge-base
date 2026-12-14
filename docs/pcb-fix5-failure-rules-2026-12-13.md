@@ -295,7 +295,9 @@ printf '复跑产物目录 %s\n' "$recheck"
 
 ### TXB_1 P 端接入原零余量如何独立核实
 
-在新开的 Bash 中按顺序执行以下命令，后续步骤沿用步骤①设置的路径。证据等级为**主机 CAD，非实板**。可从终验板复算 J2 铜边距和 P 端替代探针，历史 P 端原零余量仍未独立核实。
+**结论（来源、主机测试／CAD）**　历史板身份未确认，TXB_1 P 端原零余量未独立核实，FIX5 终验替代探针可复算。仿真、实板测量和现场反馈本批均无新增证据。
+
+从新开的 Bash 开始，后续步骤沿用步骤①设置的路径。差分对结果表（`requested.tsv`、`pairs20.txt`、`pairs19.txt`）提供按 `pair` 保存的 `worst_mm` 和 `mate_mm`。板图 `*.kicad_pcb` 提供铜段、焊盘和过孔。选点规则决定从板图挑哪些铜、在哪层和哪些对象量距，再按对应门限和比较条件判定。步骤①、②锁定并复算终验板，步骤③、④核对历史表和题给零值。
 
 **① 锁定终验板**
 
@@ -322,17 +324,31 @@ printf '%s  %s\n' "$sha" "$pcb" | sha256sum -c -
 
 ```bash
 PYTHONPATH=/tmp/AppDir/shared/lib/python3.11/dist-packages \
-  /tmp/AppDir/bin/python3.11 -B - "$E" "$F" <<'PY'
+  /tmp/AppDir/bin/python3.11 -B - "$R" "$E" "$F" <<'PY'
+import hashlib
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
-evidence, final = map(Path, sys.argv[1:])
+root, evidence, final = map(Path, sys.argv[1:])
+routes = {
+    'panel-inputs/route.json': '1b0094e7b7161843f7fe6ab9ed43411aa3ab6d7e6a7e3f58b4574b50a139b0fe',
+    'txb1gg-inputs/historical/route.json': 'b788cc0ec3aa078cb1a8962c6f6f78cfd4fa80832bd3769e2162ec5c415883e2',
+}
+for rel, expected in routes.items():
+    assert hashlib.sha256((root / rel).read_bytes()).hexdigest() == expected, rel
 sys.path.insert(0, str(evidence / 'repair-20261211'))
-from check import measure
+from check import NAME, measure
+import pcbnew
 
-saved = json.loads((final / 'checks.json').read_text())['watch']
 actual = json.loads(json.dumps(measure(final)['watch']))
+board = pcbnew.LoadBoard(str(final / NAME))
+selected = {str(track.m_Uuid.AsString()): track for track in board.GetTracks()
+            if track.GetNetname() == '/C_PCIE0_TX1_P'}
+layer_counts = Counter(board.GetLayerName(selected[uid].GetLayer()) for uid in actual['access_ids'])
+assert layer_counts == {'F.Cu': 7, 'B.Cu': 1}, layer_counts
+saved = json.loads((final / 'checks.json').read_text())['watch']
 for key in ('J2', 'access', 'access_ids'):
     assert actual[key] == saved[key], key
 print(actual['J2']['mm'], actual['access']['mm'], len(actual['access_ids']))
@@ -350,47 +366,184 @@ PY
 | 昨日任务给出的 J2 值 `0.242712678 mm` | 按昨日状态页所列 `0.240 mm` 门限计算，余 `+2.712678 μm`，取三位小数也为 `+2.713 μm`。原始量测、探针和板版本待核。 [昨日状态页](pcb-fix5-cad-status-2026-12-11.md) |
 | 终验 P 端接入替代探针 `0.24439918027136742 mm` | `watch.access` 为 F.Cu 上 P 线对 J2.33 地线。余 `+0.00439918027136742 mm`，显示为 `+0.004399180 mm`。`$E/repair2-sol-20261211.md` 的“TXB_1 P 端”行指此替代探针。 |
 
-**③ 查历史零值的来源**
+**③ 按字节排除表候选，用 R19 同值行验证认板停点**
 
-- **作用**　读取历史题给余量、指定基线的量测列表和原项复现标记。
+- **作用（来源、主机测试）**　题述写作七位 `abc677e`，身份日志实际要求 `pairs20.txt` 的 MD5 前缀 `abc6777e`。另存的字面串只有 30 个十六进制字符，完整 MD5 需 32 个。现有记录缺历史 PCB SHA-256 和可绑定的 Git 提交。
 - **命令**
 
 ```bash
-python3 - "$R/tune2-inputs/abc6777e-tight-watch.json" <<'PY'
+python3 -B - "$R" <<'PY'
+import csv
+import hashlib
 import json
+import os
+import re
+import stat
 import sys
+from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 
-d = json.loads(Path(sys.argv[1]).read_text())
-print(d['required_reference']['TXB1_P_access_margin_mm'],
-      d['required_baseline_measurements'],
-      d['archive_diagnostic_only'][0]['TXB1_P_access_user_reference_reproduced'])
+root = Path(sys.argv[1])
+identity = root / 'tune2-inputs/abc6777e-identity.log'
+prefix = re.search(r'^required_md5_prefix=([0-9a-f]+)$', identity.read_text(), re.M)[1]
+literal = (root / 'r20-inputs/inputs/requested-md5.txt').read_text().strip()
+assert prefix == 'abc6777e' and literal.startswith(prefix) and re.fullmatch(r'[0-9a-f]{30}', literal)
+
+def raise_scan_error(error):
+    raise error
+
+names = {'pairs20.txt', 'baseline-pairs20.txt'}
+paths = []
+for directory, _, filenames in os.walk(root, onerror=raise_scan_error, followlinks=False):
+    for name in names.intersection(filenames):
+        path = Path(directory) / name
+        if stat.S_ISREG(path.lstat().st_mode):
+            paths.append(path)
+
+digests = {}
+for path in sorted(paths):
+    data = path.read_bytes()
+    md5 = hashlib.md5(data).hexdigest()
+    sha256 = hashlib.sha256(data).hexdigest()
+    rel = path.relative_to(root).as_posix()
+    digests[rel] = (md5, sha256)
+    print(f'{rel}\tmd5={md5}\tsha256={sha256}')
+
+master = 'pairs20.txt'
+baseline_copy = 'tune4-inputs/baseline-pairs20.txt'
+outlier = 'tx01b-inputs/all-p/pairs20.txt'
+master_md5 = 'adcc7777d07b26d103f91b1d46dbe0fb'
+master_sha = '9b39e34e2b11e7d06617af995678b93cf604e791605162d61fb21815398ce804'
+outlier_md5 = 'bc4dc862fb9f3249e490f0db2baaf302'
+outlier_sha = '8712c53fc5a24568291e19dcc7917d957948a161cf4695df121ba2d6fb7ab70a'
+expected_copies = {
+    master, baseline_copy,
+    'r20-inputs/inputs/pairs20.txt', 'r20-inputs/replay/pairs20.txt',
+    'tune2-inputs/replay-1/pairs20.txt', 'tune2-inputs/replay-2/pairs20.txt',
+    'tune4-inputs/replay-1/pairs20.txt', 'tune4-inputs/replay-2/pairs20.txt',
+    'tx01b-inputs/mixed/pairs20.txt',
+}
+counts = Counter(md5 for md5, _ in digests.values())
+name_counts = Counter(path.name for path in paths)
+hits = [path for path, (md5, _) in digests.items() if md5.startswith(prefix)]
+print(json.dumps(dict(prefix=prefix, literal_length=len(literal), candidate_count=len(paths),
+                      name_counts=name_counts, md5_counts=counts, prefix_matches=hits), ensure_ascii=False))
+assert not hits, ('表候选命中，待核对 PCB 及回放归属', hits)
+assert digests.keys() == expected_copies | {outlier}, sorted(digests)
+assert name_counts == {'pairs20.txt': 9, 'baseline-pairs20.txt': 1}, name_counts
+assert counts == {master_md5: 9, outlier_md5: 1}, counts
+assert all(digests[rel] == (master_md5, master_sha) for rel in expected_copies)
+assert digests[outlier] == (outlier_md5, outlier_sha)
+
+def read_pairs(path):
+    with (root / path).open(newline='', encoding='utf-8') as stream:
+        rows = list(csv.DictReader(stream, delimiter='\t'))
+    by_pair = {row['pair']: row for row in rows}
+    assert len(rows) == len(by_pair) == 12, path
+    return by_pair
+
+def values(row):
+    return tuple(Decimal(row[field]) for field in ('worst_mm', 'mate_mm'))
+
+requested = read_pairs('r20-inputs/inputs/requested.tsv')
+r20 = read_pairs(master)
+r19 = read_pairs('pairs19.txt')
+assert requested.keys() == r20.keys() == r19.keys()
+different = sorted(pair for pair in requested if values(requested[pair]) != values(r20[pair]))
+assert different == ['TX0_0', 'TX0_1', 'TX0_2', 'TX0_3', 'TXB_1'], different
+pair = 'TXB_1'
+given, master_values, r19_values = (values(table[pair]) for table in (requested, r20, r19))
+assert given == r19_values == (Decimal('0.313644'), Decimal('0.245004'))
+assert master_values == (Decimal('0.260113'), Decimal('0.245004'))
+twistfails = sorted(pair for pair, row in r19.items() if row['result'] == 'TWISTFAIL')
+assert twistfails == ['TX0_1', 'TX0_2', 'TX0_3'], twistfails
+print(json.dumps(dict(pairs_per_table=len(requested), different_pairs=different,
+                      TXB_1_requested=list(map(str, given)), TXB_1_R20=list(map(str, master_values)),
+                      TXB_1_R19=list(map(str, r19_values)), R19_TWISTFAIL=twistfails,
+                      historical_board_status='未确认'), ensure_ascii=False))
 PY
 ```
 
-- **预期输出**　`0.0 [] False`。
-- **判读**　历史题给参考余量是 `0.0 mm`，归档里指定基线的量测列表为空，原项复现标记为假。按 `$R/evid-20261208-tune2.md` 的输入身份记录，`abc6777e` 仅用于核对历史任务所指定的 `pairs20.txt` MD5 前缀。原零余量的门限及其适用板仍待查。
+- **预期输出**　范围为 `$R` 下的常规文件，不跟随符号链接。逐项打印 10 个相对路径及 MD5、SHA-256，其中 9 个同名 `pairs20.txt`，另 1 个是 `tune4-inputs/baseline-pairs20.txt`。两种 MD5 分别为 `adcc7777d07b26d103f91b1d46dbe0fb`（9 份）和 `bc4dc862fb9f3249e490f0db2baaf302`（`tx01b-inputs/all-p/pairs20.txt`）。`prefix_matches=[]`，正本 SHA-256 为 `9b39e34e2b11e7d06617af995678b93cf604e791605162d61fb21815398ce804`。
+- **预期输出（逐对反例）**　各表 12 个唯一键。指定表与 R20 正本在 `TX0_0`、`TX0_1`、`TX0_2`、`TX0_3`、`TXB_1` 五对有差异。TXB_1 指定表和 R19 都为 `0.313644 / 0.245004 mm`，R20 正本为 `0.260113 / 0.245004 mm`。R19 原表同时有 `TX0_1` 至 `TX0_3` 三项 `TWISTFAIL`，`historical_board_status` 仍为“未确认”。
+- **停点**　文件集合或摘要变化时，保留新输入及完整清单，重新列举并核对来源。发现前缀匹配时只登记“表候选命中”。表解析、键集合或反例核对不符时，停在对应断言，检查表版本和列。R21 两次 12/12 回放明确绑定 `adcc7777…` 正本，R19 的 TXB_1 同值行只能登记为局部一致。原始依据见 `$R/tune2-inputs/abc6777e-identity.log`、`$R/tune4-inputs/assemble.py` 和 `$R/evid-20261208-tune4.md`。
 
-**④ 对照选段规则，确定原项的补证停点**
+**④ 追到题给零值的赋值，核对替代探针并登记缺口**
 
-- **作用**　查清两个已知探针各自选了哪些铜对象、如何计算净距，以及复算历史原项要找回哪些资料。
+- **作用（来源、主机测试／CAD）**　对照归档 JSON 与生成源码，分别定位题给零值、复现标记和计算得到的替代读数。用终验替代探针的正余量走一次原探针判读，检查能否补齐原谓词和门限。
 - **命令**
 
 ```bash
-sed -n '119,125p' "$E/diagnosis-astra.md"
-sed -n '89,104p;120,130p' "$R/fix4-inputs/measure.py"
+python3 -B - "$R" "$F" <<'PY'
+import ast
+import json
+import sys
+from decimal import Decimal
+from pathlib import Path
+
+root, final = map(Path, sys.argv[1:])
+record = json.loads((root / 'tune2-inputs/abc6777e-tight-watch.json').read_text())
+given = record['required_reference']['TXB1_P_access_margin_mm']
+measurements = record['required_baseline_measurements']
+archive = record['archive_diagnostic_only']
+reference_key = 'TXB1_P_access_user_reference_margin_mm'
+reproduced_key = 'TXB1_P_access_user_reference_reproduced'
+probe_key = 'TXB1_P_access_probe_min_mm'
+assert given == 0.0 and measurements == [] and len(archive) == 16
+assert record['blocked_reason'] == 'required_md5_prefix_not_mounted'
+assert all(row[reference_key] == given and row[reproduced_key] is False for row in archive)
+assert archive[0][probe_key] == 0.24439918027137297
+
+source = root / 'tune-inputs/verify.py'
+assignments = {node.arg: node.value for node in ast.walk(ast.parse(source.read_text()))
+               if isinstance(node, ast.keyword) and node.arg in (reference_key, reproduced_key, probe_key)}
+assert ast.unparse(assignments[reference_key]) == '0.0'
+assert ast.unparse(assignments[reproduced_key]) == 'False'
+assert ast.unparse(assignments[probe_key]) == 'min(probe)'
+for key, value in assignments.items():
+    print(f'{source.relative_to(root)}:{value.lineno} {key}={ast.unparse(value)}')
+
+saved = json.loads((final / 'checks.json').read_text(), parse_float=Decimal)['watch']
+access = saved['access']['mm']
+threshold = Decimal('0.240')  # repair-20261211/check.py, threshold['access']
+assert saved['J2']['mm'] == Decimal('0.24271287790885732')
+assert access == Decimal('0.24439918027136742')
+assert len(set(saved['access_ids'])) == len(saved['access_ids']) == 8
+assert access > threshold
+print(json.dumps(dict(
+    historical_board_status='未确认', requested_margin_mm=given, historical_pcb_sha256=None,
+    required_baseline_measurements=measurements, original_reproduced=archive[0][reproduced_key],
+    archive_diagnostic_count=len(archive), first_archive_probe_min_mm=archive[0][probe_key],
+    blocked_reason=record['blocked_reason'], original_status='未独立核实',
+    original_clearance_mm=None, original_threshold_mm=None, original_comparison=None,
+    original_margin_mm=None, final_J2_mm=str(saved['J2']['mm']), final_access_mm=str(access),
+    final_access_threshold_mm=str(threshold), final_access_margin_mm=str(access - threshold),
+    final_access_ids=saved['access_ids'],
+), ensure_ascii=False))
+PY
+sed -n '27,37p;89,104p;119,133p' "$R/fix4-inputs/measure.py"
 sed -n '79,84p' "$E/repair-20261211/check.py"
 ```
 
-- **预期输出**　诊断表和 `watch()` 显示 J2 逐段比对 P/N 两组 F.Cu 端线。替代探针取 7 条 F.Cu P 接入段及 R21 首条 B.Cu P 段，排除本对 P/N，求到同层其他网铜的最小边距。检查器列出两项已知探针的门限。
-- **判读**　找回可识别的原板、原预检测点或可重建的选取规则、原门限及比较条件后，才在匹配的板上按原规则复算。缺任一项就逐项记录缺口。复算须输出限制对象、层、未舍入净距、门限和有符号余量。若确实算得零，记录“在该板、该原探针下恰达门限，余量为零”，再按找回的比较条件判定局部检查。
+- **预期输出（历史项）**　题给 `0.0`、指定基线量测 `[]`、原项复现 `false`，16 条诊断记录均保留同一个 `0.0` 和 `false`。源码将常量写入 `TXB1_P_access_user_reference_margin_mm`，将 `min(probe)` 写入 `TXB1_P_access_probe_min_mm`，首条诊断读数为 `0.24439918027137297 mm`。历史 PCB 摘要及原项实测净距、门限、比较符和余量均输出 `null`。
+- **预期输出（终验归档）**　J2 为 `0.24271287790885732 mm`，替代净距为 `0.24439918027136742 mm`，替代门限 `0.240 mm`，余 `+0.004399180 mm`（显示九位小数），同时列出 8 个选段 UUID。此步读取 `checks.json`，几何结果是否已从板图重算由步骤②确定。对照归档 R21 时，`0.000000000 mm` 是同一替代探针读数的变化量。依据为 `$R/evid-20261208-fix4.md` 的“四处紧余量”。
+- **停点**　源码赋值或归档字段不符时，停在对应断言，核对生成版本。替代探针正余量只支撑终验局部判读，原项仍停在缺少原板和原规则。重复记录题给零值不增加原项的量测证据。
 
-**资深复核依据。** 用 `watch.J2` 和 `watch.access` 各自的 `ids` 对应 `objects` 定位限制线段。`objects[].ends_nm` 是端点坐标，`width_nm` 是线宽，单位均为 nm。对这两组线段，`Scene.measured()` 用中心线间最短距离减去两段各自的半线宽，再换算为 mm，得到铜边净距。`watch.access_ids` 可逐个核对替代探针的选段。
+**资深复核依据（来源、主机测试／CAD）**
 
-**反例**
+- `watch()` 从 `$R/panel-inputs/route.json` 的 `fixed_endpoint_delta.paths` 定位 J2 的两组 F.Cu 端线并逐段互量。替代探针纳入板上 P 网全部 7 条 F.Cu 线和该路线首条非 F.Cu P 段（B.Cu），在同层对象中排除本对 P/N 后求最小净距。量测模块同时读取 `$R/txb1gg-inputs/historical/route.json`，用于区分 TX0 主线跨线段。两份路线的 SHA-256 依次为 `1b0094e7b7161843f7fe6ab9ed43411aa3ab6d7e6a7e3f58b4574b50a139b0fe` 和 `b788cc0ec3aa078cb1a8962c6f6f78cfd4fa80832bd3769e2162ec5c415883e2`。步骤②以整条记录比对 `J2`、`access` 和 `access_ids`，包括限制对象、网名、层、端点、线宽、未舍入读数及全部选段 UUID。
+- `watch.J2` 和 `watch.access` 的 `ids` 按序对应 `objects`。下表来自终验 PCB 与量测记录，坐标和宽度均为 nm。对这两组限制线段，`Scene.measured()` 用中心线间最短距离减去两段各自的半线宽，再除以 `1e6` 得到 mm。该函数对过孔使用分层半径，对焊盘使用外接框。结果表中的 `worst/mate` 是按对汇总的外部／对内净距，J2 端部与 P 端替代净距各有选段规则。
 
-- 从替代探针的正余量确认历史原零余量。两个探针的选取规则和适用门限需要各自的证据。`$R/evid-20261208-fix4.md` 中相对 R21 的 `0.000000000 mm` 仅表示同一替代探针的读数变化。
-- 从零余量直接作出通过或放行判断。恰达门限时，局部判定取决于原比较条件，整体和实板签核还需要下列证据。
+| 限制线段用途 | UUID | 网名／层 | 端点（nm） | 线宽（nm） |
+|---|---|---|---|---:|
+| J2、替代探针共用的 P 线 | `64ed23fe-0cf8-499e-803f-c2eb89b22129` | `/C_PCIE0_TX1_P`／F.Cu | (74300000, 34751000) → (73750000, 34565000) | 200000 |
+| J2 的 N 线 | `ce7391f7-821c-451c-ac76-51fc1fd78a0c` | `/C_PCIE0_TX1_N`／F.Cu | (74220000, 34251000) → (73750000, 34100000) | 200000 |
+| 替代探针的 J2.33 地线 | `e6d8b9d1-f304-4e7b-b0b3-017aa8cd6562` | `/GND`／F.Cu | (74320000, 35252000) → (73830000, 35090000) | 250000 |
+
+终验检查器在有前一阶段记录时，对两个已知探针使用 `value < threshold or value < old['watch'][name]['mm']` 报失败。等于门限时还需满足相对前一阶段无下降。上述 `0.240 mm` 和比较条件来自 `$E/repair-20261211/check.py`，历史原预检的门限和比较条件仍缺。
+
+**恢复原项（来源）**　先取得匹配指定前缀的原表，以及可把表绑定到同轮路线、固定障碍、回放入口和具体 PCB 的记录。给 PCB 计算并记录 SHA-256，登记可追溯的提交或归档来源。再取得原预检谓词或足以重建它的见证，包括铜段、层、对比对象、门限、比较符和恰等于门限时的判法。缺任一环便记录对应缺口。全部溯源后才复算，输出限制对象、层、未舍入净距、门限与有符号余量，按实际数值和原比较条件判定。依据为 `$R/evid-20261208-tune2.md` 的恢复条件及 `$R/tune3-inputs/acceptance.tsv` 的 TXB_1 行。
 
 待补齐的四项签核证据为 **J2 采购来料凭证、受控客户图、装配书面许可、SSD 端链路训练**。当前停在归档候选工程的主机 CAD 复核阶段。**整体签核、实板签核均未通过，禁止制造、装配、上电。**
 
