@@ -1,0 +1,73 @@
+OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)
++ for signer in release other
++ openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out release.key
++ openssl pkey -in release.key -pubout -out release.pub
++ for signer in release other
++ openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out other.key
++ openssl pkey -in other.key -pubout -out other.pub
++ for counter in 1 2 3
++ printf 'security-counter=%s\npayload=round3\n' 1
++ openssl dgst -sha256 -sign release.key -out image-1.sig image-1.bin
++ for counter in 1 2 3
++ printf 'security-counter=%s\npayload=round3\n' 2
++ openssl dgst -sha256 -sign release.key -out image-2.sig image-2.bin
++ for counter in 1 2 3
++ printf 'security-counter=%s\npayload=round3\n' 3
++ openssl dgst -sha256 -sign release.key -out image-3.sig image-3.bin
++ printf 'security-counter=2\npayload=round4\n'
++ printf 'security-counter=4\npayload=round3\n'
++ openssl dgst -sha256 -sign other.key -out other.sig image-2.bin
++ sha256sum image-1.bin image-2.bin image-3.bin changed-payload.bin changed-counter.bin release.pub other.pub
+472b5a7ce6d4b9b7f96c7a105354bfbc5fb63655a48e43d9aaf798bcc98dbf68  image-1.bin
+34ca4c0c3a890357be702faeed0b1715eafa62816a01bbbfb590af3b40837920  image-2.bin
+64ec016b772b77d31b13f7685cf16db2be35086a1e5df95bc0f177faed97c8eb  image-3.bin
+0cbd080b2e22699d698f6eb97939ea4a0c351df9063a37c2225068dc752bb92a  changed-payload.bin
+73b00add369e9fe8587247c6efa10697d31f5eb814c859715e3c92d2fae1cdcf  changed-counter.bin
+f953d2b75e27e7076b63638fca3743e9f11673ef175c26deec156ddc629d69da  release.pub
+2500bcdd3143eec9f79cbf4fbbf3645cecb50361be44e93fdba4a61cd6d887ca  other.pub
++ set +x
+
+Signature-only diagnostic on signed image with counter=1
+$ openssl dgst -sha256 -verify release.pub -signature image-1.sig image-1.bin
+Verified OK
+
+signed-at-minimum
+$ openssl dgst -sha256 -verify release.pub -signature image-2.sig image-2.bin
+Verified OK
+ACCEPT: counter=2 minimum=2
+gate exit=0, expected=0
+
+signed-above-minimum
+$ openssl dgst -sha256 -verify release.pub -signature image-3.sig image-3.bin
+Verified OK
+ACCEPT: counter=3 minimum=2
+gate exit=0, expected=0
+
+signed-below-minimum
+$ openssl dgst -sha256 -verify release.pub -signature image-1.sig image-1.bin
+Verified OK
+REJECT rollback: counter=1 minimum=2
+gate exit=11, expected=11
+
+changed-payload
+$ openssl dgst -sha256 -verify release.pub -signature image-2.sig changed-payload.bin
+40A7CFC1E87F0000:error:030000EA:digital envelope routines:EVP_DigestVerifyFinal:provider signature failure:../crypto/evp/m_sigver.c:703:ECDSA digest_verify_final:
+Verification failure
+REJECT signature
+gate exit=10, expected=10
+
+changed-counter
+$ openssl dgst -sha256 -verify release.pub -signature image-2.sig changed-counter.bin
+40F76481647F0000:error:030000EA:digital envelope routines:EVP_DigestVerifyFinal:provider signature failure:../crypto/evp/m_sigver.c:703:ECDSA digest_verify_final:
+Verification failure
+REJECT signature
+gate exit=10, expected=10
+
+different-signer
+$ openssl dgst -sha256 -verify release.pub -signature other.sig image-2.bin
+40970BF2E37F0000:error:030000EA:digital envelope routines:EVP_DigestVerifyFinal:provider signature failure:../crypto/evp/m_sigver.c:703:ECDSA digest_verify_final:
+Verification failure
+REJECT signature
+gate exit=10, expected=10
+
+Image gates: 6/6 matched

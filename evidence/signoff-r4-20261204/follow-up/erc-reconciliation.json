@@ -1,0 +1,53 @@
+{
+  "before": {
+    "pin_not_connected": 116,
+    "pin_not_driven": 1,
+    "power_pin_not_driven": 1
+  },
+  "after": {
+    "pin_not_connected": 88,
+    "pin_not_driven": 1,
+    "power_pin_not_driven": 1
+  },
+  "closed": 28,
+  "waived": 0,
+  "open": 90,
+  "new": 0,
+  "ignored_checks": [
+    {
+      "description": "Global label only appears once in the schematic",
+      "key": "single_global_label"
+    },
+    {
+      "description": "Four connection points are joined together",
+      "key": "four_way_junction"
+    },
+    {
+      "description": "SPICE model issue",
+      "key": "simulation_model_issue"
+    },
+    {
+      "description": "Assigned footprint doesn't match footprint filters",
+      "key": "footprint_filter"
+    }
+  ],
+  "netlist": {
+    "net_count": [
+      220,
+      220
+    ],
+    "pin_members": [
+      347,
+      349
+    ],
+    "nc_markers": 27,
+    "reconnected_pins": [
+      "J15.214"
+    ],
+    "new_pins": [
+      "JP1.1",
+      "JP1.2"
+    ],
+    "unchanged_existing_pin_members": 319
+  }
+}

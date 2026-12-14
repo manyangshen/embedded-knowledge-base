@@ -1,0 +1,263 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-04T06:54:40",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/135a6482-b48e-4879-bdd6-b948387b0d6f",
+            "violations": [
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J15 Hidden pin 252 [VDD_IN, Passive, Line]",
+                            "pos": {
+                                "x": 55.88,
+                                "y": 135.89
+                            },
+                            "uuid": "70be5f0b-3c0e-4f41-9f28-59a0997c6fec"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J15 Pin 124 [GPIO02, Passive, Line]",
+                            "pos": {
+                                "x": 64.77,
+                                "y": 31.75
+                            },
+                            "uuid": "f6e6fc03-d071-4174-924b-575b71ba64fd"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J15 Pin 126 [GPIO03, Passive, Line]",
+                            "pos": {
+                                "x": 64.77,
+                                "y": 34.29
+                            },
+                            "uuid": "1452c387-4a12-429f-ad6f-56ab17ca6db0"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J15 Pin 233 [~{SHUTDOWN_REQ}, Passive, Line]",
+                            "pos": {
+                                "x": 104.14,
+                                "y": 144.78
+                            },
+                            "uuid": "f8ee59b9-6fdd-4458-9489-b1c8bac24c33"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J15 Pin 237 [POWER_EN, Passive, Line]",
+                            "pos": {
+                                "x": 104.14,
+                                "y": 147.32
+                            },
+                            "uuid": "459139b5-8610-4df1-9020-d0ee975e74e4"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J15 Pin 239 [~{SYS_RESET}, Passive, Line]",
+                            "pos": {
+                                "x": 104.14,
+                                "y": 149.86
+                            },
+                            "uuid": "60cacdb0-5623-47a4-afa5-13757d80ac3b"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J15 Pin 87 [USB_VBUS_EN0/GPIO00, Passive, Line]",
+                            "pos": {
+                                "x": 189.23,
+                                "y": 186.69
+                            },
+                            "uuid": "40264e20-22a2-42bb-a704-9033bbe3a9ca"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J15 Pin 111 [USB0_D_P, Passive, Line]",
+                            "pos": {
+                                "x": 189.23,
+                                "y": 233.68
+                            },
+                            "uuid": "2ad1d7a2-600f-4dd4-89d0-28af42af040b"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J15 Pin 109 [USB0_D_N, Passive, Line]",
+                            "pos": {
+                                "x": 189.23,
+                                "y": 236.22
+                            },
+                            "uuid": "87b83ef9-d6bc-4ce3-9808-3f182d819183"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J15 Pin 99 [UART0_TXD, Passive, Line]",
+                            "pos": {
+                                "x": 193.04,
+                                "y": 44.45
+                            },
+                            "uuid": "5bc6eaa4-0e09-4b7e-98ed-cdf2e9d9081d"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J15 Pin 101 [UART0_RXD, Passive, Line]",
+                            "pos": {
+                                "x": 193.04,
+                                "y": 46.99
+                            },
+                            "uuid": "f105a36b-4a4b-4843-8ad7-a993d4fb4e5e"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J2 Pin 12 [3V3, Passive, Line]",
+                            "pos": {
+                                "x": 742.95,
+                                "y": 33.02
+                            },
+                            "uuid": "cc35eb2c-bceb-4efc-87fe-ce899e181c80"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J2 Pin 68 [SUSCLK, Input, Line]",
+                            "pos": {
+                                "x": 742.95,
+                                "y": 45.72
+                            },
+                            "uuid": "ddd7b170-2194-4a99-8dbc-ea3fc7fbbad2"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Input pin not driven by any Output pins",
+                    "items": [
+                        {
+                            "description": "Symbol J2 Pin 68 [SUSCLK, Input, Line]",
+                            "pos": {
+                                "x": 742.95,
+                                "y": 45.72
+                            },
+                            "uuid": "ddd7b170-2194-4a99-8dbc-ea3fc7fbbad2"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol J2 Pin 1 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 742.95,
+                                "y": 110.49
+                            },
+                            "uuid": "ee077ea3-8f43-46de-9402-3184c7d1f3f9"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                }
+            ]
+        }
+    ],
+    "source": "carrier-clean-sheet.kicad_sch"
+}

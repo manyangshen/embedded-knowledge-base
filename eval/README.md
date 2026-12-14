@@ -32,9 +32,19 @@
 
 公开集可用于开发、调优和回归；改题须保留题号历史、版本、理由及目标 ID，重大改写另分配题号。保留集不向内容作者公开、禁止用于内容调优；仅评测维护者在隔离环境保管题目、答案、运行日志和逐题结果，向作者仅公布聚合指标及不泄题的缺口类型。每季度或发生泄露、题目过时、目标迁移时由未参与内容调优的维护者审查并轮换，记录版本、生效日期、退役及访问；旧题泄露后不得继续作为保留集。仓库内该文件本身不具备访问控制：若作者可访问本仓库，必须将保留集移至权限隔离的私有存储并从作者可见副本排除；泄露后轮换，不能宣称仍为盲测。ID 和路径变化时先复核登记表和正文，再更新目标并复测。
 
+## 检索语料边界
+
+在仓库根目录运行 `python3 assistant/assistant.py search 'CAN 热插拔' --top 5`。此前第 5 条直接返回历史评分表，里面列出上一轮答案与引用位置。现在应能找到 `ekb-doc-000144`，不能引用评分表。用 `python3 -m unittest discover -s assistant/tests -p 'test_corpus_isolation.py'` 复查真实查询和模拟目录中的正反例。
+
+助理在读取 Markdown 前排除根目录下的 `eval/`、`docs/` 中以 `batch-log-` 或 `quality-upgrade-eval-` 开头的文件、`evidence/` 下的 `eval-*` 和 `retest-*` 目录及任意层级的 `scoring.md`，以及 `assistant/examples/` 下的 `run-record.md`。普通工程证据、Skill 操作说明和运行记录仍可检索。新增评分产物优先存放于 `eval/`，另设位置时须同步更新筛选和反例。
+
+这只是默认检索入口的语料过滤，不是权限隔离。能读整个仓库或历史提交的 Agent 仍可看到旧题与评分；这些旧题只作回归。盲测前须另备无题库、答案、历史评分与版本历史的受限副本，由独立评测者在副本之外封存新题和判据。
+
+对真实改代码的任务，使用 [工程执行对照流程](execution-trial-protocol.md)，将公开冒烟和隐藏验收分开。
+
 ## 路线回归门槛
 
-运行 `python3 eval/run_route_acceptance.py`，普通题组默认是承诺路线：每题前五条必须有文档 ID 和全部小节关键词均匹配的结果，否则退出码非零；CLI 断言失败也会使退出码非零。探索性题组在 `route-acceptance-config.json` 中使用 `{"route": "exploratory", "accepted": [{"id": "文档ID", "section_keywords": ["小节关键词"]}]}`，与承诺路线分开报告，不计入退出码门槛。题集和配置的组名必须一致。可用 `--queries`、`--config` 和 `--output` 指定独立文件；`python3 -m unittest discover -s eval -p 'test_route_acceptance.py'` 运行退出码反例测试。
+运行 `python3 eval/run_route_acceptance.py`，普通题组默认是承诺路线：每题前五条必须有文档 ID 和全部小节关键词均匹配的结果，否则退出码非零；CLI 断言失败也会使退出码非零。探索性题组在 `route-acceptance-config.json` 中使用 `{"route": "exploratory", "accepted": [{"id": "文档ID", "section_keywords": ["小节关键词"]}]}`，与承诺路线分开报告，不计入退出码门槛。题集和配置的组名必须一致。可用 `--queries`、`--config` 和 `--output` 指定独立文件。默认报告写入新的系统临时目录，控制台会打印完整路径，不会覆盖已提交的历史快照。需长期保留本次报告时，显式指定 `--output /path/to/routes.md`；`python3 -m unittest discover -s eval -p 'test_route_acceptance.py'` 运行退出码反例测试。
 
 ## 案例、工具与验收的关联
 

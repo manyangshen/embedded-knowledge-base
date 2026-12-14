@@ -1,0 +1,40 @@
++ git --no-pager show --stat --no-notes '--format=%H %s' cb5053b5c358a618e54f572c4eee2dd5a1fcb4de
+cb5053b5c358a618e54f572c4eee2dd5a1fcb4de v2 阶段18：基准项目与无板Linux路线
+
+ README.md                                          |  7 +-
+ docs/batch-log-2026-12-03.md                       | 16 ++++
+ docs/coverage-report.md                            |  4 +
+ docs/routes/README.md                              |  4 +
+ docs/routes/buildroot-qemu-linux.md                | 90 ++++++++++++++++++++++
+ projects/README.md                                 |  5 +-
+ .../resource-constrained-sensor-node/README.md     |  2 +-
+ projects/sensor-node-benchmark/.gitignore          |  1 +
+ projects/sensor-node-benchmark/Makefile            | 17 ++++
+ projects/sensor-node-benchmark/README.md           | 25 ++++++
+ projects/sensor-node-benchmark/build-record.md     | 23 ++++++
+ projects/sensor-node-benchmark/src/main.c          | 77 ++++++++++++++++++
+ 12 files changed, 267 insertions(+), 4 deletions(-)
++ git --no-pager show --stat --no-notes '--format=%H %s' f6a3c6ec1925fd2e09bd197034aea384508dd5e5
+f6a3c6ec1925fd2e09bd197034aea384508dd5e5 Add candidate reference-plane continuity review rule
+
+ ...256\241\344\270\216\346\265\213\351\207\217.md" |   2 +
+ docs/deep/pcb-reference-continuity.md              |  28 +
+ examples/pcb-reference-lab/README.md               |  13 +
+ examples/pcb-reference-lab/check_reference.py      |  84 +++
+ examples/pcb-reference-lab/fp-lib-table            |   4 +
+ examples/pcb-reference-lab/moved-void.kicad_pcb    | 621 +++++++++++++++++++++
+ examples/pcb-reference-lab/moved-void.kicad_pro    |   1 +
+ examples/pcb-reference-lab/plane-void.drc.json     |  37 ++
+ examples/pcb-reference-lab/plane-void.geometry.txt |   1 +
+ examples/pcb-reference-lab/plane-void.kicad_pcb    | 621 +++++++++++++++++++++
+ examples/pcb-reference-lab/plane-void.kicad_pro    |   1 +
+ examples/pcb-reference-lab/rule.json               |  25 +
+ examples/pcb-reference-lab/run-attempt.txt         |   9 +
+ examples/pcb-reference-lab/variant.diff            |   5 +
+ 14 files changed, 1452 insertions(+)
+++ git diff-tree --no-commit-id --name-only -r cb5053b5c358a618e54f572c4eee2dd5a1fcb4de -- projects/sensor-node-benchmark/src/main.c examples/pcb-reference-lab/moved-void.kicad_pro
++ firmware_paths=projects/sensor-node-benchmark/src/main.c
+++ git diff-tree --no-commit-id --name-only -r f6a3c6ec1925fd2e09bd197034aea384508dd5e5 -- projects/sensor-node-benchmark/src/main.c examples/pcb-reference-lab/moved-void.kicad_pro
++ board_paths=examples/pcb-reference-lab/moved-void.kicad_pro
++ test projects/sensor-node-benchmark/src/main.c = projects/sensor-node-benchmark/src/main.c
++ test examples/pcb-reference-lab/moved-void.kicad_pro = examples/pcb-reference-lab/moved-void.kicad_pro

@@ -1,0 +1,611 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-03T17:04:42",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "carrier-clean-sheet.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 139 [/PCIE0_RX1_P] of J15 on F.Cu",
+                    "pos": {
+                        "x": 48.869,
+                        "y": 1.974
+                    },
+                    "uuid": "58d3e13e-bf6f-4477-b280-a664b0a888ed"
+                },
+                {
+                    "description": "Pad 31 [/PCIE0_RX1_P] of J2 on B.Cu",
+                    "pos": {
+                        "x": 82.775,
+                        "y": 35.752
+                    },
+                    "uuid": "b3ab5ecb-c262-4990-a769-7e13d57b7dfd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 8 [unconnected-(J2-NC-Pad8)] of J2 on B.Cu",
+                    "pos": {
+                        "x": 75.227,
+                        "y": 41.502
+                    },
+                    "uuid": "74fc56c0-c9ce-4b5d-a2a5-05e0ed30e5ef"
+                },
+                {
+                    "description": "Pad 6 [unconnected-(J2-NC-Pad6)] of J2 on B.Cu",
+                    "pos": {
+                        "x": 75.227,
+                        "y": 42.001
+                    },
+                    "uuid": "8161085e-3d03-4f2f-9394-6c4eaec61880"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 6 [unconnected-(J15B-CSI0_D0_P-Pad6)] of J15 on F.Cu",
+                    "pos": {
+                        "x": 82.119,
+                        "y": 10.174
+                    },
+                    "uuid": "5cb5ab37-0e67-4c48-a5a3-6fe0efacd371"
+                },
+                {
+                    "description": "Pad 8 [/GND] of J15 on F.Cu",
+                    "pos": {
+                        "x": 81.62,
+                        "y": 10.174
+                    },
+                    "uuid": "e64b798f-f8ac-4490-ac27-aa88048430cb"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 7 [/GND] of J15 on F.Cu",
+                    "pos": {
+                        "x": 81.87,
+                        "y": 1.974
+                    },
+                    "uuid": "54790a14-5157-4169-85e8-f83e1dbb6260"
+                },
+                {
+                    "description": "Pad 5 [unconnected-(J15B-CSI1_D0_P-Pad5)] of J15 on F.Cu",
+                    "pos": {
+                        "x": 82.369,
+                        "y": 1.974
+                    },
+                    "uuid": "cd32980d-5cbf-4949-9b14-0ccf01921a8a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 29 [/PCIE0_RX1_N] of J2 on B.Cu",
+                    "pos": {
+                        "x": 82.775,
+                        "y": 36.251
+                    },
+                    "uuid": "747635d3-ae25-48f1-8511-941a0e77d403"
+                },
+                {
+                    "description": "Pad 31 [/PCIE0_RX1_P] of J2 on B.Cu",
+                    "pos": {
+                        "x": 82.775,
+                        "y": 35.752
+                    },
+                    "uuid": "b3ab5ecb-c262-4990-a769-7e13d57b7dfd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 32 [unconnected-(J2-NC-Pad32)] of J2 on B.Cu",
+                    "pos": {
+                        "x": 75.227,
+                        "y": 35.502
+                    },
+                    "uuid": "757a4735-5dc3-4642-b1c6-976a8c871ceb"
+                },
+                {
+                    "description": "Pad 30 [unconnected-(J2-NC-Pad30)] of J2 on B.Cu",
+                    "pos": {
+                        "x": 75.227,
+                        "y": 36.001
+                    },
+                    "uuid": "b995f526-3f48-4e8f-aa5f-e7e95a8dee6c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 38 [unconnected-(J2-NC-Pad38)] of J2 on B.Cu",
+                    "pos": {
+                        "x": 75.227,
+                        "y": 34.001
+                    },
+                    "uuid": "49c9cd1b-408f-410b-8078-4aa6b8940fdc"
+                },
+                {
+                    "description": "Pad 40 [unconnected-(J2-SMB_CLK-Pad40)] of J2 on B.Cu",
+                    "pos": {
+                        "x": 75.227,
+                        "y": 33.502
+                    },
+                    "uuid": "62fbab65-84c3-4b8e-b9fa-0a12c6fc5a2b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 39 [/GND] of J2 on B.Cu",
+                    "pos": {
+                        "x": 82.775,
+                        "y": 33.752
+                    },
+                    "uuid": "6e7525e4-b4e1-4194-b8f4-60658de43f78"
+                },
+                {
+                    "description": "Pad 37 [/C_PCIE0_TX1_P] of J2 on B.Cu",
+                    "pos": {
+                        "x": 82.775,
+                        "y": 34.251
+                    },
+                    "uuid": "ef58d160-7c59-4e40-8c71-4e5f21186f88"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 55 [/PCIE0_CLK_P] of J2 on B.Cu",
+                    "pos": {
+                        "x": 82.775,
+                        "y": 29.752
+                    },
+                    "uuid": "39ec4280-a1f6-454a-b632-2d5ebb85d6cd"
+                },
+                {
+                    "description": "Pad 53 [/PCIE0_CLK_N] of J2 on B.Cu",
+                    "pos": {
+                        "x": 82.775,
+                        "y": 30.251
+                    },
+                    "uuid": "8a67a4d2-b5c2-43fd-9abd-89401cc246b0"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 56 [unconnected-(J2-NC-Pad56)] of J2 on B.Cu",
+                    "pos": {
+                        "x": 75.227,
+                        "y": 29.502
+                    },
+                    "uuid": "625f5cff-0523-4456-a29d-173fcbabb53b"
+                },
+                {
+                    "description": "Pad 54 [unconnected-(J2-~{PEWAKE}-Pad54)] of J2 on B.Cu",
+                    "pos": {
+                        "x": 75.227,
+                        "y": 30.001
+                    },
+                    "uuid": "f4530428-9326-4420-9506-fefcec1c95ea"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 71 [/GND] of J2 on B.Cu",
+                    "pos": {
+                        "x": 82.775,
+                        "y": 25.753
+                    },
+                    "uuid": "14e9b051-c0aa-4e60-8a4b-62010e75c528"
+                },
+                {
+                    "description": "Pad 69 [unconnected-(J2-NC-Pad69)] of J2 on B.Cu",
+                    "pos": {
+                        "x": 82.775,
+                        "y": 26.252
+                    },
+                    "uuid": "aaaae52a-64a7-4be9-b5c6-b42c8128de2f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 113 [/GND] of J15 on F.Cu",
+                    "pos": {
+                        "x": 55.369,
+                        "y": 1.974
+                    },
+                    "uuid": "07f4538f-2c89-4ede-bf70-2d1cbdd8dee2"
+                },
+                {
+                    "description": "Pad 115 [unconnected-(J15D-USB1_D_N-Pad115)] of J15 on F.Cu",
+                    "pos": {
+                        "x": 54.87,
+                        "y": 1.974
+                    },
+                    "uuid": "496ae6da-6053-48e9-936d-da932efb081d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 114 [unconnected-(J15B-CAM0_PWDN-Pad114)] of J15 on F.Cu",
+                    "pos": {
+                        "x": 55.12,
+                        "y": 10.174
+                    },
+                    "uuid": "020cf924-f263-4ec4-b58b-d2c0cc863d61"
+                },
+                {
+                    "description": "Pad 112 [unconnected-(J15C-~{SPI1_CS1}-Pad112)] of J15 on F.Cu",
+                    "pos": {
+                        "x": 55.619,
+                        "y": 10.174
+                    },
+                    "uuid": "6c1da9eb-a7a8-4f62-9ebf-9ce205dd2db5"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 135 [/GND] of J15 on F.Cu",
+                    "pos": {
+                        "x": 49.869,
+                        "y": 1.974
+                    },
+                    "uuid": "0053ac82-a6c8-409e-9dae-430ee4670be8"
+                },
+                {
+                    "description": "Pad 137 [/PCIE0_RX1_N] of J15 on F.Cu",
+                    "pos": {
+                        "x": 49.37,
+                        "y": 1.974
+                    },
+                    "uuid": "67514c3e-d747-4a88-bce0-e8116417bd02"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 136 [/PCIE0_TX0_P] of J15 on F.Cu",
+                    "pos": {
+                        "x": 49.62,
+                        "y": 10.174
+                    },
+                    "uuid": "0f519cf0-4763-46c8-9e4b-af15575224cb"
+                },
+                {
+                    "description": "Pad 134 [/PCIE0_TX0_N] of J15 on F.Cu",
+                    "pos": {
+                        "x": 50.119,
+                        "y": 10.174
+                    },
+                    "uuid": "cc44cd3a-8941-4b39-af02-3279f5658c52"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 143 [unconnected-(J15C-CAN_RX-Pad143)] of J15 on F.Cu",
+                    "pos": {
+                        "x": 47.87,
+                        "y": 1.974
+                    },
+                    "uuid": "9b8159ca-8fc1-4984-acfe-80c7aeebf04a"
+                },
+                {
+                    "description": "Pad 141 [/GND] of J15 on F.Cu",
+                    "pos": {
+                        "x": 48.369,
+                        "y": 1.974
+                    },
+                    "uuid": "e635afb8-45f5-4d12-8ce8-7eba007f47c1"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 144 [/GND] of J15 on F.Cu",
+                    "pos": {
+                        "x": 47.62,
+                        "y": 10.174
+                    },
+                    "uuid": "8a4d228d-53cf-4adf-9d0a-cb23dc8053c9"
+                },
+                {
+                    "description": "Pad 142 [/PCIE0_TX1_P] of J15 on F.Cu",
+                    "pos": {
+                        "x": 48.119,
+                        "y": 10.174
+                    },
+                    "uuid": "a3d41916-762f-458d-bae6-73522d5cc35a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 189 [unconnected-(J15C-I2C1_SCL-Pad189)] of J15 on F.Cu",
+                    "pos": {
+                        "x": 34.369,
+                        "y": 1.974
+                    },
+                    "uuid": "75518176-042c-4c91-a01b-760782350ee9"
+                },
+                {
+                    "description": "Pad 191 [unconnected-(J15C-I2C1_SDA-Pad191)] of J15 on F.Cu",
+                    "pos": {
+                        "x": 33.87,
+                        "y": 1.974
+                    },
+                    "uuid": "9873e33f-7b3d-413f-a86c-952934fa38f4"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1990 mm)",
+            "items": [
+                {
+                    "description": "Pad 192 [unconnected-(J15G-GBE_MDI1_P-Pad192)] of J15 on F.Cu",
+                    "pos": {
+                        "x": 33.62,
+                        "y": 10.174
+                    },
+                    "uuid": "ae532bc4-c5a1-42aa-9998-3310f56d3a8d"
+                },
+                {
+                    "description": "Pad 190 [unconnected-(J15G-GBE_MDI1_N-Pad190)] of J15 on F.Cu",
+                    "pos": {
+                        "x": 34.119,
+                        "y": 10.174
+                    },
+                    "uuid": "b41febb2-0f84-4646-b475-e16190df4d79"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/GND] on F.Cu, length 0.0809 mm",
+                    "pos": {
+                        "x": 43.37,
+                        "y": 1.974
+                    },
+                    "uuid": "4edf29db-79d5-4211-be8a-3ee2289e3399"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/GND] on F.Cu, length 1.3939 mm",
+                    "pos": {
+                        "x": 43.4272,
+                        "y": 2.0312
+                    },
+                    "uuid": "be123bfc-94b1-4978-8976-12b12dcdf24f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/GND] on B.Cu, length 0.0956 mm",
+                    "pos": {
+                        "x": 83.65,
+                        "y": 39.7889
+                    },
+                    "uuid": "36acb7c3-b815-4293-ad44-811d633a4495"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/GND] on B.Cu, length 0.2132 mm",
+                    "pos": {
+                        "x": 83.7176,
+                        "y": 39.8565
+                    },
+                    "uuid": "e1e5e390-63ab-4376-924d-c09794a85dd5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_TX2_N] on F.Cu, length 0.1209 mm",
+                    "pos": {
+                        "x": 44.62,
+                        "y": 10.174
+                    },
+                    "uuid": "3cd73944-19c0-4982-9950-138e4d524a23"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_TX2_N] on F.Cu, length 1.0437 mm",
+                    "pos": {
+                        "x": 44.7055,
+                        "y": 10.0885
+                    },
+                    "uuid": "58717656-d380-452b-84c7-a1bd710ef0c8"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_CLK_P] on F.Cu, length 0.9017 mm",
+                    "pos": {
+                        "x": 41.044,
+                        "y": 10.249
+                    },
+                    "uuid": "8bff86d2-be4d-4d7f-9704-cc3cbfc9cefc"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_CLK_P] on F.Cu, length 0.1061 mm",
+                    "pos": {
+                        "x": 41.119,
+                        "y": 10.174
+                    },
+                    "uuid": "a36339f0-d54e-4742-9bb3-918fce950553"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_CLK_P] on F.Cu, length 0.2000 mm",
+                    "pos": {
+                        "x": 41.044,
+                        "y": 11.1507
+                    },
+                    "uuid": "e6b44910-6759-4b18-8d5e-1ddf1d27b61a"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        }
+    ]
+}

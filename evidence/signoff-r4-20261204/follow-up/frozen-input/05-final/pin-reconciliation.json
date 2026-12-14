@@ -1,0 +1,24 @@
+{
+  "baseline": 118,
+  "closed": 103,
+  "open": 15,
+  "waived": 0,
+  "new": 0,
+  "open_ids": [
+    "ERC-051",
+    "ERC-060",
+    "ERC-062",
+    "ERC-068",
+    "ERC-070",
+    "ERC-081",
+    "ERC-082",
+    "ERC-145",
+    "ERC-149",
+    "ERC-151",
+    "ERC-153",
+    "ERC-157",
+    "ERC-161",
+    "ERC-163",
+    "ERC-164"
+  ]
+}

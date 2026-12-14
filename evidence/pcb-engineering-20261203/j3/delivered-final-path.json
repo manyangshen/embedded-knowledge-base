@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "/USB Debug, DP/USBC3_D_N": {
+      "F.Cu -> In1.Cu": {
+        "hits": 0,
+        "samples": 0
+      },
+      "B.Cu -> In6.Cu": {
+        "hits": 94,
+        "samples": 94
+      }
+    },
+    "/USB Debug, DP/USBC3_D_P": {
+      "F.Cu -> In1.Cu": {
+        "hits": 2,
+        "samples": 10
+      },
+      "B.Cu -> In6.Cu": {
+        "hits": 69,
+        "samples": 77
+      }
+    },
+    "/USB Debug, DP/USB_FTDI_N": {
+      "F.Cu -> In1.Cu": {
+        "hits": 0,
+        "samples": 0
+      },
+      "B.Cu -> In6.Cu": {
+        "hits": 17,
+        "samples": 17
+      }
+    },
+    "/USB Debug, DP/USB_FTDI_P": {
+      "F.Cu -> In1.Cu": {
+        "hits": 0,
+        "samples": 0
+      },
+      "B.Cu -> In6.Cu": {
+        "hits": 17,
+        "samples": 17
+      }
+    }
+  },
+  "candidate": {
+    "/USB Debug, DP/USBC3_D_N": {
+      "F.Cu -> In1.Cu": {
+        "hits": 0,
+        "samples": 0
+      },
+      "B.Cu -> In6.Cu": {
+        "hits": 132,
+        "samples": 132
+      }
+    },
+    "/USB Debug, DP/USBC3_D_P": {
+      "F.Cu -> In1.Cu": {
+        "hits": 2,
+        "samples": 10
+      },
+      "B.Cu -> In6.Cu": {
+        "hits": 80,
+        "samples": 88
+      }
+    },
+    "/USB Debug, DP/USB_FTDI_N": {
+      "F.Cu -> In1.Cu": {
+        "hits": 0,
+        "samples": 0
+      },
+      "B.Cu -> In6.Cu": {
+        "hits": 18,
+        "samples": 18
+      }
+    },
+    "/USB Debug, DP/USB_FTDI_P": {
+      "F.Cu -> In1.Cu": {
+        "hits": 0,
+        "samples": 0
+      },
+      "B.Cu -> In6.Cu": {
+        "hits": 18,
+        "samples": 18
+      }
+    }
+  }
+}

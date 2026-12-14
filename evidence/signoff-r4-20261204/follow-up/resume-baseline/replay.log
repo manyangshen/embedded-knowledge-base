@@ -1,0 +1,8 @@
+Work directory is /data/home/tmp-work/r4-candidate-replay.y8v1Zl90
+patching file carrier-clean-sheet.kicad_pcb
+patching file carrier-clean-sheet.kicad_sch
+patching file carrier-clean-sheet.kicad_sch
+patching file carrier-clean-sheet.kicad_pcb
+Hunk #1 succeeded at 51703 (offset 32 lines).
+/data/home/tmp-work/r4-candidate-replay.y8v1Zl90/reference_screen.py: OK
+Reproduced the candidate reports and remaining signoff blockers.

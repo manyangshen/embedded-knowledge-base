@@ -1,0 +1,7 @@
+Input pending list matches 21db237 (91 entries).
+ekb-doc-000072: pending -> simulated; matrix and evidence pointer checked
+ekb-doc-000104: pending -> host-compiled; matrix and evidence pointer checked
+ekb-doc-000106: pending -> simulated; matrix and evidence pointer checked
+ekb-doc-000113: pending -> simulated; matrix and evidence pointer checked
+ekb-doc-000116: pending -> simulated; matrix and evidence pointer checked
+Remaining 201 entries: verification levels unchanged.

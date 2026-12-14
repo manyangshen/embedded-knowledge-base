@@ -3,8 +3,8 @@ id: ekb-fault-000005
 title: I2C 偶发 NACK/总线挂死诊断路径
 entity_type: fault
 content_form: 操作指南
-aliases: ["I2C 偶发无应答", "I2C 总线挂死"]
-keywords: ["I2C", "NACK", "上拉", "时钟拉伸", "总线恢复", "超时"]
+aliases: ["I2C 偶发无应答", "I2C 总线挂死", "I2C arbitration lost", "I2C 仲裁丢失", "I2C EEPROM 写周期忙"]
+keywords: ["I2C", "NACK", "上拉", "时钟拉伸", "总线恢复", "超时", "控制器状态位", "ACK 轮询", "总线电容"]
 domain: ["嵌入式开发", "通信协议"]
 lifecycle: ["调试", "验证", "维护"]
 user_tasks: ["定位 I2C 偶发无应答或挂死并验证恢复"]
@@ -16,7 +16,7 @@ sources:
   - {location: "02-进阶知识/通信协议.md", note: "总线电气及时序背景"}
 verification_level: simulated
 verification: {status: 待复核, basis: "虚构场景的 I2C 纸面走查见 eval/troubleshoot-skill-eval-2026-12-02.md；未进行实际故障或目标板修复回归，独立评审待完成"}
-updated: "2026-12-02"
+updated: "2026-12-04"
 relations: [{"type": "used_by", "target": "ekb-workflow-000001", "evidence": "workflows/new-board-bringup.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000003", "evidence": "workflows/field-intermittent-fault.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000005", "evidence": "workflows/design-review.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000006", "evidence": "workflows/production-test-traceability.md#条件分支：该流程或任务明确引用本实体"}]
 ---
 # I2C 偶发 NACK/总线挂死诊断路径
@@ -59,6 +59,17 @@ relations: [{"type": "used_by", "target": "ekb-workflow-000001", "evidence": "wo
 4. 对照修复前后的波形、错误数和恢复结果；未观测到拉低源或关键波形时标记未知并增加测点。
 
 **产物**：原始波形、地址及状态日志、电源和上拉配置、恢复步骤及对照计数。**成功判据**：电气和时序满足手册，故障可解释，预设次数中事务正确且异常为零；故障注入时可在约定时间内报告并恢复或进入定义的失败状态。
+
+## I2C 同总线 EEPROM 与仲裁丢失
+
+适用于同一开漏总线上有 EEPROM，且控制器报告无应答、超时或 arbitration lost 的排查。先确认地址、事务序列、多主拓扑及控制器手册中仲裁、NACK、超时的独立状态和清除规则。写后忙对照只使用允许写入的测试区域和器件支持的 ACK 轮询方式。
+
+1. **对齐控制器与总线。** 在控制器端和最远器件端抓 SDA/SCL 原始波形，在驱动清状态或重试前留存对应状态位、时间戳、返回值及期望发送字节。按 START、地址与方向、数据、重复 START 和 STOP 逐段核对，保存同一事务的成功与失败帧。按组固定速率和尝试次数，记录总尝试数、失败数、失败阶段及自动重试数。
+2. **核对 ACK/NACK 和 EEPROM 忙。** 在第九拍核对接收方是否拉低 SDA，并将波形与控制器状态对齐。读末字节由主机发出的 NACK 可为预期结束。若仅 EEPROM 自身地址在写触发条件后短时 NACK，在手册写周期范围内重新 ACK，且其他地址同期仍应答，支持 EEPROM 写周期忙。对照跳过写入或等待写周期完成后的同量事务。
+3. **定位拉伸与仲裁。** 若主机已释放 SCL 而线路保持低，测低电平历时并查实际拉低端，再比对器件允许的拉伸与控制器超时。若控制器仲裁状态置位，核对它作为发送方意图发 1、已释放 SDA、SCL 实际为高时却读到低的位，排除正常应答位。查另一主机的发送记录或在许可条件下单独暂停另一主机并重复同量事务。线上低电平本身不足以定位竞争者，仍需排除卡低、毛刺和慢沿。
+4. **核对电气并复测。** 两端量 SDA/SCL 的 30%–70% 上升时间、低电平及采样时的电平，核算有效并联上拉、总电容和灌电流，对照当前速率和器件限值。仅调一个上拉、负载或速率参数复测。线已恢复空闲而驱动仍等待时，转查中断、超时和状态清理。
+
+纸面走查与 RC 估算只能支持各自覆盖的机制。实际仲裁状态、ACK、拉伸来源及电气限值均需目标控制器记录和原始波形验证，本节未进行实板测试。
 
 ## 按分支修复
 

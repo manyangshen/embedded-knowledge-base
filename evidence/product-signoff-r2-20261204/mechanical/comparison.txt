@@ -1,0 +1,17 @@
+original {'error': 172, 'warning': 14}
+H03 replay {'error': 172, 'warning': 10}
+with entry {'error': 172, 'warning': 10}
+no entry {'error': 172, 'warning': 14}
+missing dir {'error': 172, 'warning': 14}
+original vs no entry and H03 replay vs with entry: exact sheet/violation multiset matches
+original minus H03 replay (4)
+warning lib_symbol_issues Symbol H1 [MountingHole] The current configuration does not include the symbol library 'Mechanical'
+warning lib_symbol_issues Symbol H2 [MountingHole] The current configuration does not include the symbol library 'Mechanical'
+warning lib_symbol_issues Symbol H3 [MountingHole] The current configuration does not include the symbol library 'Mechanical'
+warning lib_symbol_issues Symbol H4 [MountingHole] The current configuration does not include the symbol library 'Mechanical'
+H03 replay minus original (0)
+missing dir minus H03 replay (4)
+warning lib_symbol_issues Symbol H1 [MountingHole] The symbol library 'Mechanical' was not found at '/tmp/product-signoff-r2-F0sFNep2/missing-symbol-dir/Mechanical.kicad_symdir'
+warning lib_symbol_issues Symbol H2 [MountingHole] The symbol library 'Mechanical' was not found at '/tmp/product-signoff-r2-F0sFNep2/missing-symbol-dir/Mechanical.kicad_symdir'
+warning lib_symbol_issues Symbol H3 [MountingHole] The symbol library 'Mechanical' was not found at '/tmp/product-signoff-r2-F0sFNep2/missing-symbol-dir/Mechanical.kicad_symdir'
+warning lib_symbol_issues Symbol H4 [MountingHole] The symbol library 'Mechanical' was not found at '/tmp/product-signoff-r2-F0sFNep2/missing-symbol-dir/Mechanical.kicad_symdir'

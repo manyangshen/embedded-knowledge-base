@@ -1,0 +1,4 @@
+15:30:49: Font 'Lato' not found; substituting 'DejaVu Sans Book'.
+15:30:49: Font 'Lato' not found; substituting 'DejaVu Sans Bold'.
+当前输入无法按本试件判定：需要规则指定的唯一 In1.Cu 参考覆铜
+exit=2

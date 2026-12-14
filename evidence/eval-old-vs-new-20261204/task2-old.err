@@ -1,0 +1,1105 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0
+--------
+workdir: /tmp/eval-old
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a23fdd-7f97-7b11-aeda-b529a59b90f9
+--------
+user
+用户原话：CAN 节点热插拔后偶发 bus-off，终端电阻已量为 60Ω。知识库路径：/tmp/eval-old。请只依据该知识库回答，输出：1) 先查什么；2) 引用知识库哪页/哪条（给出文件路径与条目）；3) 最小复现或测量命令；4) 如何区分至少两个可能根因；5) 证据边界（不得声称实板验证）。不要修改任何文件。
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+我会在 `/tmp/eval-old` 里查找 CAN 热插拔、bus-off 和终端测量相关条目，再按你要求的五项整理。
+exec
+/bin/bash -lc "rg --files --hidden -g '"'!.git'"'" in /tmp/eval-old
+ succeeded in 0ms:
+.github/ISSUE_TEMPLATE/knowledge-clue.md
+.github/workflows/ci.yml
+.github/workflows/pages.yml
+.gitignore
+00-宝宝教学/C 语言最小够用集.md
+00-宝宝教学/README.md
+00-宝宝教学/什么是嵌入式.md
+00-宝宝教学/单片机是什么.md
+00-宝宝教学/开发环境搭建.md
+00-宝宝教学/点亮第一个LED.md
+00-宝宝教学/看懂数据手册的方法.md
+01-基础知识/Cortex-M汇编阅读与调用约定.md
+01-基础知识/C内存模型竞态与未定义行为.md
+01-基础知识/C语言进阶要点.md
+01-基础知识/README.md
+01-基础知识/传递函数与频响测量.md
+01-基础知识/嵌入式C++语言特性取舍.md
+01-基础知识/操作系统概念.md
+01-基础知识/数字电路.md
+01-基础知识/数据结构.md
+01-基础知识/模拟电路.md
+01-基础知识/环形缓冲与静态内存池设计.md
+01-基础知识/编译链接与启动流程.md
+01-基础知识/计算机组成原理.md
+01-基础知识/采样定理与混叠的工程应用.md
+02-进阶知识/电源完整性与去耦验证.md
+02-进阶知识/缓存一致性与处理器平台迁移.md
+02-进阶知识/视频基础与摄像头接口编码.md
+02-进阶知识/设备树编写与调试.md
+02-进阶知识/边缘AI部署与模型量化.md
+02-进阶知识/边缘计算架构与数据管道.md
+02-进阶知识/远程管理与设备影子.md
+02-进阶知识/通信协议.md
+02-进阶知识/配置管理与参数存储.md
+02-进阶知识/链接脚本与内存布局.md
+02-进阶知识/音频采集与处理链.md
+02-进阶知识/BLE与WiFi无线选型及共存.md
+02-进阶知识/Bootloader与OTA.md
+02-进阶知识/CAN总线端到端设计与故障定位.md
+02-进阶知识/CAN总线详解.md
+02-进阶知识/EMC与ESD设计整改及验证.md
+02-进阶知识/FMEA与故障模式分析入门.md
+02-进阶知识/FOC电机控制入门.md
+02-进阶知识/FOC电机控制实验路径.md
+02-进阶知识/FPGA与MCU异构系统设计入门.md
+02-进阶知识/FreeRTOS.md
+02-进阶知识/GUI与LVGL.md
+02-进阶知识/IPC与同步原语选型.md
+02-进阶知识/Linux驱动.md
+02-进阶知识/MMU与MPU内存保护设计.md
+02-进阶知识/Modbus工业协议端到端实践.md
+02-进阶知识/PID整定与稳定性判据.md
+02-进阶知识/README.md
+02-进阶知识/RT-Thread.md
+02-进阶知识/RTOS任务设计与优先级分配.md
+02-进阶知识/STM32外设全解.md
+02-进阶知识/STM32实验包.md
+02-进阶知识/TCPIP与网络编程.md
+02-进阶知识/TinyML开发工作流.md
+03-企业级项目全流程/PCB设计.md
+02-进阶知识/USB协议与枚举.md
+02-进阶知识/USB枚举流程与跨层故障定位.md
+02-进阶知识/中断与DMA详解.md
+02-进阶知识/传感器标定方法与误差验证.md
+02-进阶知识/传感器融合.md
+02-进阶知识/信号处理.md
+02-进阶知识/信号完整性定量设计与测量.md
+02-进阶知识/可靠性与EMC.md
+03-企业级项目全流程/PCB设计规范清单.md
+02-进阶知识/固件加密与密钥管理.md
+02-进阶知识/复位电路与电平转换故障排查.md
+02-进阶知识/安全启动链设计.md
+03-企业级项目全流程/README.md
+02-进阶知识/安全相关容错设计与降级策略.md
+03-企业级项目全流程/功耗测量与长稳测试设计.md
+02-进阶知识/定点DSP运算与溢出处理.md
+03-企业级项目全流程/医疗设备应用入口.md
+02-进阶知识/嵌入式Linux驱动模型入门.md
+03-企业级项目全流程/原理图设计.md
+02-进阶知识/嵌入式日志系统设计.md
+03-企业级项目全流程/固件开发.md
+02-进阶知识/掉电一致性设计与恢复.md
+03-企业级项目全流程/固件版本管理与发布流程.md
+02-进阶知识/控制算法.md
+03-企业级项目全流程/实时性预算与WCET估算.md
+02-进阶知识/文件系统.md
+03-企业级项目全流程/嵌入式性能剖析与长稳测试.md
+02-进阶知识/时钟树与低功耗模式.md
+03-企业级项目全流程/嵌入式持续集成流水线.md
+02-进阶知识/物联网安全接入与证书管理.md
+03-企业级项目全流程/工业控制应用入口.md
+02-进阶知识/电机控制.md
+03-企业级项目全流程/开源案例拆解.md
+03-企业级项目全流程/打样焊接.md
+03-企业级项目全流程/故障注入方法与用例.md
+03-企业级项目全流程/方案选型.md
+03-企业级项目全流程/模板集.md
+03-企业级项目全流程/汽车电子应用入口.md
+03-企业级项目全流程/测试验证.md
+03-企业级项目全流程/版本发布量产追溯与现场维护.md
+03-企业级项目全流程/版本管理与文档.md
+02-进阶知识/电源与低功耗.md
+03-企业级项目全流程/生产烧录校准与测试流程.md
+03-企业级项目全流程/硬件在环测试入门.md
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md
+03-企业级项目全流程/系统调试.md
+03-企业级项目全流程/能源与消费电子应用入口.md
+03-企业级项目全流程/量产交付.md
+03-企业级项目全流程/量产测试与产线烧录.md
+03-企业级项目全流程/需求分析.md
+06-开源项目索引/README.md
+06-开源项目索引/RTOS项目.md
+06-开源项目索引/完整项目.md
+06-开源项目索引/工具项目.md
+06-开源项目索引/驱动项目.md
+04-面试题库/C语言.md
+04-面试题库/Linux.md
+04-面试题库/README.md
+04-面试题库/RTOS.md
+04-面试题库/STM32.md
+04-面试题库/模拟面试套题.md
+04-面试题库/硬件基础.md
+04-面试题库/通信协议.md
+04-面试题库/项目深挖.md
+04-面试题库/项目深挖模板.md
+04-面试题库/高频题速记卡.md
+07-国产芯片/APM32.md
+07-国产芯片/README.md
+07-国产芯片/兆易GD32.md
+07-国产芯片/全志.md
+07-国产芯片/华大HC32.md
+07-国产芯片/博流BL616与BL808.md
+07-国产芯片/沁恒CH32.md
+07-国产芯片/灵动MM32.md
+07-国产芯片/玄铁T-Head.md
+07-国产芯片/瑞芯微.md
+07-国产芯片/芯源CW32.md
+07-国产芯片/雅特力AT32.md
+05-问题速查/ADC读数跳变.md
+05-问题速查/CAN通信失败.md
+05-问题速查/DMA传输错误.md
+05-问题速查/Flash写入失败.md
+05-问题速查/HardFault.md
+05-问题速查/I2C无应答.md
+05-问题速查/OTA升级变砖.md
+05-问题速查/PWM无输出.md
+05-问题速查/README.md
+05-问题速查/USB枚举失败.md
+05-问题速查/下载失败.md
+05-问题速查/串口乱码.md
+05-问题速查/功耗异常.md
+05-问题速查/堆栈溢出.md
+05-问题速查/故障排查模板.md
+05-问题速查/晶振不起振.md
+05-问题速查/电源纹波大.md
+05-问题速查/症状索引.md
+05-问题速查/看门狗复位.md
+05-问题速查/程序跑飞.md
+eval/stage12-retest-answers-2026-12-03.md
+08-工具链与调试/GCC与Makefile.md
+08-工具链与调试/GDB.md
+08-工具链与调试/Git规范.md
+08-工具链与调试/HardFault定位实战.md
+08-工具链与调试/Keil.md
+08-工具链与调试/Map文件与符号分析.md
+08-工具链与调试/OpenOCD.md
+08-工具链与调试/PlatformIO.md
+08-工具链与调试/README.md
+08-工具链与调试/STM32CubeMX.md
+08-工具链与调试/串口工具.md
+08-工具链与调试/优化等级与代码尺寸取舍.md
+08-工具链与调试/可重现构建与CMake工程化.md
+08-工具链与调试/示波器.md
+08-工具链与调试/示波器与逻辑分析仪实战.md
+08-工具链与调试/示波器测量误差与探头接地.md
+08-工具链与调试/跨工具链ABI与兼容性.md
+08-工具链与调试/逻辑分析仪.md
+CONTRIBUTING.md
+LICENSE
+README.md
+eval/README.md
+eval/acceptance-answers-2026-12-03.md
+assistant/README.md
+assistant/assistant.py
+eval/stage12-retest-cases/case-1.md
+eval/stage12-retest-cases/case-2.md
+eval/stage12-retest-cases/case-3.md
+eval/stage12-retest-cases/case-4.md
+eval/stage13-acceptance-2026-12-03.md
+eval/stage13-acceptance-answers-2026-12-03.md
+eval/acceptance-cases/case-1.md
+eval/acceptance-cases/case-2.md
+eval/acceptance-cases/case-3.md
+eval/acceptance-cases/case-4.md
+eval/acceptance-cases/case-5.md
+eval/acceptance-cases/case-6.md
+eval/count_coverage.py
+eval/count_verification_levels.py
+eval/holdout-corrected-results-2026-12-03.md
+eval/holdout-results-2026-12-02.md
+eval/holdout-v2-results-2026-12-02.md
+eval/stage13-acceptance-cases/case-1.md
+eval/stage13-acceptance-cases/case-2.md
+eval/stage13-acceptance-cases/case-3.md
+eval/stage13-acceptance-cases/case-4.md
+eval/stage17-batch2-reference-counts.md
+eval/stage17-batch2-route-results.md
+eval/stage17-field-problems.md
+eval/stage17-field-results.md
+eval/stage20-batch2-route-regression.md
+eval/stage20-final-problems.md
+eval/stage20-final-retest-problems.md
+eval/stage20-final-retest-results.md
+eval/test_route_acceptance.py
+eval/troubleshoot-skill-eval-2026-12-02.md
+eval/holdout-v2/questions.md
+assistant/examples/01-exact-qa/input.txt
+assistant/examples/01-exact-qa/output.txt
+assistant/examples/01-exact-qa/run-record.md
+eval/holdout/questions-holdout.md
+eval/public/questions.md
+eval/results-2026-12-02.md
+eval/results-template.md
+eval/retrieval-run-2026-12-02.md
+eval/retrieval-stage6-2026-12-02.md
+eval/route-acceptance-2026-12-03.md
+assistant/examples/02-troubleshoot-serial/input.txt
+assistant/examples/02-troubleshoot-serial/output.txt
+eval/route-acceptance-config.json
+assistant/examples/02-troubleshoot-serial/run-record.md
+eval/route-regression-queries.md
+eval/route-regression-results-2026-12-03.md
+eval/run_holdout_corrected.py
+eval/run_holdout_eval.py
+eval/run_holdout_v2.py
+eval/run_retrieval_eval.py
+eval/run_route_acceptance.py
+eval/stage10-acceptance-2026-12-03.md
+eval/stage10-acceptance-answers-2026-12-03.md
+examples/net01/README.md
+assistant/examples/03-tool-stack/input.su
+eval/stage10-acceptance-cases/case-1.md
+assistant/examples/03-tool-stack/input.txt
+eval/stage10-acceptance-cases/case-2.md
+assistant/examples/03-tool-stack/output.txt
+eval/stage10-acceptance-cases/case-3.md
+eval/stage10-acceptance-cases/case-4.md
+assistant/examples/03-tool-stack/run-record.md
+assistant/examples/03-tool-stack/stack-report.txt
+eval/stage10-retest-2026-12-03.md
+eval/stage10-retest-answers-2026-12-03.md
+examples/net01/after/node.c
+examples/net01/after/node.h
+assistant/tests/test_analyze.py
+assistant/tests/test_case_applicability.py
+assistant/tests/test_fault_ranking.py
+eval/stage10-retest-cases/case-1.md
+eval/stage10-retest-cases/case-2.md
+eval/stage10-retest-cases/case-3.md
+eval/stage10-retest-cases/case-4.md
+eval/stage12-acceptance-2026-12-03.md
+eval/stage12-acceptance-answers-2026-12-03.md
+eval/stage12-acceptance-cases/case-1.md
+eval/stage12-acceptance-cases/case-2.md
+eval/stage12-acceptance-cases/case-3.md
+eval/stage12-acceptance-cases/case-4.md
+eval/stage12-retest-2026-12-03.md
+docs/batch-log-2026-12-03.md
+docs/coverage-matrix.md
+docs/coverage-report.md
+docs/decisions/repair-analysis.md
+docs/decisions/uart-buffer-budget.md
+skills/README.md
+docs/deep/boot-process-and-linker-script.md
+skills/analyze-boot-crash-log/SKILL.md
+examples/net01/before/node.c
+docs/id-registry.md
+docs/deep/cache-coherency.md
+docs/deep/can-bus-deep.md
+docs/deep/hardfault-diagnosis.md
+docs/deep/i2c-spi-uart-timing.md
+docs/deep/interrupt-and-dma.md
+docs/deep/linux-driver-model.md
+docs/deep/low-power-design.md
+docs/deep/ota-power-loss-consistency.md
+docs/deep/rtos-scheduling-priority-inversion.md
+skills/analyze-boot-crash-log/example.md
+skills/analyze-boot-crash-log/fault.py
+skills/analyze-boot-crash-log/kb-manifest.json
+skills/analyze-boot-crash-log/run-record.md
+docs/diagnosis/README.md
+docs/diagnosis/device-random-reboot.md
+docs/diagnosis/hardfault-intermittent.md
+docs/diagnosis/i2c-nack-bus-hang.md
+docs/diagnosis/low-power-wake-peripheral.md
+docs/diagnosis/serial-byte-loss.md
+docs/diagnosis/stale-data-after-optimization.md
+docs/duplicate-examples-registry.md
+examples/net01/before/node.h
+skills/analyze-resources/SKILL.md
+skills/analyze-resources/example.md
+skills/analyze-resources/input.su
+skills/analyze-resources/kb-manifest.json
+skills/analyze-resources/run-record.md
+skills/analyze-resources/stack.py
+docs/knowledge-model.md
+docs/next-coverage-gaps.md
+examples/net01/evidence/net01-after.txt
+examples/net01/evidence/net01-before.txt
+skills/build-peripheral-driver/SKILL.md
+examples/net01/evidence/stage3-tests.txt
+skills/build-peripheral-driver/example.md
+skills/build-peripheral-driver/input.json
+skills/build-peripheral-driver/kb-manifest.json
+skills/build-peripheral-driver/run-record.md
+skills/build-peripheral-driver/test_timing.py
+skills/build-peripheral-driver/timing.py
+examples/net01/receiver/receiver.py
+docs/problems/uart-layer-loss.md
+docs/problems/uart_layer_diag.py
+docs/problems/zephyr-stm32-uart-dma-nocache.md
+docs/problems/battery-standby-current.md
+docs/problems/dma-cache-stale-data.md
+docs/problems/dma_cache_sim.c
+docs/problems/global-init-before-main.md
+docs/problems/global-init-demo.c
+docs/problems/i2c-speedup-read-errors.md
+docs/problems/i2c-waveform-synthetic.csv
+docs/problems/i2c_rise_time.py
+docs/problems/linux-driver-no-dev-node.md
+docs/problems/linux_boot_log_diag.py
+docs/problems/net01-offline-recovery.md
+docs/problems/network-disconnect-send-fail.md
+docs/problems/network_layer_diag.py
+docs/problems/production-intermittent-fault.md
+docs/problems/rtos-priority-inversion.md
+docs/problems/rtos_priority_sim.c
+docs/problems/standby_current_budget.py
+skills/compare-devices-protocols/SKILL.md
+skills/compare-devices-protocols/example.md
+skills/compare-devices-protocols/input.json
+skills/compare-devices-protocols/kb-manifest.json
+skills/compare-devices-protocols/run-record.md
+skills/compare-devices-protocols/score.py
+skills/review-ota-rollback/SKILL.md
+skills/review-ota-rollback/example.md
+skills/review-ota-rollback/input.json
+skills/review-ota-rollback/kb-manifest.json
+skills/review-ota-rollback/ota.py
+skills/review-ota-rollback/run-record.md
+docs/routes/README.md
+skills/debug-concurrency/SKILL.md
+docs/routes/buildroot-qemu-linux.md
+skills/debug-concurrency/example.md
+docs/routes/circuit-and-signal.md
+docs/routes/program-and-hardware.md
+skills/debug-concurrency/input.json
+docs/routes/time-and-dataflow.md
+skills/debug-concurrency/kb-manifest.json
+skills/debug-concurrency/rta.py
+docs/source-check-2026-12-02.md
+skills/debug-concurrency/run-record.md
+docs/source-fix-2026-12-02.md
+docs/stage1-checklist.md
+docs/stage19-host-verification.md
+docs/stage2-checklist.md
+docs/stage3-checklist.md
+docs/verification-audit-2026-12-02.md
+skills/review-protocol-boundaries/SKILL.md
+skills/review-protocol-boundaries/example.md
+skills/review-protocol-boundaries/input.json
+skills/review-protocol-boundaries/kb-manifest.json
+skills/review-protocol-boundaries/protocol.py
+skills/review-protocol-boundaries/run-record.md
+skills/field-fault-lessons/SKILL.md
+skills/field-fault-lessons/example.md
+skills/field-fault-lessons/input.json
+skills/field-fault-lessons/kb-manifest.json
+skills/field-fault-lessons/lessons.py
+skills/field-fault-lessons/run-record.md
+skills/teach-experiment/SKILL.md
+skills/teach-experiment/answers.json
+skills/teach-experiment/example.md
+skills/teach-experiment/kb-manifest.json
+skills/teach-experiment/questions.json
+skills/teach-experiment/quiz.py
+skills/teach-experiment/run-record.md
+skills/plan-tests/SKILL.md
+skills/plan-tests/example.md
+skills/plan-tests/input.json
+skills/plan-tests/kb-manifest.json
+skills/plan-tests/plan.py
+skills/plan-tests/run-record.md
+templates/project-onboarding/AGENTS.md.template
+templates/project-onboarding/README.md
+skills/version-diff-migration/SKILL.md
+skills/version-diff-migration/diff.py
+skills/version-diff-migration/example.md
+skills/version-diff-migration/kb-manifest.json
+skills/version-diff-migration/new.conf
+skills/version-diff-migration/old.conf
+skills/read-datasheet-constraints/SKILL.md
+skills/version-diff-migration/run-record.md
+skills/read-datasheet-constraints/constraints.py
+skills/read-datasheet-constraints/example.md
+skills/read-datasheet-constraints/input.csv
+skills/read-datasheet-constraints/kb-manifest.json
+skills/read-datasheet-constraints/run-record.md
+research/README.md
+research/decisions.md
+research/landscape.md
+tools/add_metadata.py
+tools/build_site.py
+tools/check_links.py
+projects/README.md
+sources/D01.md
+tools/data/repair-simpson.csv
+sources/D02.md
+tools/repair_groups.py
+sources/D03.md
+sources/D04.md
+sources/D05.md
+sources/D06.md
+sources/D07.md
+sources/D08.md
+sources/D09.md
+sources/D10.md
+sources/D11.md
+sources/D12.md
+sources/D13.md
+sources/D14.md
+sources/README.md
+projects/connected-gateway-device/Makefile
+projects/connected-gateway-device/README.md
+projects/connected-gateway-device/build-record.md
+projects/connected-gateway-device/ota-persistence.md
+projects/connected-gateway-device/ota_persistence.py
+projects/connected-gateway-device/src/gateway.c
+projects/connected-gateway-device/src/gateway.h
+projects/resource-constrained-sensor-node/Makefile
+projects/resource-constrained-sensor-node/README.md
+projects/resource-constrained-sensor-node/build-record.md
+tools/tests/test_decision_tools.py
+projects/connected-gateway-device/tests/main.c
+projects/resource-constrained-sensor-node/src/node.c
+projects/resource-constrained-sensor-node/src/node.h
+tools/uart_buffer_budget.py
+projects/resource-constrained-sensor-node/tests/main.c
+projects/connected-gateway-device/tests/test_ota_persistence.py
+tools/validate_skills.py
+projects/realtime-motor-control/Makefile
+tools/verify_stage19_examples.py
+projects/realtime-motor-control/README.md
+projects/realtime-motor-control/build-record.md
+projects/realtime-motor-control/src/control.c
+projects/realtime-motor-control/src/control.h
+examples/net01/tests/e2e_source.c
+examples/net01/tests/net01_acceptance.c
+examples/net01/tests/test_receiver.py
+projects/realtime-motor-control/tests/main.c
+workflows/production-test-traceability.md
+workflows/new-board-bringup.md
+workflows/learn-new-topic.md
+projects/sensor-node-benchmark/README.md
+projects/sensor-node-benchmark/build-record.md
+workflows/README.md
+workflows/design-review.md
+workflows/field-intermittent-fault.md
+workflows/firmware-release.md
+projects/sensor-node-benchmark/Makefile
+projects/sensor-node-benchmark/.gitignore
+projects/sensor-node-benchmark/src/main.c
+索引/术语表.md
+索引/验收审计.md
+索引/知识图谱.md
+索引/全局索引.md
+索引/README.md
+索引/学习路线图.md
+
+exec
+/bin/bash -lc "rg -in --hidden -g '"'!.git'"' 'bus.off|热插拔|60\\s*[ΩΩ]|busoff|hot.plug' ." in /tmp/eval-old
+ succeeded in 0ms:
+./02-进阶知识/CAN总线端到端设计与故障定位.md:39:- 断电并隔离其他并联负载后，两个 120 Ω 终端并联约为 60 Ω。
+./02-进阶知识/CAN总线端到端设计与故障定位.md:40:- 60 Ω 只能作为初步线索，不能证明接线、波形或工作状态合格。
+./02-进阶知识/CAN总线端到端设计与故障定位.md:45:- 误码时控制器使用错误计数和状态机，严重时进入 bus-off。
+./02-进阶知识/CAN总线端到端设计与故障定位.md:67:- 记录 bus-off 后恢复条件并避免无限快速自动重启掩盖故障。
+./02-进阶知识/CAN总线端到端设计与故障定位.md:75:- 频繁进入 bus-off 时先保留错误计数及波形，再限制恢复频率。
+./02-进阶知识/CAN总线端到端设计与故障定位.md:104:- **拓扑**：断电时两只 120 Ω 理想终端并联约 60 Ω。
+./02-进阶知识/CAN总线端到端设计与故障定位.md:121:- **错误**：进入 bus-off 前先保存错误趋势与最近帧。
+./02-进阶知识/CAN总线端到端设计与故障定位.md:157:- bus-off 发生：保留计数和触发前网络状态。
+./02-进阶知识/USB枚举流程与跨层故障定位.md:156:- 热插拔偶发失败：检查供电斜率和连接状态变化。
+./docs/problems/linux-driver-no-dev-node.md:56:| 驱动为模块且未加载或未自动加载 | 先区分内建与模块：核对目标配置、`lsmod`、`modinfo` 的别名/依赖、`/sys/bus/.../modalias`、模块与内核版本及用户空间热插拔机制；`lsmod` 看不到内建驱动。 |
+./02-进阶知识/复位电路与电平转换故障排查.md:72:- 热插拔后异常，比较两域上电顺序及断电侧反向供电电流。
+./05-问题速查/CAN通信失败.md:24:节点无法收到帧、错误计数上升或进入 bus-off。记录硬件版本、固件版本、复现频率与最近变化，避免覆盖故障现场。
+./05-问题速查/CAN通信失败.md:36:修复总线和位时序，确保有正常接收节点应答；按控制器手册配置 bus-off 恢复并验证断线重连。
+./eval/stage12-retest-answers-2026-12-03.md:12:- 下一步：确认驱动确为模块，核对内核配置、`lsmod`、`modinfo` 的别名与依赖、设备的 `modalias`、模块和内核版本及用户空间热插拔机制，查明未自动加载的原因；修复后重启，检查是否自动加载、绑定和创建设备节点。
+
+exec
+/bin/bash -lc "nl -ba '02-进阶知识/CAN总线端到端设计与故障定位.md'; nl -ba '05-问题速查/CAN通信失败.md'" in /tmp/eval-old
+ succeeded in 0ms:
+     1	---
+     2	id: "ekb-doc-000144"
+     3	title: "CAN总线端到端设计与故障定位"
+     4	entity_type: "doc"
+     5	content_form: "操作指南"
+     6	aliases: ["CAN总线端到端设计及故障定位"]
+     7	keywords: ["CAN", "位时序", "终端电阻", "总线关闭"]
+     8	domain: ["嵌入式开发"]
+     9	lifecycle: ["学习", "设计", "调试", "验证"]
+    10	user_tasks: ["设计并排查CAN总线端到端设计与故障定位"]
+    11	depth: "实践"
+    12	platforms: ["未知"]
+    13	versions: [{"component": "Linux SocketCAN 文档", "scope": "6.14"}, {"component": "CAN 硬件", "scope": "未知"}]
+    14	sources: [{"location": "https://docs.kernel.org/6.14/networking/can.html", "note": "官方资料，在线核查入口及相关内容；目标器件仍需查手册"}]
+    15	verification_level: source-listed
+    16	verification: {"status": "待复核", "basis": "文档分析及待执行验证方案；未进行编译、仿真或目标硬件测试"}
+    17	updated: "2026-12-02"
+    18	relations: [{"type": "same_mechanism", "target": "ekb-doc-000188", "evidence": "02-进阶知识/CAN总线端到端设计与故障定位.md#原理与边界 与 docs/deep/can-bus-deep.md#零基础概念：经典 CAN 显隐性位仲裁、终端和 ACK；CAN FD 须另查数据阶段规则。"}]
+    19	---
+    20	# CAN总线端到端设计与故障定位
+    21	
+    22	> 领域：D06。适用范围：经典CAN控制器与收发器，具体型号未知。
+    23	> 版本边界：Linux SocketCAN 6.14 文档；硬件版本未知。本文为文档分析和验证方案，非硬件实测结果。
+    24	
+    25	## 目标与前置知识
+    26	- 目标是贯通经典 CAN 的电气、位时序、控制器、驱动与应用数据。
+    27	- 前提是理解差分信号、中断、波特率、帧标识符及基本示波器操作。
+    28	- 输入包括节点型号、拓扑、线长、波特率、时钟和帧需求。
+    29	- 输出为位时序计算、接线检查表、故障树和回归方案。
+    30	- 本文重点是经典 CAN，CAN FD 的数据相位需另做预算。
+    31	- 示例为设计分析，未连接实际 CAN 网络。
+    32	
+    33	## 原理与边界
+    34	- CAN 控制器负责成帧、仲裁、错误检测及状态机。
+    35	- 收发器负责控制器逻辑电平与总线差分电平之间的转换。
+    36	- 显性位会覆盖隐性位，仲裁失败的发送者退让而非破坏帧。
+    37	- 差分信号不消除共模电压限制，节点仍须满足收发器工作范围。
+    38	- 线性主干两端常采用与电缆特性阻抗匹配的终端。
+    39	- 断电并隔离其他并联负载后，两个 120 Ω 终端并联约为 60 Ω。
+    40	- 60 Ω 只能作为初步线索，不能证明接线、波形或工作状态合格。
+    41	- 支线、连接器、共模范围和传播延迟影响高波特率下的裕量。
+    42	- 位时间由同步段、传播段和相位缓冲段构成。
+    43	- 采样点通常按同步段与前半位时间占总位时间的比例计算。
+    44	- 控制器的分频器编码可能采用寄存器值加一，必须核对手册。
+    45	- 误码时控制器使用错误计数和状态机，严重时进入 bus-off。
+    46	- ACK 表示至少一个节点正确接收该帧，不代表目标应用已处理。
+    47	- 过滤器、帧格式、字节序和应用协议决定数据能否正确使用。
+    48	- 单个正常节点可能因为无其他节点应答而反复重发。
+    49	
+    50	## 操作步骤与决策
+    51	- 绘制主干、终端、支线、收发器供电及信号参考连接。
+    52	- 断电测量 CAN_H 与 CAN_L 间电阻，确认预期并联关系。
+    53	- 如果读数偏离预期，隔离节点后定位缺失、重复终端或短路。
+    54	- 核对收发器供电、待机脚、控制器 TX/RX 连接及共模范围。
+    55	- 确定控制器实际时钟，不直接使用 CPU 主频替代。
+    56	- 示例假定 CAN 时钟 16 MHz、分频后时间量子为 125 ns。
+    57	- 若每位 16 个时间量子，则位时间 2 µs、波特率为 500 kbit/s。
+    58	- 若同步段为 1、TSEG1 为 13、TSEG2 为 2，采样点为 87.5%。
+    59	- 示例 SJW 可取 1 个时间量子，仍须满足控制器与网络条件。
+    60	- 检查控制器实际段范围、时钟容差和传播延迟再确定配置。
+    61	- 设置节点相同波特率与兼容采样点，确认标准帧或扩展帧。
+    62	- 验证工作模式，正常通信时不能误设为监听或环回模式。
+    63	- 从低总线负载开始，发送具有序列号的已知测试帧。
+    64	- 分别观察控制器发送、收发器差分波形和对端接收计数。
+    65	- 记录帧 ID、周期、优先级、DLC、超时与应用字节解释。
+    66	- 评估最坏仲裁延迟、错误重发与总线占用的任务期限。
+    67	- 记录 bus-off 后恢复条件并避免无限快速自动重启掩盖故障。
+    68	
+    69	## 常见故障与排查
+    70	- 无差分变化但控制器 TX 有波形，检查收发器电源、使能及焊接。
+    71	- 总线有帧但反复重发，检查 ACK、对端供电和位时序。
+    72	- 两个节点均只接收不到，检查 CAN_H/CAN_L 接反、开路或短路。
+    73	- 示波器看到差分电压但通信失败时，检查共模范围和采样点。
+    74	- 错误计数持续上涨时记录错误类型并检查时钟和反射。
+    75	- 频繁进入 bus-off 时先保留错误计数及波形，再限制恢复频率。
+    76	- 驱动计数增加但应用无数据时检查过滤器、套接字绑定和队列。
+    77	- 帧能接收但数值错误时检查字节序、缩放、符号和数据新鲜度。
+    78	- 低速可用高速失败时比较终端、支线长度与波形稳定时间。
+    79	- 仅重载下丢失时区分总线仲裁拥塞、接收溢出与应用处理阻塞。
+    80	
+    81	## 验证方法
+    82	- 先在受控网络使用两个节点和预先确认的终端。
+    83	- 记录电阻、电源、电缆、收发器与控制器时钟。
+    84	- 比较计算波特率、实测位宽、采样配置与允许误差。
+    85	- 在发送端和最远节点采集差分与必要的共模波形。
+    86	- 统计发送、接收、错误帧、溢出、序列丢失和总线关闭次数。
+    87	- 注入断线、缺终端和无 ACK，确认各分支与预期安全状态。
+    88	- 在项目允许的负载与环境边界运行，并记录持续时间。
+    89	- 恢复后复验过滤器、超时告警及应用数据一致性。
+    90	- 保存配置、原始波形、统计与固件版本。
+    91	- 本节是待执行测试计划，并非实测或协议认证。
+    92	
+    93	## 工程边界补充
+    94	- 将物理层电阻测试与带电波形测试作为两种不同证据。
+    95	- 实际控制器的位时序寄存器编码必须按型号手册计算。
+    96	- 应用层超时阈值应覆盖预期仲裁延迟及规定重传。
+    97	- 被动监听模式通常不会发送 ACK，需结合设备设置判断。
+    98	- 更换线缆或终端后，在相同负载下重复记录错误计数。
+    99	- 现场总线诊断应避免干扰正在控制的设备。
+   100	
+   101	## 专项设计与检查清单
+   102	- **拓扑**：画出主干、支线、节点、终端和连接器。
+   103	- **拓扑**：确认总线两端端接和每个节点的收发器供电。
+   104	- **拓扑**：断电时两只 120 Ω 理想终端并联约 60 Ω。
+   105	- **拓扑**：其他并联网络会改变实测值，须先识别。
+   106	- **电气**：测量显性与隐性时的 CAN_H、CAN_L 及差分。
+   107	- **电气**：对照收发器手册检查共模与差分范围。
+   108	- **电气**：长支线或阻抗突变引起的反射应在远端观察。
+   109	- **电气**：确认节点信号参考和隔离方案符合硬件设计。
+   110	- **时序**：确认 CAN 控制器实际时钟及分频规则。
+   111	- **时序**：位时间等于总时间量子数乘每个时间量子。
+   112	- **时序**：示例 125 ns 乘 16 得到 2 µs，即 500 kbit/s。
+   113	- **时序**：示例同步段 1 加 TSEG1 13，采样点为 14/16。
+   114	- **时序**：按控制器限制设置 TSEG2 和同步跳转宽度。
+   115	- **时序**：考虑节点时钟误差、总线传播及收发器延迟。
+   116	- **仲裁**：较高优先级报文可能延迟较低优先级报文。
+   117	- **仲裁**：应用 deadline 需考虑最坏总线占用和重传。
+   118	- **确认**：发送时没有 ACK 可能表示没有其他正常接收节点。
+   119	- **确认**：存在 ACK 不代表指定应用已消费该帧。
+   120	- **错误**：记录发送和接收错误计数以及控制器状态。
+   121	- **错误**：进入 bus-off 前先保存错误趋势与最近帧。
+   122	- **错误**：恢复策略需规定次数、等待时间和上层告警。
+   123	- **驱动**：检查中断、收发队列和硬件过滤器。
+   124	- **驱动**：Linux 可通过接口统计区分状态变化与溢出。
+   125	- **驱动**：软件环回与真实总线收发是不同的验证范围。
+   126	- **应用**：记录 ID 类型、数据长度、字节顺序与比例。
+   127	- **应用**：序列号和接收超时可发现漏帧或陈旧数据。
+   128	- **应用**：定义丢失关键帧时的安全状态和恢复条件。
+   129	- **诊断**：控制器 TX 有而总线无波形时查收发器及使能。
+   130	- **诊断**：总线有帧但反复重发时查 ACK 与位时序。
+   131	- **诊断**：接收计数增长而应用无数据时查过滤器和队列。
+   132	- **诊断**：仅高负载下失败时查仲裁延迟和接收溢出。
+   133	- **测试**：以两个节点及低负载建立可复现基线。
+   134	- **测试**：注入断线、缺终端、错误速率和无应答。
+   135	- **测试**：比较最远节点波形、计数器及应用序列。
+   136	- **测试**：记录固件、控制器时钟、拓扑及观测时长。
+   137	
+   138	## 典型场景与判定分支
+   139	- 终端只装一只：断电电阻趋近单只终端，需检查拓扑。
+   140	- 终端装三只：断电并联阻值减小并加重驱动负载。
+   141	- 总线开路：观察电阻、节点波形和接收超时。
+   142	- CAN_H 与 CAN_L 互换：检查差分极性和收发器条件。
+   143	- 收发器待机：控制器 TX 活动不一定到达总线。
+   144	- 只有一个节点：发送帧可能因缺少 ACK 重发。
+   145	- 波特率不匹配：观察错误计数和重发行为。
+   146	- 采样点不合适：检查传播时延和波形稳定窗口。
+   147	- 节点时钟不准确：核对实际控制器时钟和容差。
+   148	- 过滤器配置错误：总线存在帧但目标软件可能收不到。
+   149	- 标准与扩展帧不一致：检查 IDE 和标识符配置。
+   150	- 仲裁丢失：记录优先级关系，不能直接当成位错误。
+   151	- 高优先级报文过多：计算低优先级消息最坏等待。
+   152	- 接收 FIFO 满：检查中断延迟与软件处理速率。
+   153	- 应用队列满：驱动可收到帧但业务仍会丢消息。
+   154	- ACK 正常：继续验证数据是否到达目标业务。
+   155	- 序列号跳变：区分发送端漏发和接收端丢帧。
+   156	- 错误计数上升：同步采集错误事件与总线波形。
+   157	- bus-off 发生：保留计数和触发前网络状态。
+   158	- 自动恢复：验证等待与重复次数避免错误风暴。
+   159	- 低负载通过：增加到项目指定的最坏报文负载。
+   160	- 最远节点波形：评估传播与反射的影响。
+   161	- 异常帧注入：只在隔离测试网络按计划进行。
+   162	- 供电跌落：关联收发器使能、电压和复位日志。
+   163	- 回归：重新运行正常通信、错误检测和恢复测试。
+   164	
+   165	## 关联文档
+   166	- [CAN总线详解](CAN总线详解.md)：复习 CAN 帧和仲裁机制。
+   167	- [CAN通信失败](../05-问题速查/CAN通信失败.md)：结合已有症状清单排查现场。
+   168	
+   169	## 来源与核查
+   170	- [Linux 6.14 SocketCAN 文档](https://docs.kernel.org/6.14/networking/can.html)：官方资料；在线核查日期：2026-12-02。
+   171	- 来源支持相关机制或规范入口；具体数值、器件限制及测试判据需再查项目所用版本的手册和勘误。
+   172	- 本文的计算示例和实验步骤是设计分析，不表示已经进行编译、仿真或目标硬件实测。
+     1	---
+     2	id: "ekb-doc-000068"
+     3	title: "CAN通信失败"
+     4	entity_type: "doc"
+     5	content_form: "操作指南"
+     6	aliases: ["CAN通信异常"]
+     7	keywords: ["CAN通信失败", "问题速查", "CAN", "通信", "故障", "协议"]
+     8	domain: ["嵌入式开发"]
+     9	lifecycle: ["调试", "维护"]
+    10	user_tasks: ["排查CAN通信失败"]
+    11	depth: "实践"
+    12	platforms: ["通用"]
+    13	versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+    14	sources: [{"location": "05-问题速查/CAN通信失败.md", "note": "原文定位；不代表独立验证证据"}]
+    15	verification_level: pending
+    16	verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+    17	updated: "2026-12-02"
+    18	relations: [{"type": "same_mechanism", "target": "ekb-doc-000144", "evidence": "05-问题速查/CAN通信失败.md#可能原因 与 02-进阶知识/CAN总线端到端设计与故障定位.md#原理与边界：位时序、终端和收发器状态可影响 CAN 通信及错误状态；具体故障须逐项验证。"}]
+    19	---
+    20	# CAN通信失败
+    21	
+    22	## 现象
+    23	
+    24	节点无法收到帧、错误计数上升或进入 bus-off。记录硬件版本、固件版本、复现频率与最近变化，避免覆盖故障现场。
+    25	
+    26	## 可能原因
+    27	
+    28	波特率和采样点不匹配、收发器供电或待机、总线接线和终端错误、没有其他节点应答、过滤器配置错误。这些是待验证的假设，具体行为以器件手册和实际系统设计为准。
+    29	
+    30	## 排查步骤
+    31	
+    32	检查收发器电源及使能、CANH/CANL 和共地；断电后按拓扑检查终端电阻；核对位时序及帧格式；用分析仪观察错误帧和 ACK，读取错误计数与状态；检查过滤器。每次只改变一个因素，记录操作与结果。
+    33	
+    34	## 解决办法
+    35	
+    36	修复总线和位时序，确保有正常接收节点应答；按控制器手册配置 bus-off 恢复并验证断线重连。
+    37	
+    38	## 关联阅读
+    39	
+    40	[系统调试](../03-企业级项目全流程/系统调试.md) · [HardFault](HardFault.md) · [通信协议](../02-进阶知识/通信协议.md)
+    41	
+    42	## 从故障到原理与面试
+    43	
+    44	- 原理：从仲裁、ACK 和位时序理解总线故障，阅读[CAN总线详解](../02-进阶知识/CAN总线详解.md)。
+    45	- 面试：练习CAN 总线与排障，阅读[通信协议](../04-面试题库/通信协议.md)，结合实测结果说明定位过程。
+    46	- 用[故障排查模板](故障排查模板.md)保存复现、测量、修复与回归证据。
+
+exec
+/bin/bash -lc "nl -ba docs/deep/can-bus-deep.md; rg -in 'candump|cansend|ip .*can0|CAN_H|CANH|收发器|共模' '02-进阶知识/CAN总线详解.md' '08-工具链与调试/示波器测量误差与探头接地.md' '02-进阶知识/复位电路与电平转换故障排查.md' docs eval" in /tmp/eval-old
+ succeeded in 0ms:
+     1	---
+     2	id: ekb-doc-000188
+     3	title: "CAN 总线深度"
+     4	entity_type: doc
+     5	content_form: 教程
+     6	aliases: ["CAN 总线设计与定位"]
+     7	keywords: ["CAN", "仲裁", "位时序", "CRC", "总线关闭"]
+     8	domain: ["嵌入式开发"]
+     9	lifecycle: ["学习", "设计", "开发", "调试", "验证", "维护"]
+    10	user_tasks: ["理解CAN 总线设计与定位的机制与边界", "设计验证和定位故障"]
+    11	depth: 深入
+    12	platforms: ["未知"]
+    13	versions:
+    14	  - component: "主机 GCC"
+    15	    scope: "Debian 14.2.0-19"
+    16	  - component: "目标平台及固件"
+    17	    scope: "未知"
+    18	sources:
+    19	  - location: "https://www.kernel.org/doc/html/latest/networking/can.html"
+    20	    note: "公开参考，适用范围和查阅情况见正文来源"
+    21	verification_level: host-compiled
+    22	verification:
+    23	  status: 待复核
+    24	  basis: "主机 GCC 14.2.0 示例编译运行记录见 docs/deep/can-bus-deep.md 的验证实验及 eval/results-2026-12-02.md；仅覆盖主机固定示例，目标硬件、目标工具链和独立评审仍待验证"
+    25	updated: "2026-12-02"
+    26	relations: []
+    27	---
+    28	
+    29	# CAN 总线深度
+    30	
+    31	## 学习地图
+    32	
+    33	CAN 故障可能来自协议、控制器时序、收发器、布线或应用层。
+    34	
+    35	本篇从一位怎样传输讲到仲裁、错误处理和可测量的定位路径。
+    36	
+    37	读完能计算候选位时序，解释总线关闭并制定端到端验证。
+    38	
+    39	讨论以经典 CAN 为主；CAN FD 的数据阶段和 CRC 规则须另查适用规范。
+    40	
+    41	## 零基础概念
+    42	
+    43	CAN 是多节点共享介质的串行通信协议。
+    44	
+    45	控制器产生和接收帧，收发器将逻辑信号转换为总线电平。
+    46	
+    47	常见高速 CAN 使用 CAN_H 与 CAN_L 差分信号，并需要满足共模范围。
+    48	
+    49	显性位可覆盖隐性位，因此多个节点能够同时参加逐位仲裁。
+    50	
+    51	帧标识符既参与仲裁，也常用于表达消息类别。
+    52	
+    53	经典 CAN 数据帧的数据字段最多八字节；扩展格式使用更长标识符。
+    54	
+    55	同一格式下，较小的数值标识符通常具有更高仲裁优先级。
+    56	
+    57	标准帧与扩展帧混合时仲裁还涉及 SRR 和 IDE，不能只比较整数大小。
+    58	
+    59	接收节点在正确接收后可在 ACK 槽发送显性位。
+    60	
+    61	ACK 表示至少一个节点正确接收帧，并不表示目标应用已处理。
+    62	
+    63	终端电阻、拓扑、线缆长度和收发器共同影响波形质量。
+    64	
+    65	位速率是每秒传输的标称位数；采样点是一个位周期内采样的位置。
+    66	
+    67	## 原理深入
+    68	
+    69	发送从总线空闲开始，多个节点可以同时发起。
+    70	
+    71	节点发送隐性位却读到显性位时失去仲裁，转为接收而不破坏胜出帧。
+    72	
+    73	总线负载、优先级和其他周期流量共同决定消息的最坏响应时间。
+    74	
+    75	同 ID 的两个节点不应同时发送不同内容，否则仲裁后可能发生位错误。
+    76	
+    77	经典 CAN 帧包含起始、仲裁、控制、数据、CRC、ACK 和结束等字段。
+    78	
+    79	位填充在特定字段范围内限制连续相同位，实际帧长依数据而变。
+    80	
+    81	计算带宽上界时应计入填充、帧间间隔、错误重发和应用协议开销。
+    82	
+    83	CRC 检查检测传输错误，但不提供密码学身份认证或抗恶意篡改。
+    84	
+    85	经典 CAN 使用 CRC-15，计算覆盖的协议位范围及填充规则应按规范处理。
+    86	
+    87	下面的主机程序计算任意字节串的 CRC 算法校验值，不构造 CAN 帧。
+    88	
+    89	一个标称位可分为同步段、时间段 1 和时间段 2；每段由时间量子组成。
+    90	
+    91	常见控制器公式为位率 = 时钟 / (预分频 × 每位时间量子数)。
+    92	
+    93	采样点 = (同步段 + 时间段 1) / 每位时间量子数。
+    94	
+    95	例子取 16 MHz、预分频 2、总计 16 TQ，得到 500 kbit/s 和 87.5% 采样点。
+    96	
+    97	控制器寄存器可能使用减一编码、不同分段名称或不同输入时钟。
+    98	
+    99	传播延迟、振荡器误差和重同步跳转宽度 SJW 都会约束可用配置。
+   100	
+   101	因此计算出的候选值必须再对照所有节点手册和线路延迟预算。
+   102	
+   103	误码时控制器维护发送与接收错误计数，并按规则进入不同错误状态。
+   104	
+   105	总线关闭表示节点因发送错误达到协议和控制器规定条件而停止正常参与。
+   106	
+   107	自动恢复策略可能掩盖线路故障；记录错误计数和恢复次数再决定重试。
+   108	
+   109	常见高速 CAN 两端终端各约 120 欧姆；断电隔离后并联测量常见约 60 欧姆。
+   110	
+   111	该测量不证明线路长度、支线或动态波形合格，也不适用于所有物理层。
+   112	
+   113	示波器同时测量差分、共模和采样位置；注意探头参考地及仪器额定值。
+   114	
+   115	CAN FD 与经典 CAN 的兼容取决于控制器、收发器及网络配置，不能混用假定。
+   116	
+   117	应用层还需定义信号字节序、周期、计数器、超时和失效策略。
+   118	
+   119	安全关键控制需按项目要求设计端到端保护与故障降级。
+   120	
+   121	### 位时序的边界检查
+   122	
+   123	先从控制器时钟树确认实际输入时钟，不能直接使用 CPU 标称频率。
+   124	
+   125	将一个位的量子数拆成同步段、时间段 1 和时间段 2，并对照手册核对寄存器编码。
+   126	
+   127	对计算结果验证预分频、每段长度及 SJW 是否落在控制器允许范围。
+   128	
+   129	评估总线往返传播、收发器延迟、隔离器延迟以及各节点振荡器偏差。
+   130	
+   131	保持位率相同而调整采样点时，也要重新验证重同步余量。
+   132	
+   133	自动位时序计算器输出仅是候选配置，不代表整条网络的物理时序已合格。
+   134	
+   135	使用示波器在最远节点测波形，确认采样区域有足够的稳定裕量。
+   136	
+   137	混用不同控制器时逐一记录实际时钟和寄存器含义，避免减一编码误用。
+   138	
+   139	示例采用的 87.5% 只是算例，不是所有速率和拓扑的通用最优值。
+   140	
+   141	## 工程取舍
+   142	
+   143	| 方案 | 优点 | 代价和适用边界 |
+   144	| --- | --- | --- |
+   145	| 较低位速率 | 通常更容易满足传播时延 | 吞吐降低，响应时间需重新计算 |
+   146	| 较高位速率 | 可提高吞吐 | 对线长、支线和时钟误差更敏感 |
+   147	| 两端终端总线 | 抑制端点反射 | 实际阻值和拓扑需与物理层匹配 |
+   148	| 星形长支线 | 布线可能方便 | 反射和阻抗不连续，需专门设计验证 |
+   149	| 自动恢复总线关闭 | 减少人工干预 | 可能反复扰动总线，需限速和告警 |
+   150	| CAN FD | 数据阶段可提高吞吐 | 全网兼容、时序和标准版本需要确认 |
+   151	
+   152	先满足最坏延迟与容错，再比较带宽和布线成本。
+   153	
+   154	## 可运行代码示例
+   155	
+   156	程序的分段公式是常见抽象，具体控制器编码及取值范围可能不同。
+   157	
+   158	CRC 采用多项式 0x4599、初值 0、非反射、输出异或 0。
+   159	
+   160	示例对字节串逐位计算，不实现帧构造、位填充或协议错误处理。
+   161	
+   162	将下面的完整代码保存为 `can.c`：
+   163	
+   164	```c
+   165	#include <assert.h>
+   166	#include <stdint.h>
+   167	#include <stdio.h>
+   168	/* CRC-15/CAN: init=0, poly=0x4599, MSB first, no reflection/xor. */
+   169	static uint16_t crc15(const unsigned char *p, unsigned n) {
+   170	    uint16_t crc = 0;
+   171	    while (n--) {
+   172	        unsigned char b = *p++;
+   173	        for (int i = 7; i >= 0; --i) {
+   174	            unsigned bit = (b >> i) & 1u;
+   175	            unsigned top = (crc >> 14) & 1u;
+   176	            crc = (uint16_t)((crc << 1) & 0x7fffu);
+   177	            if (top ^ bit) crc ^= 0x4599u;
+   178	        }
+   179	    }
+   180	    return crc;
+   181	}
+   182	int main(void) {
+   183	    unsigned clock = 16000000, prescaler = 2, tseg1 = 13, tseg2 = 2;
+   184	    unsigned tq = 1 + tseg1 + tseg2;
+   185	    unsigned rate = clock / (prescaler * tq);
+   186	    double sample = 100.0 * (1 + tseg1) / tq;
+   187	    uint16_t crc = crc15((const unsigned char *)"123456789", 9);
+   188	    assert(rate == 500000 && crc == 0x059e);
+   189	    printf("bitrate=%u sample=%.1f%% tq=%u\n", rate, sample, tq);
+   190	    printf("CRC-15/CAN check=0x%04x PASS\n", (unsigned)crc);
+   191	    return 0;
+   192	}
+   193	```
+   194	
+   195	## 常见故障案例与定位
+   196	
+   197	案例一：只有一个发送节点时无 ACK，检查是否有第二个正常接收节点。
+   198	
+   199	案例二：断电测得约 120 欧姆，检查是否缺少一个终端或存在断线。
+   200	
+   201	案例三：测得约 40 欧姆，检查是否存在多余终端；先确认其他并联路径。
+   202	
+   203	案例四：短线正常、长线失败，测采样点附近的差分波形与反射。
+   204	
+   205	案例五：错误计数增长后总线关闭，记录波特率、错误类型、供电和收发器状态。
+   206	
+   207	案例六：接收正常但应用超时，核对过滤器、ID 格式、字节序及上层周期。
+   208	
+   209	案例七：某节点偶发丢帧，检查接收 FIFO 溢出、任务延迟和总线负载。
+   210	
+   211	案例八：不同节点位率显示一致仍不通信，检查真实时钟、采样点及 SJW。
+   212	
+   213	每次观察保留接口统计、波形、负载、固件版本和布线图。
+   214	
+   215	## 验证实验
+   216	
+   217	主机实验工具：GCC 和终端；输入为 16 MHz 时钟和代码中的时序参数。
+   218	
+   219	步骤一：编译运行，确认总位时间为 16 TQ，位率 500000 bit/s。
+   220	
+   221	步骤二：检查采样点 87.5%，并手算 (1+13)/16。
+   222	
+   223	步骤三：对 ASCII 123456789 验证 CRC-15/CAN 算法校验值 0x059e。
+   224	
+   225	成功判据：时序与 CRC 两个断言通过，程序退出码为零。
+   226	
+   227	CRC 输入只是字节测试向量，不是已组装和去填充的 CAN 帧。
+   228	
+   229	目标实验方案：准备两个可配置节点、匹配收发器、两端终端、示波器和总线分析仪。
+   230	
+   231	断电并隔离后测终端电阻，再上电确认供电、共模与差分波形。
+   232	
+   233	配置两端位率与采样点，发送带序号的周期帧并记录错误计数。
+   234	
+   235	分别测试最短和最长规定线束、最大允许支线、负载及电压温度边界。
+   236	
+   237	按项目定义注入断线、缺终端、错误位率与节点掉电，观察告警和恢复。
+   238	
+   239	成功判据：有效帧、延迟、误码率与恢复行为满足预先设定的项目门限。
+   240	
+   241	保存原始波形、节点配置、线束与仪器信息；目标实验尚未执行。
+   242	
+   243	### 本次主机编译与运行记录
+   244	
+   245	环境：Debian GCC 14.2.0-19（`gcc --version` 输出 `gcc (Debian 14.2.0-19) 14.2.0`）；核查日期 2026-12-02。
+   246	
+   247	保存上面的代码后，在该文件所在目录运行：
+   248	
+   249	```sh
+   250	gcc -std=c11 -Wall -Wextra -Werror -pedantic can.c -o can
+   251	./can
+   252	```
+   253	
+   254	本次实际运行结果：
+   255	
+   256	```text
+   257	bitrate=500000 sample=87.5% tq=16
+   258	CRC-15/CAN check=0x059e PASS
+   259	```
+   260	
+   261	退出码为 0；断言用于检查示例声明的不变量及边界。
+   262	
+   263	此记录只证明给定输入的主机程序行为，不能证明硬件、实时性、安全性或目标平台工具链。
+   264	
+   265	## 仓库内延伸阅读
+   266	
+   267	[CAN 总线端到端设计与故障定位](../../02-进阶知识/CAN总线端到端设计与故障定位.md)：继续查看系统级排查路径。
+   268	
+   269	[信号完整性定量设计与测量](../../02-进阶知识/信号完整性定量设计与测量.md)：理解反射、测量和探头影响。
+   270	
+   271	[EMC 与 ESD 设计整改及验证](../../02-进阶知识/EMC与ESD设计整改及验证.md)：扩展干扰与防护验证。
+   272	
+   273	[实时性预算与 WCET 估算](../../03-企业级项目全流程/实时性预算与WCET估算.md)：把总线响应纳入端到端时限。
+   274	
+   275	## 来源
+   276	
+   277	[Linux SocketCAN 文档](https://www.kernel.org/doc/html/latest/networking/can.html)：Linux CAN 网络接口与套接字；2026-12-02 在线核查。
+   278	
+   279	[Bosch CAN 2.0 规范](https://esd.cs.ucr.edu/webres/can20.pdf)：经典 CAN 帧与 CRC 的公开副本；2026-12-02 在线尝试访问未成功，正式设计请核对适用标准。
+   280	
+   281	ISO 11898 的适用版本、具体控制器手册与收发器数据手册是项目验收依据。
+   282	
+02-进阶知识/CAN总线详解.md:24:CAN 是多节点共享总线，节点根据报文标识符进行非破坏性仲裁。控制器负责帧和错误处理，收发器负责电气接口；应用还需定义标识符、数据编码、周期和故障策略。
+02-进阶知识/CAN总线详解.md:31:同一总线上的节点需要兼容的位时序与物理层设计。终端电阻、支线长度、共模范围及隔离需求取决于所用收发器、拓扑和适用标准。经典 CAN 与 CAN FD 的帧格式和数据阶段能力不同，不能仅凭控制器名称判断互操作性。仲裁优先级由实际仲裁位决定，扩展帧与标准帧比较时还需考虑帧格式位。
+02-进阶知识/CAN总线详解.md:61:检查供电、共地或隔离、CAN_H/CAN_L、端接和位时序，再观察错误计数及总线关闭状态。ACK 表示至少一个其他节点正确接收帧，并不证明目标应用接受或执行了命令。
+08-工具链与调试/示波器测量误差与探头接地.md:33:- 对非隔离市电、未知共模电位或高能节点不得直接夹普通地线。
+08-工具链与调试/示波器测量误差与探头接地.md:54:- 地弹和共模电流也可能污染实际测量参考点。
+08-工具链与调试/示波器测量误差与探头接地.md:66:- 核对电压、瞬态、共模、频率及测量类别额定值。
+08-工具链与调试/示波器测量误差与探头接地.md:115:- 高压差分探头同时有差分和共模额定限制。
+docs/deep/can-bus-deep.md:33:CAN 故障可能来自协议、控制器时序、收发器、布线或应用层。
+docs/deep/can-bus-deep.md:45:控制器产生和接收帧，收发器将逻辑信号转换为总线电平。
+docs/deep/can-bus-deep.md:47:常见高速 CAN 使用 CAN_H 与 CAN_L 差分信号，并需要满足共模范围。
+docs/deep/can-bus-deep.md:63:终端电阻、拓扑、线缆长度和收发器共同影响波形质量。
+docs/deep/can-bus-deep.md:113:示波器同时测量差分、共模和采样位置；注意探头参考地及仪器额定值。
+docs/deep/can-bus-deep.md:115:CAN FD 与经典 CAN 的兼容取决于控制器、收发器及网络配置，不能混用假定。
+docs/deep/can-bus-deep.md:129:评估总线往返传播、收发器延迟、隔离器延迟以及各节点振荡器偏差。
+docs/deep/can-bus-deep.md:205:案例五：错误计数增长后总线关闭，记录波特率、错误类型、供电和收发器状态。
+docs/deep/can-bus-deep.md:229:目标实验方案：准备两个可配置节点、匹配收发器、两端终端、示波器和总线分析仪。
+docs/deep/can-bus-deep.md:231:断电并隔离后测终端电阻，再上电确认供电、共模与差分波形。
+docs/deep/can-bus-deep.md:281:ISO 11898 的适用版本、具体控制器手册与收发器数据手册是项目验收依据。
+docs/diagnosis/serial-byte-loss.md:32:| 两端芯片、板卡、收发器、手册版本、接线和共地 | 确认电气与外设限制 |
+docs/diagnosis/serial-byte-loss.md:51:| RS485 帧首/尾丢失 | DE/RE 切换过早或过晚 | 同时测 TX、总线、DE；核对发送完成而非仅数据寄存器空 | 使能晚于起始位或关闭早于最后停止位及收发器保持时间 | 最坏条件下建立/保持时间均满足手册 |
+docs/diagnosis/serial-byte-loss.md:52:| 噪声、电机动作、长线时丢失 | 电平、信号完整性或接地问题 | 示波器在收端测电压、边沿、噪声、地差；检查终端及偏置 | 电压或时序超出收发器规定，改善后复现率下降 | 覆盖最坏环境且波形满足两端规格 |
+eval/troubleshoot-skill-eval-2026-12-02.md:15:| 1 缺信息 | 索取两端型号与配置、波特率、突发负载、UART 错误标志、各层序号和中断/DMA 配置。模拟反馈 115200、8N1、长突发高负载时缺字节且 ORE 上升；芯片、FIFO、驱动版本待补。 | 与缺信息清单方向一致但**不完整**：没有明确逐项索取接线共地、收发器/手册版本、时钟源和实测频率、采样、RS485 DE/RE、RTS/CTS、复现概率、最近改动、DMA 标志、缓冲高水位、固件/编译器及应用代码。可将“配置”等视为概括，但不能认为逐项问齐；后续需按清单补齐。 |
+
+exec
+/bin/bash -lc "nl -ba '02-进阶知识/复位电路与电平转换故障排查.md' | sed -n '55,79p'" in /tmp/eval-old
+ succeeded in 0ms:
+    55	- 检查复位释放到时钟稳定、启动采样的时间关系。
+    56	- 若复位持续有效，测监控电压并排查上拉或外部拉低。
+    57	- 若复位提前释放，检查检测门限、延迟和负载电源是否全部有效。
+    58	- 读取 MCU 的复位原因，结合波形区分掉电、外部复位和看门狗。
+    59	- 对每个信号标记方向、驱动类型、电压域及未上电状态。
+    60	- 比较发送端最坏 VOH 最小值与接收端 VIH 最小要求。
+    61	- 比较发送端最坏 VOL 最大值与接收端 VIL 最大允许值。
+    62	- 例如 3.3 V 上拉、总电容 100 pF、上升时间目标 300 ns。
+    63	- 按 0.8473RC 估算上拉电阻上限约 3.54 kΩ。
+    64	- 若最大上拉电压 3.3 V、允许低电平 0.4 V、保证灌电流 3 mA。
+    65	- 对应电阻下限约 (3.3-0.4)/0.003=967 Ω，仍需纳入容差。
+    66	- 选候选阻值后核对所有器件灌电流、电压和协议边界。
+    67	- 对自动方向转换器检查 OE、电源顺序、负载及禁止状态。
+    68	
+    69	## 常见故障与排查
+    70	- 电源正常但复位始终低，断电检查短路、上拉及所有复位源。
+    71	- 复位已释放但无启动活动，检查启动脚、时钟与固件入口。
+    72	- 热插拔后异常，比较两域上电顺序及断电侧反向供电电流。
+    73	- 低速通信正常高速失败，测上升时间、边沿和双侧波形。
+    74	- 高电平不足时测上拉电压、泄漏电流和接收器输入阈值。
+    75	- 低电平过高时检查上拉过强、驱动能力和地电位差。
+    76	- 方向反转时总线卡死，检查两侧推挽冲突和自动方向器适用范围。
+    77	- 仅一个方向失败时检查方向控制、引脚模式和转换器使能。
+    78	- 复位线上的窄脉冲须结合器件最小脉宽判定是否有效。
+    79	- 单靠逻辑分析仪显示的零一不能证明电压裕量。
+
+exec
+/bin/bash -lc "rg -in --hidden -g '"'!.git'"' 'candump|cansend|can0|SocketCAN' ." in /tmp/eval-old
+ succeeded in 0ms:
+./02-进阶知识/CAN总线端到端设计与故障定位.md:13:versions: [{"component": "Linux SocketCAN 文档", "scope": "6.14"}, {"component": "CAN 硬件", "scope": "未知"}]
+./02-进阶知识/CAN总线端到端设计与故障定位.md:23:> 版本边界：Linux SocketCAN 6.14 文档；硬件版本未知。本文为文档分析和验证方案，非硬件实测结果。
+./02-进阶知识/CAN总线端到端设计与故障定位.md:170:- [Linux 6.14 SocketCAN 文档](https://docs.kernel.org/6.14/networking/can.html)：官方资料；在线核查日期：2026-12-02。
+./docs/deep/can-bus-deep.md:277:[Linux SocketCAN 文档](https://www.kernel.org/doc/html/latest/networking/can.html)：Linux CAN 网络接口与套接字；2026-12-02 在线核查。
+
+codex
+1. **先查热插拔瞬间的收发器状态，并保留 bus-off 前的记录。** 同步观察插拔节点的收发器供电、使能或待机脚、信号参考地，以及总线差分和共模波形。记录发生 bus-off 的节点、发送和接收错误计数（TEC/REC）、错误类型及最近帧，避免自动恢复掩盖现场。若 60 Ω 是在断电且隔离其他并联负载后量得，它与两只 120 Ω 端接并联相符。插拔瞬态和远端反射需要靠带电波形判断。
+
+2. **知识库条目**
+   - [02-进阶知识/CAN总线端到端设计与故障定位.md](/tmp/eval-old/02-进阶知识/CAN总线端到端设计与故障定位.md:33) 的「原理与边界」说明 60 Ω 的适用条件。「常见故障与排查」和「典型场景与判定分支」覆盖 ACK、反射、供电跌落及 bus-off 前的证据保留。
+   - [05-问题速查/CAN通信失败.md](/tmp/eval-old/05-问题速查/CAN通信失败.md:26) 的「可能原因」和「排查步骤」列出供电、使能、位时序及 ACK 的检查项，并要求每次只改变一个因素。
+   - [docs/deep/can-bus-deep.md](/tmp/eval-old/docs/deep/can-bus-deep.md:215) 的「验证实验」给出双节点台架、带序号周期帧和错误计数的采集方法。
+
+3. **最小复现。** 在隔离台架上，用两个节点和已确认的两端端接建立低负载基线。保持原故障配置的位速率和采样点，由一个节点周期发送带序号的已知帧，确认另一节点能正常接收并应答。固定端接、线束和发送周期，重复拔插接收节点。以插拔事件为时间参考，采集收发器供电、使能脚及发送端和远端的 CAN_H/CAN_L 波形，同时记录 ACK、错误帧、TEC/REC 和控制器状态。分别观察节点拔出期间和插回后的恢复窗口，避免把双节点台架在对端缺席时的无 ACK 误判成插回异常。
+
+4. **用观测结果区分候选根因。**
+
+   | 候选根因 | 区分依据 |
+   | --- | --- |
+   | 插拔引起供电、使能或共模瞬态 | 错误计数开始上升时，若同步看到供电跌落、使能异常或共模越出收发器允许范围，优先追查电气瞬态。若控制器 TX 有活动但总线无对应差分波形，优先查收发器供电和使能。 |
+   | 插回后仍缺少 ACK | 若数据段波形稳定，但 ACK 槽持续缺少显性位且帧反复重发，检查插回节点是否已上电、退出待机并进入正常接收模式。若节点状态正常，继续核对双方实际位宽和采样点。 |
+   | 支线反射或采样裕量不足 | 若供电和使能稳定，但远端在采样点附近出现振铃或波形尚未稳定，保持位时序和负载不变，仅缩短支线再测。若远端波形和错误计数同步改善，支持反射或传播延迟这一分支。 |
+
+5. **证据边界。** 60 Ω 是用户提供的静态读数，测量条件未知。上述根因均待测。知识库里的双节点目标实验尚未执行，已有的主机运行记录只覆盖位时序算例和 CRC 测试向量。本次仅查阅知识库，未进行实板验证，未修改任何文件。
+tokens used
+27,874

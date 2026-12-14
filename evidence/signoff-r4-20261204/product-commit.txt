@@ -1,0 +1,5 @@
+product_repository=/data/home/pcb-carrier
+product_project=product/jetson-carrier-v1/CLEAN_SHEET_IN_PROGRESS
+product_head=1788fa55d97664eec6176f79e6aa9ae866259cd1
+round4_product_commit=none
+product_write=blocked_read_only

@@ -1,0 +1,9 @@
+## main
+?? ../../../evidence/step3-joint-search/__pycache__/
+?? ../../../evidence/step3-pcie-source-audit-20261203/__pycache__/
+?? ../../../evidence/step3-tx-routing-20261203/__pycache__/
+?? ../../../logs/
+?? carrier-clean-sheet.kicad_prl
+?? ../../../software/__pycache__/
+?? ../../../software/tests/__pycache__/
+?? ../../../work/

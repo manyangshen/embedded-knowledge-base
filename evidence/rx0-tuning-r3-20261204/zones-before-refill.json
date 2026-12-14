@@ -1,0 +1,19 @@
+{
+  "original": {
+    "zones": 3,
+    "keepouts": 0
+  },
+  "candidate": {
+    "zones": 3,
+    "keepouts": 0
+  },
+  "added": [],
+  "removed": [],
+  "changed_definitions": [],
+  "changed_cached_fill": [],
+  "zone_ids": [
+    "board:47e27957-9bff-41df-9cf9-aa6b817daf5c",
+    "board:507b2080-d31b-49a3-8e0e-9dd5e25e31bf",
+    "board:e7690101-cd63-46b2-a3ac-6b1900c89b42"
+  ]
+}

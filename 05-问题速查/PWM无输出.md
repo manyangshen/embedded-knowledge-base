@@ -12,9 +12,9 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "05-问题速查/PWM无输出.md", "note": "原文定位；不代表独立验证证据"}]
-verification_level: pending
-verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
-updated: "2026-12-02"
+verification_level: simulated
+verification: {"status": "待复核", "basis": "evidence/pending5-r4-20261204/ekb-doc-000074.txt 记录合成输入下的计数器与输出使能，目标硬件及故障根因待复核"}
+updated: "2026-12-04"
 relations: []
 ---
 # PWM无输出
@@ -34,6 +34,10 @@ relations: []
 ## 解决办法
 
 修正引脚和定时器配置；按具体参考手册处理预装载、更新事件与刹车；用多个频率和占空比验证。
+
+## 主机模拟
+
+在仓库根目录运行 `python3 evidence/pending5-r4-20261204/ekb-doc-000074.py`。理想边沿对齐计数模型给出 1 kHz 周期频率。主输出开启时每周期 100 拍中有 25 拍为高，关闭主输出后为 0 拍。目标器件的寄存器、空闲电平和引脚复用待实测。 [脚本](../evidence/pending5-r4-20261204/ekb-doc-000074.py) · [原始输出](../evidence/pending5-r4-20261204/ekb-doc-000074.txt)
 
 ## 关联阅读
 

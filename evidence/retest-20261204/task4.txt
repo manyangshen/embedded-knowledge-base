@@ -1,0 +1,38 @@
+### 1）先查什么
+
+先把**同一次失败事务的 Linux 日志、控制器状态和 SDA/SCL 波形**按时间对齐。确认报错对应的总线、目标地址（是否为 EEPROM）、读写方向和失败阶段。核对总线是否还有其他主机，以及控制器手册中仲裁丢失、NACK、超时各自的状态位和清除规则。在驱动清状态或重试前，记录原始状态、时间戳、返回值和预期发送字节。
+
+### 2）知识库出处
+
+- [docs/diagnosis/i2c-nack-bus-hang.md](/tmp/retest-new/docs/diagnosis/i2c-nack-bus-hang.md:63) · `ekb-fault-000005`，「I2C 同总线 EEPROM 与仲裁丢失」第 1–4 条，覆盖事务对齐、EEPROM 写后忙、拉伸与仲裁、电气测量。
+- [docs/problems/linux-driver-no-dev-node.md](/tmp/retest-new/docs/problems/linux-driver-no-dev-node.md:60) · 第 60 行，提供 `dmesg` 采集依据。
+- [docs/problems/i2c-speedup-read-errors.md](/tmp/retest-new/docs/problems/i2c-speedup-read-errors.md:53) · `ekb-doc-000190`，「证据材料：上升时间计算」及后续「日志计数与统计」。
+
+### 3）最小复现或测量命令
+
+在目标 Linux 上重放前后各运行一次，按时间戳定位对应的日志：
+
+```sh
+dmesg | rg -i -C 3 'arbitration lost|timeout|i2c'
+```
+
+用现有驱动或应用入口重放原失败事务。固定速率和每组尝试次数，在控制器端和最远器件端抓 SDA/SCL 原始波形，至少保留同类事务的成功帧和失败帧。记录总尝试数、失败数、失败阶段及自动重试数。若做 EEPROM 写后忙对照，仅使用允许写入的测试区和器件支持的 ACK 轮询方式。
+
+在知识库根目录可运行上升时间估算。`4.7 kΩ` 和 `100 pF` 是文档示例，估算目标总线时换成并联后的等效上拉和总线总电容。
+
+```sh
+python3 -B docs/problems/i2c_rise_time.py --rp-kohm 4.7 --cb-pf 100
+```
+
+### 4）如何区分根因
+
+| 可能根因 | 区分判据 |
+|---|---|
+| 多主机竞争 | 控制器仲裁状态位置位，且在发送位上，本机意图发 `1`、已释放 SDA、SCL 实际为高，却采到 SDA 低。排除第九拍正常 ACK、卡低、毛刺和慢沿，再核对另一主机的发送记录。若条件允许，只暂停另一主机并重复同量事务。 |
+| EEPROM 写周期忙 | 只有 EEPROM 自身地址在写入触发后短时 NACK（地址第九拍 SDA 为高），随后在手册规定的写周期内恢复 ACK，期间其他地址仍应答。用跳过写入或等待写周期完成后的同量事务做对照。读末字节由主机发出的 NACK 可是正常结束。 |
+| 时钟拉伸或电气异常 | 主机已释放 SCL 而线路仍为低时，测低电平持续时间、定位拉低端，再比对器件允许的拉伸时间与控制器超时。若两端测得 30%–70% 上升时间或采样电平超限，单独调整一个上拉、负载或速率参数复测。 |
+| 驱动状态未清理 | 波形显示总线已恢复空闲，驱动仍在等待时，核对中断、超时计时和状态清除路径。 |
+
+### 5）证据边界
+
+知识库的 I²C 走查使用虚构场景，波形样本为合成数据。本次仅在主机上运行了示例 RC 计算，结果为 `398.23 ns`。未连接目标板、未复现现场故障，也未修改文件。现有 `dmesg` 文本和 EEPROM 共线信息不足以确定根因，仍需目标控制器状态与同一事务的原始波形。[纸面走查](/tmp/retest-new/eval/troubleshoot-skill-eval-2026-12-02.md:32) · [诊断页验证边界](/tmp/retest-new/docs/diagnosis/i2c-nack-bus-hang.md:72)

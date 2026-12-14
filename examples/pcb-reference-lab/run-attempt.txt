@@ -1,0 +1,9 @@
+$ kicad-cli version
+[Errno 2] No such file or directory: 'kicad-cli'
+exit=127 (executable not found)
+$ kicad-cli pcb drc --refill-zones --severity-all --exit-code-violations --format json -o moved-void.drc.json moved-void.kicad_pcb
+[Errno 2] No such file or directory: 'kicad-cli'
+exit=127 (executable not found)
+$ /usr/bin/python3 check_reference.py moved-void.kicad_pcb --rule rule.json
+需要带 KiCad 10 pcbnew 绑定的 Python。在本试验的 Linux 环境中使用 /usr/bin/python3。
+exit=2

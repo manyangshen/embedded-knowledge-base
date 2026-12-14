@@ -1,0 +1,52 @@
+{
+  "limit_mm": 0.15,
+  "margin_below_limit_mm": 0.15,
+  "before": {
+    "planar_skew_abs_mm": 1.664115,
+    "with_vias_skew_abs_mm": 1.664115,
+    "status": "violation",
+    "skew_status": "violation",
+    "violations": [
+      {
+        "rule": "rx0_intra_pair_skew",
+        "nets": [
+          "/PCIE0_RX0_P",
+          "/PCIE0_RX0_N"
+        ],
+        "planar_skew_abs_mm": 1.664115,
+        "maximum_mm": 0.15
+      }
+    ],
+    "legs": {
+      "/PCIE0_RX0_P": {
+        "pad_to_pad_planar_mm": 56.485576,
+        "pad_to_pad_via_mm": 1.565,
+        "pad_to_pad_with_vias_mm": 58.050576
+      },
+      "/PCIE0_RX0_N": {
+        "pad_to_pad_planar_mm": 58.149691,
+        "pad_to_pad_via_mm": 1.565,
+        "pad_to_pad_with_vias_mm": 59.714691
+      }
+    }
+  },
+  "after": {
+    "planar_skew_abs_mm": 0.0,
+    "with_vias_skew_abs_mm": 0.0,
+    "status": "pass_checked_constraints",
+    "skew_status": "pass_planar_skew",
+    "violations": [],
+    "legs": {
+      "/PCIE0_RX0_P": {
+        "pad_to_pad_planar_mm": 58.149691,
+        "pad_to_pad_via_mm": 1.565,
+        "pad_to_pad_with_vias_mm": 59.714691
+      },
+      "/PCIE0_RX0_N": {
+        "pad_to_pad_planar_mm": 58.149691,
+        "pad_to_pad_via_mm": 1.565,
+        "pad_to_pad_with_vias_mm": 59.714691
+      }
+    }
+  }
+}

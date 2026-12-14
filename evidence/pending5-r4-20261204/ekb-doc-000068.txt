@@ -1,0 +1,5 @@
+2 terminations: 60 ohm
+1 terminations: 120 ohm
+0 terminations: inf ohm
+3 terminations: 40 ohm
+EXIT:0

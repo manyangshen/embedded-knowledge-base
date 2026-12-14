@@ -1,0 +1,47 @@
+10.0.8
+
+split30 before
+当前输入无法按本试件判定：被测网络必须是单段直线。分支、换层或圆弧需要其他检查
+exit=2
+
+split30 after
+FAIL 受检走线投影缺铜 1.400 mm²，缺铜范围 x=35.000…39.000 mm
+exit=1
+
+split24 before
+当前输入无法按本试件判定：被测网络必须是单段直线。分支、换层或圆弧需要其他检查
+exit=2
+
+split24 after
+FAIL 受检走线投影缺铜 1.400 mm²，缺铜范围 x=35.000…39.000 mm
+exit=1
+
+complete before
+当前输入无法按本试件判定：被测网络必须是单段直线。分支、换层或圆弧需要其他检查
+exit=2
+
+complete after
+PASS 受检走线投影全部有参考铜，缺铜面积 0 mm²
+exit=0
+
+gap before
+当前输入无法按本试件判定：被测网络必须是单段直线。分支、换层或圆弧需要其他检查
+exit=2
+
+gap after
+当前输入无法按本试件判定：线段必须无重叠且首尾相接；断线或其他拓扑无法判定
+exit=2
+
+branch before
+当前输入无法按本试件判定：被测网络必须是单段直线。分支、换层或圆弧需要其他检查
+exit=2
+
+branch after
+当前输入无法按本试件判定：仅支持同层、等宽、共线的水平直线段
+exit=2
+
+gap DRC
+Found 2 violations
+Found 1 unconnected items
+Saved DRC Report to evidence/reference-chain-20261203/gap-drc.json
+exit=5

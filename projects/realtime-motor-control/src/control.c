@@ -3,10 +3,13 @@ static double clamp(double v, double lo, double hi) { return v < lo ? lo : v > h
 double pid_step(PID *p, double target, double measured) {
     double error = target - measured;
     double derivative = (error - p->previous_error) / p->dt;
-    double candidate = p->integral + error * p->dt;
-    double raw = p->kp * error + p->ki * candidate + p->kd * derivative;
-    /* 仅在未饱和或误差使输出脱离饱和时接受积分。 */
-    if ((raw <= p->max && raw >= p->min) || (raw > p->max && error < 0) || (raw < p->min && error > 0))
+    const double delta = error * p->dt;
+    const double delta_output = p->ki * delta;
+    const double candidate = p->integral + delta;
+    const double raw = p->kp * error + p->ki * candidate + p->kd * derivative;
+    /* 判断积分对输出的方向；Ki 为零时不累积隐藏状态。 */
+    if (p->ki != 0 && ((raw <= p->max && raw >= p->min) ||
+        (raw > p->max && delta_output < 0) || (raw < p->min && delta_output > 0)))
         p->integral = candidate;
     p->previous_error = error;
     return clamp(p->kp * error + p->ki * p->integral + p->kd * derivative, p->min, p->max);

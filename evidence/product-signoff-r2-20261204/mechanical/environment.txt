@@ -1,0 +1,17 @@
+/data/home/embedded-knowledge-base
+396da67c5de9ca819131604781be9372871eb8d1
+/usr/bin/kicad-cli
+9.0.2
+10.0.8
+/tmp/AppDir/bin/kicad-cli
+18d970f56eca2c527ffd3993b161b6bc340055129db14b394a77cb67d8bbfff9  /tmp/AppDir/bin/kicad-cli
+d5daf01b170249572de1065faa0870b6006d8463fe4f075c018bf6ba85ca34d8  /usr/bin/kicad-cli
+0ee1600b16f346ae50e1e401b2e33a328e2a5d79e9cf2562e81de4452c015c10  /tmp/AppDir/share/kicad/template/sym-lib-table
+e7fcef9afbddcad8416f3fa33b127ccc1d26ef70f9d5d4da1dbb963411645010  /tmp/AppDir/share/kicad/symbols/Mechanical.kicad_symdir/MountingHole.kicad_sym
+KICAD_SYMBOL_DIR=<unset>
+KICAD10_SYMBOL_DIR=<unset>
+KICAD10_TEMPLATE_DIR=<unset>
+KICAD_CONFIG_HOME=<unset>
+XDG_CONFIG_HOME=<unset>
+{}
+157:	(lib (name "Mechanical") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_symdir") (options "") (descr "Mechanical symbols"))

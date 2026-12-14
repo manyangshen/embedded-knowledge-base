@@ -1,0 +1,13 @@
+host model: comm_timeout_ms=200 max_sample_age_ms=250 high_level_cm=80 receive_time_only=False
+serial_guide_crc: 02 07 41 12 calculated_crc=41 12
+article_fc03_request: 01 03 00 00 00 01 84 0A calculated_crc=84 0A
+initial: now_ms=10 frame='01 03 02 00 2A 39 9B' input_sample_ms=0 reply=accepted last_reply_ms=10 used_sample_ms=0 last_level_cm=42 expected_level_cm=42 expected=NORMAL actual=NORMAL
+before_timeout: now_ms=209 frame=None input_sample_ms=None reply=no_reply last_reply_ms=10 used_sample_ms=0 last_level_cm=42 expected_level_cm=42 expected=NORMAL actual=NORMAL
+at_timeout: now_ms=210 frame=None input_sample_ms=None reply=no_reply last_reply_ms=10 used_sample_ms=0 last_level_cm=42 expected_level_cm=42 expected=COMM_TIMEOUT actual=COMM_TIMEOUT
+cached_after_reconnect: now_ms=250 frame='01 03 02 00 2A 39 9B' input_sample_ms=0 reply=accepted last_reply_ms=250 used_sample_ms=0 last_level_cm=42 expected_level_cm=42 expected=SAMPLE_STALE actual=SAMPLE_STALE
+no_sample_time: now_ms=260 frame='01 03 02 00 2A 39 9B' input_sample_ms=None reply=accepted last_reply_ms=260 used_sample_ms=None last_level_cm=42 expected_level_cm=42 expected=SAMPLE_UNKNOWN actual=SAMPLE_UNKNOWN
+bad_crc: now_ms=459 frame='01 03 02 00 2A 38 9B' input_sample_ms=455 reply=invalid_crc last_reply_ms=260 used_sample_ms=None last_level_cm=42 expected_level_cm=42 expected=SAMPLE_UNKNOWN actual=SAMPLE_UNKNOWN
+timeout_after_bad_crc: now_ms=460 frame=None input_sample_ms=None reply=no_reply last_reply_ms=260 used_sample_ms=None last_level_cm=42 expected_level_cm=42 expected=COMM_TIMEOUT actual=COMM_TIMEOUT
+fresh_same_value: now_ms=470 frame='01 03 02 00 2A 39 9B' input_sample_ms=465 reply=accepted last_reply_ms=470 used_sample_ms=465 last_level_cm=42 expected_level_cm=42 expected=NORMAL actual=NORMAL
+fresh_high: now_ms=480 frame='01 03 02 00 55 78 7B' input_sample_ms=475 reply=accepted last_reply_ms=480 used_sample_ms=475 last_level_cm=85 expected_level_cm=85 expected=HIGH_ALARM actual=HIGH_ALARM
+9/9 display checks passed

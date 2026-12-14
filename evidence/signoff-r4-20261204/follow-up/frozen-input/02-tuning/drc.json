@@ -1,0 +1,2454 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-04T06:50:16",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "carrier-clean-sheet.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0433 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In5.Cu, length 5.6569 mm",
+                    "pos": {
+                        "x": 78.0747,
+                        "y": 24.946346
+                    },
+                    "uuid": "5b82fad8-fec5-4a30-aace-0a4d30fcc448"
+                },
+                {
+                    "description": "NPTH pad of J2",
+                    "pos": {
+                        "x": 77.501,
+                        "y": 24.003
+                    },
+                    "uuid": "ecfc8138-5489-4d14-8336-64dddd105e1c"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2041 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX3_P] on In5.Cu, length 0.5000 mm",
+                    "pos": {
+                        "x": 78.428253,
+                        "y": 25.299899
+                    },
+                    "uuid": "558d87b0-f6b3-4209-ae04-b44546bc0c18"
+                },
+                {
+                    "description": "NPTH pad of J2",
+                    "pos": {
+                        "x": 77.501,
+                        "y": 24.003
+                    },
+                    "uuid": "ecfc8138-5489-4d14-8336-64dddd105e1c"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "Via [/GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 49.85,
+                        "y": 3.17
+                    },
+                    "uuid": "b53ed381-442b-4e8b-b9eb-cfb633b6daba"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 49.4,
+                        "y": 3.72
+                    },
+                    "uuid": "91899bc8-2587-4533-a9b5-4d87988923fb"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_RX1_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 48.7,
+                        "y": 3.6
+                    },
+                    "uuid": "b6c85d29-657a-4f33-8ac2-3bff51433f79"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE_WAKE] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 36.8,
+                        "y": 3.25
+                    },
+                    "uuid": "cae44dea-879c-4b7a-a3ee-d751d1414e2c"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_PERST] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 36.3,
+                        "y": 3.75
+                    },
+                    "uuid": "5495af03-156e-43a2-ae82-fab0955a709f"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+            "items": [
+                {
+                    "description": "Via [/PCIE0_PERST] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 76.5,
+                        "y": 30.05
+                    },
+                    "uuid": "a7f37b45-ad19-4232-ab66-617c1c585ca7"
+                }
+            ],
+            "severity": "error",
+            "type": "drill_out_of_range"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/GND] on F.Cu, length 0.0809 mm",
+                    "pos": {
+                        "x": 43.37,
+                        "y": 1.974
+                    },
+                    "uuid": "4edf29db-79d5-4211-be8a-3ee2289e3399"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/GND] on F.Cu, length 1.3939 mm",
+                    "pos": {
+                        "x": 43.4272,
+                        "y": 2.0312
+                    },
+                    "uuid": "be123bfc-94b1-4978-8976-12b12dcdf24f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/GND] on B.Cu, length 0.0956 mm",
+                    "pos": {
+                        "x": 83.65,
+                        "y": 39.7889
+                    },
+                    "uuid": "36acb7c3-b815-4293-ad44-811d633a4495"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/GND] on B.Cu, length 0.2132 mm",
+                    "pos": {
+                        "x": 83.7176,
+                        "y": 39.8565
+                    },
+                    "uuid": "e1e5e390-63ab-4376-924d-c09794a85dd5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX0_P] on F.Cu, length 0.3572 mm",
+                    "pos": {
+                        "x": 50.369,
+                        "y": 3.4102
+                    },
+                    "uuid": "aa1c5020-7cba-4dda-bf5f-087c3c5c8d34"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX0_P] on F.Cu, length 1.4362 mm",
+                    "pos": {
+                        "x": 50.369,
+                        "y": 1.974
+                    },
+                    "uuid": "f511e55d-8d5e-4498-9fda-30738667e23c"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on F.Cu, length 0.0849 mm",
+                    "pos": {
+                        "x": 49.34,
+                        "y": 3.5
+                    },
+                    "uuid": "1b9474cd-8e27-4249-b5ee-b17984685d54"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on F.Cu, length 0.4800 mm",
+                    "pos": {
+                        "x": 49.34,
+                        "y": 3.02
+                    },
+                    "uuid": "72de020a-935c-4fa1-91b8-a26e012938c8"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on F.Cu, length 1.0160 mm",
+                    "pos": {
+                        "x": 49.37,
+                        "y": 1.974
+                    },
+                    "uuid": "85a20a57-0a9d-4502-b241-6c3295a4fbbe"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on F.Cu, length 0.1600 mm",
+                    "pos": {
+                        "x": 49.4,
+                        "y": 3.56
+                    },
+                    "uuid": "9b28eb6c-640b-4367-b3cb-a14febded314"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_N] on F.Cu, length 0.0424 mm",
+                    "pos": {
+                        "x": 49.37,
+                        "y": 2.99
+                    },
+                    "uuid": "b4539de6-6705-4bfe-b13b-409b91f54ca9"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on F.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 48.85,
+                        "y": 3.45
+                    },
+                    "uuid": "402b4d92-c9d4-4b95-8b11-7ee13735ceab"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on F.Cu, length 0.0306 mm",
+                    "pos": {
+                        "x": 48.869,
+                        "y": 1.974
+                    },
+                    "uuid": "85ac6fe2-e304-4ecf-b07d-c6d6ba138d9f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on F.Cu, length 1.5000 mm",
+                    "pos": {
+                        "x": 48.85,
+                        "y": 1.95
+                    },
+                    "uuid": "b51ec08c-3054-4170-8a39-d52d81647b4e"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 82.85,
+                        "y": 35.7
+                    },
+                    "uuid": "038e325b-1b54-402f-aeb9-684ccfa36afc"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.2500 mm",
+                    "pos": {
+                        "x": 49.35,
+                        "y": 4.3
+                    },
+                    "uuid": "08f8b251-9f1a-4686-99f8-9847da7f3d95"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 8.5353 mm",
+                    "pos": {
+                        "x": 74.8646,
+                        "y": 16.1146
+                    },
+                    "uuid": "0af987db-031d-4e52-9dee-df39e889c8c5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 85.75,
+                        "y": 31.6
+                    },
+                    "uuid": "0f179772-770b-4702-9054-66881d478a3c"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 49.2,
+                        "y": 4.25
+                    },
+                    "uuid": "0f9873bf-fa3c-4cdd-ae15-c043d082f09d"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.3536 mm",
+                    "pos": {
+                        "x": 84.25,
+                        "y": 35.4
+                    },
+                    "uuid": "10bb6d1b-01c5-49da-a777-9e62a399559a"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.7071 mm",
+                    "pos": {
+                        "x": 82.4,
+                        "y": 22.25
+                    },
+                    "uuid": "1dbbede4-e455-41fa-900b-af16822c7d3d"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 49.15,
+                        "y": 4.2
+                    },
+                    "uuid": "1e71db1f-15af-48cd-b9e9-03f3c2ef3db9"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.3000 mm",
+                    "pos": {
+                        "x": 84.0,
+                        "y": 35.65
+                    },
+                    "uuid": "22949b68-5c46-4474-8d18-d71286f3e98a"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.6500 mm",
+                    "pos": {
+                        "x": 85.1,
+                        "y": 32.35
+                    },
+                    "uuid": "2d130c5e-561c-4a88-a19f-e88d08ec32fc"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 48.9,
+                        "y": 3.95
+                    },
+                    "uuid": "3242e4e0-94a7-43c0-b826-424d539384fd"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 49.1,
+                        "y": 4.2
+                    },
+                    "uuid": "337fa77c-f521-4086-ae2b-28ca780b257f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 85.05,
+                        "y": 33.05
+                    },
+                    "uuid": "38993f9f-3656-410f-848c-6699ff1882b1"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.2828 mm",
+                    "pos": {
+                        "x": 48.9,
+                        "y": 4.0
+                    },
+                    "uuid": "3b1ae7f9-358f-44b1-968d-de33060a77d5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 85.7,
+                        "y": 30.85
+                    },
+                    "uuid": "3c302721-f4fb-427f-9852-a2dcd96132cd"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 1.6500 mm",
+                    "pos": {
+                        "x": 49.95,
+                        "y": 4.55
+                    },
+                    "uuid": "40006c60-ca43-4549-8f3f-74b2177af14e"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.6000 mm",
+                    "pos": {
+                        "x": 82.9,
+                        "y": 22.75
+                    },
+                    "uuid": "41d2d1d5-11a1-4cd6-b3f4-f15c3ad7545c"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 11.6000 mm",
+                    "pos": {
+                        "x": 55.1,
+                        "y": 8.05
+                    },
+                    "uuid": "425d41ba-6911-407e-a7b9-215491e32292"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 82.35,
+                        "y": 22.25
+                    },
+                    "uuid": "44eccf65-0325-4827-9f14-5c2529deda72"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 4.9497 mm",
+                    "pos": {
+                        "x": 51.6,
+                        "y": 4.55
+                    },
+                    "uuid": "485a6318-68ed-4202-80fb-fe1eef902ca5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 48.7,
+                        "y": 3.6
+                    },
+                    "uuid": "49b10313-0172-4d4a-a1de-f82c7ecc5e46"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 82.2,
+                        "y": 22.15
+                    },
+                    "uuid": "4ae288c8-4563-4277-9c8a-003026a5c3fb"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 85.7,
+                        "y": 31.65
+                    },
+                    "uuid": "57b953e8-3a47-4036-adf9-388ab13d49e0"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.8485 mm",
+                    "pos": {
+                        "x": 85.7,
+                        "y": 31.75
+                    },
+                    "uuid": "5c04d7fe-0669-4155-bc79-d078fc2a9b4d"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 1.1314 mm",
+                    "pos": {
+                        "x": 85.05,
+                        "y": 33.1
+                    },
+                    "uuid": "5ff8457b-b94f-44d2-8775-8a6dba9379cf"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 2.0506 mm",
+                    "pos": {
+                        "x": 84.25,
+                        "y": 29.4
+                    },
+                    "uuid": "6471a046-b808-4e24-9254-e0897bd266a4"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 1.3000 mm",
+                    "pos": {
+                        "x": 80.9,
+                        "y": 22.15
+                    },
+                    "uuid": "655a7aa7-abf4-46f7-ab27-84a906e9a306"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 49.85,
+                        "y": 4.5
+                    },
+                    "uuid": "6fec1822-ecea-466d-83b9-7da96a3a6a52"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.8000 mm",
+                    "pos": {
+                        "x": 83.65,
+                        "y": 35.7
+                    },
+                    "uuid": "74cbb7a5-25c9-4cd6-9368-a4f30c39b43f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 1.5000 mm",
+                    "pos": {
+                        "x": 84.25,
+                        "y": 33.9
+                    },
+                    "uuid": "7f31d47a-0726-4497-ba08-207b6d872574"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 83.7,
+                        "y": 23.0
+                    },
+                    "uuid": "815c445b-d795-45e9-b7e0-012cfc26a6bc"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 5.7000 mm",
+                    "pos": {
+                        "x": 84.25,
+                        "y": 23.7
+                    },
+                    "uuid": "8b1a2131-c2bd-48d7-9e5c-404f6e536faf"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 48.85,
+                        "y": 3.9
+                    },
+                    "uuid": "8bef2eb3-a7b3-4367-b006-8604146380c5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.1500 mm",
+                    "pos": {
+                        "x": 48.85,
+                        "y": 3.75
+                    },
+                    "uuid": "94b0e034-88da-4d8d-bb7d-947bf1141dca"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 82.3,
+                        "y": 22.2
+                    },
+                    "uuid": "94d69074-4776-4d32-8ab6-4c4f4f10c53e"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 1.6256 mm",
+                    "pos": {
+                        "x": 72.885399,
+                        "y": 14.135399
+                    },
+                    "uuid": "954e51f7-07ca-4690-b1e6-ffa06c1bee63"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 83.5,
+                        "y": 22.75
+                    },
+                    "uuid": "9f361cc3-967a-46cd-8de3-6cca9f67f463"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 83.65,
+                        "y": 22.95
+                    },
+                    "uuid": "a0de56d4-99e7-46b9-8ae3-3855c3dfc0c3"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.5000 mm",
+                    "pos": {
+                        "x": 74.511046,
+                        "y": 14.135399
+                    },
+                    "uuid": "a25e201f-0a65-4720-93d3-8b3a10ca70cb"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 66.75,
+                        "y": 8.1
+                    },
+                    "uuid": "a39d7bef-bb0c-4a63-b241-774023aac3d1"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 84.2,
+                        "y": 23.65
+                    },
+                    "uuid": "a3a705fb-a709-4467-ad6e-59464c3f6dd9"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 49.75,
+                        "y": 4.45
+                    },
+                    "uuid": "a7c1ef1f-4d95-422f-a6a8-03a30684071f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 1.6256 mm",
+                    "pos": {
+                        "x": 74.8646,
+                        "y": 14.488953
+                    },
+                    "uuid": "aa35ec00-1f1f-4bb4-93f4-e3395f4ff0b1"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 83.65,
+                        "y": 22.9
+                    },
+                    "uuid": "ac97dbbe-eef2-4fb9-b1e5-d4fcfe727c5c"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 49.9,
+                        "y": 4.5
+                    },
+                    "uuid": "ad8e2c2f-f548-4c2d-8346-34629764fbe2"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 49.6,
+                        "y": 4.3
+                    },
+                    "uuid": "b181d333-bd2a-4e6e-8731-dd918e6ff908"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.7071 mm",
+                    "pos": {
+                        "x": 83.7,
+                        "y": 23.1
+                    },
+                    "uuid": "b947f17c-fe8d-494c-918c-2e33e90012a7"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 85.1,
+                        "y": 33.0
+                    },
+                    "uuid": "c55d20af-82d6-4b77-a0ac-19880c9780c6"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 49.3,
+                        "y": 4.25
+                    },
+                    "uuid": "cf728121-a98c-477f-90f9-3e748cc5e8e5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 66.7,
+                        "y": 8.05
+                    },
+                    "uuid": "d3e3d9e7-797e-4c85-8ab1-050c1f5e745a"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0251 mm",
+                    "pos": {
+                        "x": 82.8,
+                        "y": 35.75
+                    },
+                    "uuid": "d7809219-d521-4615-96e0-257d3e437984"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 85.7,
+                        "y": 30.95
+                    },
+                    "uuid": "d89f88c1-b6cc-472f-aa8d-68b815ea99e1"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.6000 mm",
+                    "pos": {
+                        "x": 85.75,
+                        "y": 31.0
+                    },
+                    "uuid": "d99fd9eb-2246-4e4b-b09e-4c20a837970e"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 82.25,
+                        "y": 22.2
+                    },
+                    "uuid": "f3801289-a8bb-4b9c-89da-ac64237f7def"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 8.5353 mm",
+                    "pos": {
+                        "x": 66.85,
+                        "y": 8.1
+                    },
+                    "uuid": "f3d4561e-d1cb-4881-ab85-03a935756527"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 84.2,
+                        "y": 23.6
+                    },
+                    "uuid": "f71b1de7-4f2b-498e-954d-4e334edeb854"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 49.8,
+                        "y": 4.45
+                    },
+                    "uuid": "fb54d2b8-5567-4319-beea-32199be7ffae"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_RX1_P] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 83.7,
+                        "y": 35.65
+                    },
+                    "uuid": "fdc34540-ecb6-4a23-8038-b87871afc305"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_TX2_N] on F.Cu, length 0.1209 mm",
+                    "pos": {
+                        "x": 44.62,
+                        "y": 10.174
+                    },
+                    "uuid": "3cd73944-19c0-4982-9950-138e4d524a23"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_TX2_N] on F.Cu, length 1.0437 mm",
+                    "pos": {
+                        "x": 44.7055,
+                        "y": 10.0885
+                    },
+                    "uuid": "58717656-d380-452b-84c7-a1bd710ef0c8"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_CLK_P] on F.Cu, length 0.9017 mm",
+                    "pos": {
+                        "x": 41.044,
+                        "y": 10.249
+                    },
+                    "uuid": "8bff86d2-be4d-4d7f-9704-cc3cbfc9cefc"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_CLK_P] on F.Cu, length 0.1061 mm",
+                    "pos": {
+                        "x": 41.119,
+                        "y": 10.174
+                    },
+                    "uuid": "a36339f0-d54e-4742-9bb3-918fce950553"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_CLK_P] on F.Cu, length 0.2000 mm",
+                    "pos": {
+                        "x": 41.044,
+                        "y": 11.1507
+                    },
+                    "uuid": "e6b44910-6759-4b18-8d5e-1ddf1d27b61a"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on F.Cu, length 1.2500 mm",
+                    "pos": {
+                        "x": 36.85,
+                        "y": 1.95
+                    },
+                    "uuid": "114de317-98ac-45e7-9910-ca7e61b1c301"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on F.Cu, length 0.0306 mm",
+                    "pos": {
+                        "x": 36.869,
+                        "y": 1.974
+                    },
+                    "uuid": "52cb44f1-acbd-4ca5-8b3e-2ff9f509139f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 36.85,
+                        "y": 3.2
+                    },
+                    "uuid": "8e0ff0d5-bef3-4b2b-9a9f-2ebb2940ec9f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 73.4,
+                        "y": 28.85
+                    },
+                    "uuid": "20719a75-0f0c-4b76-b915-9b08050e1fb0"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 6.1000 mm",
+                    "pos": {
+                        "x": 43.9,
+                        "y": 5.45
+                    },
+                    "uuid": "2ecd610a-b1a1-45f2-a091-f07e1d4b40dd"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 43.85,
+                        "y": 5.4
+                    },
+                    "uuid": "31db43c2-3c3f-4cdb-bd1f-964d9bafb9f3"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 43.8,
+                        "y": 5.4
+                    },
+                    "uuid": "41e4b1a8-d3b7-4bab-aba0-0e5066a83b2f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.2828 mm",
+                    "pos": {
+                        "x": 74.15,
+                        "y": 29.75
+                    },
+                    "uuid": "445496de-1b5b-49df-85f0-39e82112c5b8"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 2.6163 mm",
+                    "pos": {
+                        "x": 40.4,
+                        "y": 3.25
+                    },
+                    "uuid": "53410da4-dc43-4c79-b8ea-430eaf69ca74"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 43.75,
+                        "y": 5.35
+                    },
+                    "uuid": "6fb9d064-c9ca-4ccc-bd23-6c5973e02c1f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 75.2,
+                        "y": 29.95
+                    },
+                    "uuid": "7bc0d68a-74be-4902-b35c-7851bf3962b9"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 43.7,
+                        "y": 5.35
+                    },
+                    "uuid": "8c4056e2-9382-4ca7-828d-9fbf47cb7946"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 3.6000 mm",
+                    "pos": {
+                        "x": 36.8,
+                        "y": 3.25
+                    },
+                    "uuid": "8cc80f3e-46b9-40cd-b2c2-efe2fa99b60b"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 42.45,
+                        "y": 5.15
+                    },
+                    "uuid": "8dcc1058-cd08-4cee-b88a-ddd55a97133a"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 43.55,
+                        "y": 5.2
+                    },
+                    "uuid": "adb8bfe1-ded7-4600-8b92-e124ae3bf065"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.0230 mm",
+                    "pos": {
+                        "x": 75.25,
+                        "y": 30.0
+                    },
+                    "uuid": "aee2f045-6484-41e3-8d0c-d9bb307f9068"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 1.0500 mm",
+                    "pos": {
+                        "x": 42.5,
+                        "y": 5.2
+                    },
+                    "uuid": "b46a3d82-b127-484d-8671-7f99a770a474"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.9899 mm",
+                    "pos": {
+                        "x": 73.45,
+                        "y": 28.85
+                    },
+                    "uuid": "c29a5323-0531-4fc1-9d8c-e7adc6be380f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 42.25,
+                        "y": 5.1
+                    },
+                    "uuid": "ca4ceb8d-7cd4-4b10-a941-39ad6d69a42b"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.2000 mm",
+                    "pos": {
+                        "x": 74.15,
+                        "y": 29.55
+                    },
+                    "uuid": "ce5c7ede-75b5-4771-8f5c-d94eb384cd72"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 33.0926 mm",
+                    "pos": {
+                        "x": 50.0,
+                        "y": 5.45
+                    },
+                    "uuid": "e2270cd5-3eda-41fa-8487-4e7a0ef3c5a5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 42.3,
+                        "y": 5.1
+                    },
+                    "uuid": "e70d53ba-409e-4888-8f39-92d6a1ed6531"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 42.35,
+                        "y": 5.15
+                    },
+                    "uuid": "f075ded0-9ae5-4382-a727-ff672815ea70"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE_WAKE] on B.Cu, length 0.8500 mm",
+                    "pos": {
+                        "x": 74.35,
+                        "y": 29.95
+                    },
+                    "uuid": "f0f265d3-e2ed-4a2b-9aba-3743948cb181"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on F.Cu, length 1.0000 mm",
+                    "pos": {
+                        "x": 36.35,
+                        "y": 1.95
+                    },
+                    "uuid": "25f4c384-0e56-445b-bd2a-74f4aedf069e"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 36.3,
+                        "y": 3.0
+                    },
+                    "uuid": "3f139d53-eac5-4cc1-91b6-960e9d4c25a5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 36.25,
+                        "y": 3.4
+                    },
+                    "uuid": "42948189-2bee-4125-bc57-b6b7ed9a34f6"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 36.3,
+                        "y": 3.05
+                    },
+                    "uuid": "6d913d5d-065b-4980-8064-b35cac1bd704"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on F.Cu, length 0.3000 mm",
+                    "pos": {
+                        "x": 36.3,
+                        "y": 3.45
+                    },
+                    "uuid": "7f4d9d9f-ae0a-4e2c-96c7-019de472150c"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on F.Cu, length 0.0306 mm",
+                    "pos": {
+                        "x": 36.369,
+                        "y": 1.974
+                    },
+                    "uuid": "dc9f83e2-95d2-4532-9da0-7b5b8a8aa06f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on F.Cu, length 0.3000 mm",
+                    "pos": {
+                        "x": 36.25,
+                        "y": 3.1
+                    },
+                    "uuid": "eb6ecc16-c438-4109-8978-3f8e6dd2dd27"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on F.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 36.35,
+                        "y": 2.95
+                    },
+                    "uuid": "f336064b-8997-4baf-af3b-29d40c24ae71"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on B.Cu, length 0.2828 mm",
+                    "pos": {
+                        "x": 76.5,
+                        "y": 30.05
+                    },
+                    "uuid": "11b52320-40d4-4901-ac40-b7e9d0f258dc"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 76.15,
+                        "y": 30.9
+                    },
+                    "uuid": "32ef80ac-6aaa-4aa9-8230-9056f410c139"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 30.8
+                    },
+                    "uuid": "5f820f1c-2bc6-44d6-83d4-93ad29846d81"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 76.25,
+                        "y": 30.85
+                    },
+                    "uuid": "64fcd612-dd3a-4578-90b4-339b427fd6bf"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on B.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 76.2,
+                        "y": 30.9
+                    },
+                    "uuid": "72a963f8-f434-495e-a23a-1d133ed0034b"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 75.3,
+                        "y": 30.95
+                    },
+                    "uuid": "bc6195c5-a4eb-432b-85ef-4596dab96d9f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on B.Cu, length 0.8000 mm",
+                    "pos": {
+                        "x": 76.1,
+                        "y": 30.95
+                    },
+                    "uuid": "bee72adc-c6dd-49e9-8c35-1b19c35baef2"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on B.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 76.3,
+                        "y": 30.75
+                    },
+                    "uuid": "c42c29f4-a59b-43df-9b6c-83f4b47bb900"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on B.Cu, length 0.5000 mm",
+                    "pos": {
+                        "x": 76.3,
+                        "y": 30.25
+                    },
+                    "uuid": "e67dc4e5-5c46-46cc-b069-86dd1b5efb3b"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on B.Cu, length 0.0230 mm",
+                    "pos": {
+                        "x": 75.25,
+                        "y": 31.0
+                    },
+                    "uuid": "ec77d470-6bcc-4f78-b341-b6b7d58a397e"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.5500 mm",
+                    "pos": {
+                        "x": 41.0,
+                        "y": 8.45
+                    },
+                    "uuid": "036a89fb-568b-475f-be6b-d096ffce0f82"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.2500 mm",
+                    "pos": {
+                        "x": 73.25,
+                        "y": 29.0
+                    },
+                    "uuid": "135f9e4a-d873-44cd-8099-8a3fd74c347e"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.1500 mm",
+                    "pos": {
+                        "x": 41.4,
+                        "y": 9.5
+                    },
+                    "uuid": "1b9985fb-8a3a-4a2e-a72f-522f5fbe5f3d"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 1.8500 mm",
+                    "pos": {
+                        "x": 74.5,
+                        "y": 29.9
+                    },
+                    "uuid": "1eaf2e65-255d-4ee9-8ddc-a5384a499d95"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 6.6468 mm",
+                    "pos": {
+                        "x": 36.3,
+                        "y": 3.75
+                    },
+                    "uuid": "209de27b-5c93-429b-8e39-186e8939985c"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 46.4,
+                        "y": 9.8
+                    },
+                    "uuid": "2f20be03-d4f8-45b3-94b6-aa9ceb234708"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 73.55,
+                        "y": 29.05
+                    },
+                    "uuid": "2f6439ea-e475-4dcc-b7ca-2fa26f3a9fe8"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 2.8284 mm",
+                    "pos": {
+                        "x": 50.1,
+                        "y": 12.9
+                    },
+                    "uuid": "32d86d35-1e9d-4399-9cb6-e5da6a36806a"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 52.1,
+                        "y": 15.1
+                    },
+                    "uuid": "505758de-6c6d-4932-a81e-5fd971188da0"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 5.1619 mm",
+                    "pos": {
+                        "x": 69.6,
+                        "y": 25.35
+                    },
+                    "uuid": "5335601b-8c87-4c7b-abdc-b66724ec58a6"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 4.3134 mm",
+                    "pos": {
+                        "x": 46.95,
+                        "y": 9.85
+                    },
+                    "uuid": "5cf9cfb3-6013-44c1-90b5-c3e025c7f4c9"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.3536 mm",
+                    "pos": {
+                        "x": 46.1,
+                        "y": 9.55
+                    },
+                    "uuid": "64fa5c9a-6e63-4d4c-9dde-9a7169de3c1e"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 41.05,
+                        "y": 9.15
+                    },
+                    "uuid": "6a33c511-009a-4214-b659-93dc0766b35f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 41.1,
+                        "y": 9.2
+                    },
+                    "uuid": "6eccc32b-259b-48c2-8405-2e9e3ef260ce"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 41.0,
+                        "y": 9.0
+                    },
+                    "uuid": "76b738b7-b898-415c-8983-7c8f87594dee"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.2828 mm",
+                    "pos": {
+                        "x": 41.1,
+                        "y": 9.25
+                    },
+                    "uuid": "782a62c6-7e00-4b31-b6f5-d1f9908f7c4a"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 50.0,
+                        "y": 12.9
+                    },
+                    "uuid": "86fee267-c538-4f6f-b0dc-495596015804"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 41.05,
+                        "y": 9.05
+                    },
+                    "uuid": "8a92f02f-e2b6-46ba-89a2-3fffbbbc5167"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 52.25,
+                        "y": 15.35
+                    },
+                    "uuid": "8e456c9a-72a7-4e76-9c85-cdecc3a13adc"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 73.5,
+                        "y": 29.0
+                    },
+                    "uuid": "98c85705-06f1-41b4-912a-e027aa9ff800"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 41.35,
+                        "y": 9.45
+                    },
+                    "uuid": "aaf23f63-c666-416f-be0b-e35b5303fbfa"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 76.35,
+                        "y": 29.9
+                    },
+                    "uuid": "ace5b936-afd1-45e8-bcf7-2d2dfcfda139"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.1000 mm",
+                    "pos": {
+                        "x": 52.15,
+                        "y": 15.15
+                    },
+                    "uuid": "afbd4c81-206f-4969-a75d-de3645ee5009"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 7.4000 mm",
+                    "pos": {
+                        "x": 62.2,
+                        "y": 25.35
+                    },
+                    "uuid": "b4325bad-2bae-4990-8101-3f8829ff50c7"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.2000 mm",
+                    "pos": {
+                        "x": 52.1,
+                        "y": 14.9
+                    },
+                    "uuid": "b61a4a74-85d8-4620-8b58-87ea049c9832"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 1.2021 mm",
+                    "pos": {
+                        "x": 73.65,
+                        "y": 29.05
+                    },
+                    "uuid": "d07a58ad-1046-4c76-9a5d-ce72d9bb189b"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.1414 mm",
+                    "pos": {
+                        "x": 52.15,
+                        "y": 15.25
+                    },
+                    "uuid": "dda65721-cf98-474d-9dc5-d68581e52d8c"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 41.3,
+                        "y": 9.45
+                    },
+                    "uuid": "de12dbad-172b-4bc8-a7f1-11272393b825"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 41.55,
+                        "y": 9.5
+                    },
+                    "uuid": "df1d84e7-7687-421c-b36a-9b60d4980a47"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.5000 mm",
+                    "pos": {
+                        "x": 46.45,
+                        "y": 9.85
+                    },
+                    "uuid": "e70b8f38-cab6-4f94-8319-0b5f5b34816a"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 46.35,
+                        "y": 9.8
+                    },
+                    "uuid": "ef276806-3938-4258-8c69-109182af22ee"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 14.0714 mm",
+                    "pos": {
+                        "x": 52.25,
+                        "y": 15.4
+                    },
+                    "uuid": "f72a33bf-d948-4f5b-924e-476249a481a7"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "Track [/PCIE0_PERST] on In5.Cu, length 4.5000 mm",
+                    "pos": {
+                        "x": 41.6,
+                        "y": 9.55
+                    },
+                    "uuid": "ff14496b-0b34-4312-891c-644278030dc5"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        }
+    ]
+}

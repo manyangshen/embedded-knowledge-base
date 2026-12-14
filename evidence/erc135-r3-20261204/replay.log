@@ -1,0 +1,37 @@
+outputs=/tmp/erc135-r3-replay-bFVUP9Rw/reports
+KiCad=10.0.8
+7cf4790e6bc73ebcfa763aebb876ac2a4da1644bfd91eb63ed8ca629a05a5aeb  /tmp/erc135-r3-replay-bFVUP9Rw/reference_screen.py
+patching file carrier-clean-sheet.kicad_pcb
+patching file carrier-clean-sheet.kicad_sch
+./Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod: OK
+./Device-local.kicad_sym: OK
+./MountingHole.pretty/MountingHole_3.2mm_M3.kicad_mod: OK
+./README.md: OK
+./antmicro-footprints.pretty/Bus_M.2_Socket_Key_M_TE_1-2199230-6.kicad_mod: OK
+./antmicro-footprints.pretty/TE_2309413.kicad_mod: OK
+./antmicroPciConnectors.kicad_sym: OK
+./antmicroSoMConnectors.kicad_sym: OK
+./board-config.json: OK
+./bom-incomplete.csv: OK
+./carrier-clean-sheet.kicad_dru: OK
+./carrier-clean-sheet.kicad_pcb: OK
+./carrier-clean-sheet.kicad_prl: OK
+./carrier-clean-sheet.kicad_pro: OK
+./carrier-clean-sheet.kicad_sch: OK
+./fp-lib-table: OK
+./sym-lib-table: OK
+patching file carrier-clean-sheet.kicad_sch
+18:29:52: Debug: Adding duplicate image handler for 'PNG file'
+18:29:52: Debug: Adding duplicate image handler for 'JPEG file'
+18:29:52: Debug: Adding duplicate image handler for 'TIFF file'
+18:29:52: Debug: Adding duplicate image handler for 'GIF file'
+18:29:52: Debug: Adding duplicate image handler for 'PNM file'
+18:29:52: Debug: Adding duplicate image handler for 'PCX file'
+18:29:52: Debug: Adding duplicate image handler for 'IFF file'
+18:29:52: Debug: Adding duplicate image handler for 'Windows icon file'
+18:29:52: Debug: Adding duplicate image handler for 'Windows cursor file'
+18:29:52: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+18:29:52: Debug: Adding duplicate image handler for 'TGA file'
+18:29:52: Debug: Adding duplicate image handler for 'XPM file'
+18:29:52: Debug: Adding duplicate image handler for 'WebP file'
+Candidate baseline, dispositions, DRC, reference-screen location and product read-only checks verified.

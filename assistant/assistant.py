@@ -82,6 +82,18 @@ def sections(body):
     return result
 
 
+def is_evaluation_artifact(relative):
+    """按仓库相对路径隔离历史题目、答案及评分，不屏蔽工程验证材料。"""
+    parts = relative.parts
+    if parts[0] == 'eval':
+        return True
+    if parts[0] == 'docs':
+        return relative.name.startswith(('batch-log-', 'quality-upgrade-eval-'))
+    if parts[0] == 'evidence':
+        return relative.name == 'scoring.md' or parts[1].startswith(('eval-', 'retest-'))
+    return parts[:2] == ('assistant', 'examples') and relative.name == 'run-record.md'
+
+
 def index():
     paths = []
     for directory, dirs, files in os.walk(ROOT):
@@ -90,11 +102,9 @@ def index():
                    and not (relative_dir == Path('.') and d == 'eval')]
         paths.extend(Path(directory) / name for name in files if name.endswith('.md'))
     for path in sorted(paths):
-        # 评测题、批次日志及运行记录不是知识文档，也不能作为检索答案。
+        # 在读取正文与建立词表之前过滤，不能只在打印前删掉评分结果。
         relative = path.relative_to(ROOT)
-        if (relative.parts[0] == 'eval' or
-                (relative.parts[0] == 'docs' and path.name.startswith('batch-log-')) or
-                any(part in {'.git', '.venv', 'node_modules', '__pycache__'} for part in path.parts)):
+        if is_evaluation_artifact(relative):
             continue
         try:
             text = path.read_text(encoding='utf-8')
@@ -302,6 +312,49 @@ def negated_requirement(query, term):
                 or re.search(r'(?<![a-z0-9_])' + escaped + r'\s*(?:未启用|未使用|没有启用|没有使用|已关闭|关闭)', query, re.I))
 
 
+HEADING_PUNCTUATION = str.maketrans('：，（）', ':,()')
+
+
+def heading_key(text):
+    """统一标题的排版差异；不合并英文单词，不删正负号或版本小数点。"""
+    text = ' '.join(text.casefold().split()).strip('“”「」`。？！!?')
+    text = text.translate(HEADING_PUNCTUATION).replace('`', '')
+    return re.sub(r'(?<![a-z0-9_]) | (?![a-z0-9_])', '', text)
+
+
+def direct_section(query, documents):
+    """长标题唯一命中时直达；自然问法另须有独立的症状线索。"""
+    key = heading_key(query)
+    if len(key) < 8:
+        return None
+    exact, related = [], []
+    negative = re.search(r'未使用|未启用|不用|不使用|不启用|已关闭|不是|排除|没有使用|没有启用', query)
+    for path, _, _, parts in documents:
+        for heading, text in parts:
+            name = heading_key(heading)
+            if key == name:
+                matches = exact
+            else:
+                # “主题：判据”要求主题整段出现；剔除主题后，再核对独立线索。
+                topic, sep, detail = name.partition(':')
+                if negative or not sep or len(topic) < 8 or topic not in key:
+                    continue
+                pattern = r'(?<![a-z0-9_])' + re.escape(topic) + r'(?![a-z0-9_])'
+                remainder, count = re.subn(pattern, ' ', key)
+                # 不用单个二元组（如“数据”）或由别名扩展出的词作直达证据。
+                if not count or not (
+                    any(x in detail for x in re.findall(r'(?=([\u3400-\u9fff]{3}))', remainder))
+                    or any(x in text for x in re.findall(r'(?=([\u3400-\u9fff]{4}))', remainder))
+                ):
+                    continue
+                matches = related
+            # 仅在可引用的小节之间判断唯一性，不让纯代码或空小节抢占位置。
+            if excerpt(text, [], [], set()) != '该小节没有可提取的正文。':
+                matches.append((path.as_posix(), heading))
+    candidates = exact or related
+    return candidates[0] if len(candidates) == 1 else None
+
+
 def search(query, top, documents):
     forbidden = constraints(query)
     positive_query = re.sub(r'(?:没有|无|不用|不能用|无法使用|不能使用|没(?:有)?)(?:任何|可用的?|一台|一个|使用|用)?\s*(?=' + TOOL_PATTERN + ')', '', query)
@@ -328,6 +381,7 @@ def search(query, top, documents):
         (r'上一包|上一帧|前一帧|上帧|上一次.{0,6}(?:数据|序号|内容)|旧数据|旧值|旧半区|上一(?:个)?半区|完成中断|完成计数', r'缓存维护方向|缓冲(?:区)?所有权|分支判据'),
         (r'优先级继承|优先级反转|持锁|中优先级|中间.{0,8}任务.{0,6}(?:在跑|运行)', r'三任务时序|分支判据'),
     ]
+    direct = direct_section(query, documents) if not forbidden and positive_query == query else None
     results = []
     for path, meta, title, parts in documents:
         # 明确排除与用户所述条件矛盾的专门案例；缺少条件不等于否定。
@@ -391,7 +445,7 @@ def search(query, top, documents):
                 elif learning_query and re.search(r'零基础|正向路径|学习地图|入门', heading):
                     score += 24
                 ranked_sections.append((score, heading, hits, grams))
-        ranked_sections.sort(key=lambda item: -item[0])
+        ranked_sections.sort(key=lambda item: ((path.as_posix(), item[1]) != direct, -item[0]))
         body_hits = list(dict.fromkeys(hit for _, _, hits, _ in ranked_sections for hit in hits))
         all_grams = {g for _, _, _, grams in ranked_sections for g in grams}
         # 单个二元组不构成命中，降低中文偶然重合。
@@ -468,13 +522,15 @@ def search(query, top, documents):
 
         results.append((score, path.as_posix(), meta, title, title_hits, alias_hits,
                         keyword_hits, body_hits, all_grams, ranked_sections))
-    results.sort(key=lambda row: (-row[0], row[1]))
+    results.sort(key=lambda row: ((row[1], row[-1][0][1]) != direct, -row[0], row[1]))
     if not results:
         print('没有找到匹配结果。建议换关键词、缩写或报错原文，或查看覆盖矩阵 docs/coverage-matrix.md 中的缺口。')
         return
     for number, (_, path, meta, title, th, ah, kh, bh, grams, secs) in enumerate(results[:top], 1):
         heading = secs[0][1] if secs else '文首'
         reason = []
+        if (path, heading) == direct:
+            reason.append('完整小节标题' if heading_key(query) == heading_key(heading) else '小节主题与补充线索')
         if th:
             reason.append('标题命中：' + '、'.join(th))
         if ah:
@@ -494,8 +550,10 @@ def search(query, top, documents):
             reason.append('文件后缀：' + '、'.join(sorted(suffixes)))
         reason.append('匹配小节：' + heading)
         print(f'{number}. {title}\n   命中原因：{"；".join(reason)}')
-        section_text = next((text for h, text in next(p for pth, _, _, p in documents if pth.as_posix() == path) if h == heading), '')
-        print(f'   答案摘录：{excerpt(section_text, terms, bigrams, forbidden)}')
+        parts = next(p for pth, _, _, p in documents if pth.as_posix() == path)
+        excerpts = (excerpt(text, terms, bigrams, forbidden) for h, text in parts if h == heading)
+        quoted = next(item for item in excerpts if item != '该小节没有可提取的正文。')
+        print(f'   答案摘录：{quoted}')
         print(f'   适用平台：{"、".join(meta.get("platforms", [])) or "未知（无元数据）"}')
         print(f'   内容类型：{category(Path(path))}；验证状态：{meta.get("status", "未知（无元数据）")}')
         print(f'   引用：{meta.get("id", "未登记 ID")} / {heading} / {path}')

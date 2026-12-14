@@ -1,0 +1,387 @@
+{
+  "/GND": {
+    "before": {
+      "segments": 265,
+      "planar_length_mm": 283.916,
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In1.Cu"
+      ],
+      "track_widths_mm": [
+        0.15,
+        0.2
+      ],
+      "vias": 2,
+      "via_centers_mm": [
+        [
+          82.0363,
+          22.7446
+        ],
+        [
+          83.5899,
+          10.5606
+        ]
+      ],
+      "via_diameter_and_drill_mm": [
+        [
+          0.6,
+          0.3
+        ]
+      ]
+    },
+    "after": {
+      "segments": 268,
+      "planar_length_mm": 283.874,
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In1.Cu"
+      ],
+      "track_widths_mm": [
+        0.15,
+        0.2
+      ],
+      "vias": 3,
+      "via_centers_mm": [
+        [
+          49.85,
+          3.17
+        ],
+        [
+          82.0363,
+          22.7446
+        ],
+        [
+          83.5899,
+          10.5606
+        ]
+      ],
+      "via_diameter_and_drill_mm": [
+        [
+          0.5,
+          0.2
+        ],
+        [
+          0.6,
+          0.3
+        ]
+      ]
+    },
+    "added": 14,
+    "removed": 10,
+    "modified": 0
+  },
+  "/PCIE0_PERST": {
+    "before": {
+      "segments": 0,
+      "planar_length_mm": 0,
+      "layers": [],
+      "track_widths_mm": [],
+      "vias": 0,
+      "via_centers_mm": [],
+      "via_diameter_and_drill_mm": []
+    },
+    "after": {
+      "segments": 51,
+      "planar_length_mm": 55.59,
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In5.Cu"
+      ],
+      "track_widths_mm": [
+        0.15
+      ],
+      "vias": 2,
+      "via_centers_mm": [
+        [
+          36.3,
+          3.75
+        ],
+        [
+          76.5,
+          30.05
+        ]
+      ],
+      "via_diameter_and_drill_mm": [
+        [
+          0.5,
+          0.2
+        ]
+      ]
+    },
+    "added": 53,
+    "removed": 0,
+    "modified": 0
+  },
+  "/PCIE0_RX0_P": {
+    "before": {
+      "segments": 9,
+      "planar_length_mm": 56.486,
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In3.Cu",
+        "In4.Cu"
+      ],
+      "track_widths_mm": [
+        0.2
+      ],
+      "vias": 3,
+      "via_centers_mm": [
+        [
+          50.1164,
+          3.9528
+        ],
+        [
+          55.1658,
+          25.1672
+        ],
+        [
+          81.4908,
+          33.1683
+        ]
+      ],
+      "via_diameter_and_drill_mm": [
+        [
+          0.6,
+          0.3
+        ]
+      ]
+    },
+    "after": {
+      "segments": 9,
+      "planar_length_mm": 56.486,
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In3.Cu",
+        "In4.Cu"
+      ],
+      "track_widths_mm": [
+        0.1,
+        0.2
+      ],
+      "vias": 3,
+      "via_centers_mm": [
+        [
+          50.1164,
+          3.9528
+        ],
+        [
+          55.1658,
+          25.1672
+        ],
+        [
+          81.4908,
+          33.1683
+        ]
+      ],
+      "via_diameter_and_drill_mm": [
+        [
+          0.6,
+          0.3
+        ]
+      ]
+    },
+    "added": 2,
+    "removed": 2,
+    "modified": 0
+  },
+  "/PCIE0_RX1_N": {
+    "before": {
+      "segments": 12,
+      "planar_length_mm": 61.784,
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu",
+        "In3.Cu",
+        "In5.Cu"
+      ],
+      "track_widths_mm": [
+        0.2
+      ],
+      "vias": 4,
+      "via_centers_mm": [
+        [
+          48.9713,
+          3.3521
+        ],
+        [
+          52.7236,
+          15.0068
+        ],
+        [
+          72.5582,
+          15.0068
+        ],
+        [
+          83.9105,
+          36.251
+        ]
+      ],
+      "via_diameter_and_drill_mm": [
+        [
+          0.6,
+          0.3
+        ]
+      ]
+    },
+    "after": {
+      "segments": 15,
+      "planar_length_mm": 61.368,
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu",
+        "In3.Cu",
+        "In5.Cu"
+      ],
+      "track_widths_mm": [
+        0.1,
+        0.2
+      ],
+      "vias": 4,
+      "via_centers_mm": [
+        [
+          49.4,
+          3.72
+        ],
+        [
+          52.7236,
+          15.0068
+        ],
+        [
+          72.5582,
+          15.0068
+        ],
+        [
+          83.9105,
+          36.251
+        ]
+      ],
+      "via_diameter_and_drill_mm": [
+        [
+          0.5,
+          0.2
+        ],
+        [
+          0.6,
+          0.3
+        ]
+      ]
+    },
+    "added": 7,
+    "removed": 4,
+    "modified": 1
+  },
+  "/PCIE0_RX1_P": {
+    "before": {
+      "segments": 0,
+      "planar_length_mm": 0,
+      "layers": [],
+      "track_widths_mm": [],
+      "vias": 0,
+      "via_centers_mm": [],
+      "via_diameter_and_drill_mm": []
+    },
+    "after": {
+      "segments": 57,
+      "planar_length_mm": 60.415,
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "track_widths_mm": [
+        0.15
+      ],
+      "vias": 1,
+      "via_centers_mm": [
+        [
+          48.7,
+          3.6
+        ]
+      ],
+      "via_diameter_and_drill_mm": [
+        [
+          0.5,
+          0.2
+        ]
+      ]
+    },
+    "added": 58,
+    "removed": 0,
+    "modified": 0
+  },
+  "/PCIE_WAKE": {
+    "before": {
+      "segments": 0,
+      "planar_length_mm": 0,
+      "layers": [],
+      "track_widths_mm": [],
+      "vias": 0,
+      "via_centers_mm": [],
+      "via_diameter_and_drill_mm": []
+    },
+    "after": {
+      "segments": 24,
+      "planar_length_mm": 51.022,
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ],
+      "track_widths_mm": [
+        0.15
+      ],
+      "vias": 1,
+      "via_centers_mm": [
+        [
+          36.8,
+          3.25
+        ]
+      ],
+      "via_diameter_and_drill_mm": [
+        [
+          0.5,
+          0.2
+        ]
+      ]
+    },
+    "added": 25,
+    "removed": 0,
+    "modified": 0
+  },
+  "Net-(J2-3V3-Pad12)": {
+    "before": {
+      "segments": 24,
+      "planar_length_mm": 28.669,
+      "layers": [
+        "B.Cu"
+      ],
+      "track_widths_mm": [
+        0.2
+      ],
+      "vias": 0,
+      "via_centers_mm": [],
+      "via_diameter_and_drill_mm": []
+    },
+    "after": {
+      "segments": 28,
+      "planar_length_mm": 30.077,
+      "layers": [
+        "B.Cu"
+      ],
+      "track_widths_mm": [
+        0.2
+      ],
+      "vias": 0,
+      "via_centers_mm": [],
+      "via_diameter_and_drill_mm": []
+    },
+    "added": 5,
+    "removed": 1,
+    "modified": 0
+  }
+}

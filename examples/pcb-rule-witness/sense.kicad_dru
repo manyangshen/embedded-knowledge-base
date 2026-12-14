@@ -1,0 +1,4 @@
+(version 1)
+(rule "sense_width"
+ (condition "A.NetName == 'SENSE'")
+ (constraint track_width (min 0.25mm)))

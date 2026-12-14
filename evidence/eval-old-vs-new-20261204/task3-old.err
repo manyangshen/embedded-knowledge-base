@@ -1,0 +1,962 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0
+--------
+workdir: /tmp/eval-old
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a23fde-bb08-77f3-bf7c-0b9e79c28987
+--------
+user
+用户原话：ADC 采样噪声与 PWM 占空比同步变化，模拟地与数字地单点连接。知识库路径：/tmp/eval-old。请只依据该知识库回答，输出：1) 先查什么；2) 引用知识库哪页/哪条（给出文件路径与条目）；3) 最小复现或测量命令；4) 如何区分至少两个可能根因；5) 证据边界（不得声称实板验证）。不要修改任何文件。
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+我会在 `/tmp/eval-old` 里查找与 ADC、PWM 和接地有关的条目，再根据原文整理排查顺序和测量方法。
+exec
+/bin/bash -lc "rg --files --hidden -g '"'!.git'"'" in /tmp/eval-old
+ succeeded in 0ms:
+.github/ISSUE_TEMPLATE/knowledge-clue.md
+.github/workflows/ci.yml
+.github/workflows/pages.yml
+.gitignore
+00-宝宝教学/C 语言最小够用集.md
+00-宝宝教学/README.md
+00-宝宝教学/什么是嵌入式.md
+00-宝宝教学/单片机是什么.md
+00-宝宝教学/开发环境搭建.md
+00-宝宝教学/点亮第一个LED.md
+00-宝宝教学/看懂数据手册的方法.md
+01-基础知识/Cortex-M汇编阅读与调用约定.md
+01-基础知识/C内存模型竞态与未定义行为.md
+01-基础知识/C语言进阶要点.md
+01-基础知识/README.md
+01-基础知识/传递函数与频响测量.md
+01-基础知识/嵌入式C++语言特性取舍.md
+01-基础知识/操作系统概念.md
+01-基础知识/数字电路.md
+01-基础知识/数据结构.md
+01-基础知识/模拟电路.md
+01-基础知识/环形缓冲与静态内存池设计.md
+01-基础知识/编译链接与启动流程.md
+01-基础知识/计算机组成原理.md
+01-基础知识/采样定理与混叠的工程应用.md
+02-进阶知识/BLE与WiFi无线选型及共存.md
+02-进阶知识/Bootloader与OTA.md
+02-进阶知识/CAN总线端到端设计与故障定位.md
+02-进阶知识/CAN总线详解.md
+02-进阶知识/EMC与ESD设计整改及验证.md
+02-进阶知识/FMEA与故障模式分析入门.md
+02-进阶知识/FOC电机控制入门.md
+02-进阶知识/FOC电机控制实验路径.md
+02-进阶知识/FPGA与MCU异构系统设计入门.md
+02-进阶知识/FreeRTOS.md
+02-进阶知识/GUI与LVGL.md
+02-进阶知识/IPC与同步原语选型.md
+02-进阶知识/Linux驱动.md
+02-进阶知识/MMU与MPU内存保护设计.md
+02-进阶知识/Modbus工业协议端到端实践.md
+02-进阶知识/PID整定与稳定性判据.md
+02-进阶知识/README.md
+02-进阶知识/RT-Thread.md
+02-进阶知识/RTOS任务设计与优先级分配.md
+02-进阶知识/STM32外设全解.md
+02-进阶知识/STM32实验包.md
+02-进阶知识/TCPIP与网络编程.md
+02-进阶知识/TinyML开发工作流.md
+02-进阶知识/USB协议与枚举.md
+02-进阶知识/USB枚举流程与跨层故障定位.md
+02-进阶知识/中断与DMA详解.md
+02-进阶知识/传感器标定方法与误差验证.md
+02-进阶知识/传感器融合.md
+02-进阶知识/信号处理.md
+02-进阶知识/信号完整性定量设计与测量.md
+02-进阶知识/可靠性与EMC.md
+02-进阶知识/固件加密与密钥管理.md
+02-进阶知识/复位电路与电平转换故障排查.md
+02-进阶知识/安全启动链设计.md
+02-进阶知识/安全相关容错设计与降级策略.md
+02-进阶知识/定点DSP运算与溢出处理.md
+02-进阶知识/嵌入式Linux驱动模型入门.md
+02-进阶知识/嵌入式日志系统设计.md
+02-进阶知识/掉电一致性设计与恢复.md
+02-进阶知识/控制算法.md
+02-进阶知识/文件系统.md
+02-进阶知识/时钟树与低功耗模式.md
+02-进阶知识/物联网安全接入与证书管理.md
+02-进阶知识/电机控制.md
+02-进阶知识/电源与低功耗.md
+02-进阶知识/电源完整性与去耦验证.md
+02-进阶知识/缓存一致性与处理器平台迁移.md
+02-进阶知识/视频基础与摄像头接口编码.md
+02-进阶知识/设备树编写与调试.md
+02-进阶知识/边缘AI部署与模型量化.md
+02-进阶知识/边缘计算架构与数据管道.md
+02-进阶知识/远程管理与设备影子.md
+02-进阶知识/通信协议.md
+02-进阶知识/配置管理与参数存储.md
+02-进阶知识/链接脚本与内存布局.md
+02-进阶知识/音频采集与处理链.md
+03-企业级项目全流程/PCB设计.md
+03-企业级项目全流程/PCB设计规范清单.md
+03-企业级项目全流程/README.md
+03-企业级项目全流程/功耗测量与长稳测试设计.md
+03-企业级项目全流程/医疗设备应用入口.md
+03-企业级项目全流程/原理图设计.md
+03-企业级项目全流程/固件开发.md
+03-企业级项目全流程/固件版本管理与发布流程.md
+03-企业级项目全流程/实时性预算与WCET估算.md
+03-企业级项目全流程/嵌入式性能剖析与长稳测试.md
+03-企业级项目全流程/嵌入式持续集成流水线.md
+03-企业级项目全流程/工业控制应用入口.md
+03-企业级项目全流程/开源案例拆解.md
+03-企业级项目全流程/打样焊接.md
+03-企业级项目全流程/故障注入方法与用例.md
+03-企业级项目全流程/方案选型.md
+03-企业级项目全流程/模板集.md
+03-企业级项目全流程/汽车电子应用入口.md
+03-企业级项目全流程/测试验证.md
+03-企业级项目全流程/版本发布量产追溯与现场维护.md
+03-企业级项目全流程/版本管理与文档.md
+03-企业级项目全流程/生产烧录校准与测试流程.md
+03-企业级项目全流程/硬件在环测试入门.md
+03-企业级项目全流程/端到端示例项目-智能环境监测仪.md
+03-企业级项目全流程/系统调试.md
+03-企业级项目全流程/能源与消费电子应用入口.md
+03-企业级项目全流程/量产交付.md
+03-企业级项目全流程/量产测试与产线烧录.md
+03-企业级项目全流程/需求分析.md
+04-面试题库/C语言.md
+04-面试题库/Linux.md
+04-面试题库/README.md
+04-面试题库/RTOS.md
+04-面试题库/STM32.md
+04-面试题库/模拟面试套题.md
+04-面试题库/硬件基础.md
+04-面试题库/通信协议.md
+04-面试题库/项目深挖.md
+04-面试题库/项目深挖模板.md
+04-面试题库/高频题速记卡.md
+05-问题速查/ADC读数跳变.md
+05-问题速查/CAN通信失败.md
+05-问题速查/DMA传输错误.md
+05-问题速查/Flash写入失败.md
+05-问题速查/HardFault.md
+05-问题速查/I2C无应答.md
+05-问题速查/OTA升级变砖.md
+05-问题速查/PWM无输出.md
+05-问题速查/README.md
+05-问题速查/USB枚举失败.md
+05-问题速查/下载失败.md
+05-问题速查/串口乱码.md
+05-问题速查/功耗异常.md
+05-问题速查/堆栈溢出.md
+05-问题速查/故障排查模板.md
+05-问题速查/晶振不起振.md
+05-问题速查/电源纹波大.md
+05-问题速查/症状索引.md
+05-问题速查/看门狗复位.md
+05-问题速查/程序跑飞.md
+06-开源项目索引/README.md
+06-开源项目索引/RTOS项目.md
+06-开源项目索引/完整项目.md
+06-开源项目索引/工具项目.md
+06-开源项目索引/驱动项目.md
+07-国产芯片/APM32.md
+07-国产芯片/README.md
+07-国产芯片/兆易GD32.md
+07-国产芯片/全志.md
+07-国产芯片/华大HC32.md
+07-国产芯片/博流BL616与BL808.md
+07-国产芯片/沁恒CH32.md
+07-国产芯片/灵动MM32.md
+07-国产芯片/玄铁T-Head.md
+07-国产芯片/瑞芯微.md
+07-国产芯片/芯源CW32.md
+07-国产芯片/雅特力AT32.md
+08-工具链与调试/GCC与Makefile.md
+08-工具链与调试/GDB.md
+08-工具链与调试/Git规范.md
+08-工具链与调试/HardFault定位实战.md
+08-工具链与调试/Keil.md
+08-工具链与调试/Map文件与符号分析.md
+08-工具链与调试/OpenOCD.md
+08-工具链与调试/PlatformIO.md
+08-工具链与调试/README.md
+08-工具链与调试/STM32CubeMX.md
+08-工具链与调试/串口工具.md
+08-工具链与调试/优化等级与代码尺寸取舍.md
+08-工具链与调试/可重现构建与CMake工程化.md
+08-工具链与调试/示波器.md
+08-工具链与调试/示波器与逻辑分析仪实战.md
+08-工具链与调试/示波器测量误差与探头接地.md
+08-工具链与调试/跨工具链ABI与兼容性.md
+08-工具链与调试/逻辑分析仪.md
+CONTRIBUTING.md
+LICENSE
+README.md
+assistant/README.md
+assistant/assistant.py
+assistant/examples/01-exact-qa/input.txt
+assistant/examples/01-exact-qa/output.txt
+assistant/examples/01-exact-qa/run-record.md
+assistant/examples/02-troubleshoot-serial/input.txt
+assistant/examples/02-troubleshoot-serial/output.txt
+assistant/examples/02-troubleshoot-serial/run-record.md
+assistant/examples/03-tool-stack/input.su
+assistant/examples/03-tool-stack/input.txt
+assistant/examples/03-tool-stack/output.txt
+assistant/examples/03-tool-stack/run-record.md
+assistant/examples/03-tool-stack/stack-report.txt
+assistant/tests/test_analyze.py
+assistant/tests/test_case_applicability.py
+assistant/tests/test_fault_ranking.py
+docs/batch-log-2026-12-03.md
+docs/coverage-matrix.md
+docs/coverage-report.md
+docs/decisions/repair-analysis.md
+docs/decisions/uart-buffer-budget.md
+docs/deep/boot-process-and-linker-script.md
+docs/deep/cache-coherency.md
+docs/deep/can-bus-deep.md
+docs/deep/hardfault-diagnosis.md
+docs/deep/i2c-spi-uart-timing.md
+docs/deep/interrupt-and-dma.md
+docs/deep/linux-driver-model.md
+docs/deep/low-power-design.md
+docs/deep/ota-power-loss-consistency.md
+docs/deep/rtos-scheduling-priority-inversion.md
+docs/diagnosis/README.md
+docs/diagnosis/device-random-reboot.md
+docs/diagnosis/hardfault-intermittent.md
+docs/diagnosis/i2c-nack-bus-hang.md
+docs/diagnosis/low-power-wake-peripheral.md
+docs/diagnosis/serial-byte-loss.md
+docs/diagnosis/stale-data-after-optimization.md
+docs/duplicate-examples-registry.md
+docs/id-registry.md
+docs/knowledge-model.md
+docs/next-coverage-gaps.md
+docs/problems/battery-standby-current.md
+docs/problems/dma-cache-stale-data.md
+docs/problems/dma_cache_sim.c
+docs/problems/global-init-before-main.md
+docs/problems/global-init-demo.c
+docs/problems/i2c-speedup-read-errors.md
+docs/problems/i2c-waveform-synthetic.csv
+docs/problems/i2c_rise_time.py
+docs/problems/linux-driver-no-dev-node.md
+docs/problems/linux_boot_log_diag.py
+docs/problems/net01-offline-recovery.md
+docs/problems/network-disconnect-send-fail.md
+docs/problems/network_layer_diag.py
+docs/problems/production-intermittent-fault.md
+docs/problems/rtos-priority-inversion.md
+docs/problems/rtos_priority_sim.c
+docs/problems/standby_current_budget.py
+docs/problems/uart-layer-loss.md
+docs/problems/uart_layer_diag.py
+docs/problems/zephyr-stm32-uart-dma-nocache.md
+docs/routes/README.md
+docs/routes/buildroot-qemu-linux.md
+docs/routes/circuit-and-signal.md
+docs/routes/program-and-hardware.md
+docs/routes/time-and-dataflow.md
+docs/source-check-2026-12-02.md
+docs/source-fix-2026-12-02.md
+docs/stage1-checklist.md
+docs/stage19-host-verification.md
+docs/stage2-checklist.md
+docs/stage3-checklist.md
+docs/verification-audit-2026-12-02.md
+eval/README.md
+eval/acceptance-answers-2026-12-03.md
+eval/acceptance-cases/case-1.md
+eval/acceptance-cases/case-2.md
+eval/acceptance-cases/case-3.md
+eval/acceptance-cases/case-4.md
+eval/acceptance-cases/case-5.md
+eval/acceptance-cases/case-6.md
+eval/count_coverage.py
+eval/count_verification_levels.py
+eval/holdout-corrected-results-2026-12-03.md
+eval/holdout-results-2026-12-02.md
+eval/holdout-v2-results-2026-12-02.md
+eval/holdout-v2/questions.md
+eval/holdout/questions-holdout.md
+eval/public/questions.md
+eval/results-2026-12-02.md
+eval/results-template.md
+eval/retrieval-run-2026-12-02.md
+eval/retrieval-stage6-2026-12-02.md
+eval/route-acceptance-2026-12-03.md
+eval/route-acceptance-config.json
+eval/route-regression-queries.md
+eval/route-regression-results-2026-12-03.md
+eval/run_holdout_corrected.py
+eval/run_holdout_eval.py
+eval/run_holdout_v2.py
+eval/run_retrieval_eval.py
+eval/run_route_acceptance.py
+eval/stage10-acceptance-2026-12-03.md
+eval/stage10-acceptance-answers-2026-12-03.md
+eval/stage10-acceptance-cases/case-1.md
+eval/stage10-acceptance-cases/case-2.md
+eval/stage10-acceptance-cases/case-3.md
+eval/stage10-acceptance-cases/case-4.md
+eval/stage10-retest-2026-12-03.md
+eval/stage10-retest-answers-2026-12-03.md
+eval/stage10-retest-cases/case-1.md
+eval/stage10-retest-cases/case-2.md
+eval/stage10-retest-cases/case-3.md
+eval/stage10-retest-cases/case-4.md
+eval/stage12-acceptance-2026-12-03.md
+eval/stage12-acceptance-answers-2026-12-03.md
+eval/stage12-acceptance-cases/case-1.md
+eval/stage12-acceptance-cases/case-2.md
+eval/stage12-acceptance-cases/case-3.md
+eval/stage12-acceptance-cases/case-4.md
+eval/stage12-retest-2026-12-03.md
+eval/stage12-retest-answers-2026-12-03.md
+eval/stage12-retest-cases/case-1.md
+eval/stage12-retest-cases/case-2.md
+eval/stage12-retest-cases/case-3.md
+eval/stage12-retest-cases/case-4.md
+eval/stage13-acceptance-2026-12-03.md
+eval/stage13-acceptance-answers-2026-12-03.md
+eval/stage13-acceptance-cases/case-1.md
+eval/stage13-acceptance-cases/case-2.md
+eval/stage13-acceptance-cases/case-3.md
+eval/stage13-acceptance-cases/case-4.md
+eval/stage17-batch2-reference-counts.md
+eval/stage17-batch2-route-results.md
+eval/stage17-field-problems.md
+eval/stage17-field-results.md
+eval/stage20-batch2-route-regression.md
+eval/stage20-final-problems.md
+eval/stage20-final-retest-problems.md
+eval/stage20-final-retest-results.md
+eval/test_route_acceptance.py
+eval/troubleshoot-skill-eval-2026-12-02.md
+examples/net01/README.md
+examples/net01/after/node.c
+examples/net01/after/node.h
+examples/net01/before/node.c
+examples/net01/before/node.h
+examples/net01/evidence/net01-after.txt
+examples/net01/evidence/net01-before.txt
+examples/net01/evidence/stage3-tests.txt
+examples/net01/receiver/receiver.py
+examples/net01/tests/e2e_source.c
+examples/net01/tests/net01_acceptance.c
+examples/net01/tests/test_receiver.py
+projects/README.md
+projects/connected-gateway-device/Makefile
+projects/connected-gateway-device/README.md
+projects/connected-gateway-device/build-record.md
+projects/connected-gateway-device/ota-persistence.md
+projects/connected-gateway-device/ota_persistence.py
+projects/connected-gateway-device/src/gateway.c
+projects/connected-gateway-device/src/gateway.h
+projects/connected-gateway-device/tests/main.c
+projects/connected-gateway-device/tests/test_ota_persistence.py
+projects/realtime-motor-control/Makefile
+projects/realtime-motor-control/README.md
+projects/realtime-motor-control/build-record.md
+projects/realtime-motor-control/src/control.c
+projects/realtime-motor-control/src/control.h
+projects/realtime-motor-control/tests/main.c
+projects/resource-constrained-sensor-node/Makefile
+projects/resource-constrained-sensor-node/README.md
+projects/resource-constrained-sensor-node/build-record.md
+projects/resource-constrained-sensor-node/src/node.c
+projects/resource-constrained-sensor-node/src/node.h
+projects/resource-constrained-sensor-node/tests/main.c
+projects/sensor-node-benchmark/.gitignore
+projects/sensor-node-benchmark/Makefile
+projects/sensor-node-benchmark/README.md
+projects/sensor-node-benchmark/build-record.md
+projects/sensor-node-benchmark/src/main.c
+research/README.md
+research/decisions.md
+research/landscape.md
+sources/README.md
+sources/D01.md
+sources/D02.md
+sources/D03.md
+sources/D04.md
+sources/D05.md
+sources/D06.md
+skills/README.md
+sources/D07.md
+sources/D08.md
+sources/D09.md
+sources/D10.md
+sources/D11.md
+sources/D12.md
+sources/D13.md
+sources/D14.md
+skills/analyze-boot-crash-log/SKILL.md
+skills/analyze-boot-crash-log/example.md
+skills/analyze-boot-crash-log/fault.py
+skills/analyze-boot-crash-log/kb-manifest.json
+skills/analyze-boot-crash-log/run-record.md
+skills/analyze-resources/SKILL.md
+skills/plan-tests/SKILL.md
+skills/analyze-resources/example.md
+skills/plan-tests/example.md
+skills/analyze-resources/input.su
+skills/plan-tests/input.json
+skills/analyze-resources/kb-manifest.json
+skills/analyze-resources/run-record.md
+skills/plan-tests/kb-manifest.json
+skills/analyze-resources/stack.py
+skills/plan-tests/plan.py
+skills/plan-tests/run-record.md
+skills/build-peripheral-driver/SKILL.md
+skills/build-peripheral-driver/example.md
+skills/build-peripheral-driver/input.json
+skills/build-peripheral-driver/kb-manifest.json
+skills/build-peripheral-driver/run-record.md
+skills/build-peripheral-driver/test_timing.py
+skills/build-peripheral-driver/timing.py
+skills/read-datasheet-constraints/SKILL.md
+skills/read-datasheet-constraints/constraints.py
+skills/read-datasheet-constraints/example.md
+skills/read-datasheet-constraints/input.csv
+skills/read-datasheet-constraints/kb-manifest.json
+skills/read-datasheet-constraints/run-record.md
+skills/compare-devices-protocols/SKILL.md
+skills/compare-devices-protocols/example.md
+skills/compare-devices-protocols/input.json
+skills/compare-devices-protocols/kb-manifest.json
+skills/compare-devices-protocols/run-record.md
+skills/compare-devices-protocols/score.py
+skills/review-ota-rollback/SKILL.md
+skills/review-ota-rollback/example.md
+skills/review-ota-rollback/input.json
+skills/review-ota-rollback/kb-manifest.json
+skills/review-ota-rollback/ota.py
+skills/review-ota-rollback/run-record.md
+templates/project-onboarding/AGENTS.md.template
+skills/debug-concurrency/SKILL.md
+templates/project-onboarding/README.md
+skills/debug-concurrency/example.md
+skills/debug-concurrency/input.json
+skills/debug-concurrency/kb-manifest.json
+skills/debug-concurrency/rta.py
+skills/debug-concurrency/run-record.md
+skills/review-protocol-boundaries/SKILL.md
+skills/review-protocol-boundaries/example.md
+skills/review-protocol-boundaries/input.json
+skills/review-protocol-boundaries/kb-manifest.json
+skills/review-protocol-boundaries/protocol.py
+skills/review-protocol-boundaries/run-record.md
+skills/field-fault-lessons/SKILL.md
+skills/field-fault-lessons/example.md
+skills/field-fault-lessons/input.json
+skills/field-fault-lessons/kb-manifest.json
+skills/field-fault-lessons/lessons.py
+skills/field-fault-lessons/run-record.md
+skills/teach-experiment/SKILL.md
+skills/teach-experiment/answers.json
+skills/teach-experiment/example.md
+skills/teach-experiment/kb-manifest.json
+skills/teach-experiment/questions.json
+skills/teach-experiment/quiz.py
+skills/teach-experiment/run-record.md
+tools/add_metadata.py
+tools/build_site.py
+tools/check_links.py
+索引/README.md
+索引/全局索引.md
+索引/学习路线图.md
+索引/术语表.md
+索引/知识图谱.md
+索引/验收审计.md
+tools/validate_skills.py
+tools/verify_stage19_examples.py
+tools/data/repair-simpson.csv
+tools/repair_groups.py
+skills/version-diff-migration/SKILL.md
+skills/version-diff-migration/diff.py
+skills/version-diff-migration/example.md
+skills/version-diff-migration/kb-manifest.json
+skills/version-diff-migration/new.conf
+skills/version-diff-migration/old.conf
+skills/version-diff-migration/run-record.md
+workflows/new-board-bringup.md
+workflows/production-test-traceability.md
+workflows/firmware-release.md
+workflows/learn-new-topic.md
+workflows/field-intermittent-fault.md
+tools/uart_buffer_budget.py
+workflows/design-review.md
+tools/tests/test_decision_tools.py
+workflows/README.md
+
+exec
+/bin/bash -lc "rg -n '.' '05-问题速查/ADC读数跳变.md' '02-进阶知识/电源完整性与去耦验证.md'" in /tmp/eval-old
+ succeeded in 0ms:
+02-进阶知识/电源完整性与去耦验证.md:1:---
+02-进阶知识/电源完整性与去耦验证.md:2:id: "ekb-doc-000142"
+02-进阶知识/电源完整性与去耦验证.md:3:title: "电源完整性与去耦验证"
+02-进阶知识/电源完整性与去耦验证.md:4:entity_type: "doc"
+02-进阶知识/电源完整性与去耦验证.md:5:content_form: "操作指南"
+02-进阶知识/电源完整性与去耦验证.md:6:aliases: ["电源完整性及去耦验证"]
+02-进阶知识/电源完整性与去耦验证.md:7:keywords: ["电源完整性", "去耦", "目标阻抗", "瞬态"]
+02-进阶知识/电源完整性与去耦验证.md:8:domain: ["嵌入式开发"]
+02-进阶知识/电源完整性与去耦验证.md:9:lifecycle: ["学习", "设计", "调试", "验证"]
+02-进阶知识/电源完整性与去耦验证.md:10:user_tasks: ["设计并排查电源完整性与去耦验证"]
+02-进阶知识/电源完整性与去耦验证.md:11:depth: "实践"
+02-进阶知识/电源完整性与去耦验证.md:12:platforms: ["未知"]
+02-进阶知识/电源完整性与去耦验证.md:13:versions: [{"component": "目标硬件与软件", "scope": "未知"}]
+02-进阶知识/电源完整性与去耦验证.md:14:sources: [{"location": "https://www.analog.com/en/resources/app-notes/an-1142.html", "note": "官方资料，在线核查入口及相关内容；目标器件仍需查手册"}]
+02-进阶知识/电源完整性与去耦验证.md:15:verification_level: source-listed
+02-进阶知识/电源完整性与去耦验证.md:16:verification: {"status": "待复核", "basis": "文档分析及待执行验证方案；未进行编译、仿真或目标硬件测试"}
+02-进阶知识/电源完整性与去耦验证.md:17:updated: "2026-12-02"
+02-进阶知识/电源完整性与去耦验证.md:18:relations: []
+02-进阶知识/电源完整性与去耦验证.md:19:---
+02-进阶知识/电源完整性与去耦验证.md:20:# 电源完整性与去耦验证
+02-进阶知识/电源完整性与去耦验证.md:22:> 领域：D05。适用范围：PCB电源分配网络，具体器件未知。
+02-进阶知识/电源完整性与去耦验证.md:23:> 版本边界：电源与测量仪器版本未知。本文为文档分析和验证方案，非硬件实测结果。
+02-进阶知识/电源完整性与去耦验证.md:25:## 目标与前置知识
+02-进阶知识/电源完整性与去耦验证.md:26:- 目标是把电源容差和负载瞬态转化为阻抗预算及去耦测量方案。
+02-进阶知识/电源完整性与去耦验证.md:27:- 前提是理解电容、电感、稳压器、PCB 回流和示波器。
+02-进阶知识/电源完整性与去耦验证.md:28:- 输入是负载电流波形、允许电压偏差、供电拓扑与器件范围。
+02-进阶知识/电源完整性与去耦验证.md:29:- 输出为电源分配网络预算、候选电容组合和验证记录模板。
+02-进阶知识/电源完整性与去耦验证.md:30:- 以下数值仅演示数量级，不替代稳态精度及环路稳定性分析。
+02-进阶知识/电源完整性与去耦验证.md:31:- 本文不宣称任何电源实测或频域仿真结果。
+02-进阶知识/电源完整性与去耦验证.md:33:## 原理与边界
+02-进阶知识/电源完整性与去耦验证.md:34:- 目标阻抗可用允许瞬态电压偏差除以电流阶跃作初步预算。
+02-进阶知识/电源完整性与去耦验证.md:35:- 例如允许 50 mV 偏差、电流阶跃 0.5 A，得到 0.1 Ω。
+02-进阶知识/电源完整性与去耦验证.md:36:- 该简化预算只针对所分配的动态余量，不包含全部直流误差。
+02-进阶知识/电源完整性与去耦验证.md:37:- 实际电源范围还要扣除稳压精度、走线压降、纹波和温度漂移。
+02-进阶知识/电源完整性与去耦验证.md:38:- 电容在频率 f 下的理想容抗为 1/(2πfC)。
+02-进阶知识/电源完整性与去耦验证.md:39:- 10 µF 理想电容在 1 MHz 的容抗约为 0.016 Ω。
+02-进阶知识/电源完整性与去耦验证.md:40:- 真实器件具有 ESR 和 ESL，超过自谐振后可能呈电感性。
+02-进阶知识/电源完整性与去耦验证.md:41:- MLCC 的有效容量会随直流偏压、温度和容差改变。
+02-进阶知识/电源完整性与去耦验证.md:42:- 不同电容与平面电感组合可能形成反谐振阻抗峰。
+02-进阶知识/电源完整性与去耦验证.md:43:- 并联更多电容不保证所有频率上的阻抗都下降。
+02-进阶知识/电源完整性与去耦验证.md:44:- 低频由稳压器和大电容共同支撑，带宽取决于具体电源环路。
+02-进阶知识/电源完整性与去耦验证.md:45:- 高频路径通常受封装、过孔、回流平面和电容位置主导。
+02-进阶知识/电源完整性与去耦验证.md:46:- 芯片引脚处的电压与电源模块输出端测得的电压可能不同。
+02-进阶知识/电源完整性与去耦验证.md:47:- 电流探测、探头接地和仪器带宽都会改变观察结果。
+02-进阶知识/电源完整性与去耦验证.md:48:- 稳压器输出电容的 ESR 与容量还需满足芯片稳定性要求。
+02-进阶知识/电源完整性与去耦验证.md:50:## 操作步骤与决策
+02-进阶知识/电源完整性与去耦验证.md:51:- 列出所有电源轨、最大最小电压、静态电流和动态负载。
+02-进阶知识/电源完整性与去耦验证.md:52:- 按最坏容差分配稳压误差、压降、纹波和负载瞬态预算。
+02-进阶知识/电源完整性与去耦验证.md:53:- 估算电流阶跃幅度、边沿和重复频率，再计算目标阻抗初值。
+02-进阶知识/电源完整性与去耦验证.md:54:- 从器件手册和 PCB 几何建立电容、ESR、ESL 与走线模型。
+02-进阶知识/电源完整性与去耦验证.md:55:- 按直流偏压下的有效电容而非标称容量估算。
+02-进阶知识/电源完整性与去耦验证.md:56:- 例如 10 µF 若有效值仅为 5 µF，应按 5 µF 进入初算。
+02-进阶知识/电源完整性与去耦验证.md:57:- 将高速负载的去耦与供电和回流路径尽量缩短。
+02-进阶知识/电源完整性与去耦验证.md:58:- 检查电容焊盘及过孔布置，避免长而窄的回流回路。
+02-进阶知识/电源完整性与去耦验证.md:59:- 大容量电容负责相应频段的能量支持，需校核充电浪涌。
+02-进阶知识/电源完整性与去耦验证.md:60:- 避免盲目混搭多种容值，评估反谐振及适当阻尼。
+02-进阶知识/电源完整性与去耦验证.md:61:- 按稳压器手册确认输出容量范围和稳定性要求。
+02-进阶知识/电源完整性与去耦验证.md:62:- 为芯片电源附近保留适合短地弹簧或同轴测量的位置。
+02-进阶知识/电源完整性与去耦验证.md:63:- 为负载阶跃测试设计可控制的工作模式与触发信号。
+02-进阶知识/电源完整性与去耦验证.md:64:- 制定频率范围、测量校准方法和不确定度预算。
+02-进阶知识/电源完整性与去耦验证.md:65:- 先用模型筛选，再根据板级测量调整，保留版本和元件批次。
+02-进阶知识/电源完整性与去耦验证.md:66:- 任何修改都需复核启动、满载、轻载和温度边界。
+02-进阶知识/电源完整性与去耦验证.md:68:## 常见故障与排查
+02-进阶知识/电源完整性与去耦验证.md:69:- 长地线探头测得尖峰时，先换短地弹簧或适当同轴连接。
+02-进阶知识/电源完整性与去耦验证.md:70:- 模块输出稳定而芯片引脚跌落时，检查走线、过孔和负载回路。
+02-进阶知识/电源完整性与去耦验证.md:71:- 增加电容后某一频率更差时，检查反谐振而不是继续盲目叠加。
+02-进阶知识/电源完整性与去耦验证.md:72:- 仅上电失败时检查浪涌、电源斜率、复位门限及时序。
+02-进阶知识/电源完整性与去耦验证.md:73:- 周期性纹波与开关频率相关时，检查布局、环路及测量设置。
+02-进阶知识/电源完整性与去耦验证.md:74:- 负载瞬态出现持续振荡时，检查稳压器相位裕量和输出网络。
+02-进阶知识/电源完整性与去耦验证.md:75:- 温度变化后电压下陷时，检查有效电容和器件限流。
+02-进阶知识/电源完整性与去耦验证.md:76:- 单点测得正常而系统仍复位时，同步测负载端电压和复位信号。
+02-进阶知识/电源完整性与去耦验证.md:77:- 低频平均值合格不能证明高速瞬态也合格。
+02-进阶知识/电源完整性与去耦验证.md:78:- 更换元件后保留旧波形并在相同触发条件下对比。
+02-进阶知识/电源完整性与去耦验证.md:80:## 验证方法
+02-进阶知识/电源完整性与去耦验证.md:81:- 记录电源、负载状态、环境温度、探头类型和带宽限制。
+02-进阶知识/电源完整性与去耦验证.md:82:- 在芯片供电脚附近测稳态纹波及最坏负载阶跃的谷值和峰值。
+02-进阶知识/电源完整性与去耦验证.md:83:- 同时记录负载阶跃触发，测量电流变化量和恢复时间。
+02-进阶知识/电源完整性与去耦验证.md:84:- 以项目分配的电压余量和持续时间作为事先设定的判据。
+02-进阶知识/电源完整性与去耦验证.md:85:- 对轻载、满载、上电和模式切换分别保存波形。
+02-进阶知识/电源完整性与去耦验证.md:86:- 有条件时用网络分析仪测量 PDN 阻抗并记录校准与夹具。
+02-进阶知识/电源完整性与去耦验证.md:87:- 将阻抗曲线与目标预算比较，关注反谐振峰及测量噪声底。
+02-进阶知识/电源完整性与去耦验证.md:88:- 测试不同电源输入、电容批次及温度角，验证实际容差。
+02-进阶知识/电源完整性与去耦验证.md:89:- 异常时保留原始数据和引线照片，不只记录屏幕截图。
+02-进阶知识/电源完整性与去耦验证.md:90:- 以上是待执行方案，未完成电源或硬件验证。
+02-进阶知识/电源完整性与去耦验证.md:92:## 工程边界补充
+02-进阶知识/电源完整性与去耦验证.md:93:- 预算中的动态压差不能重复使用已分配给静态误差的余量。
+02-进阶知识/电源完整性与去耦验证.md:94:- 负载电流阶跃的实际频谱会影响所需的阻抗频带。
+02-进阶知识/电源完整性与去耦验证.md:95:- 测量低阻抗时夹具、连接线及校准误差可能主导结果。
+02-进阶知识/电源完整性与去耦验证.md:96:- 电容的直流偏压曲线需要使用相应封装和型号的数据。
+02-进阶知识/电源完整性与去耦验证.md:97:- 负载脚附近保留测点时仍需控制焊盘和引线寄生。
+02-进阶知识/电源完整性与去耦验证.md:98:- 电源方案更改后应重新检查所有共享该电源轨的负载。
+02-进阶知识/电源完整性与去耦验证.md:100:## 专项设计与检查清单
+02-进阶知识/电源完整性与去耦验证.md:101:- **预算**：列出负载最大和最小工作电压。
+02-进阶知识/电源完整性与去耦验证.md:102:- **预算**：分别分配稳压精度、走线压降、纹波和瞬态余量。
+02-进阶知识/电源完整性与去耦验证.md:103:- **预算**：目标阻抗初值为分配的动态压差除以电流阶跃。
+02-进阶知识/电源完整性与去耦验证.md:104:- **预算**：50 mV 除以 0.5 A 得到 0.1 Ω 的示例目标。
+02-进阶知识/电源完整性与去耦验证.md:105:- **预算**：频域阻抗限值需结合实际瞬态频谱理解。
+02-进阶知识/电源完整性与去耦验证.md:106:- **电容**：选型先核对直流偏压下的有效容量。
+02-进阶知识/电源完整性与去耦验证.md:107:- **电容**：记录温度系数、容差、额定电压和寿命条件。
+02-进阶知识/电源完整性与去耦验证.md:108:- **电容**：ESR 有助于阻尼，但会产生纹波与功耗。
+02-进阶知识/电源完整性与去耦验证.md:109:- **电容**：ESL 限制高频效果，封装与连接路径均有影响。
+02-进阶知识/电源完整性与去耦验证.md:110:- **电容**：不同容值并联后检查反谐振峰位置。
+02-进阶知识/电源完整性与去耦验证.md:111:- **电容**：核对稳压器对输出电容和 ESR 的稳定性要求。
+02-进阶知识/电源完整性与去耦验证.md:112:- **布局**：为高速负载提供短且连续的供电与回流路径。
+02-进阶知识/电源完整性与去耦验证.md:113:- **布局**：检查焊盘、过孔和平面的等效寄生电感。
+02-进阶知识/电源完整性与去耦验证.md:114:- **布局**：芯片与去耦电容之间的路径不应被狭窄颈部限制。
+02-进阶知识/电源完整性与去耦验证.md:115:- **布局**：敏感模拟负载还要考虑电源噪声耦合及隔离。
+02-进阶知识/电源完整性与去耦验证.md:116:- **瞬态**：用已知负载变化产生可重复的电流阶跃。
+02-进阶知识/电源完整性与去耦验证.md:117:- **瞬态**：同时捕捉电流和电压才能判断负载条件。
+02-进阶知识/电源完整性与去耦验证.md:118:- **瞬态**：分别测电压峰值、谷值和恢复时间。
+02-进阶知识/电源完整性与去耦验证.md:119:- **瞬态**：测试启动、轻载到重载及模式切换。
+02-进阶知识/电源完整性与去耦验证.md:120:- **瞬态**：重复周期需足够长以观察低频恢复。
+02-进阶知识/电源完整性与去耦验证.md:121:- **仪器**：用短接地或适当的同轴方案降低测量环路。
+02-进阶知识/电源完整性与去耦验证.md:122:- **仪器**：带宽限制会改变尖峰观测，须在报告中写明。
+02-进阶知识/电源完整性与去耦验证.md:123:- **仪器**：探头补偿、衰减设置和仪器接地需核对。
+02-进阶知识/电源完整性与去耦验证.md:124:- **仪器**：测量点应靠近负载并记录具体位置。
+02-进阶知识/电源完整性与去耦验证.md:125:- **阻抗**：频域测量需要匹配夹具、校准和频率范围。
+02-进阶知识/电源完整性与去耦验证.md:126:- **阻抗**：测量噪声底高于目标阻抗时不能声称达标。
+02-进阶知识/电源完整性与去耦验证.md:127:- **阻抗**：若出现峰值，改变阻尼并保持相同连接复测。
+02-进阶知识/电源完整性与去耦验证.md:128:- **诊断**：模块端正常而负载端异常时检查分配网络压降。
+02-进阶知识/电源完整性与去耦验证.md:129:- **诊断**：更换探头后尖峰变化应先解释测量误差。
+02-进阶知识/电源完整性与去耦验证.md:130:- **诊断**：增加容量后振荡应评估反谐振和控制环路。
+02-进阶知识/电源完整性与去耦验证.md:131:- **诊断**：掉电复位需同步关联芯片端电压与复位波形。
+02-进阶知识/电源完整性与去耦验证.md:132:- **回归**：评估器件温度、电压及容差下的最坏情形。
+02-进阶知识/电源完整性与去耦验证.md:133:- **回归**：修改去耦后复核电源启动、稳定性和负载边界。
+02-进阶知识/电源完整性与去耦验证.md:134:- **记录**：保存原始波形、元件型号、板号和工作模式。
+02-进阶知识/电源完整性与去耦验证.md:135:- **记录**：实际测量数据缺失时保持验证状态为待复核。
+02-进阶知识/电源完整性与去耦验证.md:137:## 典型场景与判定分支
+02-进阶知识/电源完整性与去耦验证.md:138:- 稳态最小电压：比较芯片最小工作电压及测试误差。
+02-进阶知识/电源完整性与去耦验证.md:139:- 稳态最大电压：比较芯片最大工作电压和稳压公差。
+02-进阶知识/电源完整性与去耦验证.md:140:- 负载上升沿：记录电流变化量及电压最低点。
+02-进阶知识/电源完整性与去耦验证.md:141:- 负载下降沿：记录电压最高点及恢复时间。
+02-进阶知识/电源完整性与去耦验证.md:142:- 大容量电容偏压降低：使用有效值重新计算预算。
+02-进阶知识/电源完整性与去耦验证.md:143:- 高温或低温：核对容量及 ESR 的变化范围。
+02-进阶知识/电源完整性与去耦验证.md:144:- 去耦电容离芯片较远：检查环路电感和高频压降。
+02-进阶知识/电源完整性与去耦验证.md:145:- 电容过孔不足：检查实际电流路径和寄生参数。
+02-进阶知识/电源完整性与去耦验证.md:146:- 额外并联小电容：测量反谐振是否移动或增大。
+02-进阶知识/电源完整性与去耦验证.md:147:- 电源输出电容更换：重新评估稳压器环路稳定性。
+02-进阶知识/电源完整性与去耦验证.md:148:- 满载电流上升：检查走线和连接器直流压降。
+02-进阶知识/电源完整性与去耦验证.md:149:- 轻载模式切换：检查脉冲跳跃与低频纹波。
+02-进阶知识/电源完整性与去耦验证.md:150:- 上电大浪涌：确认电源不会限流并延迟启动。
+02-进阶知识/电源完整性与去耦验证.md:151:- 负载短时峰值：验证电源及布线电流能力。
+02-进阶知识/电源完整性与去耦验证.md:152:- 测量探头长地线：用短地连接确认尖峰真实性。
+02-进阶知识/电源完整性与去耦验证.md:153:- 测量带宽限制：分别记录开启与关闭时的范围。
+02-进阶知识/电源完整性与去耦验证.md:154:- 阻抗测量前：执行夹具校准并记录测量噪声底。
+02-进阶知识/电源完整性与去耦验证.md:155:- 阻抗在目标之上：确定频段与主导寄生或谐振。
+02-进阶知识/电源完整性与去耦验证.md:156:- 示例电流阶跃 0.5 A：动态容差 50 mV 对应 0.1 Ω。
+02-进阶知识/电源完整性与去耦验证.md:157:- 示例理想 10 µF：1 MHz 容抗约 0.016 Ω。
+02-进阶知识/电源完整性与去耦验证.md:158:- 理想值与实测偏离：检查 ESR、ESL、夹具和偏压。
+02-进阶知识/电源完整性与去耦验证.md:159:- 同步测复位信号：判断电压瞬态与系统复位的关系。
+02-进阶知识/电源完整性与去耦验证.md:160:- 改变电容值后：保持相同负载波形重复测量。
+02-进阶知识/电源完整性与去耦验证.md:161:- 不同板号对照：记录元件批次和装配差异。
+02-进阶知识/电源完整性与去耦验证.md:162:- 提交报告：区分设计目标、实际数据与尚未执行的项。
+02-进阶知识/电源完整性与去耦验证.md:164:## 关联文档
+02-进阶知识/电源完整性与去耦验证.md:165:- [电源纹波大](../05-问题速查/电源纹波大.md)：按症状检查电源与测量链。
+02-进阶知识/电源完整性与去耦验证.md:166:- [示波器测量误差与探头接地](../08-工具链与调试/示波器测量误差与探头接地.md)：建立低电感探测方法。
+02-进阶知识/电源完整性与去耦验证.md:168:## 来源与核查
+02-进阶知识/电源完整性与去耦验证.md:169:- [ADI AN-1142 高速 ADC 布局](https://www.analog.com/en/resources/app-notes/an-1142.html)：官方资料；在线核查日期：2026-12-02。
+02-进阶知识/电源完整性与去耦验证.md:170:- 来源支持相关机制或规范入口；具体数值、器件限制及测试判据需再查项目所用版本的手册和勘误。
+02-进阶知识/电源完整性与去耦验证.md:171:- 本文的计算示例和实验步骤是设计分析，不表示已经进行编译、仿真或目标硬件实测。
+05-问题速查/ADC读数跳变.md:1:---
+05-问题速查/ADC读数跳变.md:2:id: "ekb-doc-000067"
+05-问题速查/ADC读数跳变.md:3:title: "ADC读数跳变"
+05-问题速查/ADC读数跳变.md:4:entity_type: "doc"
+05-问题速查/ADC读数跳变.md:5:content_form: "操作指南"
+05-问题速查/ADC读数跳变.md:6:aliases: ["ADC读数波动"]
+05-问题速查/ADC读数跳变.md:7:keywords: ["ADC读数跳变", "问题速查", "ADC", "STM32", "故障", "HardFault"]
+05-问题速查/ADC读数跳变.md:8:domain: ["嵌入式开发"]
+05-问题速查/ADC读数跳变.md:9:lifecycle: ["调试", "维护"]
+05-问题速查/ADC读数跳变.md:10:user_tasks: ["排查ADC读数跳变"]
+05-问题速查/ADC读数跳变.md:11:depth: "实践"
+05-问题速查/ADC读数跳变.md:12:platforms: ["通用"]
+05-问题速查/ADC读数跳变.md:13:versions: [{"component": "目标硬件和软件", "scope": "未知"}]
+05-问题速查/ADC读数跳变.md:14:sources: [{"location": "05-问题速查/ADC读数跳变.md", "note": "原文定位；不代表独立验证证据"}]
+05-问题速查/ADC读数跳变.md:15:verification_level: pending
+05-问题速查/ADC读数跳变.md:16:verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
+05-问题速查/ADC读数跳变.md:17:updated: "2026-12-02"
+05-问题速查/ADC读数跳变.md:18:relations: []
+05-问题速查/ADC读数跳变.md:19:---
+05-问题速查/ADC读数跳变.md:20:# ADC读数跳变
+05-问题速查/ADC读数跳变.md:22:## 现象
+05-问题速查/ADC读数跳变.md:24:输入基本稳定时采样值抖动或偶发尖峰。记录硬件版本、固件版本、复现频率与最近变化，避免覆盖故障现场。
+05-问题速查/ADC读数跳变.md:26:## 可能原因
+05-问题速查/ADC读数跳变.md:28:输入源阻抗过高、采样时间不足、参考电压或供电噪声、通道切换残留、模拟接地问题。这些是待验证的假设，具体行为以器件手册和实际系统设计为准。
+05-问题速查/ADC读数跳变.md:30:## 排查步骤
+05-问题速查/ADC读数跳变.md:32:确认输入不超电源轨及手册限制；示波器同时观察输入与参考电压；固定电压、降低采样速率并延长采样时间；比较单通道与多通道结果；核对分辨率、对齐和 DMA 缓冲区。每次只改变一个因素，记录操作与结果。
+05-问题速查/ADC读数跳变.md:34:## 解决办法
+05-问题速查/ADC读数跳变.md:36:按手册匹配源阻抗和采样时间，改善参考与布线，必要时缓冲及滤波；对阶跃响应和精度重新测量。
+05-问题速查/ADC读数跳变.md:38:## 关联阅读
+05-问题速查/ADC读数跳变.md:40:[系统调试](../03-企业级项目全流程/系统调试.md) · [HardFault](HardFault.md) · [通信协议](../02-进阶知识/通信协议.md)
+05-问题速查/ADC读数跳变.md:42:## 从故障到原理与面试
+05-问题速查/ADC读数跳变.md:44:- 原理：从 ADC 采样与参考电压理解跳变，阅读[STM32外设全解](../02-进阶知识/STM32外设全解.md)。
+05-问题速查/ADC读数跳变.md:45:- 面试：练习ADC 配置与采样，阅读[STM32](../04-面试题库/STM32.md)，结合实测结果说明定位过程。
+05-问题速查/ADC读数跳变.md:46:- 用[故障排查模板](故障排查模板.md)保存复现、测量、修复与回归证据。
+
+exec
+/bin/bash -lc "rg -n '同步变化|模拟地.*单点|占空比.*噪声|噪声.*占空比|PWM.*采样窗口|开关沿.*采样' -g '*.md'" in /tmp/eval-old
+ exited 1 in 0ms:
+exec
+/bin/bash -lc "rg -n '采样时间|采样窗口|低阻|定时器触发|中心对齐|地弹簧|差分|回流|参考平面' '02-进阶知识/STM32外设全解.md' '02-进阶知识/FOC电机控制实验路径.md' '02-进阶知识/FOC电机控制入门.md' '03-企业级项目全流程/PCB设计规范清单.md' '08-工具链与调试/示波器测量误差与探头接地.md'" in /tmp/eval-old
+ succeeded in 0ms:
+03-企业级项目全流程/PCB设计规范清单.md:18:relations: [{"type": "same_mechanism", "target": "ekb-doc-000142", "evidence": "03-企业级项目全流程/PCB设计规范清单.md#原理详解 与 02-进阶知识/电源完整性与去耦验证.md#原理与边界：去耦布局及回流路径影响芯片供电；具体容值和动态预算须按负载确定。"}]
+08-工具链与调试/示波器测量误差与探头接地.md:35:- 需要差分测量时选用额定值足够的差分探头或隔离测量系统。
+08-工具链与调试/示波器测量误差与探头接地.md:74:- 对低压快速信号优先考虑短地弹簧并确保不短接邻近引脚。
+08-工具链与调试/示波器测量误差与探头接地.md:80:- 比较长地线和短地弹簧结果以识别测量伪影。
+08-工具链与调试/示波器测量误差与探头接地.md:101:- 地弹簧缩短回路，但裸露金属也可能造成相邻引脚短路。
+08-工具链与调试/示波器测量误差与探头接地.md:115:- 高压差分探头同时有差分和共模额定限制。
+08-工具链与调试/示波器测量误差与探头接地.md:117:- 双通道相减不自动等于安全隔离差分测量。
+02-进阶知识/FOC电机控制实验路径.md:65:某一相电流异常时检查采样窗口、放大器输出及对应连接。
+02-进阶知识/FOC电机控制实验路径.md:119:检查：观察采样窗口与开关瞬态。
+02-进阶知识/STM32外设全解.md:74:以定时器触发采样为例，先稳定时钟和参考电压，再配置模拟引脚与采样时间，设置定时器周期和触发源，配置转换序列及数据搬运，清除旧状态，最后启动接收端和触发源。转换完成时间必须小于触发间隔，输入源阻抗和采样电容共同影响建立时间。多通道扫描时各通道并非必然同时采样。
+02-进阶知识/STM32外设全解.md:113:定时器的计数频率与预分频、计数模式和自动重装载值有关，中心对齐模式的周期计算与向上计数不同，具体更新事件也需查参考手册。输出比较值和重装载值可能具有影子寄存器，写入后何时生效取决于预装载设置。使用搬运时，先确认请求来源、传输宽度、地址递增与缓冲区大小，再处理半传输或完成事件。若处理器带数据缓存，还要按芯片和内存区域要求维护缓存一致性。不要在转换正在运行时随意修改依赖的配置。
+
+exec
+/bin/bash -lc "rg -n 'PWM.{0,45}ADC|ADC.{0,45}PWM|单点接地|单点连接|地弹' -g '*.md' -g '*.json' -g '*.jsonl'" in /tmp/eval-old
+ succeeded in 0ms:
+02-进阶知识/FOC电机控制实验路径.md:118:记录：记录 PWM 周期及 ADC 触发点。
+02-进阶知识/电源完整性与去耦验证.md:62:- 为芯片电源附近保留适合短地弹簧或同轴测量的位置。
+02-进阶知识/电源完整性与去耦验证.md:69:- 长地线探头测得尖峰时，先换短地弹簧或适当同轴连接。
+02-进阶知识/信号完整性定量设计与测量.md:83:- 保存触发设置、时间尺度、网络名称、地弹簧连接和原始数据。
+04-面试题库/硬件基础.md:150:#### 进阶 16：什么是地弹和回流路径
+04-面试题库/硬件基础.md:152:- **题目**：什么是地弹和回流路径？
+05-问题速查/电源纹波大.md:32:先确认测量带宽与限值；使用短地弹簧在负载供电脚附近测量，再比较电源输出端；观察不同负载与启动瞬态，检查输入电源、补偿和布局。每次只改变一个因素，记录操作与结果。
+08-工具链与调试/示波器测量误差与探头接地.md:54:- 地弹和共模电流也可能污染实际测量参考点。
+08-工具链与调试/示波器测量误差与探头接地.md:74:- 对低压快速信号优先考虑短地弹簧并确保不短接邻近引脚。
+08-工具链与调试/示波器测量误差与探头接地.md:80:- 比较长地线和短地弹簧结果以识别测量伪影。
+08-工具链与调试/示波器测量误差与探头接地.md:101:- 地弹簧缩短回路，但裸露金属也可能造成相邻引脚短路。
+
+exec
+/bin/bash -lc "sed -n '105,130p' '02-进阶知识/FOC电机控制实验路径.md'; sed -n '140,164p' '04-面试题库/硬件基础.md'; rg -n '"'^##|模拟|回流|高电流'"' '03-企业级项目全流程/PCB设计.md' '01-基础知识/模拟电路.md' '08-工具链与调试/示波器与逻辑分析仪实战.md'" in /tmp/eval-old
+ succeeded in 0ms:
+### 极对数
+记录：记录电机规格及参数来源。
+检查：比较机械圈数与电角度变化。
+处置：不匹配时停止闭环运行。
+### 电流偏置
+记录：记录禁用输出时各通道平均值。
+检查：比较偏置及噪声与 ADC 余量。
+处置：饱和或噪声大时检查采样链。
+### 电流极性
+记录：记录采样电阻、放大器及软件符号。
+检查：按原厂低能量方法比对方向。
+处置：极性错误时停止闭环。
+### 采样时刻
+记录：记录 PWM 周期及 ADC 触发点。
+检查：观察采样窗口与开关瞬态。
+处置：窗口不足时调整时序。
+### 坐标变换
+记录：记录角度零点和变换符号。
+检查：用离线已知向量检查变换。
+处置：符号不一致时修正后重测。
+### 电流环
+记录：记录参考、反馈和控制输出。
+检查：用受限小阶跃评估响应。
+处置：振荡时降能量并核对环路配置。
+### 速度环
+记录：记录速度估计及目标斜率。
+- **易错点**：只根据标称输出电流选型。
+
+#### 进阶 15：如何判断 GPIO 能否驱动负载
+
+- **题目**：如何判断 GPIO 能否驱动负载？
+- **标准答法（30秒版）**：核对输出电压、电流限制、总电流和热约束，并考虑启动瞬态；超出时使用合适驱动电路。
+- **标准答法（2分钟版）**：GPIO 能否直接驱动负载，必须核对输出电压、电流限制以及芯片整体热和总电流约束。感性负载和启动冲击还可能超过稳态需求，超过能力时应使用合适的驱动级。比如继电器线圈通常需要单独驱动和续流设计。项目中我会按原理图核算最坏电流，并用实际负载验证，限制以手册为准。
+- **追问链**：第一层：LED 串联电阻如何计算？→ 第二层：继电器为何需要外部驱动和保护？
+- **易错点**：把绝对最大额定值当作推荐工作条件。
+
+#### 进阶 16：什么是地弹和回流路径
+
+- **题目**：什么是地弹和回流路径？
+- **标准答法（30秒版）**：快速电流变化经过寄生阻抗会产生电位变化；信号回流路径和环路面积影响噪声与辐射。
+- **标准答法（2分钟版）**：地线不是理想的零阻抗节点，电流经过走线和寄生电感会造成电位变化。快速电流的回流路径和环路面积影响噪声、串扰及辐射，敏感信号参考地若受到干扰也会失真。比如大电流负载切换时，附近模拟测量可能波动。项目中我会检查电流回路和布局，再通过同步测量验证耦合路径。
+- **追问链**：第一层：地平面开槽会如何影响回流？→ 第二层：为什么数字地和模拟地不能简单随意切开？
+- **易错点**：认为所有地在瞬态下电位完全相同。
+
+#### 进阶 17：RC 滤波器如何工作
+
+- **题目**：RC 滤波器如何工作？
+- **标准答法（30秒版）**：电阻和电容构成频率相关网络，可衰减部分高频成分；截止频率与负载及实际拓扑有关。
+- **标准答法（2分钟版）**：RC 滤波利用电阻和电容构成频率相关网络，能衰减一定范围内的快速变化。截止频率的常用计算依赖具体拓扑和源、负载阻抗，滤波太强也会拖慢有效信号。比如按键输入可用 RC 减少部分抖动，但软件仍需考虑识别时序。项目中我会按实际阻抗估算，再测上升时间和响应。
+- **追问链**：第一层：增大电容对响应时间有何影响？→ 第二层：后级负载如何改变滤波效果？
+- **易错点**：只用理想公式而忽略源和负载阻抗。
+08-工具链与调试/示波器与逻辑分析仪实战.md:22:## 核心概念
+08-工具链与调试/示波器与逻辑分析仪实战.md:24:示波器显示模拟电压随时间变化，适合检查边沿、振铃、纹波和过冲；逻辑分析仪按阈值记录数字状态，适合长时间捕获多通道时序和协议解码。两者的探头、带宽、采样和接地都会影响结论。
+08-工具链与调试/示波器与逻辑分析仪实战.md:29:## 原理详解
+08-工具链与调试/示波器与逻辑分析仪实战.md:41:## 实战示例
+08-工具链与调试/示波器与逻辑分析仪实战.md:60:## 常见坑与排查
+08-工具链与调试/示波器与逻辑分析仪实战.md:67:## 面试怎么问
+08-工具链与调试/示波器与逻辑分析仪实战.md:76:## 延伸阅读
+08-工具链与调试/示波器与逻辑分析仪实战.md:82:## 总结
+03-企业级项目全流程/PCB设计.md:18:relations: [{"type": "same_mechanism", "target": "ekb-doc-000040", "evidence": "03-企业级项目全流程/PCB设计.md#原理详解 与 03-企业级项目全流程/PCB设计规范清单.md#原理详解：PCB 布局中的回流路径和去耦回路；具体层叠及制造约束按项目确定。"}]
+03-企业级项目全流程/PCB设计.md:24:## 核心概念
+03-企业级项目全流程/PCB设计.md:26:把电路连接落实为满足制造和电气约束的布局布线。 换句话说，先明确它要解决的问题和使用边界，再选择实现方法。器件布局、回流路径、阻抗、去耦与散热相互影响。 术语与接口必须结合具体芯片、工具版本和系统约束理解，不能只凭名称推断兼容性。
+03-企业级项目全流程/PCB设计.md:28:## 原理详解
+03-企业级项目全流程/PCB设计.md:36:器件布局、回流路径、阻抗、去耦与散热相互影响。 分析时先确认输入条件，再检查处理过程，最后用可观察结果验证。对硬件，要同时考虑供电、时钟、复位、引脚与外部电路；对软件，要明确数据所有权、执行上下文、边界条件和错误恢复。涉及型号相关的引脚、寄存器及电气参数时，以该器件的数据手册、参考手册和勘误为准。
+03-企业级项目全流程/PCB设计.md:45:## 实战示例
+03-企业级项目全流程/PCB设计.md:51:## 常见坑与排查
+03-企业级项目全流程/PCB设计.md:58:## 面试怎么问
+03-企业级项目全流程/PCB设计.md:64:## 延伸阅读
+03-企业级项目全流程/PCB设计.md:68:### 阶段交付检查
+01-基础知识/模拟电路.md:3:title: "模拟电路"
+01-基础知识/模拟电路.md:6:aliases: ["模拟电子电路"]
+01-基础知识/模拟电路.md:7:keywords: ["模拟电路", "基础知识", "ADC", "HardFault", "协议", "寄存器"]
+01-基础知识/模拟电路.md:10:user_tasks: ["查阅模拟电路"]
+01-基础知识/模拟电路.md:14:sources: [{"location": "01-基础知识/模拟电路.md", "note": "原文定位；不代表独立验证证据"}]
+01-基础知识/模拟电路.md:18:relations: [{"type": "same_mechanism", "target": "ekb-doc-000125", "evidence": "01-基础知识/模拟电路.md#滤波与采样 与 01-基础知识/传递函数与频响测量.md#原理与推导：一阶 RC 低通的时间常数与截止频率；后者使用线性时不变模型和零初始条件。"}]
+01-基础知识/模拟电路.md:20:# 模拟电路
+01-基础知识/模拟电路.md:22:本文帮助你理解并实践模拟电路，并建立从原理到排查的思路。
+01-基础知识/模拟电路.md:24:## 核心概念
+01-基础知识/模拟电路.md:28:## 原理详解
+01-基础知识/模拟电路.md:45:## 实战示例
+01-基础知识/模拟电路.md:49:## 常见坑与排查
+01-基础知识/模拟电路.md:56:## 面试怎么问
+01-基础知识/模拟电路.md:58:- **问：模拟电路的关键是什么？** 答：先说明目标与约束，再解释输入、处理和输出的关系，并给出可测量的验证方式。
+01-基础知识/模拟电路.md:62:## 延伸阅读
+01-基础知识/模拟电路.md:66:## 专题补充
+01-基础知识/模拟电路.md:68:### 电压、电流与参考点
+01-基础知识/模拟电路.md:80:### 滤波与采样
+01-基础知识/模拟电路.md:86:### 可运行示例：理想分压与滤波估算
+01-基础知识/模拟电路.md:107:### 运放与常见误区
+01-基础知识/模拟电路.md:115:### 如何把知识用于排查
+01-基础知识/模拟电路.md:121:## 补充：真实代码例子与练习
+
+exec
+/bin/bash -lc "rg -n -i '占空|模拟地|数字地|agnd|dgnd|采样相位|采样窗口|静态输入' --hidden -g '"'!.git'"' -g '*.md'" in /tmp/eval-old
+ succeeded in 0ms:
+02-进阶知识/FOC电机控制实验路径.md:30:逆变换和调制模块将电压请求转换为三相 PWM 占空比。
+02-进阶知识/FOC电机控制实验路径.md:65:某一相电流异常时检查采样窗口、放大器输出及对应连接。
+02-进阶知识/FOC电机控制实验路径.md:119:检查：观察采样窗口与开关瞬态。
+02-进阶知识/FPGA与MCU异构系统设计入门.md:57:- 该例的余量过小，应测量实际占空比并考虑更宽接口或降低数据率。
+02-进阶知识/FPGA与MCU异构系统设计入门.md:159:- 输出延迟缺失：按接收器采样窗口补充约束。
+02-进阶知识/STM32实验包.md:103:**目标**：输出固定占空比并计算周期。
+02-进阶知识/STM32实验包.md:137:**参考答案**：PWM1 高电平占空比变为 0；恢复 250，用示波器测 PA0。时钟分频变化时重新计算频率。
+02-进阶知识/信号完整性定量设计与测量.md:102:- **输入**：记录接收器门限、电容、过冲限制和采样窗口。
+02-进阶知识/复位电路与电平转换故障排查.md:114:- **启动**：测量启动配置脚在采样窗口内的电平。
+02-进阶知识/电机控制.md:76:启动前检查母线、电流采样零点和故障输入，先保持功率级关闭；确认条件后采用受限电流或受限占空比启动，采集反馈并逐步闭环。互补开关必须按驱动器和功率器件要求设置死区，并具备独立于软件执行速度的过流关断路径。停机时先撤销驱动并确认能量释放路径。
+02-进阶知识/电机控制.md:115:速度环通常比电流环慢，层级关系和带宽应根据电机、电源、采样及控制硬件设计，不能照搬固定比例。电流采样点要避开开关瞬态并满足放大器建立时间；不同拓扑在部分占空比下可能无法获得有效采样。反转、堵转、失去位置反馈和再生能量都需要独立考虑。示例仅限制目标变化速度，不包含电流闭环、换相、死区或保护逻辑，不能直接驱动功率级。
+02-进阶知识/电源与低功耗.md:72:平均电流应按各状态的电流与持续时间加权，并计入启动、通信和传感器预热等瞬态过程。电池寿命还受容量随负载、温度、自放电及转换效率变化的影响。稳压器静态电流、指示灯、分压电阻和外部器件待机电流在低占空比系统中可能占主导。
+03-企业级项目全流程/功耗测量与长稳测试设计.md:68:- 采样窗口必须包含休眠、启动、工作和进入休眠的完整循环。
+03-企业级项目全流程/实时性预算与WCET估算.md:57:8. 将多个阶段的响应、通信及采样相位组成端到端预算。
+03-企业级项目全流程/实时性预算与WCET估算.md:70:- 采样相位造成的等待应按事件定义计算，不应遗漏一个周期。
+03-企业级项目全流程/硬件在环测试入门.md:47:11. 先执行静态输入输出检查，确认极性与量纲。
+04-面试题库/RTOS.md:104:- **标准答法（2分钟版）**：任务栈需要按最坏调用路径估算，再用运行测量验证并留余量。局部数组、函数调用、库函数和上下文保存都会占空间，中断是否使用该任务栈取决于架构和移植实现。比如正常路径栈水位充足，但错误日志路径可能调用更深的格式化函数。项目里我会结合编译器信息、栈水位和溢出保护，在异常与压力场景下复测。
+04-面试题库/STM32.md:76:#### 基础 07：PWM 的频率和占空比如何确定
+04-面试题库/STM32.md:78:- **题目**：PWM 的频率和占空比如何确定？
+04-面试题库/STM32.md:79:- **标准答法（30秒版）**：频率由定时器时钟和计数周期决定，占空比由比较值与计数范围决定；边界依模式核对。
+04-面试题库/STM32.md:80:- **标准答法（2分钟版）**：PWM 要同时确定周期和有效电平持续时间，不能只看比较值。定时器时钟、计数范围和计数模式决定频率，比较模式、极性及边界行为决定占空比，具体公式随配置而变。比如调整频率时若没有同步调整比较值，占空比也可能改变。项目里我会先核对目标定时器手册，再实测正常占空比以及接近零和满量程时的输出波形。
+04-面试题库/模拟面试套题.md:43:   - **追问**：占空比改变会影响频率吗？
+04-面试题库/模拟面试套题.md:44:   - **评分要点**：给出计数时钟/(PSC+1)/(ARR+1)，结合计数模式说明 CCR 与占空比。
+04-面试题库/硬件基础.md:155:- **追问链**：第一层：地平面开槽会如何影响回流？→ 第二层：为什么数字地和模拟地不能简单随意切开？
+04-面试题库/硬件基础.md:185:- **标准答法（30秒版）**：按各工作状态的电压电流及占空比估算平均功耗，并结合最坏损耗、热阻和环境温度验证温升。
+04-面试题库/硬件基础.md:252:- **标准答法（2分钟版）**：ADC 采样误差可能来自输入源无法在采样窗口内充分建立。源阻抗、采样电容、外部滤波和采样时间共同决定建立过程，切换通道后前一通道电压也可能带来影响。比如高阻分压直接接 ADC，采样过快时读数可能偏低或相互串扰。项目中我会按数据手册核算采样条件，再改变采样时间验证。
+04-面试题库/高频题速记卡.md:41:13. **定时器如何产生 PWM？** 计数器与比较值共同决定输出翻转或有效区间，频率和占空比由时钟及计数配置决定。
+05-问题速查/PWM无输出.md:24:目标引脚无波形或占空比与预期不同。记录硬件版本、固件版本、复现频率与最近变化，避免覆盖故障现场。
+05-问题速查/PWM无输出.md:36:修正引脚和定时器配置；按具体参考手册处理预装载、更新事件与刹车；用多个频率和占空比验证。
+docs/deep/hardfault-diagnosis.md:157:模拟地址仅用于展示字段格式，不映射到本机可执行代码。
+projects/realtime-motor-control/README.md:34:定时采样 → 计算速度误差 → PID 限幅及条件积分 → 驱动占空比 → 对象 → 下一周期反馈。主机 `plant_step` 用前向欧拉离散化；每个周期先计算控制量再更新对象；这是一阶无延迟模型，不模拟电机驱动和传感器。
+docs/deep/i2c-spi-uart-timing.md:77:- CPOL 定义空闲时钟电平，CPHA 定义采样相位，双方必须匹配
+docs/deep/low-power-design.md:55:占空比是某状态持续时间占完整周期的比例。
+docs/deep/ota-power-loss-consistency.md:141:| A/B 独立执行 | 回滚路径清晰，保留旧版 | 两个可执行槽占空间，地址与链接布局需匹配 |
+docs/next-coverage-gaps.md:11:| 5 测量与低功耗 | M / H / M：误测或漏算会导致续航判断错误，仪表和波形较难获得 | 表的负担电压或采样带宽如何扭曲睡眠电流；唤醒尖峰如何计入平均值 | 测量不确定度、积分、占空比、睡眠状态 | [Joulescope UI](https://github.com/jetperch/pyjoulescope_ui)、[sigrok](https://sigrok.org/wiki/Main_Page) | 带单位和采样率的电流轨迹、积分脚本、低采样率反例及仪表限制 |
+eval/stage20-final-retest-results.md:15:| S20R-07 | 频繁唤醒 电流 唤醒次数 时间 占空比 待机 | ekb-doc-000197 | 分支判据 | True |
+docs/problems/i2c-speedup-read-errors.md:51:先读[从两根线读到应答](../deep/i2c-spi-uart-timing.md#从两根线读到应答)，再读[上拉与上升时间原理](../deep/i2c-spi-uart-timing.md#原理深入)：开漏释放后电阻给总电容充电，边沿占用可用时间；提速后采样窗口缩短，原先可工作的边沿或建立保持时间可能不足。它只是可能机制，波形、实际门限和器件时序须共同核对。总线事务可能包含寄存器写入、重复 START 和读取，具体顺序按器件手册。
+docs/problems/i2c-speedup-read-errors.md:112:| 数据位错误 | 地址已 ACK；对照可独立确认的固定值/已写入并读回的测试数据，完成读取的实际位与预期不同；日志记录差异位及事务，波形与两端门限可辨时对比具体位。单纯 ACK 或解码值异常不能证明位错误，也不能排除寄存器、字节序或设备数据变化。 | 先核对命令、寄存器、重复 START、字节序、数据是否稳定；再同条件比较低速与高速原始波形、电源和采样窗口。 |
+
+exec
+/bin/bash -lc "rg -n '"'^##|''^###|PWM 周期|采样窗口|转换完成时间|需要差分测量|同时观|同一触发'"' '02-进阶知识/FOC电机控制实验路径.md' '02-进阶知识/STM32外设全解.md' '08-工具链与调试/示波器测量误差与探头接地.md'; rg --files | rg -i 'adc|pwm|scope|analog|ground'" in /tmp/eval-old
+ succeeded in 0ms:
+08-工具链与调试/示波器测量误差与探头接地.md:25:## 目标与前置知识
+08-工具链与调试/示波器测量误差与探头接地.md:35:- 需要差分测量时选用额定值足够的差分探头或隔离测量系统。
+08-工具链与调试/示波器测量误差与探头接地.md:38:## 原理与推导
+08-工具链与调试/示波器测量误差与探头接地.md:63:## 操作步骤与决策
+08-工具链与调试/示波器测量误差与探头接地.md:86:## 具体算例与边界
+08-工具链与调试/示波器测量误差与探头接地.md:133:## 常见故障与排查
+08-工具链与调试/示波器测量误差与探头接地.md:148:## 验证方法
+08-工具链与调试/示波器测量误差与探头接地.md:164:## 关联阅读
+08-工具链与调试/示波器测量误差与探头接地.md:169:## 来源
+02-进阶知识/STM32外设全解.md:24:## 核心概念
+02-进阶知识/STM32外设全解.md:28:## 原理详解
+02-进阶知识/STM32外设全解.md:45:## 实战示例
+02-进阶知识/STM32外设全解.md:49:## 常见坑与排查
+02-进阶知识/STM32外设全解.md:56:## 面试怎么问
+02-进阶知识/STM32外设全解.md:62:## 延伸阅读
+02-进阶知识/STM32外设全解.md:66:## 扩展：时钟与外设协作
+02-进阶知识/STM32外设全解.md:68:### 原理细节
+02-进阶知识/STM32外设全解.md:72:### 时序与实施流程
+02-进阶知识/STM32外设全解.md:74:以定时器触发采样为例，先稳定时钟和参考电压，再配置模拟引脚与采样时间，设置定时器周期和触发源，配置转换序列及数据搬运，清除旧状态，最后启动接收端和触发源。转换完成时间必须小于触发间隔，输入源阻抗和采样电容共同影响建立时间。多通道扫描时各通道并非必然同时采样。
+02-进阶知识/STM32外设全解.md:76:### 可编译示例：定时周期计算
+02-进阶知识/STM32外设全解.md:93:### 调试方法与常见坑
+02-进阶知识/STM32外设全解.md:95:示波器同时观察触发标记与外部信号，检查周期、抖动和相位；用已知直流电压检查转换结果，再逐步增加通道与搬运。若没有数据，依次核对时钟使能、引脚复用、触发路由、转换状态及中断或搬运配置。不要照搬其他型号的寄存器地址、引脚或时钟倍频规则。
+02-进阶知识/STM32外设全解.md:97:### 工程落地与边界条件
+02-进阶知识/STM32外设全解.md:111:### 补充实践要点
+02-进阶知识/FOC电机控制实验路径.md:22:## 目标与前置知识
+02-进阶知识/FOC电机控制实验路径.md:26:## 原理：控制与反馈
+02-进阶知识/FOC电机控制实验路径.md:37:## 实验前的边界
+02-进阶知识/FOC电机控制实验路径.md:44:## 操作步骤
+02-进阶知识/FOC电机控制实验路径.md:60:## 常见故障与排查
+02-进阶知识/FOC电机控制实验路径.md:65:某一相电流异常时检查采样窗口、放大器输出及对应连接。
+02-进阶知识/FOC电机控制实验路径.md:68:## 验证方法
+02-进阶知识/FOC电机控制实验路径.md:76:## 关键检查项与失败分支
+02-进阶知识/FOC电机控制实验路径.md:77:### 电源限制
+02-进阶知识/FOC电机控制实验路径.md:81:### 机械固定
+02-进阶知识/FOC电机控制实验路径.md:85:### 急停链
+02-进阶知识/FOC电机控制实验路径.md:89:### 功率级
+02-进阶知识/FOC电机控制实验路径.md:93:### 栅极互锁
+02-进阶知识/FOC电机控制实验路径.md:97:### 相线
+02-进阶知识/FOC电机控制实验路径.md:101:### 位置反馈
+02-进阶知识/FOC电机控制实验路径.md:105:### 极对数
+02-进阶知识/FOC电机控制实验路径.md:109:### 电流偏置
+02-进阶知识/FOC电机控制实验路径.md:113:### 电流极性
+02-进阶知识/FOC电机控制实验路径.md:117:### 采样时刻
+02-进阶知识/FOC电机控制实验路径.md:118:记录：记录 PWM 周期及 ADC 触发点。
+02-进阶知识/FOC电机控制实验路径.md:119:检查：观察采样窗口与开关瞬态。
+02-进阶知识/FOC电机控制实验路径.md:121:### 坐标变换
+02-进阶知识/FOC电机控制实验路径.md:125:### 电流环
+02-进阶知识/FOC电机控制实验路径.md:129:### 速度环
+02-进阶知识/FOC电机控制实验路径.md:133:### 保护事件
+02-进阶知识/FOC电机控制实验路径.md:138:## 执行记录与验收约定
+02-进阶知识/FOC电机控制实验路径.md:156:## 示例：记录一次受限阶跃
+02-进阶知识/FOC电机控制实验路径.md:163:同时观察硬件故障输出，确认软件日志没有掩盖关断。
+02-进阶知识/FOC电机控制实验路径.md:175:## 关联学习路径
+02-进阶知识/FOC电机控制实验路径.md:179:## 来源与核查范围
+05-问题速查/ADC读数跳变.md
+05-问题速查/PWM无输出.md
+
+codex
+### 1. 先查什么
+
+先用 PWM 边沿触发示波器，同时看 ADC 触发标记和 ADC 输入。对比正常占空比与噪声明显的占空比，确认 **ADC 的采样窗口是否碰到开关瞬态**。接着在 ADC 引脚附近测 VREF、模拟电源和参考地。已知的单点连接只说明接地拓扑，仍需检查 PWM 负载的实际回流路径，以及开关时 ADC 本地模拟地是否相对单点连接处发生电位变化。
+
+### 2. 引用知识库条目
+
+| 文件路径 | 条目 |
+|---|---|
+| [05-问题速查/ADC读数跳变.md](/tmp/eval-old/05-问题速查/ADC读数跳变.md:26) | 「可能原因」「排查步骤」列出参考或供电噪声、模拟接地、源阻抗和采样时间，并要求用固定电压逐项对照。 |
+| [02-进阶知识/FOC电机控制实验路径.md](/tmp/eval-old/02-进阶知识/FOC电机控制实验路径.md:117) | 「采样时刻」要求记录 PWM 周期和 ADC 触发点，观察采样窗口与开关瞬态。 |
+| [02-进阶知识/STM32外设全解.md](/tmp/eval-old/02-进阶知识/STM32外设全解.md:93) | 「调试方法与常见坑」给出同时观察触发标记与外部信号、用已知直流电压检查转换结果的方法。 |
+| [04-面试题库/硬件基础.md](/tmp/eval-old/04-面试题库/硬件基础.md:150) | 「进阶 16：什么是地弹和回流路径」解释快速电流经过寄生阻抗为何会造成参考地电位变化。 |
+| [02-进阶知识/电源完整性与去耦验证.md](/tmp/eval-old/02-进阶知识/电源完整性与去耦验证.md:80) | 「验证方法」要求在芯片供电脚附近测纹波和瞬态，并同步记录负载触发。 |
+| [08-工具链与调试/示波器测量误差与探头接地.md](/tmp/eval-old/08-工具链与调试/示波器测量误差与探头接地.md:63) | 「操作步骤与决策」给出短地弹簧和长短地线对照方法，用于识别测量伪影。 |
+
+### 3. 最小复现与测量
+
+1. ADC 只采一个通道，接量程内稳定的直流输入。保持 ADC 定时触发，先记录 PWM 输出关闭时的原始 ADC 码值，作为基线。
+2. 打开 PWM，固定频率、负载和 ADC 配置，只改占空比。在正常与异常占空比下各采相同数量的原始码值，比较均值和峰峰值。示波器以 PWM 边沿为共同触发，观察 ADC 触发标记、ADC 输入和 VREF。通道不足时保持相同触发设置分次测量。
+3. 固定在异常占空比，只移动 ADC 触发相位，分别测靠近开关沿和远离开关沿的采样结果。随后保持相位和占空比固定，在 ADC 引脚附近用短地弹簧测模拟电源。测 ADC 本地模拟地与单点连接处的瞬态压差时，用额定值合适的差分探头。
+
+### 4. 如何区分可能根因
+
+| 可能根因 | 区分判据 |
+|---|---|
+| **采样窗口碰到开关瞬态** | 固定占空比，仅移动触发相位。若异常集中在采样窗口与开关瞬态重叠时，移开后码值波动明显下降，支持采样时序敏感。 |
+| **PWM 回流造成地弹，或扰动参考／供电** | 固定采样相位，比较不同占空比下的波形。若 ADC 本地模拟地相对单点连接处的压差随异常码值同步变化，优先追查回流。若主要是 VREF 或模拟电源相对本地模拟地出现同步扰动，优先追查参考或供电路径。 |
+| **输入建立时间不足** | 保持 PWM 工况和触发相位固定，在完整采样窗口仍避开开关瞬态的前提下，只延长 ADC 采样时间。若偏差或波动明显减小，且参考与地波形没有对应变化，支持输入建立不足。 |
+
+### 5. 证据边界
+
+以上是依据知识库整理的待执行测量和判据。采样窗口与开关噪声的耦合路径可以同时起作用，单凭占空比相关性或相位扫描结果无法确认噪声从哪里进入。当前缺少目标板布局、器件配置、同步波形和原始 ADC 码值，根因待确认。本次未做实板验证，未修改任何文件。
+tokens used
+27,262

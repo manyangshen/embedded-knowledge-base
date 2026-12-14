@@ -12,9 +12,9 @@ depth: "实践"
 platforms: ["通用"]
 versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "05-问题速查/I2C无应答.md", "note": "原文定位；不代表独立验证证据"}]
-verification_level: pending
-verification: {"status": "待复核", "basis": "适用版本及验证证据尚需复核"}
-updated: "2026-12-02"
+verification_level: simulated
+verification: {"status": "待复核", "basis": "evidence/pending5-r3-20261204/ekb-doc-000072.txt 记录 Python 主机重放的地址解码及第九拍 ACK、NACK 与截断分支；输入为合成数字采样，实际总线与根因待目标验证"}
+updated: "2026-12-03"
 relations: []
 ---
 # I2C无应答
@@ -47,6 +47,8 @@ relations: []
 示波器检查空闲电平和时序，核对七位地址与读写位，再检查从机电源。
 
 纸面案例：假设逻辑分析仪显示 START 后地址字节发出，第九个时钟期间 SDA 为高，即未检测到 ACK；先核对 7 位地址与读写位、供电及上拉，再检查总线时序。该波形判据不能单独区分地址错误和器件未上电。
+
+运行 `python3 evidence/pending5-r3-20261204/ekb-doc-000072.py` 可重放此案例。合成输入 `0xA0` 解码为七位地址 `0x50`、写操作；第九拍高电平判为 NACK，低电平对照判为 ACK，缺少第九拍判为采样不完整。实际总线和器件根因待验证。 [脚本](../evidence/pending5-r3-20261204/ekb-doc-000072.py) · [原始输出](../evidence/pending5-r3-20261204/ekb-doc-000072.txt)
 
 ## 常见坑与排查
 

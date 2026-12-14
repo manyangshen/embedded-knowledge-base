@@ -1,0 +1,10 @@
+ekb-doc-000067	pending -> simulated	05-问题速查/ADC读数跳变.md
+ekb-doc-000068	pending -> simulated	05-问题速查/CAN通信失败.md
+ekb-doc-000074	pending -> simulated	05-问题速查/PWM无输出.md
+ekb-doc-000078	pending -> simulated	05-问题速查/串口乱码.md
+ekb-doc-000083	pending -> simulated	05-问题速查/电源纹波大.md
+host-compiled: 48 -> 48 (+0)
+simulated: 18 -> 23 (+5)
+source-listed: 54 -> 54 (+0)
+pending: 86 -> 81 (-5)
+合计: 206 -> 206 (+0)

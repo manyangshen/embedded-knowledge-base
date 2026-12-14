@@ -1,0 +1,4 @@
+frequency: 1000 Hz
+enabled: 25/100 high ticks
+main output disabled: 0 high ticks
+EXIT:0

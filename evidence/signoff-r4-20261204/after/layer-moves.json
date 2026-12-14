@@ -1,0 +1,1437 @@
+{
+  "plane_layers": [
+    "In1.Cu",
+    "In3.Cu",
+    "In6.Cu"
+  ],
+  "moves": [
+    {
+      "uuid": "232f95e0-293d-4aa9-8873-b3dea24f6b45",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_TX0_N",
+      "start_mm": [
+        51.2049,
+        12.4438
+      ],
+      "end_mm": [
+        50.7118,
+        11.9507
+      ]
+    },
+    {
+      "uuid": "ce24d147-4ebf-4c7e-aa54-67e5623f8d68",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_TX0_N",
+      "start_mm": [
+        51.2049,
+        28.488
+      ],
+      "end_mm": [
+        51.2049,
+        12.4438
+      ]
+    },
+    {
+      "uuid": "352447f9-bf80-483d-8d6d-5fb7cceb2d53",
+      "from": "In2.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX0_N",
+      "start_mm": [
+        62.0487,
+        36.4397
+      ],
+      "end_mm": [
+        66.2875,
+        32.2009
+      ]
+    },
+    {
+      "uuid": "9231de80-75e1-4148-8794-4c7c143861a3",
+      "from": "In2.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX0_N",
+      "start_mm": [
+        66.2875,
+        32.2009
+      ],
+      "end_mm": [
+        81.4734,
+        32.2009
+      ]
+    },
+    {
+      "uuid": "33e6ab93-0267-4c75-8664-206869713d81",
+      "from": "In4.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX0_N",
+      "start_mm": [
+        58.4278,
+        36.4397
+      ],
+      "end_mm": [
+        55.48,
+        39.3875
+      ]
+    },
+    {
+      "uuid": "403f76dd-656e-4966-8f5d-2b52b778d86f",
+      "from": "In4.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX0_N",
+      "start_mm": [
+        62.0487,
+        36.4397
+      ],
+      "end_mm": [
+        58.4278,
+        36.4397
+      ]
+    },
+    {
+      "uuid": "3b98f26f-18ac-4d98-8030-df52e7e8412a",
+      "from": "In3.Cu",
+      "to": "In5.Cu",
+      "net": "/PCIE0_RX0_N",
+      "start_mm": [
+        71.681,
+        13.2559
+      ],
+      "end_mm": [
+        71.681,
+        3.7579
+      ]
+    },
+    {
+      "uuid": "debd54dd-f077-4121-b65c-f9185dc30d39",
+      "from": "In3.Cu",
+      "to": "In5.Cu",
+      "net": "/PCIE0_RX0_N",
+      "start_mm": [
+        84.0806,
+        25.6555
+      ],
+      "end_mm": [
+        71.681,
+        13.2559
+      ]
+    },
+    {
+      "uuid": "e5ec705d-1013-48e7-b3bc-d21f4d1ab812",
+      "from": "In3.Cu",
+      "to": "In5.Cu",
+      "net": "/PCIE0_RX0_N",
+      "start_mm": [
+        84.0806,
+        32.6722
+      ],
+      "end_mm": [
+        84.0806,
+        25.6555
+      ]
+    },
+    {
+      "uuid": "2b7775f2-23a1-4184-a84b-1ac1094385a4",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX0_P",
+      "start_mm": [
+        55.1658,
+        9.0022
+      ],
+      "end_mm": [
+        50.1164,
+        3.9528
+      ]
+    },
+    {
+      "uuid": "58e41544-5301-4ef1-bd15-19435bba8d03",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX0_P",
+      "start_mm": [
+        55.1658,
+        25.1672
+      ],
+      "end_mm": [
+        55.1658,
+        9.0022
+      ]
+    },
+    {
+      "uuid": "a27a8db0-7908-4399-99e0-972cff0d2539",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX0_P",
+      "start_mm": [
+        50.0472,
+        13.7492
+      ],
+      "end_mm": [
+        56.52,
+        20.222
+      ]
+    },
+    {
+      "uuid": "ba0f4e07-9bd1-4ba7-98cc-b775a2f42f20",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX0_P",
+      "start_mm": [
+        50.0472,
+        13.6734
+      ],
+      "end_mm": [
+        50.0472,
+        13.7492
+      ]
+    },
+    {
+      "uuid": "a42070fd-f39d-481d-9f0c-0f60e82d0aea",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX0_P",
+      "start_mm": [
+        56.52,
+        20.222
+      ],
+      "end_mm": [
+        56.52,
+        40.6167
+      ]
+    },
+    {
+      "uuid": "aedfa666-9efe-4d2d-830b-abc3cc29c60d",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_TX0_P",
+      "start_mm": [
+        49.62,
+        13.2462
+      ],
+      "end_mm": [
+        49.62,
+        11.6849
+      ]
+    },
+    {
+      "uuid": "c8cff18f-8b53-414b-b347-fd5824551572",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_TX0_P",
+      "start_mm": [
+        50.0472,
+        13.6734
+      ],
+      "end_mm": [
+        49.62,
+        13.2462
+      ]
+    },
+    {
+      "uuid": "28bd62d8-bd15-4233-a6fa-a52389dff344",
+      "from": "In2.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_RX1_N",
+      "start_mm": [
+        52.7236,
+        15.0068
+      ],
+      "end_mm": [
+        72.5582,
+        15.0068
+      ]
+    },
+    {
+      "uuid": "1a013165-1280-4559-bed3-8fb6ec6ba619",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX1_N",
+      "start_mm": [
+        83.1754,
+        35.5159
+      ],
+      "end_mm": [
+        83.9105,
+        36.251
+      ]
+    },
+    {
+      "uuid": "7b31769d-29e8-4e09-bf1a-5e932d2cf838",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX1_N",
+      "start_mm": [
+        83.1754,
+        25.624
+      ],
+      "end_mm": [
+        83.1754,
+        35.5159
+      ]
+    },
+    {
+      "uuid": "a34f08d6-74e6-4de8-b058-d365905ed40a",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX1_N",
+      "start_mm": [
+        72.5582,
+        15.0068
+      ],
+      "end_mm": [
+        83.1754,
+        25.624
+      ]
+    },
+    {
+      "uuid": "7e9cb983-4261-4b59-88d7-df334b6c96ba",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_TX1_P",
+      "start_mm": [
+        60.52,
+        39.3677
+      ],
+      "end_mm": [
+        48.5302,
+        27.3779
+      ]
+    },
+    {
+      "uuid": "ae91a2a7-14ce-4586-9350-10f3f4faa502",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_TX1_P",
+      "start_mm": [
+        48.5302,
+        27.3779
+      ],
+      "end_mm": [
+        48.5302,
+        7.9139
+      ]
+    },
+    {
+      "uuid": "154e2cea-76c0-4956-81b4-6e18af93643f",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX2_N",
+      "start_mm": [
+        52.4745,
+        15.6085
+      ],
+      "end_mm": [
+        52.5794,
+        15.6085
+      ]
+    },
+    {
+      "uuid": "abba7e67-b237-4ad4-8b48-201696c6143b",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX2_N",
+      "start_mm": [
+        52.1219,
+        15.2559
+      ],
+      "end_mm": [
+        52.4745,
+        15.6085
+      ]
+    },
+    {
+      "uuid": "92f2ca2d-e9bf-47ba-84dc-0d5bf4ff452c",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX2_N",
+      "start_mm": [
+        52.5794,
+        15.6085
+      ],
+      "end_mm": [
+        62.6504,
+        25.6795
+      ]
+    },
+    {
+      "uuid": "fce406c7-7987-48e4-9bc4-cd82ccb8c0ae",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX2_N",
+      "start_mm": [
+        52.1219,
+        14.8361
+      ],
+      "end_mm": [
+        52.1219,
+        15.2559
+      ]
+    },
+    {
+      "uuid": "b79c1ff1-a78a-47c5-a533-20b26561188b",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX2_N",
+      "start_mm": [
+        62.6504,
+        25.6795
+      ],
+      "end_mm": [
+        62.6504,
+        39.2273
+      ]
+    },
+    {
+      "uuid": "c952cbd4-3ed9-4830-9682-45d0c579ae22",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX2_N",
+      "start_mm": [
+        50.3575,
+        13.0717
+      ],
+      "end_mm": [
+        52.1219,
+        14.8361
+      ]
+    },
+    {
+      "uuid": "8b67b4ba-de18-49d9-8ca6-d45239ff184e",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX2_N",
+      "start_mm": [
+        62.6504,
+        39.2273
+      ],
+      "end_mm": [
+        62.52,
+        39.3577
+      ]
+    },
+    {
+      "uuid": "4519bccb-8ea0-4239-b024-98756fbaf1e3",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX2_N",
+      "start_mm": [
+        49.9119,
+        13.0717
+      ],
+      "end_mm": [
+        50.3575,
+        13.0717
+      ]
+    },
+    {
+      "uuid": "d703b443-b008-4016-9914-bc9f16a8d0a8",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX2_N",
+      "start_mm": [
+        46.7052,
+        9.865
+      ],
+      "end_mm": [
+        49.9119,
+        13.0717
+      ]
+    },
+    {
+      "uuid": "b6b957cd-8e6b-4829-9e81-38801d086dd8",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX2_N",
+      "start_mm": [
+        46.4189,
+        9.865
+      ],
+      "end_mm": [
+        46.7052,
+        9.865
+      ]
+    },
+    {
+      "uuid": "8072a816-7a99-4048-ba6c-143211617623",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX2_N",
+      "start_mm": [
+        45.6176,
+        9.0637
+      ],
+      "end_mm": [
+        46.4189,
+        9.865
+      ]
+    },
+    {
+      "uuid": "a46c949c-c06f-4823-aadb-2e1d66d604b1",
+      "from": "In1.Cu",
+      "to": "B.Cu",
+      "net": "/PCIE0_TX2_N",
+      "start_mm": [
+        45.6176,
+        8.931
+      ],
+      "end_mm": [
+        45.6176,
+        9.0637
+      ]
+    },
+    {
+      "uuid": "0f95510d-f5ae-41b9-991a-bca2a750973c",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX2_N",
+      "start_mm": [
+        44.8824,
+        3.7706
+      ],
+      "end_mm": [
+        45.3361,
+        3.7706
+      ]
+    },
+    {
+      "uuid": "ede886d6-efeb-4764-a1fb-4f008effe443",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX2_N",
+      "start_mm": [
+        45.3361,
+        3.7706
+      ],
+      "end_mm": [
+        49.6575,
+        8.092
+      ]
+    },
+    {
+      "uuid": "945f0996-68c9-4be3-b1a0-bd0ec8d4f1c3",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX2_N",
+      "start_mm": [
+        49.6575,
+        8.092
+      ],
+      "end_mm": [
+        49.6575,
+        8.3076
+      ]
+    },
+    {
+      "uuid": "a55303e9-20be-463f-9930-c2518e519bd7",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX2_N",
+      "start_mm": [
+        49.6575,
+        8.3076
+      ],
+      "end_mm": [
+        54.2418,
+        12.8919
+      ]
+    },
+    {
+      "uuid": "6d0bbe56-93ff-4068-a927-ab2f7fae559d",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX2_N",
+      "start_mm": [
+        54.2418,
+        12.8919
+      ],
+      "end_mm": [
+        54.2418,
+        30.2199
+      ]
+    },
+    {
+      "uuid": "53320593-a5fe-4fa2-829e-8ddfb68e91c4",
+      "from": "In1.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_TX2_P",
+      "start_mm": [
+        44.2467,
+        7.8853
+      ],
+      "end_mm": [
+        44.2467,
+        37.0674
+      ]
+    },
+    {
+      "uuid": "438fd8fd-f73b-41ad-ae53-94b4b7671a14",
+      "from": "In6.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_TX2_P",
+      "start_mm": [
+        61.6679,
+        37.0674
+      ],
+      "end_mm": [
+        44.2467,
+        37.0674
+      ]
+    },
+    {
+      "uuid": "adc419d5-3667-4525-b383-95673932be86",
+      "from": "In6.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_TX2_P",
+      "start_mm": [
+        63.8206,
+        39.2201
+      ],
+      "end_mm": [
+        61.6679,
+        37.0674
+      ]
+    },
+    {
+      "uuid": "0cd97d7a-1f37-4ae1-a893-a2e687cd19be",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX2_P",
+      "start_mm": [
+        81.4926,
+        35.8599
+      ],
+      "end_mm": [
+        81.4926,
+        38.8294
+      ]
+    },
+    {
+      "uuid": "b8aaec72-14f1-4d9d-93fc-9f5b44088164",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX2_P",
+      "start_mm": [
+        71.0793,
+        25.4466
+      ],
+      "end_mm": [
+        81.4926,
+        35.8599
+      ]
+    },
+    {
+      "uuid": "2589b1a5-a3e5-4eaf-b0f9-6b6fdc3d7f26",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX2_P",
+      "start_mm": [
+        71.0793,
+        13.3534
+      ],
+      "end_mm": [
+        71.0793,
+        25.4466
+      ]
+    },
+    {
+      "uuid": "a0b9b35e-d458-4a6b-9c45-8f51d673bbf6",
+      "from": "In6.Cu",
+      "to": null,
+      "net": "/PCIE0_RX2_P",
+      "start_mm": [
+        66.9879,
+        9.262
+      ],
+      "end_mm": [
+        71.0793,
+        13.3534
+      ]
+    },
+    {
+      "uuid": "b6c5f580-8848-4bd1-a9ea-06c6af03d734",
+      "from": "In6.Cu",
+      "to": null,
+      "net": "/PCIE0_RX2_P",
+      "start_mm": [
+        48.4581,
+        9.262
+      ],
+      "end_mm": [
+        66.9879,
+        9.262
+      ]
+    },
+    {
+      "uuid": "b90010f8-4d62-47af-8da8-fe55e263a8ad",
+      "from": "In6.Cu",
+      "to": null,
+      "net": "/PCIE0_RX2_P",
+      "start_mm": [
+        44.0425,
+        4.8464
+      ],
+      "end_mm": [
+        48.4581,
+        9.262
+      ]
+    },
+    {
+      "uuid": "40d35092-968c-4b54-833d-40a545ad13a9",
+      "from": "In1.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_TX3_N",
+      "start_mm": [
+        66.7236,
+        39.3861
+      ],
+      "end_mm": [
+        66.5697,
+        39.2322
+      ]
+    },
+    {
+      "uuid": "b3494289-4855-4e88-99fb-56fdc3065425",
+      "from": "In1.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_TX3_N",
+      "start_mm": [
+        66.5697,
+        39.2322
+      ],
+      "end_mm": [
+        66.5697,
+        8.6602
+      ]
+    },
+    {
+      "uuid": "24f56ba6-05dc-4417-a18a-5e248cc4b508",
+      "from": "In2.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_TX3_N",
+      "start_mm": [
+        48.4257,
+        8.6602
+      ],
+      "end_mm": [
+        66.5697,
+        8.6602
+      ]
+    },
+    {
+      "uuid": "e23a9064-897a-4894-bb3a-05cf8d6750ce",
+      "from": "In2.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_TX3_N",
+      "start_mm": [
+        48.0767,
+        8.3112
+      ],
+      "end_mm": [
+        48.4257,
+        8.6602
+      ]
+    },
+    {
+      "uuid": "e3e9f497-e1be-40d9-b2db-c6808ce49198",
+      "from": "In2.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_TX3_N",
+      "start_mm": [
+        44.6717,
+        8.3112
+      ],
+      "end_mm": [
+        48.0767,
+        8.3112
+      ]
+    },
+    {
+      "uuid": "5b792c74-1212-4cfc-a9a5-11cdb15021e9",
+      "from": "In2.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_TX3_N",
+      "start_mm": [
+        44.1988,
+        8.7841
+      ],
+      "end_mm": [
+        44.6717,
+        8.3112
+      ]
+    },
+    {
+      "uuid": "68b33df8-3520-481e-960f-26dedd5c091d",
+      "from": "In2.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_TX3_N",
+      "start_mm": [
+        43.5582,
+        8.7841
+      ],
+      "end_mm": [
+        44.1988,
+        8.7841
+      ]
+    },
+    {
+      "uuid": "6ca899c7-6f82-4397-8835-cef2e788b748",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX3_N",
+      "start_mm": [
+        73.7086,
+        31.0438
+      ],
+      "end_mm": [
+        70.4005,
+        27.7357
+      ]
+    },
+    {
+      "uuid": "c8590515-b1b2-4be6-93de-4b35610d2ff4",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_RX3_N",
+      "start_mm": [
+        70.4005,
+        27.7357
+      ],
+      "end_mm": [
+        70.4005,
+        4.5744
+      ]
+    },
+    {
+      "uuid": "68187789-1e76-4352-988b-651339a61e51",
+      "from": "In5.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_RX3_N",
+      "start_mm": [
+        73.7086,
+        34.3248
+      ],
+      "end_mm": [
+        81.6368,
+        42.253
+      ]
+    },
+    {
+      "uuid": "9fcdcd49-c977-4e18-878d-275aef51ae51",
+      "from": "In5.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_RX3_N",
+      "start_mm": [
+        73.7086,
+        31.0438
+      ],
+      "end_mm": [
+        73.7086,
+        34.3248
+      ]
+    },
+    {
+      "uuid": "2b482cf6-47a1-4ce6-9250-f1e317ffd2a6",
+      "from": "In6.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_RX3_N",
+      "start_mm": [
+        44.2917,
+        4.2447
+      ],
+      "end_mm": [
+        44.6214,
+        4.5744
+      ]
+    },
+    {
+      "uuid": "f2505667-aa42-4460-b414-71817a1363c7",
+      "from": "In6.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_RX3_N",
+      "start_mm": [
+        42.9084,
+        4.2447
+      ],
+      "end_mm": [
+        44.2917,
+        4.2447
+      ]
+    },
+    {
+      "uuid": "6a05ab47-c93c-4e4b-9449-6e6590788736",
+      "from": "In6.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_RX3_N",
+      "start_mm": [
+        44.6214,
+        4.5744
+      ],
+      "end_mm": [
+        70.4005,
+        4.5744
+      ]
+    },
+    {
+      "uuid": "4c10edaf-387a-47b3-bbb5-1225be331d81",
+      "from": "In6.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_RX3_N",
+      "start_mm": [
+        42.5788,
+        4.5743
+      ],
+      "end_mm": [
+        42.9084,
+        4.2447
+      ]
+    },
+    {
+      "uuid": "30d328aa-cd8a-475c-913e-ff5c696b2208",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_TX3_P",
+      "start_mm": [
+        68.4725,
+        7.2836
+      ],
+      "end_mm": [
+        68.4725,
+        40.5896
+      ]
+    },
+    {
+      "uuid": "8322a0bb-1553-43f7-923d-ac757b8e7628",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_TX3_P",
+      "start_mm": [
+        68.4725,
+        40.5896
+      ],
+      "end_mm": [
+        68.4963,
+        40.6134
+      ]
+    },
+    {
+      "uuid": "68b1d94c-03c2-4fcd-9f11-2b8aefcf25f1",
+      "from": "In1.Cu",
+      "to": "In5.Cu",
+      "net": "/PCIE0_RX3_P",
+      "start_mm": [
+        67.587,
+        20.1155
+      ],
+      "end_mm": [
+        67.587,
+        11.9632
+      ]
+    },
+    {
+      "uuid": "842812ec-3d90-4204-be3b-1b74b23ab64b",
+      "from": "In1.Cu",
+      "to": "In5.Cu",
+      "net": "/PCIE0_RX3_P",
+      "start_mm": [
+        83.2591,
+        35.7876
+      ],
+      "end_mm": [
+        67.587,
+        20.1155
+      ]
+    },
+    {
+      "uuid": "a6574a6d-cc40-48c2-a81e-85c04fa18afc",
+      "from": "In1.Cu",
+      "to": "In5.Cu",
+      "net": "/PCIE0_RX3_P",
+      "start_mm": [
+        83.2591,
+        41.1391
+      ],
+      "end_mm": [
+        83.2591,
+        35.7876
+      ]
+    },
+    {
+      "uuid": "6e511191-0333-4ffd-8c37-675e6942f331",
+      "from": "In1.Cu",
+      "to": "In5.Cu",
+      "net": "/PCIE0_RX3_P",
+      "start_mm": [
+        84.0094,
+        41.8894
+      ],
+      "end_mm": [
+        83.2591,
+        41.1391
+      ]
+    },
+    {
+      "uuid": "099eecce-d5e4-4213-b531-9ad41ee70d2f",
+      "from": "In2.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_RX3_P",
+      "start_mm": [
+        46.668,
+        9.2633
+      ],
+      "end_mm": [
+        64.8871,
+        9.2633
+      ]
+    },
+    {
+      "uuid": "9b6dd3cc-a447-4112-8231-3ff4c319efc2",
+      "from": "In2.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_RX3_P",
+      "start_mm": [
+        64.8871,
+        9.2633
+      ],
+      "end_mm": [
+        67.587,
+        11.9632
+      ]
+    },
+    {
+      "uuid": "1f7bb537-eb60-49f8-b761-cece49f357ae",
+      "from": "In1.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_CLK_N",
+      "start_mm": [
+        81.4887,
+        30.251
+      ],
+      "end_mm": [
+        81.6429,
+        30.0968
+      ]
+    },
+    {
+      "uuid": "70771fb7-cad6-4a1b-bd57-f7eba7454e3a",
+      "from": "In1.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_CLK_N",
+      "start_mm": [
+        81.6429,
+        30.0968
+      ],
+      "end_mm": [
+        81.6429,
+        27.8845
+      ]
+    },
+    {
+      "uuid": "cf5e0ea6-44a3-4e81-83cf-f1472ee9a40b",
+      "from": "In1.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_CLK_N",
+      "start_mm": [
+        81.6429,
+        27.8845
+      ],
+      "end_mm": [
+        80.8629,
+        27.1045
+      ]
+    },
+    {
+      "uuid": "dd6d9734-7ed4-44ba-a6ea-a7119c53d0e0",
+      "from": "In1.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_CLK_N",
+      "start_mm": [
+        80.8629,
+        27.1045
+      ],
+      "end_mm": [
+        80.8629,
+        12.7518
+      ]
+    },
+    {
+      "uuid": "89b45b93-539a-41e4-8ed7-0c031c99a254",
+      "from": "In2.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_CLK_N",
+      "start_mm": [
+        80.8629,
+        12.7518
+      ],
+      "end_mm": [
+        45.452,
+        12.7518
+      ]
+    },
+    {
+      "uuid": "cf58458b-1c2c-4232-a7e3-ec46ead37841",
+      "from": "In2.Cu",
+      "to": "In4.Cu",
+      "net": "/PCIE0_CLK_N",
+      "start_mm": [
+        45.452,
+        12.7518
+      ],
+      "end_mm": [
+        41.619,
+        8.9188
+      ]
+    },
+    {
+      "uuid": "138c689f-5811-4f12-8efa-7aca098f448b",
+      "from": "In2.Cu",
+      "to": "F.Cu",
+      "net": "/PCIE0_CLK_P",
+      "start_mm": [
+        53.2907,
+        28.1337
+      ],
+      "end_mm": [
+        80.2225,
+        28.1337
+      ]
+    },
+    {
+      "uuid": "9a998dda-f372-47c6-acd5-3f98df18dc3f",
+      "from": "In2.Cu",
+      "to": "F.Cu",
+      "net": "/PCIE0_CLK_P",
+      "start_mm": [
+        80.2225,
+        28.1337
+      ],
+      "end_mm": [
+        81.0412,
+        28.9524
+      ]
+    },
+    {
+      "uuid": "8df5ef03-0118-4bf4-b3e4-ec1076ec2dbf",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_CLKREQ",
+      "start_mm": [
+        39.6988,
+        10.312
+      ],
+      "end_mm": [
+        39.6988,
+        22.2007
+      ]
+    },
+    {
+      "uuid": "bb9a09d3-be50-4988-b452-d8b63f0d6349",
+      "from": "In3.Cu",
+      "to": "In2.Cu",
+      "net": "/PCIE0_CLKREQ",
+      "start_mm": [
+        36.755,
+        7.3682
+      ],
+      "end_mm": [
+        39.6988,
+        10.312
+      ]
+    },
+    {
+      "uuid": "73b32f18-f390-4cb3-b108-602dc1bdf67e",
+      "from": "In2.Cu",
+      "to": "In5.Cu",
+      "net": "/C_PCIE0_TX1_P",
+      "start_mm": [
+        67.4532,
+        37.2302
+      ],
+      "end_mm": [
+        70.4324,
+        34.251
+      ]
+    },
+    {
+      "uuid": "d7dc42b2-9b4b-49f1-b991-da301d41f3ab",
+      "from": "In2.Cu",
+      "to": "In5.Cu",
+      "net": "/C_PCIE0_TX1_P",
+      "start_mm": [
+        70.4324,
+        34.251
+      ],
+      "end_mm": [
+        80.8708,
+        34.251
+      ]
+    },
+    {
+      "uuid": "51056276-0b95-4e2e-9ad5-08dd3e879caf",
+      "from": "In4.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX1_P",
+      "start_mm": [
+        67.4532,
+        37.2302
+      ],
+      "end_mm": [
+        63.6274,
+        37.2302
+      ]
+    },
+    {
+      "uuid": "f610a3d3-b96d-456c-b932-17b2599cae68",
+      "from": "In4.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX1_P",
+      "start_mm": [
+        63.6274,
+        37.2302
+      ],
+      "end_mm": [
+        61.48,
+        39.3776
+      ]
+    },
+    {
+      "uuid": "0c1abc3b-b012-41ed-9794-4401bc09ca4c",
+      "from": "In2.Cu",
+      "to": "In5.Cu",
+      "net": "/C_PCIE0_TX1_N",
+      "start_mm": [
+        59.48,
+        39.3891
+      ],
+      "end_mm": [
+        60.4996,
+        38.3695
+      ]
+    },
+    {
+      "uuid": "810d964f-8050-4268-abd6-fe5c4f7f329d",
+      "from": "In2.Cu",
+      "to": "In5.Cu",
+      "net": "/C_PCIE0_TX1_N",
+      "start_mm": [
+        60.4996,
+        38.3695
+      ],
+      "end_mm": [
+        77.9176,
+        38.3695
+      ]
+    },
+    {
+      "uuid": "8ec657d3-ac01-49c0-bdc6-851e83a7f620",
+      "from": "In2.Cu",
+      "to": "In5.Cu",
+      "net": "/C_PCIE0_TX1_N",
+      "start_mm": [
+        77.9176,
+        38.3695
+      ],
+      "end_mm": [
+        80.152,
+        36.1351
+      ]
+    },
+    {
+      "uuid": "026b1f97-f301-4d46-b0cd-fe9f3b0997f2",
+      "from": "In6.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX2_P",
+      "start_mm": [
+        65.6442,
+        39.3799
+      ],
+      "end_mm": [
+        67.1922,
+        37.8319
+      ]
+    },
+    {
+      "uuid": "4774ae52-bbf9-4d71-a63c-8665c422a5fd",
+      "from": "In6.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX2_P",
+      "start_mm": [
+        67.1922,
+        37.8319
+      ],
+      "end_mm": [
+        83.3555,
+        37.8319
+      ]
+    },
+    {
+      "uuid": "e74ff2a5-b752-4352-bd7f-484b57199d3d",
+      "from": "In6.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX2_P",
+      "start_mm": [
+        83.3555,
+        37.8319
+      ],
+      "end_mm": [
+        83.9612,
+        37.2262
+      ]
+    },
+    {
+      "uuid": "676b5590-fceb-46e5-b531-92558a37b84d",
+      "from": "In6.Cu",
+      "to": "In5.Cu",
+      "net": "/C_PCIE0_TX3_P",
+      "start_mm": [
+        81.5423,
+        40.3855
+      ],
+      "end_mm": [
+        70.4306,
+        40.3855
+      ]
+    },
+    {
+      "uuid": "741ac023-2872-4eb4-ab62-1c4bfcd04250",
+      "from": "In6.Cu",
+      "to": "In5.Cu",
+      "net": "/C_PCIE0_TX3_P",
+      "start_mm": [
+        70.4306,
+        40.3855
+      ],
+      "end_mm": [
+        70.0622,
+        40.0171
+      ]
+    },
+    {
+      "uuid": "7db22e88-b915-4470-965b-e75b5c1fe270",
+      "from": "In1.Cu",
+      "to": "In5.Cu",
+      "net": "/C_PCIE0_TX0_P",
+      "start_mm": [
+        57.5296,
+        40.6198
+      ],
+      "end_mm": [
+        57.5297,
+        40.6198
+      ]
+    },
+    {
+      "uuid": "c588c6d1-7284-4aa1-bde2-00aefa3b6a07",
+      "from": "In1.Cu",
+      "to": "In5.Cu",
+      "net": "/C_PCIE0_TX0_P",
+      "start_mm": [
+        57.5297,
+        40.6198
+      ],
+      "end_mm": [
+        57.5297,
+        31.6455
+      ]
+    },
+    {
+      "uuid": "0003df43-5e5b-4cf3-8b9a-8c4e85a19ee5",
+      "from": "In2.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX0_P",
+      "start_mm": [
+        74.3151,
+        31.2882
+      ],
+      "end_mm": [
+        73.9578,
+        31.6455
+      ]
+    },
+    {
+      "uuid": "2f1607a8-be2b-4bae-a664-d6f210b9716b",
+      "from": "In2.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX0_P",
+      "start_mm": [
+        84.6925,
+        31.2882
+      ],
+      "end_mm": [
+        74.3151,
+        31.2882
+      ]
+    },
+    {
+      "uuid": "4c79a4f7-67e8-4de4-aaf0-a9759781ac8b",
+      "from": "In2.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX0_P",
+      "start_mm": [
+        73.9578,
+        31.6455
+      ],
+      "end_mm": [
+        57.5297,
+        31.6455
+      ]
+    },
+    {
+      "uuid": "03dcdef8-c909-4389-8581-3a0ed2ca03a5",
+      "from": "In6.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX3_N",
+      "start_mm": [
+        67.6404,
+        39.3855
+      ],
+      "end_mm": [
+        81.0775,
+        39.3855
+      ]
+    },
+    {
+      "uuid": "f2aadfd5-265d-4259-916a-c73c1b084208",
+      "from": "In6.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX3_N",
+      "start_mm": [
+        81.0775,
+        39.3855
+      ],
+      "end_mm": [
+        81.1832,
+        39.4912
+      ]
+    },
+    {
+      "uuid": "1d102ead-afd7-4361-9c95-9a283dd04819",
+      "from": "In6.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX3_N",
+      "start_mm": [
+        81.1832,
+        39.4912
+      ],
+      "end_mm": [
+        82.9997,
+        39.4912
+      ]
+    },
+    {
+      "uuid": "d53dd8e7-4f4e-4b47-a40f-c261a7a66cee",
+      "from": "In6.Cu",
+      "to": "F.Cu",
+      "net": "/C_PCIE0_TX3_N",
+      "start_mm": [
+        82.9997,
+        39.4912
+      ],
+      "end_mm": [
+        84.0458,
+        40.5373
+      ]
+    }
+  ]
+}

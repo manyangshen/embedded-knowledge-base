@@ -1,0 +1,3 @@
+TARGET OPTIONS
+/data  ro,nosuid,nodev,relatime
+ext2/ext3

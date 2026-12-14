@@ -1,0 +1,1974 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/data/home/tmp-work/r4-frozen/product/jetson-carrier-v1/CLEAN_SHEET_IN_PROGRESS/carrier-clean-sheet.kicad_sch</source>
+    <date>2026-12-04T06:48:59</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>carrier-clean-sheet.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C101">
+      <value>220n ASSUMPTION</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d062c705-ed38-42fe-a5cc-416f2de6f78d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C102">
+      <value>220n ASSUMPTION</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ad45cbff-b3f9-4f82-b29b-381f5a0ad69c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C103">
+      <value>220n ASSUMPTION</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e3cd3481-906e-4da2-8579-cbff6b02db66</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C104">
+      <value>220n ASSUMPTION</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e3431399-4924-4506-b84d-a4025e85ab4d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C105">
+      <value>220n ASSUMPTION</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>da0c21d0-9c02-4a82-9115-e274b2b9759a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C106">
+      <value>220n ASSUMPTION</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6e4fc7c8-f15e-45ed-8fc3-af132c7e36dd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C107">
+      <value>220n ASSUMPTION</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>65274672-f2a7-4e5f-87a7-3d1b11289bbc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C108">
+      <value>220n ASSUMPTION</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>24a016b8-c6e3-491a-b2ec-310346f2e915</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H1">
+      <value>MountingHole</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3c91acb7-78cf-4f6c-9039-f5960e04eef2</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>MountingHole</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4e92bd73-7abc-4d41-974f-62eb1b694668</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>MountingHole</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5211fa35-0052-46a3-be9a-6d45e1e53d9d</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>MountingHole</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7401343e-131a-459a-8afa-b6c177b9205b</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>Bus_M.2_1-2199230-6</value>
+      <footprint>antmicro-footprints:Bus_M.2_Socket_Key_M_TE_1-2199230-6</footprint>
+      <datasheet>https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&amp;DocNm=2199230&amp;DocType=Customer+Drawing&amp;DocLang=English</datasheet>
+      <fields>
+        <field name="Manufacturer">TE Connectivity</field>
+        <field name="MPN">1-2199230-6</field>
+        <field name="Author">Antmicro</field>
+        <field name="License">Apache-2.0</field>
+        <field name="Footprint">antmicro-footprints:Bus_M.2_Socket_Key_M_TE_1-2199230-6</field>
+        <field name="Datasheet">https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&amp;DocNm=2199230&amp;DocType=Customer+Drawing&amp;DocLang=English</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="antmicroPciConnectors" part="Bus_M.2_1-2199230-6" description="Key M Card Edge Connector, 0, Dual Side, 67 Contacts, Surface Mount, Right Angle, Solder"/>
+      <property name="Manufacturer" value="TE Connectivity"/>
+      <property name="MPN" value="1-2199230-6"/>
+      <property name="Author" value="Antmicro"/>
+      <property name="License" value="Apache-2.0"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="ki_keywords" value="HORIZONTAL, SMT, PCIE, CONNECTOR"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c3b3224-3c1d-4a32-adb9-646cda117a74</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="50"/>
+            <pin num="52"/>
+            <pin num="54"/>
+            <pin num="55"/>
+            <pin num="53"/>
+            <pin num="49"/>
+            <pin num="47"/>
+            <pin num="43"/>
+            <pin num="41"/>
+            <pin num="37"/>
+            <pin num="35"/>
+            <pin num="31"/>
+            <pin num="29"/>
+            <pin num="25"/>
+            <pin num="23"/>
+            <pin num="19"/>
+            <pin num="17"/>
+            <pin num="13"/>
+            <pin num="11"/>
+            <pin num="7"/>
+            <pin num="5"/>
+            <pin num="69"/>
+            <pin num="6"/>
+            <pin num="67"/>
+            <pin num="48"/>
+            <pin num="56"/>
+            <pin num="20"/>
+            <pin num="22"/>
+            <pin num="24"/>
+            <pin num="26"/>
+            <pin num="28"/>
+            <pin num="30"/>
+            <pin num="32"/>
+            <pin num="8"/>
+            <pin num="34"/>
+            <pin num="36"/>
+            <pin num="46"/>
+            <pin num="38"/>
+            <pin num="58"/>
+            <pin num="2"/>
+            <pin num="70"/>
+            <pin num="72"/>
+            <pin num="74"/>
+            <pin num="18"/>
+            <pin num="4"/>
+            <pin num="12"/>
+            <pin num="14"/>
+            <pin num="16"/>
+            <pin num="68"/>
+            <pin num="44"/>
+            <pin num="42"/>
+            <pin num="40"/>
+            <pin num="10"/>
+            <pin num="MP1"/>
+            <pin num="MP2"/>
+            <pin num="75"/>
+            <pin num="1"/>
+            <pin num="73"/>
+            <pin num="3"/>
+            <pin num="57"/>
+            <pin num="71"/>
+            <pin num="9"/>
+            <pin num="15"/>
+            <pin num="21"/>
+            <pin num="51"/>
+            <pin num="27"/>
+            <pin num="33"/>
+            <pin num="39"/>
+            <pin num="45"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J15">
+      <value>Bus_DDR4_SODIMM_CUSTOM_Jetson-Orin-H9.2mm-socket</value>
+      <footprint>antmicro-footprints:TE_2309413</footprint>
+      <datasheet>https://developer.nvidia.com/jetson-orin-nx-series-data-sheet</datasheet>
+      <fields>
+        <field name="Manufacturer">TE Connectivity</field>
+        <field name="MPN">2309413-1</field>
+        <field name="License">Apache-2.0</field>
+        <field name="Author">Antmicro</field>
+        <field name="Footprint">antmicro-footprints:TE_2309413</field>
+        <field name="Datasheet">https://developer.nvidia.com/jetson-orin-nx-series-data-sheet</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="antmicroSoMConnectors" part="Bus_DDR4_SODIMM_CUSTOM_Jetson-Orin-H9.2mm-socket" description="SoM connector"/>
+      <property name="Manufacturer" value="TE Connectivity"/>
+      <property name="MPN" value="2309413-1"/>
+      <property name="License" value="Apache-2.0"/>
+      <property name="Author" value="Antmicro"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="ki_keywords" value="HORIZONTAL, SMT, MEMORY, CONNECTOR, DDR"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb8d21f5-f4a7-428b-bc09-3273d537ac7e 934f28ec-5b03-4c18-8e54-1f1d37aab6f3 8d2c4c5c-8ab4-439b-8c9d-cac8699d0b2c e3fd7334-4dd0-428a-b9ee-e17c54236ca3 3a8d9633-a365-4614-be2f-431af28420c8 52e014f8-447a-4433-b91f-d090b5374332 39738055-d203-4146-bacb-0ac78f2ba53c 0ab90d75-80e1-4764-a1b0-b1178e87062f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="260"/>
+            <pin num="259"/>
+            <pin num="258"/>
+            <pin num="257"/>
+            <pin num="256"/>
+            <pin num="255"/>
+            <pin num="254"/>
+            <pin num="253"/>
+            <pin num="252"/>
+            <pin num="251"/>
+            <pin num="235"/>
+            <pin num="261"/>
+            <pin num="262"/>
+            <pin num="144"/>
+            <pin num="176"/>
+            <pin num="171"/>
+            <pin num="177"/>
+            <pin num="170"/>
+            <pin num="165"/>
+            <pin num="164"/>
+            <pin num="159"/>
+            <pin num="158"/>
+            <pin num="1"/>
+            <pin num="152"/>
+            <pin num="147"/>
+            <pin num="146"/>
+            <pin num="153"/>
+            <pin num="200"/>
+            <pin num="201"/>
+            <pin num="231"/>
+            <pin num="241"/>
+            <pin num="242"/>
+            <pin num="243"/>
+            <pin num="244"/>
+            <pin num="245"/>
+            <pin num="246"/>
+            <pin num="247"/>
+            <pin num="248"/>
+            <pin num="249"/>
+            <pin num="250"/>
+            <pin num="32"/>
+            <pin num="67"/>
+            <pin num="62"/>
+            <pin num="61"/>
+            <pin num="56"/>
+            <pin num="55"/>
+            <pin num="50"/>
+            <pin num="49"/>
+            <pin num="44"/>
+            <pin num="43"/>
+            <pin num="38"/>
+            <pin num="37"/>
+            <pin num="138"/>
+            <pin num="31"/>
+            <pin num="26"/>
+            <pin num="25"/>
+            <pin num="20"/>
+            <pin num="19"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="2"/>
+            <pin num="68"/>
+            <pin num="119"/>
+            <pin num="113"/>
+            <pin num="107"/>
+            <pin num="102"/>
+            <pin num="86"/>
+            <pin num="85"/>
+            <pin num="80"/>
+            <pin num="125"/>
+            <pin num="79"/>
+            <pin num="74"/>
+            <pin num="129"/>
+            <pin num="132"/>
+            <pin num="73"/>
+            <pin num="135"/>
+            <pin num="141"/>
+            <pin num="217"/>
+            <pin num="208"/>
+            <pin num="230"/>
+            <pin num="233"/>
+            <pin num="237"/>
+            <pin num="239"/>
+            <pin num="240"/>
+            <pin num="178"/>
+            <pin num="210"/>
+            <pin num="214"/>
+          </pins>
+        </unit>
+        <unit name="B">
+          <pins>
+            <pin num="12"/>
+            <pin num="10"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="18"/>
+            <pin num="16"/>
+            <pin num="11"/>
+            <pin num="9"/>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="17"/>
+            <pin num="15"/>
+            <pin num="30"/>
+            <pin num="28"/>
+            <pin num="24"/>
+            <pin num="22"/>
+            <pin num="36"/>
+            <pin num="34"/>
+            <pin num="29"/>
+            <pin num="27"/>
+            <pin num="23"/>
+            <pin num="21"/>
+            <pin num="35"/>
+            <pin num="33"/>
+            <pin num="122"/>
+            <pin num="120"/>
+            <pin num="116"/>
+            <pin num="114"/>
+            <pin num="213"/>
+            <pin num="215"/>
+            <pin num="72"/>
+            <pin num="70"/>
+            <pin num="78"/>
+            <pin num="76"/>
+            <pin num="84"/>
+            <pin num="82"/>
+          </pins>
+        </unit>
+        <unit name="C">
+          <pins>
+            <pin num="103"/>
+            <pin num="105"/>
+            <pin num="99"/>
+            <pin num="101"/>
+            <pin num="207"/>
+            <pin num="209"/>
+            <pin num="203"/>
+            <pin num="205"/>
+            <pin num="236"/>
+            <pin num="238"/>
+            <pin num="185"/>
+            <pin num="187"/>
+            <pin num="189"/>
+            <pin num="191"/>
+            <pin num="232"/>
+            <pin num="234"/>
+            <pin num="91"/>
+            <pin num="89"/>
+            <pin num="93"/>
+            <pin num="95"/>
+            <pin num="97"/>
+            <pin num="106"/>
+            <pin num="104"/>
+            <pin num="108"/>
+            <pin num="110"/>
+            <pin num="112"/>
+            <pin num="199"/>
+            <pin num="193"/>
+            <pin num="195"/>
+            <pin num="197"/>
+            <pin num="226"/>
+            <pin num="220"/>
+            <pin num="222"/>
+            <pin num="224"/>
+            <pin num="143"/>
+            <pin num="145"/>
+          </pins>
+        </unit>
+        <unit name="D">
+          <pins>
+            <pin num="87"/>
+            <pin num="168"/>
+            <pin num="166"/>
+            <pin num="163"/>
+            <pin num="161"/>
+            <pin num="47"/>
+            <pin num="45"/>
+            <pin num="41"/>
+            <pin num="39"/>
+            <pin num="59"/>
+            <pin num="57"/>
+            <pin num="53"/>
+            <pin num="51"/>
+            <pin num="111"/>
+            <pin num="109"/>
+            <pin num="117"/>
+            <pin num="115"/>
+            <pin num="123"/>
+            <pin num="121"/>
+          </pins>
+        </unit>
+        <unit name="E">
+          <pins>
+            <pin num="94"/>
+            <pin num="96"/>
+            <pin num="100"/>
+            <pin num="98"/>
+            <pin num="65"/>
+            <pin num="63"/>
+            <pin num="71"/>
+            <pin num="69"/>
+            <pin num="77"/>
+            <pin num="75"/>
+            <pin num="83"/>
+            <pin num="81"/>
+            <pin num="88"/>
+            <pin num="92"/>
+            <pin num="90"/>
+          </pins>
+        </unit>
+        <unit name="F">
+          <pins>
+            <pin num="179"/>
+            <pin num="181"/>
+            <pin num="180"/>
+            <pin num="162"/>
+            <pin num="160"/>
+            <pin num="136"/>
+            <pin num="134"/>
+            <pin num="133"/>
+            <pin num="131"/>
+            <pin num="142"/>
+            <pin num="140"/>
+            <pin num="139"/>
+            <pin num="137"/>
+            <pin num="150"/>
+            <pin num="148"/>
+            <pin num="151"/>
+            <pin num="149"/>
+            <pin num="156"/>
+            <pin num="154"/>
+            <pin num="157"/>
+            <pin num="155"/>
+            <pin num="183"/>
+            <pin num="182"/>
+            <pin num="175"/>
+            <pin num="173"/>
+            <pin num="174"/>
+            <pin num="172"/>
+            <pin num="169"/>
+            <pin num="167"/>
+            <pin num="219"/>
+            <pin num="221"/>
+            <pin num="54"/>
+            <pin num="52"/>
+            <pin num="48"/>
+            <pin num="46"/>
+            <pin num="42"/>
+            <pin num="40"/>
+            <pin num="223"/>
+            <pin num="225"/>
+            <pin num="229"/>
+            <pin num="227"/>
+            <pin num="66"/>
+            <pin num="64"/>
+            <pin num="60"/>
+            <pin num="58"/>
+          </pins>
+        </unit>
+        <unit name="G">
+          <pins>
+            <pin num="188"/>
+            <pin num="194"/>
+            <pin num="186"/>
+            <pin num="184"/>
+            <pin num="192"/>
+            <pin num="190"/>
+            <pin num="198"/>
+            <pin num="196"/>
+            <pin num="204"/>
+            <pin num="202"/>
+          </pins>
+        </unit>
+        <unit name="H">
+          <pins>
+            <pin num="118"/>
+            <pin num="124"/>
+            <pin num="126"/>
+            <pin num="127"/>
+            <pin num="128"/>
+            <pin num="130"/>
+            <pin num="206"/>
+            <pin num="211"/>
+            <pin num="212"/>
+            <pin num="216"/>
+            <pin num="218"/>
+            <pin num="228"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP1">
+      <value>FORCE RECOVERY (OPEN)</value>
+      <footprint>Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm</footprint>
+      <fields>
+        <field name="Footprint">Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Jumper" part="SolderJumper_2_Open" description="Solder Jumper, 2-pole, open"/>
+      <property name="Sheetname" value="carrier-clean-sheet"/>
+      <property name="Sheetfile" value="carrier-clean-sheet.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="solder jumper SPST"/>
+      <property name="ki_fp_filters" value="SolderJumper*Open*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a77bd4a5-cb0a-5745-9278-a8473a432b32</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Jumper" part="SolderJumper_2_Open">
+      <description>Solder Jumper, 2-pole, open</description>
+      <footprints>
+        <fp>SolderJumper*Open*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">SolderJumper_2_Open</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Solder Jumper, 2-pole, open</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Mechanical" part="MountingHole">
+      <description>Mounting Hole without connection</description>
+      <footprints>
+        <fp>MountingHole*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole without connection</field>
+      </fields>
+    </libpart>
+    <libpart lib="antmicroPciConnectors" part="Bus_M.2_1-2199230-6">
+      <description>Key M Card Edge Connector, 0, Dual Side, 67 Contacts, Surface Mount, Right Angle, Solder</description>
+      <docs>https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&amp;DocNm=2199230&amp;DocType=Customer+Drawing&amp;DocLang=English</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Bus_M.2_1-2199230-6</field>
+        <field name="Footprint">antmicro-footprints:Bus_M.2_Socket_Key_M_TE_1-2199230-6</field>
+        <field name="Datasheet">https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&amp;DocNm=2199230&amp;DocType=Customer+Drawing&amp;DocLang=English</field>
+        <field name="Description">Key M Card Edge Connector, 0, Dual Side, 67 Contacts, Surface Mount, Right Angle, Solder</field>
+        <field name="Manufacturer">TE Connectivity</field>
+        <field name="MPN">1-2199230-6</field>
+        <field name="Author">Antmicro</field>
+        <field name="License">Apache-2.0</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="3V3" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+        <pin num="4" name="3V3" type="passive"/>
+        <pin num="5" name="PER3_N" type="output"/>
+        <pin num="6" name="NC" type="no_connect"/>
+        <pin num="7" name="PER3_P" type="output"/>
+        <pin num="8" name="NC" type="no_connect"/>
+        <pin num="9" name="GND" type="passive"/>
+        <pin num="10" name="LED" type="passive"/>
+        <pin num="11" name="PET3_N" type="input"/>
+        <pin num="12" name="3V3" type="passive"/>
+        <pin num="13" name="PET3_P" type="input"/>
+        <pin num="14" name="3V3" type="passive"/>
+        <pin num="15" name="GND" type="passive"/>
+        <pin num="16" name="3V3" type="passive"/>
+        <pin num="17" name="PER2_N" type="output"/>
+        <pin num="18" name="3V3" type="passive"/>
+        <pin num="19" name="PER2_P" type="output"/>
+        <pin num="20" name="NC" type="no_connect"/>
+        <pin num="21" name="GND" type="passive"/>
+        <pin num="22" name="NC" type="no_connect"/>
+        <pin num="23" name="PET2_N" type="input"/>
+        <pin num="24" name="NC" type="no_connect"/>
+        <pin num="25" name="PET2_P" type="input"/>
+        <pin num="26" name="NC" type="no_connect"/>
+        <pin num="27" name="GND" type="passive"/>
+        <pin num="28" name="NC" type="no_connect"/>
+        <pin num="29" name="PER1_N" type="output"/>
+        <pin num="30" name="NC" type="no_connect"/>
+        <pin num="31" name="PER1_P" type="output"/>
+        <pin num="32" name="NC" type="no_connect"/>
+        <pin num="33" name="GND" type="passive"/>
+        <pin num="34" name="NC" type="no_connect"/>
+        <pin num="35" name="PET1_N" type="input"/>
+        <pin num="36" name="NC" type="no_connect"/>
+        <pin num="37" name="PET1_P" type="input"/>
+        <pin num="38" name="NC" type="no_connect"/>
+        <pin num="39" name="GND" type="passive"/>
+        <pin num="40" name="SMB_CLK" type="input"/>
+        <pin num="41" name="PER0_N" type="output"/>
+        <pin num="42" name="SMB_DATA" type="bidirectional"/>
+        <pin num="43" name="PER0_P" type="output"/>
+        <pin num="44" name="ALERT" type="output"/>
+        <pin num="45" name="GND" type="passive"/>
+        <pin num="46" name="NC" type="no_connect"/>
+        <pin num="47" name="PET0_N" type="input"/>
+        <pin num="48" name="NC" type="no_connect"/>
+        <pin num="49" name="PET0_P" type="input"/>
+        <pin num="50" name="~{PERST}" type="input"/>
+        <pin num="51" name="GND" type="passive"/>
+        <pin num="52" name="~{CLKREQ}" type="output"/>
+        <pin num="53" name="REFCLK_N" type="input"/>
+        <pin num="54" name="~{PEWAKE}" type="input"/>
+        <pin num="55" name="REFCLK_P" type="input"/>
+        <pin num="56" name="NC" type="no_connect"/>
+        <pin num="57" name="GND" type="passive"/>
+        <pin num="58" name="NC" type="no_connect"/>
+        <pin num="67" name="NC" type="no_connect"/>
+        <pin num="68" name="SUSCLK" type="input"/>
+        <pin num="69" name="NC" type="no_connect"/>
+        <pin num="70" name="3V3" type="passive"/>
+        <pin num="71" name="GND" type="passive"/>
+        <pin num="72" name="3V3" type="passive"/>
+        <pin num="73" name="GND" type="passive"/>
+        <pin num="74" name="3V3" type="passive"/>
+        <pin num="75" name="GND" type="passive"/>
+        <pin num="MP1" name="MP" type="passive"/>
+        <pin num="MP2" name="MP" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="antmicroSoMConnectors" part="Bus_DDR4_SODIMM_CUSTOM_Jetson-Orin-H9.2mm-socket">
+      <description>SoM connector</description>
+      <docs>https://developer.nvidia.com/jetson-orin-nx-series-data-sheet</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Bus_DDR4_SODIMM_CUSTOM_Jetson-Orin-H9.2mm-socket</field>
+        <field name="Footprint">antmicro-footprints:TE_2309413</field>
+        <field name="Datasheet">https://developer.nvidia.com/jetson-orin-nx-series-data-sheet</field>
+        <field name="Description">SoM connector</field>
+        <field name="Manufacturer">TE Connectivity</field>
+        <field name="MPN">2309413-1</field>
+        <field name="License">Apache-2.0</field>
+        <field name="Author">Antmicro</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="CSI1_D0_N" type="passive"/>
+        <pin num="4" name="CSI0_D0_N" type="passive"/>
+        <pin num="5" name="CSI1_D0_P" type="passive"/>
+        <pin num="6" name="CSI0_D0_P" type="passive"/>
+        <pin num="7" name="GND" type="passive"/>
+        <pin num="8" name="GND" type="passive"/>
+        <pin num="9" name="CSI1_CLK_N" type="passive"/>
+        <pin num="10" name="CSI0_CLK_N" type="passive"/>
+        <pin num="11" name="CSI1_CLK_P" type="passive"/>
+        <pin num="12" name="CSI0_CLK_P" type="passive"/>
+        <pin num="13" name="GND" type="passive"/>
+        <pin num="14" name="GND" type="passive"/>
+        <pin num="15" name="CSI1_D1_N" type="passive"/>
+        <pin num="16" name="CSI0_D1_N" type="passive"/>
+        <pin num="17" name="CSI1_D1_P" type="passive"/>
+        <pin num="18" name="CSI0_D1_P" type="passive"/>
+        <pin num="19" name="GND" type="passive"/>
+        <pin num="20" name="GND" type="passive"/>
+        <pin num="21" name="CSI3_D0_N" type="passive"/>
+        <pin num="22" name="CSI2_D0_N" type="passive"/>
+        <pin num="23" name="CSI3_D0_P" type="passive"/>
+        <pin num="24" name="CSI2_D0_P" type="passive"/>
+        <pin num="25" name="GND" type="passive"/>
+        <pin num="26" name="GND" type="passive"/>
+        <pin num="27" name="CSI3_CLK_N" type="passive"/>
+        <pin num="28" name="CSI2_CLK_N" type="passive"/>
+        <pin num="29" name="CSI3_CLK_P" type="passive"/>
+        <pin num="30" name="CSI2_CLK_P" type="passive"/>
+        <pin num="31" name="GND" type="passive"/>
+        <pin num="32" name="GND" type="passive"/>
+        <pin num="33" name="CSI3_D1_N" type="passive"/>
+        <pin num="34" name="CSI2_D1_N" type="passive"/>
+        <pin num="35" name="CSI3_D1_P" type="passive"/>
+        <pin num="36" name="CSI2_D1_P" type="passive"/>
+        <pin num="37" name="GND" type="passive"/>
+        <pin num="38" name="GND" type="passive"/>
+        <pin num="39" name="USBSS1_RX_N" type="passive"/>
+        <pin num="40" name="PCIE2_RX0_N" type="passive"/>
+        <pin num="41" name="USBSS1_RX_P" type="passive"/>
+        <pin num="42" name="PCIE2_RX0_P" type="passive"/>
+        <pin num="43" name="GND" type="passive"/>
+        <pin num="44" name="GND" type="passive"/>
+        <pin num="45" name="USBSS1_TX_N" type="passive"/>
+        <pin num="46" name="PCIE2_TX0_N" type="passive"/>
+        <pin num="47" name="USBSS1_TX_P" type="passive"/>
+        <pin num="48" name="PCIE2_TX0_P" type="passive"/>
+        <pin num="49" name="GND" type="passive"/>
+        <pin num="50" name="GND" type="passive"/>
+        <pin num="51" name="USBSS2_RX_N" type="passive"/>
+        <pin num="52" name="PCIE2_CLK_N" type="passive"/>
+        <pin num="53" name="USBSS2_RX_P" type="passive"/>
+        <pin num="54" name="PCIE2_CLK_P" type="passive"/>
+        <pin num="55" name="GND" type="passive"/>
+        <pin num="56" name="GND" type="passive"/>
+        <pin num="57" name="USBSS2_TX_N" type="passive"/>
+        <pin num="58" name="PCIE3_RX0_N" type="passive"/>
+        <pin num="59" name="USBSS2_TX_P" type="passive"/>
+        <pin num="60" name="PCIE3_RX0_P" type="passive"/>
+        <pin num="61" name="GND" type="passive"/>
+        <pin num="62" name="GND" type="passive"/>
+        <pin num="63" name="DP1_TXD0_N" type="passive"/>
+        <pin num="64" name="PCIE3_TX0_N" type="passive"/>
+        <pin num="65" name="DP1_TXD0_P" type="passive"/>
+        <pin num="66" name="PCIE3_TX0_P" type="passive"/>
+        <pin num="67" name="GND" type="passive"/>
+        <pin num="68" name="GND" type="passive"/>
+        <pin num="69" name="DP1_TXD1_N" type="passive"/>
+        <pin num="70" name="DSI_D0_N" type="passive"/>
+        <pin num="71" name="DP1_TXD1_P" type="passive"/>
+        <pin num="72" name="DSI_D0_P" type="passive"/>
+        <pin num="73" name="GND" type="passive"/>
+        <pin num="74" name="GND" type="passive"/>
+        <pin num="75" name="DP1_TXD2_N" type="passive"/>
+        <pin num="76" name="DSI_CLK_N" type="passive"/>
+        <pin num="77" name="DP1_TXD2_P" type="passive"/>
+        <pin num="78" name="DSI_CLK_P" type="passive"/>
+        <pin num="79" name="GND" type="passive"/>
+        <pin num="80" name="GND" type="passive"/>
+        <pin num="81" name="DP1_TXD3_N" type="passive"/>
+        <pin num="82" name="DSI_D1_N" type="passive"/>
+        <pin num="83" name="DP1_TXD3_P" type="passive"/>
+        <pin num="84" name="DSI_D1_P" type="passive"/>
+        <pin num="85" name="GND" type="passive"/>
+        <pin num="86" name="GND" type="passive"/>
+        <pin num="87" name="USB_VBUS_EN0/GPIO00" type="passive"/>
+        <pin num="88" name="DP0_HPD" type="passive"/>
+        <pin num="89" name="SPI0_MOSI" type="passive"/>
+        <pin num="90" name="DP0_AUX_N" type="passive"/>
+        <pin num="91" name="SPI0_SCK" type="passive"/>
+        <pin num="92" name="DP0_AUX_P" type="passive"/>
+        <pin num="93" name="SPI0_MISO" type="passive"/>
+        <pin num="94" name="HDMI_CEC" type="passive"/>
+        <pin num="95" name="~{SPI0_CS0}" type="passive"/>
+        <pin num="96" name="DP1_HPD" type="passive"/>
+        <pin num="97" name="~{SPI0_CS1}" type="passive"/>
+        <pin num="98" name="DP1_AUX_N" type="passive"/>
+        <pin num="99" name="UART0_TXD" type="passive"/>
+        <pin num="100" name="DP1_AUX_P" type="passive"/>
+        <pin num="101" name="UART0_RXD" type="passive"/>
+        <pin num="102" name="GND" type="passive"/>
+        <pin num="103" name="~{UART0_RTS}" type="passive"/>
+        <pin num="104" name="SPI1_MOSI" type="passive"/>
+        <pin num="105" name="~{UART0_CTS}" type="passive"/>
+        <pin num="106" name="SPI1_SCK" type="passive"/>
+        <pin num="107" name="GND" type="passive"/>
+        <pin num="108" name="SPI1_MISO" type="passive"/>
+        <pin num="109" name="USB0_D_N" type="passive"/>
+        <pin num="110" name="~{SPI1_CS0}" type="passive"/>
+        <pin num="111" name="USB0_D_P" type="passive"/>
+        <pin num="112" name="~{SPI1_CS1}" type="passive"/>
+        <pin num="113" name="GND" type="passive"/>
+        <pin num="114" name="CAM0_PWDN" type="passive"/>
+        <pin num="115" name="USB1_D_N" type="passive"/>
+        <pin num="116" name="CAM0_MCLK" type="passive"/>
+        <pin num="117" name="USB1_D_P" type="passive"/>
+        <pin num="118" name="GPIO01/CLK" type="passive"/>
+        <pin num="119" name="GND" type="passive"/>
+        <pin num="120" name="CAM1_PWDN" type="passive"/>
+        <pin num="121" name="USB2_D_N" type="passive"/>
+        <pin num="122" name="CAM1_MCLK" type="passive"/>
+        <pin num="123" name="USB2_D_P" type="passive"/>
+        <pin num="124" name="GPIO02" type="passive"/>
+        <pin num="125" name="GND" type="passive"/>
+        <pin num="126" name="GPIO03" type="passive"/>
+        <pin num="127" name="GPIO04" type="passive"/>
+        <pin num="128" name="GPIO05" type="passive"/>
+        <pin num="129" name="GND" type="passive"/>
+        <pin num="130" name="GPIO06" type="passive"/>
+        <pin num="131" name="PCIE0_RX0_N" type="passive"/>
+        <pin num="132" name="GND" type="passive"/>
+        <pin num="133" name="PCIE0_RX0_P" type="passive"/>
+        <pin num="134" name="PCIE0_TX0_N" type="passive"/>
+        <pin num="135" name="GND" type="passive"/>
+        <pin num="136" name="PCIE0_TX0_P" type="passive"/>
+        <pin num="137" name="PCIE0_RX1_N" type="passive"/>
+        <pin num="138" name="GND" type="passive"/>
+        <pin num="139" name="PCIE0_RX1_P" type="passive"/>
+        <pin num="140" name="PCIE0_TX1_N" type="passive"/>
+        <pin num="141" name="GND" type="passive"/>
+        <pin num="142" name="PCIE0_TX1_P" type="passive"/>
+        <pin num="143" name="CAN_RX" type="passive"/>
+        <pin num="144" name="GND" type="passive"/>
+        <pin num="145" name="CAN_TX" type="passive"/>
+        <pin num="146" name="GND" type="passive"/>
+        <pin num="147" name="GND" type="passive"/>
+        <pin num="148" name="PCIE0_TX2_N" type="passive"/>
+        <pin num="149" name="PCIE0_RX2_N" type="passive"/>
+        <pin num="150" name="PCIE0_TX2_P" type="passive"/>
+        <pin num="151" name="PCIE0_RX2_P" type="passive"/>
+        <pin num="152" name="GND" type="passive"/>
+        <pin num="153" name="GND" type="passive"/>
+        <pin num="154" name="PCIE0_TX3_N" type="passive"/>
+        <pin num="155" name="PCIE0_RX3_N" type="passive"/>
+        <pin num="156" name="PCIE0_TX3_P" type="passive"/>
+        <pin num="157" name="PCIE0_RX3_P" type="passive"/>
+        <pin num="158" name="GND" type="passive"/>
+        <pin num="159" name="GND" type="passive"/>
+        <pin num="160" name="PCIE0_CLK_N" type="passive"/>
+        <pin num="161" name="USBSS0_RX_N" type="passive"/>
+        <pin num="162" name="PCIE0_CLK_P" type="passive"/>
+        <pin num="163" name="USBSS0_RX_P" type="passive"/>
+        <pin num="164" name="GND" type="passive"/>
+        <pin num="165" name="GND" type="passive"/>
+        <pin num="166" name="USBSS0_TX_N" type="passive"/>
+        <pin num="167" name="PCIE1_RX0_N" type="passive"/>
+        <pin num="168" name="USBSS0_TX_P" type="passive"/>
+        <pin num="169" name="PCIE1_RX0_P" type="passive"/>
+        <pin num="170" name="GND" type="passive"/>
+        <pin num="171" name="GND" type="passive"/>
+        <pin num="172" name="PCIE1_TX0_N" type="passive"/>
+        <pin num="173" name="PCIE1_CLK_N" type="passive"/>
+        <pin num="174" name="PCIE1_TX0_P" type="passive"/>
+        <pin num="175" name="PCIE1_CLK_P" type="passive"/>
+        <pin num="176" name="GND" type="passive"/>
+        <pin num="177" name="GND" type="passive"/>
+        <pin num="178" name="~{MOD_SLEEP}" type="passive"/>
+        <pin num="179" name="~{PCIE_WAKE}" type="passive"/>
+        <pin num="180" name="~{PCIE0_CLKREQ}" type="passive"/>
+        <pin num="181" name="~{PCIE0_RST}" type="passive"/>
+        <pin num="182" name="~{PCIE1_CLKREQ}" type="passive"/>
+        <pin num="183" name="~{PCIE1_RST}" type="passive"/>
+        <pin num="184" name="GBE_MDI0_N" type="passive"/>
+        <pin num="185" name="I2C0_SCL" type="passive"/>
+        <pin num="186" name="GBE_MDI0_P" type="passive"/>
+        <pin num="187" name="I2C0_SDA" type="passive"/>
+        <pin num="188" name="GBE_LED_LINK" type="passive"/>
+        <pin num="189" name="I2C1_SCL" type="passive"/>
+        <pin num="190" name="GBE_MDI1_N" type="passive"/>
+        <pin num="191" name="I2C1_SDA" type="passive"/>
+        <pin num="192" name="GBE_MDI1_P" type="passive"/>
+        <pin num="193" name="I2S0_DOUT" type="passive"/>
+        <pin num="194" name="GBE_LED_ACT" type="passive"/>
+        <pin num="195" name="I2S0_DIN" type="passive"/>
+        <pin num="196" name="GBE_MDI2_N" type="passive"/>
+        <pin num="197" name="I2S0_FS" type="passive"/>
+        <pin num="198" name="GBE_MDI2_P" type="passive"/>
+        <pin num="199" name="I2S0_SCLK" type="passive"/>
+        <pin num="200" name="GND" type="passive"/>
+        <pin num="201" name="GND" type="passive"/>
+        <pin num="202" name="GBE_MDI3_N" type="passive"/>
+        <pin num="203" name="UART1_TXD" type="passive"/>
+        <pin num="204" name="GBE_MDI3_P" type="passive"/>
+        <pin num="205" name="UART1_RXD" type="passive"/>
+        <pin num="206" name="GPIO07/PWM" type="passive"/>
+        <pin num="207" name="~{UART1_RTS}" type="passive"/>
+        <pin num="208" name="Fan_Tach/GPIO08" type="passive"/>
+        <pin num="209" name="~{UART1_CTS}" type="passive"/>
+        <pin num="210" name="CLK_32K_OUT" type="passive"/>
+        <pin num="211" name="GPIO09/AUD_MCLK" type="passive"/>
+        <pin num="212" name="GPIO10" type="passive"/>
+        <pin num="213" name="CAM_I2C_SCL" type="passive"/>
+        <pin num="214" name="~{FORCE_RECOVERY}" type="passive"/>
+        <pin num="215" name="CAM_I2C_SDA" type="passive"/>
+        <pin num="216" name="GPIO11/CLK" type="passive"/>
+        <pin num="217" name="GND(MODULE_ID)" type="passive"/>
+        <pin num="218" name="GPIO12/PWM" type="passive"/>
+        <pin num="219" name="~{PCIE2_RST}" type="passive"/>
+        <pin num="220" name="I2S1_DOUT" type="passive"/>
+        <pin num="221" name="~{PCIE2_CLKREQ}" type="passive"/>
+        <pin num="222" name="I2S1_DIN" type="passive"/>
+        <pin num="223" name="~{PCIE3_RST}" type="passive"/>
+        <pin num="224" name="I2S1_FS" type="passive"/>
+        <pin num="225" name="~{PCIE3_CLKREQ}" type="passive"/>
+        <pin num="226" name="I2S1_SCLK" type="passive"/>
+        <pin num="227" name="PCIE3_CLK_N" type="passive"/>
+        <pin num="228" name="GPIO13/PWM" type="passive"/>
+        <pin num="229" name="PCIE3_CLK_P" type="passive"/>
+        <pin num="230" name="GPIO14/PWM" type="passive"/>
+        <pin num="231" name="GND" type="passive"/>
+        <pin num="232" name="I2C2_SCL" type="passive"/>
+        <pin num="233" name="~{SHUTDOWN_REQ}" type="passive"/>
+        <pin num="234" name="I2C2_SDA" type="passive"/>
+        <pin num="235" name="PMIC_BBAT" type="passive"/>
+        <pin num="236" name="UART2_TXD" type="passive"/>
+        <pin num="237" name="POWER_EN" type="passive"/>
+        <pin num="238" name="UART2_RXD" type="passive"/>
+        <pin num="239" name="~{SYS_RESET}" type="passive"/>
+        <pin num="240" name="SLEEP/~{WAKE}" type="passive"/>
+        <pin num="241" name="GND" type="passive"/>
+        <pin num="242" name="GND" type="passive"/>
+        <pin num="243" name="GND" type="passive"/>
+        <pin num="244" name="GND" type="passive"/>
+        <pin num="245" name="GND" type="passive"/>
+        <pin num="246" name="GND" type="passive"/>
+        <pin num="247" name="GND" type="passive"/>
+        <pin num="248" name="GND" type="passive"/>
+        <pin num="249" name="GND" type="passive"/>
+        <pin num="250" name="GND" type="passive"/>
+        <pin num="251" name="VDD_IN" type="passive"/>
+        <pin num="252" name="VDD_IN" type="passive"/>
+        <pin num="253" name="VDD_IN" type="passive"/>
+        <pin num="254" name="VDD_IN" type="passive"/>
+        <pin num="255" name="VDD_IN" type="passive"/>
+        <pin num="256" name="VDD_IN" type="passive"/>
+        <pin num="257" name="VDD_IN" type="passive"/>
+        <pin num="258" name="VDD_IN" type="passive"/>
+        <pin num="259" name="VDD_IN" type="passive"/>
+        <pin num="260" name="VDD_IN" type="passive"/>
+        <pin num="261" name="MP" type="passive"/>
+        <pin num="262" name="MP" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Device">
+      <uri>${KIPRJMOD}/Device-local.kicad_sym</uri>
+    </library>
+    <library logical="Jumper">
+      <uri>${KIPRJMOD}/Jumper-local.kicad_sym</uri>
+    </library>
+    <library logical="Mechanical">
+      <uri>${KICAD10_SYMBOL_DIR}/Mechanical.kicad_symdir</uri>
+    </library>
+    <library logical="antmicroPciConnectors">
+      <uri>${KIPRJMOD}/antmicroPciConnectors.kicad_sym</uri>
+    </library>
+    <library logical="antmicroSoMConnectors">
+      <uri>${KIPRJMOD}/antmicroSoMConnectors.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/C_PCIE0_TX0_N" class="Default">
+      <node ref="C101" pin="2" pintype="passive"/>
+      <node ref="J2" pin="47" pinfunction="PET0_N_47" pintype="input"/>
+    </net>
+    <net code="2" name="/C_PCIE0_TX0_P" class="Default">
+      <node ref="C102" pin="2" pintype="passive"/>
+      <node ref="J2" pin="49" pinfunction="PET0_P_49" pintype="input"/>
+    </net>
+    <net code="3" name="/C_PCIE0_TX1_N" class="Default">
+      <node ref="C103" pin="2" pintype="passive"/>
+      <node ref="J2" pin="35" pinfunction="PET1_N_35" pintype="input"/>
+    </net>
+    <net code="4" name="/C_PCIE0_TX1_P" class="Default">
+      <node ref="C104" pin="2" pintype="passive"/>
+      <node ref="J2" pin="37" pinfunction="PET1_P_37" pintype="input"/>
+    </net>
+    <net code="5" name="/C_PCIE0_TX2_N" class="Default">
+      <node ref="C105" pin="2" pintype="passive"/>
+      <node ref="J2" pin="23" pinfunction="PET2_N_23" pintype="input"/>
+    </net>
+    <net code="6" name="/C_PCIE0_TX2_P" class="Default">
+      <node ref="C106" pin="2" pintype="passive"/>
+      <node ref="J2" pin="25" pinfunction="PET2_P_25" pintype="input"/>
+    </net>
+    <net code="7" name="/C_PCIE0_TX3_N" class="Default">
+      <node ref="C107" pin="2" pintype="passive"/>
+      <node ref="J2" pin="11" pinfunction="PET3_N_11" pintype="input"/>
+    </net>
+    <net code="8" name="/C_PCIE0_TX3_P" class="Default">
+      <node ref="C108" pin="2" pintype="passive"/>
+      <node ref="J2" pin="13" pinfunction="PET3_P_13" pintype="input"/>
+    </net>
+    <net code="9" name="/FORCE_RECOVERY_N" class="Default">
+      <node ref="J15" pin="214" pinfunction="~{FORCE_RECOVERY}_214" pintype="passive"/>
+      <node ref="JP1" pin="1" pinfunction="A_1" pintype="passive"/>
+    </net>
+    <net code="10" name="/GND" class="Default">
+      <node ref="J15" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J15" pin="102" pinfunction="GND_102" pintype="passive"/>
+      <node ref="J15" pin="107" pinfunction="GND_107" pintype="passive"/>
+      <node ref="J15" pin="113" pinfunction="GND_113" pintype="passive"/>
+      <node ref="J15" pin="119" pinfunction="GND_119" pintype="passive"/>
+      <node ref="J15" pin="125" pinfunction="GND_125" pintype="passive"/>
+      <node ref="J15" pin="129" pinfunction="GND_129" pintype="passive"/>
+      <node ref="J15" pin="13" pinfunction="GND_13" pintype="passive"/>
+      <node ref="J15" pin="132" pinfunction="GND_132" pintype="passive"/>
+      <node ref="J15" pin="135" pinfunction="GND_135" pintype="passive"/>
+      <node ref="J15" pin="138" pinfunction="GND_138" pintype="passive"/>
+      <node ref="J15" pin="14" pinfunction="GND_14" pintype="passive"/>
+      <node ref="J15" pin="141" pinfunction="GND_141" pintype="passive"/>
+      <node ref="J15" pin="144" pinfunction="GND_144" pintype="passive"/>
+      <node ref="J15" pin="146" pinfunction="GND_146" pintype="passive"/>
+      <node ref="J15" pin="147" pinfunction="GND_147" pintype="passive"/>
+      <node ref="J15" pin="152" pinfunction="GND_152" pintype="passive"/>
+      <node ref="J15" pin="153" pinfunction="GND_153" pintype="passive"/>
+      <node ref="J15" pin="158" pinfunction="GND_158" pintype="passive"/>
+      <node ref="J15" pin="159" pinfunction="GND_159" pintype="passive"/>
+      <node ref="J15" pin="164" pinfunction="GND_164" pintype="passive"/>
+      <node ref="J15" pin="165" pinfunction="GND_165" pintype="passive"/>
+      <node ref="J15" pin="170" pinfunction="GND_170" pintype="passive"/>
+      <node ref="J15" pin="171" pinfunction="GND_171" pintype="passive"/>
+      <node ref="J15" pin="176" pinfunction="GND_176" pintype="passive"/>
+      <node ref="J15" pin="177" pinfunction="GND_177" pintype="passive"/>
+      <node ref="J15" pin="19" pinfunction="GND_19" pintype="passive"/>
+      <node ref="J15" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="J15" pin="20" pinfunction="GND_20" pintype="passive"/>
+      <node ref="J15" pin="200" pinfunction="GND_200" pintype="passive"/>
+      <node ref="J15" pin="201" pinfunction="GND_201" pintype="passive"/>
+      <node ref="J15" pin="231" pinfunction="GND_231" pintype="passive"/>
+      <node ref="J15" pin="241" pinfunction="GND_241" pintype="passive"/>
+      <node ref="J15" pin="242" pinfunction="GND_242" pintype="passive"/>
+      <node ref="J15" pin="243" pinfunction="GND_243" pintype="passive"/>
+      <node ref="J15" pin="244" pinfunction="GND_244" pintype="passive"/>
+      <node ref="J15" pin="245" pinfunction="GND_245" pintype="passive"/>
+      <node ref="J15" pin="246" pinfunction="GND_246" pintype="passive"/>
+      <node ref="J15" pin="247" pinfunction="GND_247" pintype="passive"/>
+      <node ref="J15" pin="248" pinfunction="GND_248" pintype="passive"/>
+      <node ref="J15" pin="249" pinfunction="GND_249" pintype="passive"/>
+      <node ref="J15" pin="25" pinfunction="GND_25" pintype="passive"/>
+      <node ref="J15" pin="250" pinfunction="GND_250" pintype="passive"/>
+      <node ref="J15" pin="26" pinfunction="GND_26" pintype="passive"/>
+      <node ref="J15" pin="31" pinfunction="GND_31" pintype="passive"/>
+      <node ref="J15" pin="32" pinfunction="GND_32" pintype="passive"/>
+      <node ref="J15" pin="37" pinfunction="GND_37" pintype="passive"/>
+      <node ref="J15" pin="38" pinfunction="GND_38" pintype="passive"/>
+      <node ref="J15" pin="43" pinfunction="GND_43" pintype="passive"/>
+      <node ref="J15" pin="44" pinfunction="GND_44" pintype="passive"/>
+      <node ref="J15" pin="49" pinfunction="GND_49" pintype="passive"/>
+      <node ref="J15" pin="50" pinfunction="GND_50" pintype="passive"/>
+      <node ref="J15" pin="55" pinfunction="GND_55" pintype="passive"/>
+      <node ref="J15" pin="56" pinfunction="GND_56" pintype="passive"/>
+      <node ref="J15" pin="61" pinfunction="GND_61" pintype="passive"/>
+      <node ref="J15" pin="62" pinfunction="GND_62" pintype="passive"/>
+      <node ref="J15" pin="67" pinfunction="GND_67" pintype="passive"/>
+      <node ref="J15" pin="68" pinfunction="GND_68" pintype="passive"/>
+      <node ref="J15" pin="7" pinfunction="GND_7" pintype="passive"/>
+      <node ref="J15" pin="73" pinfunction="GND_73" pintype="passive"/>
+      <node ref="J15" pin="74" pinfunction="GND_74" pintype="passive"/>
+      <node ref="J15" pin="79" pinfunction="GND_79" pintype="passive"/>
+      <node ref="J15" pin="8" pinfunction="GND_8" pintype="passive"/>
+      <node ref="J15" pin="80" pinfunction="GND_80" pintype="passive"/>
+      <node ref="J15" pin="85" pinfunction="GND_85" pintype="passive"/>
+      <node ref="J15" pin="86" pinfunction="GND_86" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="J2" pin="15" pinfunction="GND_15" pintype="passive"/>
+      <node ref="J2" pin="21" pinfunction="GND_21" pintype="passive"/>
+      <node ref="J2" pin="27" pinfunction="GND_27" pintype="passive"/>
+      <node ref="J2" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="J2" pin="33" pinfunction="GND_33" pintype="passive"/>
+      <node ref="J2" pin="39" pinfunction="GND_39" pintype="passive"/>
+      <node ref="J2" pin="45" pinfunction="GND_45" pintype="passive"/>
+      <node ref="J2" pin="51" pinfunction="GND_51" pintype="passive"/>
+      <node ref="J2" pin="57" pinfunction="GND_57" pintype="passive"/>
+      <node ref="J2" pin="71" pinfunction="GND_71" pintype="passive"/>
+      <node ref="J2" pin="73" pinfunction="GND_73" pintype="passive"/>
+      <node ref="J2" pin="75" pinfunction="GND_75" pintype="passive"/>
+      <node ref="J2" pin="9" pinfunction="GND_9" pintype="passive"/>
+      <node ref="J2" pin="MP1" pinfunction="MP_MP1" pintype="passive"/>
+      <node ref="J2" pin="MP2" pinfunction="MP_MP2" pintype="passive"/>
+      <node ref="JP1" pin="2" pinfunction="B_2" pintype="passive"/>
+    </net>
+    <net code="11" name="/PCIE0_CLKREQ" class="Default">
+      <node ref="J15" pin="180" pinfunction="~{PCIE0_CLKREQ}_180" pintype="passive"/>
+      <node ref="J2" pin="52" pinfunction="~{CLKREQ}_52" pintype="output"/>
+    </net>
+    <net code="12" name="/PCIE0_CLK_N" class="Default">
+      <node ref="J15" pin="160" pinfunction="PCIE0_CLK_N_160" pintype="passive"/>
+      <node ref="J2" pin="53" pinfunction="REFCLK_N_53" pintype="input"/>
+    </net>
+    <net code="13" name="/PCIE0_CLK_P" class="Default">
+      <node ref="J15" pin="162" pinfunction="PCIE0_CLK_P_162" pintype="passive"/>
+      <node ref="J2" pin="55" pinfunction="REFCLK_P_55" pintype="input"/>
+    </net>
+    <net code="14" name="/PCIE0_PERST" class="Default">
+      <node ref="J15" pin="181" pinfunction="~{PCIE0_RST}_181" pintype="passive"/>
+      <node ref="J2" pin="50" pinfunction="~{PERST}_50" pintype="input"/>
+    </net>
+    <net code="15" name="/PCIE0_RX0_N" class="Default">
+      <node ref="J15" pin="131" pinfunction="PCIE0_RX0_N_131" pintype="passive"/>
+      <node ref="J2" pin="41" pinfunction="PER0_N_41" pintype="output"/>
+    </net>
+    <net code="16" name="/PCIE0_RX0_P" class="Default">
+      <node ref="J15" pin="133" pinfunction="PCIE0_RX0_P_133" pintype="passive"/>
+      <node ref="J2" pin="43" pinfunction="PER0_P_43" pintype="output"/>
+    </net>
+    <net code="17" name="/PCIE0_RX1_N" class="Default">
+      <node ref="J15" pin="137" pinfunction="PCIE0_RX1_N_137" pintype="passive"/>
+      <node ref="J2" pin="29" pinfunction="PER1_N_29" pintype="output"/>
+    </net>
+    <net code="18" name="/PCIE0_RX1_P" class="Default">
+      <node ref="J15" pin="139" pinfunction="PCIE0_RX1_P_139" pintype="passive"/>
+      <node ref="J2" pin="31" pinfunction="PER1_P_31" pintype="output"/>
+    </net>
+    <net code="19" name="/PCIE0_RX2_N" class="Default">
+      <node ref="J15" pin="149" pinfunction="PCIE0_RX2_N_149" pintype="passive"/>
+      <node ref="J2" pin="17" pinfunction="PER2_N_17" pintype="output"/>
+    </net>
+    <net code="20" name="/PCIE0_RX2_P" class="Default">
+      <node ref="J15" pin="151" pinfunction="PCIE0_RX2_P_151" pintype="passive"/>
+      <node ref="J2" pin="19" pinfunction="PER2_P_19" pintype="output"/>
+    </net>
+    <net code="21" name="/PCIE0_RX3_N" class="Default">
+      <node ref="J15" pin="155" pinfunction="PCIE0_RX3_N_155" pintype="passive"/>
+      <node ref="J2" pin="5" pinfunction="PER3_N_5" pintype="output"/>
+    </net>
+    <net code="22" name="/PCIE0_RX3_P" class="Default">
+      <node ref="J15" pin="157" pinfunction="PCIE0_RX3_P_157" pintype="passive"/>
+      <node ref="J2" pin="7" pinfunction="PER3_P_7" pintype="output"/>
+    </net>
+    <net code="23" name="/PCIE0_TX0_N" class="Default">
+      <node ref="C101" pin="1" pintype="passive"/>
+      <node ref="J15" pin="134" pinfunction="PCIE0_TX0_N_134" pintype="passive"/>
+    </net>
+    <net code="24" name="/PCIE0_TX0_P" class="Default">
+      <node ref="C102" pin="1" pintype="passive"/>
+      <node ref="J15" pin="136" pinfunction="PCIE0_TX0_P_136" pintype="passive"/>
+    </net>
+    <net code="25" name="/PCIE0_TX1_N" class="Default">
+      <node ref="C103" pin="1" pintype="passive"/>
+      <node ref="J15" pin="140" pinfunction="PCIE0_TX1_N_140" pintype="passive"/>
+    </net>
+    <net code="26" name="/PCIE0_TX1_P" class="Default">
+      <node ref="C104" pin="1" pintype="passive"/>
+      <node ref="J15" pin="142" pinfunction="PCIE0_TX1_P_142" pintype="passive"/>
+    </net>
+    <net code="27" name="/PCIE0_TX2_N" class="Default">
+      <node ref="C105" pin="1" pintype="passive"/>
+      <node ref="J15" pin="148" pinfunction="PCIE0_TX2_N_148" pintype="passive"/>
+    </net>
+    <net code="28" name="/PCIE0_TX2_P" class="Default">
+      <node ref="C106" pin="1" pintype="passive"/>
+      <node ref="J15" pin="150" pinfunction="PCIE0_TX2_P_150" pintype="passive"/>
+    </net>
+    <net code="29" name="/PCIE0_TX3_N" class="Default">
+      <node ref="C107" pin="1" pintype="passive"/>
+      <node ref="J15" pin="154" pinfunction="PCIE0_TX3_N_154" pintype="passive"/>
+    </net>
+    <net code="30" name="/PCIE0_TX3_P" class="Default">
+      <node ref="C108" pin="1" pintype="passive"/>
+      <node ref="J15" pin="156" pinfunction="PCIE0_TX3_P_156" pintype="passive"/>
+    </net>
+    <net code="31" name="/PCIE_WAKE" class="Default">
+      <node ref="J15" pin="179" pinfunction="~{PCIE_WAKE}_179" pintype="passive"/>
+      <node ref="J2" pin="54" pinfunction="~{PEWAKE}_54" pintype="input"/>
+    </net>
+    <net code="32" name="Net-(J2-3V3-Pad12)" class="Default">
+      <node ref="J2" pin="12" pinfunction="3V3_12" pintype="passive"/>
+      <node ref="J2" pin="14" pinfunction="3V3_14" pintype="passive"/>
+      <node ref="J2" pin="16" pinfunction="3V3_16" pintype="passive"/>
+      <node ref="J2" pin="18" pinfunction="3V3_18" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="3V3_2" pintype="passive"/>
+      <node ref="J2" pin="4" pinfunction="3V3_4" pintype="passive"/>
+      <node ref="J2" pin="70" pinfunction="3V3_70" pintype="passive"/>
+      <node ref="J2" pin="72" pinfunction="3V3_72" pintype="passive"/>
+      <node ref="J2" pin="74" pinfunction="3V3_74" pintype="passive"/>
+    </net>
+    <net code="33" name="Net-(J15A-VDD_IN-Pad251)" class="Default">
+      <node ref="J15" pin="251" pinfunction="VDD_IN_251" pintype="passive"/>
+      <node ref="J15" pin="252" pinfunction="VDD_IN_252" pintype="passive"/>
+      <node ref="J15" pin="253" pinfunction="VDD_IN_253" pintype="passive"/>
+      <node ref="J15" pin="254" pinfunction="VDD_IN_254" pintype="passive"/>
+      <node ref="J15" pin="255" pinfunction="VDD_IN_255" pintype="passive"/>
+      <node ref="J15" pin="256" pinfunction="VDD_IN_256" pintype="passive"/>
+      <node ref="J15" pin="257" pinfunction="VDD_IN_257" pintype="passive"/>
+      <node ref="J15" pin="258" pinfunction="VDD_IN_258" pintype="passive"/>
+      <node ref="J15" pin="259" pinfunction="VDD_IN_259" pintype="passive"/>
+      <node ref="J15" pin="260" pinfunction="VDD_IN_260" pintype="passive"/>
+    </net>
+    <net code="34" name="unconnected-(J2-ALERT-Pad44)" class="Default">
+      <node ref="J2" pin="44" pinfunction="ALERT_44" pintype="output"/>
+    </net>
+    <net code="35" name="unconnected-(J2-LED-Pad10)" class="Default">
+      <node ref="J2" pin="10" pinfunction="LED_10" pintype="passive+no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(J2-NC-Pad6)" class="Default">
+      <node ref="J2" pin="6" pinfunction="NC_6" pintype="no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(J2-NC-Pad8)" class="Default">
+      <node ref="J2" pin="8" pinfunction="NC_8" pintype="no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(J2-NC-Pad20)" class="Default">
+      <node ref="J2" pin="20" pinfunction="NC_20" pintype="no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(J2-NC-Pad22)" class="Default">
+      <node ref="J2" pin="22" pinfunction="NC_22" pintype="no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(J2-NC-Pad24)" class="Default">
+      <node ref="J2" pin="24" pinfunction="NC_24" pintype="no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(J2-NC-Pad26)" class="Default">
+      <node ref="J2" pin="26" pinfunction="NC_26" pintype="no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(J2-NC-Pad28)" class="Default">
+      <node ref="J2" pin="28" pinfunction="NC_28" pintype="no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(J2-NC-Pad30)" class="Default">
+      <node ref="J2" pin="30" pinfunction="NC_30" pintype="no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(J2-NC-Pad32)" class="Default">
+      <node ref="J2" pin="32" pinfunction="NC_32" pintype="no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(J2-NC-Pad34)" class="Default">
+      <node ref="J2" pin="34" pinfunction="NC_34" pintype="no_connect"/>
+    </net>
+    <net code="46" name="unconnected-(J2-NC-Pad36)" class="Default">
+      <node ref="J2" pin="36" pinfunction="NC_36" pintype="no_connect"/>
+    </net>
+    <net code="47" name="unconnected-(J2-NC-Pad38)" class="Default">
+      <node ref="J2" pin="38" pinfunction="NC_38" pintype="no_connect"/>
+    </net>
+    <net code="48" name="unconnected-(J2-NC-Pad46)" class="Default">
+      <node ref="J2" pin="46" pinfunction="NC_46" pintype="no_connect"/>
+    </net>
+    <net code="49" name="unconnected-(J2-NC-Pad48)" class="Default">
+      <node ref="J2" pin="48" pinfunction="NC_48" pintype="no_connect"/>
+    </net>
+    <net code="50" name="unconnected-(J2-NC-Pad56)" class="Default">
+      <node ref="J2" pin="56" pinfunction="NC_56" pintype="no_connect"/>
+    </net>
+    <net code="51" name="unconnected-(J2-NC-Pad58)" class="Default">
+      <node ref="J2" pin="58" pinfunction="NC_58" pintype="no_connect"/>
+    </net>
+    <net code="52" name="unconnected-(J2-NC-Pad67)" class="Default">
+      <node ref="J2" pin="67" pinfunction="NC_67" pintype="no_connect"/>
+    </net>
+    <net code="53" name="unconnected-(J2-NC-Pad69)" class="Default">
+      <node ref="J2" pin="69" pinfunction="NC_69" pintype="no_connect"/>
+    </net>
+    <net code="54" name="unconnected-(J2-SMB_CLK-Pad40)" class="Default">
+      <node ref="J2" pin="40" pinfunction="SMB_CLK_40" pintype="input+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(J2-SMB_DATA-Pad42)" class="Default">
+      <node ref="J2" pin="42" pinfunction="SMB_DATA_42" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(J2-SUSCLK-Pad68)" class="Default">
+      <node ref="J2" pin="68" pinfunction="SUSCLK_68" pintype="input"/>
+    </net>
+    <net code="57" name="unconnected-(J15A-CLK_32K_OUT-Pad210)" class="Default">
+      <node ref="J15" pin="210" pinfunction="CLK_32K_OUT_210" pintype="passive+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(J15A-Fan_Tach/GPIO08-Pad208)" class="Default">
+      <node ref="J15" pin="208" pinfunction="Fan_Tach/GPIO08_208" pintype="passive+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(J15A-GND(MODULE_ID)-Pad217)" class="Default">
+      <node ref="J15" pin="217" pinfunction="GND(MODULE_ID)_217" pintype="passive+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(J15A-GPIO14/PWM-Pad230)" class="Default">
+      <node ref="J15" pin="230" pinfunction="GPIO14/PWM_230" pintype="passive+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(J15A-MP-Pad261)" class="Default">
+      <node ref="J15" pin="261" pinfunction="MP_261" pintype="passive+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(J15A-MP-Pad262)" class="Default">
+      <node ref="J15" pin="262" pinfunction="MP_262" pintype="passive+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(J15A-PMIC_BBAT-Pad235)" class="Default">
+      <node ref="J15" pin="235" pinfunction="PMIC_BBAT_235" pintype="passive+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(J15A-POWER_EN-Pad237)" class="Default">
+      <node ref="J15" pin="237" pinfunction="POWER_EN_237" pintype="passive"/>
+    </net>
+    <net code="65" name="unconnected-(J15A-SLEEP/~{WAKE}-Pad240)" class="Default">
+      <node ref="J15" pin="240" pinfunction="SLEEP/~{WAKE}_240" pintype="passive+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(J15A-~{MOD_SLEEP}-Pad178)" class="Default">
+      <node ref="J15" pin="178" pinfunction="~{MOD_SLEEP}_178" pintype="passive+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(J15A-~{SHUTDOWN_REQ}-Pad233)" class="Default">
+      <node ref="J15" pin="233" pinfunction="~{SHUTDOWN_REQ}_233" pintype="passive"/>
+    </net>
+    <net code="68" name="unconnected-(J15A-~{SYS_RESET}-Pad239)" class="Default">
+      <node ref="J15" pin="239" pinfunction="~{SYS_RESET}_239" pintype="passive"/>
+    </net>
+    <net code="69" name="unconnected-(J15B-CAM0_MCLK-Pad116)" class="Default">
+      <node ref="J15" pin="116" pinfunction="CAM0_MCLK_116" pintype="passive+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(J15B-CAM0_PWDN-Pad114)" class="Default">
+      <node ref="J15" pin="114" pinfunction="CAM0_PWDN_114" pintype="passive+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(J15B-CAM1_MCLK-Pad122)" class="Default">
+      <node ref="J15" pin="122" pinfunction="CAM1_MCLK_122" pintype="passive+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(J15B-CAM1_PWDN-Pad120)" class="Default">
+      <node ref="J15" pin="120" pinfunction="CAM1_PWDN_120" pintype="passive+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(J15B-CAM_I2C_SCL-Pad213)" class="Default">
+      <node ref="J15" pin="213" pinfunction="CAM_I2C_SCL_213" pintype="passive+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(J15B-CAM_I2C_SDA-Pad215)" class="Default">
+      <node ref="J15" pin="215" pinfunction="CAM_I2C_SDA_215" pintype="passive+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(J15B-CSI0_CLK_N-Pad10)" class="Default">
+      <node ref="J15" pin="10" pinfunction="CSI0_CLK_N_10" pintype="passive+no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(J15B-CSI0_CLK_P-Pad12)" class="Default">
+      <node ref="J15" pin="12" pinfunction="CSI0_CLK_P_12" pintype="passive+no_connect"/>
+    </net>
+    <net code="77" name="unconnected-(J15B-CSI0_D0_N-Pad4)" class="Default">
+      <node ref="J15" pin="4" pinfunction="CSI0_D0_N_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="78" name="unconnected-(J15B-CSI0_D0_P-Pad6)" class="Default">
+      <node ref="J15" pin="6" pinfunction="CSI0_D0_P_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="79" name="unconnected-(J15B-CSI0_D1_N-Pad16)" class="Default">
+      <node ref="J15" pin="16" pinfunction="CSI0_D1_N_16" pintype="passive+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(J15B-CSI0_D1_P-Pad18)" class="Default">
+      <node ref="J15" pin="18" pinfunction="CSI0_D1_P_18" pintype="passive+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(J15B-CSI1_CLK_N-Pad9)" class="Default">
+      <node ref="J15" pin="9" pinfunction="CSI1_CLK_N_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(J15B-CSI1_CLK_P-Pad11)" class="Default">
+      <node ref="J15" pin="11" pinfunction="CSI1_CLK_P_11" pintype="passive+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(J15B-CSI1_D0_N-Pad3)" class="Default">
+      <node ref="J15" pin="3" pinfunction="CSI1_D0_N_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(J15B-CSI1_D0_P-Pad5)" class="Default">
+      <node ref="J15" pin="5" pinfunction="CSI1_D0_P_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(J15B-CSI1_D1_N-Pad15)" class="Default">
+      <node ref="J15" pin="15" pinfunction="CSI1_D1_N_15" pintype="passive+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(J15B-CSI1_D1_P-Pad17)" class="Default">
+      <node ref="J15" pin="17" pinfunction="CSI1_D1_P_17" pintype="passive+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(J15B-CSI2_CLK_N-Pad28)" class="Default">
+      <node ref="J15" pin="28" pinfunction="CSI2_CLK_N_28" pintype="passive+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(J15B-CSI2_CLK_P-Pad30)" class="Default">
+      <node ref="J15" pin="30" pinfunction="CSI2_CLK_P_30" pintype="passive+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(J15B-CSI2_D0_N-Pad22)" class="Default">
+      <node ref="J15" pin="22" pinfunction="CSI2_D0_N_22" pintype="passive+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(J15B-CSI2_D0_P-Pad24)" class="Default">
+      <node ref="J15" pin="24" pinfunction="CSI2_D0_P_24" pintype="passive+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(J15B-CSI2_D1_N-Pad34)" class="Default">
+      <node ref="J15" pin="34" pinfunction="CSI2_D1_N_34" pintype="passive+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(J15B-CSI2_D1_P-Pad36)" class="Default">
+      <node ref="J15" pin="36" pinfunction="CSI2_D1_P_36" pintype="passive+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(J15B-CSI3_CLK_N-Pad27)" class="Default">
+      <node ref="J15" pin="27" pinfunction="CSI3_CLK_N_27" pintype="passive+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(J15B-CSI3_CLK_P-Pad29)" class="Default">
+      <node ref="J15" pin="29" pinfunction="CSI3_CLK_P_29" pintype="passive+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(J15B-CSI3_D0_N-Pad21)" class="Default">
+      <node ref="J15" pin="21" pinfunction="CSI3_D0_N_21" pintype="passive+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(J15B-CSI3_D0_P-Pad23)" class="Default">
+      <node ref="J15" pin="23" pinfunction="CSI3_D0_P_23" pintype="passive+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(J15B-CSI3_D1_N-Pad33)" class="Default">
+      <node ref="J15" pin="33" pinfunction="CSI3_D1_N_33" pintype="passive+no_connect"/>
+    </net>
+    <net code="98" name="unconnected-(J15B-CSI3_D1_P-Pad35)" class="Default">
+      <node ref="J15" pin="35" pinfunction="CSI3_D1_P_35" pintype="passive+no_connect"/>
+    </net>
+    <net code="99" name="unconnected-(J15B-DSI_CLK_N-Pad76)" class="Default">
+      <node ref="J15" pin="76" pinfunction="DSI_CLK_N_76" pintype="passive+no_connect"/>
+    </net>
+    <net code="100" name="unconnected-(J15B-DSI_CLK_P-Pad78)" class="Default">
+      <node ref="J15" pin="78" pinfunction="DSI_CLK_P_78" pintype="passive+no_connect"/>
+    </net>
+    <net code="101" name="unconnected-(J15B-DSI_D0_N-Pad70)" class="Default">
+      <node ref="J15" pin="70" pinfunction="DSI_D0_N_70" pintype="passive+no_connect"/>
+    </net>
+    <net code="102" name="unconnected-(J15B-DSI_D0_P-Pad72)" class="Default">
+      <node ref="J15" pin="72" pinfunction="DSI_D0_P_72" pintype="passive+no_connect"/>
+    </net>
+    <net code="103" name="unconnected-(J15B-DSI_D1_N-Pad82)" class="Default">
+      <node ref="J15" pin="82" pinfunction="DSI_D1_N_82" pintype="passive+no_connect"/>
+    </net>
+    <net code="104" name="unconnected-(J15B-DSI_D1_P-Pad84)" class="Default">
+      <node ref="J15" pin="84" pinfunction="DSI_D1_P_84" pintype="passive+no_connect"/>
+    </net>
+    <net code="105" name="unconnected-(J15C-CAN_RX-Pad143)" class="Default">
+      <node ref="J15" pin="143" pinfunction="CAN_RX_143" pintype="passive+no_connect"/>
+    </net>
+    <net code="106" name="unconnected-(J15C-CAN_TX-Pad145)" class="Default">
+      <node ref="J15" pin="145" pinfunction="CAN_TX_145" pintype="passive+no_connect"/>
+    </net>
+    <net code="107" name="unconnected-(J15C-I2C0_SCL-Pad185)" class="Default">
+      <node ref="J15" pin="185" pinfunction="I2C0_SCL_185" pintype="passive+no_connect"/>
+    </net>
+    <net code="108" name="unconnected-(J15C-I2C0_SDA-Pad187)" class="Default">
+      <node ref="J15" pin="187" pinfunction="I2C0_SDA_187" pintype="passive+no_connect"/>
+    </net>
+    <net code="109" name="unconnected-(J15C-I2C1_SCL-Pad189)" class="Default">
+      <node ref="J15" pin="189" pinfunction="I2C1_SCL_189" pintype="passive+no_connect"/>
+    </net>
+    <net code="110" name="unconnected-(J15C-I2C1_SDA-Pad191)" class="Default">
+      <node ref="J15" pin="191" pinfunction="I2C1_SDA_191" pintype="passive+no_connect"/>
+    </net>
+    <net code="111" name="unconnected-(J15C-I2C2_SCL-Pad232)" class="Default">
+      <node ref="J15" pin="232" pinfunction="I2C2_SCL_232" pintype="passive+no_connect"/>
+    </net>
+    <net code="112" name="unconnected-(J15C-I2C2_SDA-Pad234)" class="Default">
+      <node ref="J15" pin="234" pinfunction="I2C2_SDA_234" pintype="passive+no_connect"/>
+    </net>
+    <net code="113" name="unconnected-(J15C-I2S0_DIN-Pad195)" class="Default">
+      <node ref="J15" pin="195" pinfunction="I2S0_DIN_195" pintype="passive+no_connect"/>
+    </net>
+    <net code="114" name="unconnected-(J15C-I2S0_DOUT-Pad193)" class="Default">
+      <node ref="J15" pin="193" pinfunction="I2S0_DOUT_193" pintype="passive+no_connect"/>
+    </net>
+    <net code="115" name="unconnected-(J15C-I2S0_FS-Pad197)" class="Default">
+      <node ref="J15" pin="197" pinfunction="I2S0_FS_197" pintype="passive+no_connect"/>
+    </net>
+    <net code="116" name="unconnected-(J15C-I2S0_SCLK-Pad199)" class="Default">
+      <node ref="J15" pin="199" pinfunction="I2S0_SCLK_199" pintype="passive+no_connect"/>
+    </net>
+    <net code="117" name="unconnected-(J15C-I2S1_DIN-Pad222)" class="Default">
+      <node ref="J15" pin="222" pinfunction="I2S1_DIN_222" pintype="passive+no_connect"/>
+    </net>
+    <net code="118" name="unconnected-(J15C-I2S1_DOUT-Pad220)" class="Default">
+      <node ref="J15" pin="220" pinfunction="I2S1_DOUT_220" pintype="passive+no_connect"/>
+    </net>
+    <net code="119" name="unconnected-(J15C-I2S1_FS-Pad224)" class="Default">
+      <node ref="J15" pin="224" pinfunction="I2S1_FS_224" pintype="passive+no_connect"/>
+    </net>
+    <net code="120" name="unconnected-(J15C-I2S1_SCLK-Pad226)" class="Default">
+      <node ref="J15" pin="226" pinfunction="I2S1_SCLK_226" pintype="passive+no_connect"/>
+    </net>
+    <net code="121" name="unconnected-(J15C-SPI0_MISO-Pad93)" class="Default">
+      <node ref="J15" pin="93" pinfunction="SPI0_MISO_93" pintype="passive+no_connect"/>
+    </net>
+    <net code="122" name="unconnected-(J15C-SPI0_MOSI-Pad89)" class="Default">
+      <node ref="J15" pin="89" pinfunction="SPI0_MOSI_89" pintype="passive+no_connect"/>
+    </net>
+    <net code="123" name="unconnected-(J15C-SPI0_SCK-Pad91)" class="Default">
+      <node ref="J15" pin="91" pinfunction="SPI0_SCK_91" pintype="passive+no_connect"/>
+    </net>
+    <net code="124" name="unconnected-(J15C-SPI1_MISO-Pad108)" class="Default">
+      <node ref="J15" pin="108" pinfunction="SPI1_MISO_108" pintype="passive+no_connect"/>
+    </net>
+    <net code="125" name="unconnected-(J15C-SPI1_MOSI-Pad104)" class="Default">
+      <node ref="J15" pin="104" pinfunction="SPI1_MOSI_104" pintype="passive+no_connect"/>
+    </net>
+    <net code="126" name="unconnected-(J15C-SPI1_SCK-Pad106)" class="Default">
+      <node ref="J15" pin="106" pinfunction="SPI1_SCK_106" pintype="passive+no_connect"/>
+    </net>
+    <net code="127" name="unconnected-(J15C-UART0_RXD-Pad101)" class="Default">
+      <node ref="J15" pin="101" pinfunction="UART0_RXD_101" pintype="passive"/>
+    </net>
+    <net code="128" name="unconnected-(J15C-UART0_TXD-Pad99)" class="Default">
+      <node ref="J15" pin="99" pinfunction="UART0_TXD_99" pintype="passive"/>
+    </net>
+    <net code="129" name="unconnected-(J15C-UART1_RXD-Pad205)" class="Default">
+      <node ref="J15" pin="205" pinfunction="UART1_RXD_205" pintype="passive+no_connect"/>
+    </net>
+    <net code="130" name="unconnected-(J15C-UART1_TXD-Pad203)" class="Default">
+      <node ref="J15" pin="203" pinfunction="UART1_TXD_203" pintype="passive+no_connect"/>
+    </net>
+    <net code="131" name="unconnected-(J15C-UART2_RXD-Pad238)" class="Default">
+      <node ref="J15" pin="238" pinfunction="UART2_RXD_238" pintype="passive+no_connect"/>
+    </net>
+    <net code="132" name="unconnected-(J15C-UART2_TXD-Pad236)" class="Default">
+      <node ref="J15" pin="236" pinfunction="UART2_TXD_236" pintype="passive+no_connect"/>
+    </net>
+    <net code="133" name="unconnected-(J15C-~{SPI0_CS0}-Pad95)" class="Default">
+      <node ref="J15" pin="95" pinfunction="~{SPI0_CS0}_95" pintype="passive+no_connect"/>
+    </net>
+    <net code="134" name="unconnected-(J15C-~{SPI0_CS1}-Pad97)" class="Default">
+      <node ref="J15" pin="97" pinfunction="~{SPI0_CS1}_97" pintype="passive+no_connect"/>
+    </net>
+    <net code="135" name="unconnected-(J15C-~{SPI1_CS0}-Pad110)" class="Default">
+      <node ref="J15" pin="110" pinfunction="~{SPI1_CS0}_110" pintype="passive+no_connect"/>
+    </net>
+    <net code="136" name="unconnected-(J15C-~{SPI1_CS1}-Pad112)" class="Default">
+      <node ref="J15" pin="112" pinfunction="~{SPI1_CS1}_112" pintype="passive+no_connect"/>
+    </net>
+    <net code="137" name="unconnected-(J15C-~{UART0_CTS}-Pad105)" class="Default">
+      <node ref="J15" pin="105" pinfunction="~{UART0_CTS}_105" pintype="passive+no_connect"/>
+    </net>
+    <net code="138" name="unconnected-(J15C-~{UART0_RTS}-Pad103)" class="Default">
+      <node ref="J15" pin="103" pinfunction="~{UART0_RTS}_103" pintype="passive+no_connect"/>
+    </net>
+    <net code="139" name="unconnected-(J15C-~{UART1_CTS}-Pad209)" class="Default">
+      <node ref="J15" pin="209" pinfunction="~{UART1_CTS}_209" pintype="passive+no_connect"/>
+    </net>
+    <net code="140" name="unconnected-(J15C-~{UART1_RTS}-Pad207)" class="Default">
+      <node ref="J15" pin="207" pinfunction="~{UART1_RTS}_207" pintype="passive+no_connect"/>
+    </net>
+    <net code="141" name="unconnected-(J15D-USB0_D_N-Pad109)" class="Default">
+      <node ref="J15" pin="109" pinfunction="USB0_D_N_109" pintype="passive"/>
+    </net>
+    <net code="142" name="unconnected-(J15D-USB0_D_P-Pad111)" class="Default">
+      <node ref="J15" pin="111" pinfunction="USB0_D_P_111" pintype="passive"/>
+    </net>
+    <net code="143" name="unconnected-(J15D-USB1_D_N-Pad115)" class="Default">
+      <node ref="J15" pin="115" pinfunction="USB1_D_N_115" pintype="passive+no_connect"/>
+    </net>
+    <net code="144" name="unconnected-(J15D-USB1_D_P-Pad117)" class="Default">
+      <node ref="J15" pin="117" pinfunction="USB1_D_P_117" pintype="passive+no_connect"/>
+    </net>
+    <net code="145" name="unconnected-(J15D-USB2_D_N-Pad121)" class="Default">
+      <node ref="J15" pin="121" pinfunction="USB2_D_N_121" pintype="passive+no_connect"/>
+    </net>
+    <net code="146" name="unconnected-(J15D-USB2_D_P-Pad123)" class="Default">
+      <node ref="J15" pin="123" pinfunction="USB2_D_P_123" pintype="passive+no_connect"/>
+    </net>
+    <net code="147" name="unconnected-(J15D-USBSS0_RX_N-Pad161)" class="Default">
+      <node ref="J15" pin="161" pinfunction="USBSS0_RX_N_161" pintype="passive+no_connect"/>
+    </net>
+    <net code="148" name="unconnected-(J15D-USBSS0_RX_P-Pad163)" class="Default">
+      <node ref="J15" pin="163" pinfunction="USBSS0_RX_P_163" pintype="passive+no_connect"/>
+    </net>
+    <net code="149" name="unconnected-(J15D-USBSS0_TX_N-Pad166)" class="Default">
+      <node ref="J15" pin="166" pinfunction="USBSS0_TX_N_166" pintype="passive+no_connect"/>
+    </net>
+    <net code="150" name="unconnected-(J15D-USBSS0_TX_P-Pad168)" class="Default">
+      <node ref="J15" pin="168" pinfunction="USBSS0_TX_P_168" pintype="passive+no_connect"/>
+    </net>
+    <net code="151" name="unconnected-(J15D-USBSS1_RX_N-Pad39)" class="Default">
+      <node ref="J15" pin="39" pinfunction="USBSS1_RX_N_39" pintype="passive+no_connect"/>
+    </net>
+    <net code="152" name="unconnected-(J15D-USBSS1_RX_P-Pad41)" class="Default">
+      <node ref="J15" pin="41" pinfunction="USBSS1_RX_P_41" pintype="passive+no_connect"/>
+    </net>
+    <net code="153" name="unconnected-(J15D-USBSS1_TX_N-Pad45)" class="Default">
+      <node ref="J15" pin="45" pinfunction="USBSS1_TX_N_45" pintype="passive+no_connect"/>
+    </net>
+    <net code="154" name="unconnected-(J15D-USBSS1_TX_P-Pad47)" class="Default">
+      <node ref="J15" pin="47" pinfunction="USBSS1_TX_P_47" pintype="passive+no_connect"/>
+    </net>
+    <net code="155" name="unconnected-(J15D-USBSS2_RX_N-Pad51)" class="Default">
+      <node ref="J15" pin="51" pinfunction="USBSS2_RX_N_51" pintype="passive+no_connect"/>
+    </net>
+    <net code="156" name="unconnected-(J15D-USBSS2_RX_P-Pad53)" class="Default">
+      <node ref="J15" pin="53" pinfunction="USBSS2_RX_P_53" pintype="passive+no_connect"/>
+    </net>
+    <net code="157" name="unconnected-(J15D-USBSS2_TX_N-Pad57)" class="Default">
+      <node ref="J15" pin="57" pinfunction="USBSS2_TX_N_57" pintype="passive+no_connect"/>
+    </net>
+    <net code="158" name="unconnected-(J15D-USBSS2_TX_P-Pad59)" class="Default">
+      <node ref="J15" pin="59" pinfunction="USBSS2_TX_P_59" pintype="passive+no_connect"/>
+    </net>
+    <net code="159" name="unconnected-(J15D-USB_VBUS_EN0/GPIO00-Pad87)" class="Default">
+      <node ref="J15" pin="87" pinfunction="USB_VBUS_EN0/GPIO00_87" pintype="passive"/>
+    </net>
+    <net code="160" name="unconnected-(J15E-DP0_AUX_N-Pad90)" class="Default">
+      <node ref="J15" pin="90" pinfunction="DP0_AUX_N_90" pintype="passive+no_connect"/>
+    </net>
+    <net code="161" name="unconnected-(J15E-DP0_AUX_P-Pad92)" class="Default">
+      <node ref="J15" pin="92" pinfunction="DP0_AUX_P_92" pintype="passive+no_connect"/>
+    </net>
+    <net code="162" name="unconnected-(J15E-DP0_HPD-Pad88)" class="Default">
+      <node ref="J15" pin="88" pinfunction="DP0_HPD_88" pintype="passive+no_connect"/>
+    </net>
+    <net code="163" name="unconnected-(J15E-DP1_AUX_N-Pad98)" class="Default">
+      <node ref="J15" pin="98" pinfunction="DP1_AUX_N_98" pintype="passive+no_connect"/>
+    </net>
+    <net code="164" name="unconnected-(J15E-DP1_AUX_P-Pad100)" class="Default">
+      <node ref="J15" pin="100" pinfunction="DP1_AUX_P_100" pintype="passive+no_connect"/>
+    </net>
+    <net code="165" name="unconnected-(J15E-DP1_HPD-Pad96)" class="Default">
+      <node ref="J15" pin="96" pinfunction="DP1_HPD_96" pintype="passive+no_connect"/>
+    </net>
+    <net code="166" name="unconnected-(J15E-DP1_TXD0_N-Pad63)" class="Default">
+      <node ref="J15" pin="63" pinfunction="DP1_TXD0_N_63" pintype="passive+no_connect"/>
+    </net>
+    <net code="167" name="unconnected-(J15E-DP1_TXD0_P-Pad65)" class="Default">
+      <node ref="J15" pin="65" pinfunction="DP1_TXD0_P_65" pintype="passive+no_connect"/>
+    </net>
+    <net code="168" name="unconnected-(J15E-DP1_TXD1_N-Pad69)" class="Default">
+      <node ref="J15" pin="69" pinfunction="DP1_TXD1_N_69" pintype="passive+no_connect"/>
+    </net>
+    <net code="169" name="unconnected-(J15E-DP1_TXD1_P-Pad71)" class="Default">
+      <node ref="J15" pin="71" pinfunction="DP1_TXD1_P_71" pintype="passive+no_connect"/>
+    </net>
+    <net code="170" name="unconnected-(J15E-DP1_TXD2_N-Pad75)" class="Default">
+      <node ref="J15" pin="75" pinfunction="DP1_TXD2_N_75" pintype="passive+no_connect"/>
+    </net>
+    <net code="171" name="unconnected-(J15E-DP1_TXD2_P-Pad77)" class="Default">
+      <node ref="J15" pin="77" pinfunction="DP1_TXD2_P_77" pintype="passive+no_connect"/>
+    </net>
+    <net code="172" name="unconnected-(J15E-DP1_TXD3_N-Pad81)" class="Default">
+      <node ref="J15" pin="81" pinfunction="DP1_TXD3_N_81" pintype="passive+no_connect"/>
+    </net>
+    <net code="173" name="unconnected-(J15E-DP1_TXD3_P-Pad83)" class="Default">
+      <node ref="J15" pin="83" pinfunction="DP1_TXD3_P_83" pintype="passive+no_connect"/>
+    </net>
+    <net code="174" name="unconnected-(J15E-HDMI_CEC-Pad94)" class="Default">
+      <node ref="J15" pin="94" pinfunction="HDMI_CEC_94" pintype="passive+no_connect"/>
+    </net>
+    <net code="175" name="unconnected-(J15F-PCIE1_CLK_N-Pad173)" class="Default">
+      <node ref="J15" pin="173" pinfunction="PCIE1_CLK_N_173" pintype="passive+no_connect"/>
+    </net>
+    <net code="176" name="unconnected-(J15F-PCIE1_CLK_P-Pad175)" class="Default">
+      <node ref="J15" pin="175" pinfunction="PCIE1_CLK_P_175" pintype="passive+no_connect"/>
+    </net>
+    <net code="177" name="unconnected-(J15F-PCIE1_RX0_N-Pad167)" class="Default">
+      <node ref="J15" pin="167" pinfunction="PCIE1_RX0_N_167" pintype="passive+no_connect"/>
+    </net>
+    <net code="178" name="unconnected-(J15F-PCIE1_RX0_P-Pad169)" class="Default">
+      <node ref="J15" pin="169" pinfunction="PCIE1_RX0_P_169" pintype="passive+no_connect"/>
+    </net>
+    <net code="179" name="unconnected-(J15F-PCIE1_TX0_N-Pad172)" class="Default">
+      <node ref="J15" pin="172" pinfunction="PCIE1_TX0_N_172" pintype="passive+no_connect"/>
+    </net>
+    <net code="180" name="unconnected-(J15F-PCIE1_TX0_P-Pad174)" class="Default">
+      <node ref="J15" pin="174" pinfunction="PCIE1_TX0_P_174" pintype="passive+no_connect"/>
+    </net>
+    <net code="181" name="unconnected-(J15F-PCIE2_CLK_N-Pad52)" class="Default">
+      <node ref="J15" pin="52" pinfunction="PCIE2_CLK_N_52" pintype="passive+no_connect"/>
+    </net>
+    <net code="182" name="unconnected-(J15F-PCIE2_CLK_P-Pad54)" class="Default">
+      <node ref="J15" pin="54" pinfunction="PCIE2_CLK_P_54" pintype="passive+no_connect"/>
+    </net>
+    <net code="183" name="unconnected-(J15F-PCIE2_RX0_N-Pad40)" class="Default">
+      <node ref="J15" pin="40" pinfunction="PCIE2_RX0_N_40" pintype="passive+no_connect"/>
+    </net>
+    <net code="184" name="unconnected-(J15F-PCIE2_RX0_P-Pad42)" class="Default">
+      <node ref="J15" pin="42" pinfunction="PCIE2_RX0_P_42" pintype="passive+no_connect"/>
+    </net>
+    <net code="185" name="unconnected-(J15F-PCIE2_TX0_N-Pad46)" class="Default">
+      <node ref="J15" pin="46" pinfunction="PCIE2_TX0_N_46" pintype="passive+no_connect"/>
+    </net>
+    <net code="186" name="unconnected-(J15F-PCIE2_TX0_P-Pad48)" class="Default">
+      <node ref="J15" pin="48" pinfunction="PCIE2_TX0_P_48" pintype="passive+no_connect"/>
+    </net>
+    <net code="187" name="unconnected-(J15F-PCIE3_CLK_N-Pad227)" class="Default">
+      <node ref="J15" pin="227" pinfunction="PCIE3_CLK_N_227" pintype="passive+no_connect"/>
+    </net>
+    <net code="188" name="unconnected-(J15F-PCIE3_CLK_P-Pad229)" class="Default">
+      <node ref="J15" pin="229" pinfunction="PCIE3_CLK_P_229" pintype="passive+no_connect"/>
+    </net>
+    <net code="189" name="unconnected-(J15F-PCIE3_RX0_N-Pad58)" class="Default">
+      <node ref="J15" pin="58" pinfunction="PCIE3_RX0_N_58" pintype="passive+no_connect"/>
+    </net>
+    <net code="190" name="unconnected-(J15F-PCIE3_RX0_P-Pad60)" class="Default">
+      <node ref="J15" pin="60" pinfunction="PCIE3_RX0_P_60" pintype="passive+no_connect"/>
+    </net>
+    <net code="191" name="unconnected-(J15F-PCIE3_TX0_N-Pad64)" class="Default">
+      <node ref="J15" pin="64" pinfunction="PCIE3_TX0_N_64" pintype="passive+no_connect"/>
+    </net>
+    <net code="192" name="unconnected-(J15F-PCIE3_TX0_P-Pad66)" class="Default">
+      <node ref="J15" pin="66" pinfunction="PCIE3_TX0_P_66" pintype="passive+no_connect"/>
+    </net>
+    <net code="193" name="unconnected-(J15F-~{PCIE1_CLKREQ}-Pad182)" class="Default">
+      <node ref="J15" pin="182" pinfunction="~{PCIE1_CLKREQ}_182" pintype="passive+no_connect"/>
+    </net>
+    <net code="194" name="unconnected-(J15F-~{PCIE1_RST}-Pad183)" class="Default">
+      <node ref="J15" pin="183" pinfunction="~{PCIE1_RST}_183" pintype="passive+no_connect"/>
+    </net>
+    <net code="195" name="unconnected-(J15F-~{PCIE2_CLKREQ}-Pad221)" class="Default">
+      <node ref="J15" pin="221" pinfunction="~{PCIE2_CLKREQ}_221" pintype="passive+no_connect"/>
+    </net>
+    <net code="196" name="unconnected-(J15F-~{PCIE2_RST}-Pad219)" class="Default">
+      <node ref="J15" pin="219" pinfunction="~{PCIE2_RST}_219" pintype="passive+no_connect"/>
+    </net>
+    <net code="197" name="unconnected-(J15F-~{PCIE3_CLKREQ}-Pad225)" class="Default">
+      <node ref="J15" pin="225" pinfunction="~{PCIE3_CLKREQ}_225" pintype="passive+no_connect"/>
+    </net>
+    <net code="198" name="unconnected-(J15F-~{PCIE3_RST}-Pad223)" class="Default">
+      <node ref="J15" pin="223" pinfunction="~{PCIE3_RST}_223" pintype="passive+no_connect"/>
+    </net>
+    <net code="199" name="unconnected-(J15G-GBE_LED_ACT-Pad194)" class="Default">
+      <node ref="J15" pin="194" pinfunction="GBE_LED_ACT_194" pintype="passive+no_connect"/>
+    </net>
+    <net code="200" name="unconnected-(J15G-GBE_LED_LINK-Pad188)" class="Default">
+      <node ref="J15" pin="188" pinfunction="GBE_LED_LINK_188" pintype="passive+no_connect"/>
+    </net>
+    <net code="201" name="unconnected-(J15G-GBE_MDI0_N-Pad184)" class="Default">
+      <node ref="J15" pin="184" pinfunction="GBE_MDI0_N_184" pintype="passive+no_connect"/>
+    </net>
+    <net code="202" name="unconnected-(J15G-GBE_MDI0_P-Pad186)" class="Default">
+      <node ref="J15" pin="186" pinfunction="GBE_MDI0_P_186" pintype="passive+no_connect"/>
+    </net>
+    <net code="203" name="unconnected-(J15G-GBE_MDI1_N-Pad190)" class="Default">
+      <node ref="J15" pin="190" pinfunction="GBE_MDI1_N_190" pintype="passive+no_connect"/>
+    </net>
+    <net code="204" name="unconnected-(J15G-GBE_MDI1_P-Pad192)" class="Default">
+      <node ref="J15" pin="192" pinfunction="GBE_MDI1_P_192" pintype="passive+no_connect"/>
+    </net>
+    <net code="205" name="unconnected-(J15G-GBE_MDI2_N-Pad196)" class="Default">
+      <node ref="J15" pin="196" pinfunction="GBE_MDI2_N_196" pintype="passive+no_connect"/>
+    </net>
+    <net code="206" name="unconnected-(J15G-GBE_MDI2_P-Pad198)" class="Default">
+      <node ref="J15" pin="198" pinfunction="GBE_MDI2_P_198" pintype="passive+no_connect"/>
+    </net>
+    <net code="207" name="unconnected-(J15G-GBE_MDI3_N-Pad202)" class="Default">
+      <node ref="J15" pin="202" pinfunction="GBE_MDI3_N_202" pintype="passive+no_connect"/>
+    </net>
+    <net code="208" name="unconnected-(J15G-GBE_MDI3_P-Pad204)" class="Default">
+      <node ref="J15" pin="204" pinfunction="GBE_MDI3_P_204" pintype="passive+no_connect"/>
+    </net>
+    <net code="209" name="unconnected-(J15H-GPIO01/CLK-Pad118)" class="Default">
+      <node ref="J15" pin="118" pinfunction="GPIO01/CLK_118" pintype="passive+no_connect"/>
+    </net>
+    <net code="210" name="unconnected-(J15H-GPIO02-Pad124)" class="Default">
+      <node ref="J15" pin="124" pinfunction="GPIO02_124" pintype="passive"/>
+    </net>
+    <net code="211" name="unconnected-(J15H-GPIO03-Pad126)" class="Default">
+      <node ref="J15" pin="126" pinfunction="GPIO03_126" pintype="passive"/>
+    </net>
+    <net code="212" name="unconnected-(J15H-GPIO04-Pad127)" class="Default">
+      <node ref="J15" pin="127" pinfunction="GPIO04_127" pintype="passive+no_connect"/>
+    </net>
+    <net code="213" name="unconnected-(J15H-GPIO05-Pad128)" class="Default">
+      <node ref="J15" pin="128" pinfunction="GPIO05_128" pintype="passive+no_connect"/>
+    </net>
+    <net code="214" name="unconnected-(J15H-GPIO06-Pad130)" class="Default">
+      <node ref="J15" pin="130" pinfunction="GPIO06_130" pintype="passive+no_connect"/>
+    </net>
+    <net code="215" name="unconnected-(J15H-GPIO07/PWM-Pad206)" class="Default">
+      <node ref="J15" pin="206" pinfunction="GPIO07/PWM_206" pintype="passive+no_connect"/>
+    </net>
+    <net code="216" name="unconnected-(J15H-GPIO09/AUD_MCLK-Pad211)" class="Default">
+      <node ref="J15" pin="211" pinfunction="GPIO09/AUD_MCLK_211" pintype="passive+no_connect"/>
+    </net>
+    <net code="217" name="unconnected-(J15H-GPIO10-Pad212)" class="Default">
+      <node ref="J15" pin="212" pinfunction="GPIO10_212" pintype="passive+no_connect"/>
+    </net>
+    <net code="218" name="unconnected-(J15H-GPIO11/CLK-Pad216)" class="Default">
+      <node ref="J15" pin="216" pinfunction="GPIO11/CLK_216" pintype="passive+no_connect"/>
+    </net>
+    <net code="219" name="unconnected-(J15H-GPIO12/PWM-Pad218)" class="Default">
+      <node ref="J15" pin="218" pinfunction="GPIO12/PWM_218" pintype="passive+no_connect"/>
+    </net>
+    <net code="220" name="unconnected-(J15H-GPIO13/PWM-Pad228)" class="Default">
+      <node ref="J15" pin="228" pinfunction="GPIO13/PWM_228" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

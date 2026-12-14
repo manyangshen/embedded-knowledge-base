@@ -1,0 +1,8 @@
+?? evidence/step3-joint-search/__pycache__/
+?? evidence/step3-pcie-source-audit-20261203/__pycache__/
+?? evidence/step3-tx-routing-20261203/__pycache__/
+?? logs/
+?? product/jetson-carrier-v1/CLEAN_SHEET_IN_PROGRESS/carrier-clean-sheet.kicad_prl
+?? software/__pycache__/
+?? software/tests/__pycache__/
+?? work/
