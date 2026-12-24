@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""对照两次 QEMU 启动，或只核对已保存的串口记录。"""
+"""对照 QEMU 启动与运行中热插拔，或只核对已保存的串口记录。"""
 import argparse
+import json
 import lzma
 from pathlib import Path
 import re
@@ -8,9 +9,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 # This runs as PID 1 only inside the guest. Its root is the initramfs, not vda.
-INIT = r'''#!/bin/busybox sh
+INIT_COMMON = r'''#!/bin/busybox sh
 set -eu
 [ "$$" = 1 ] || exit 2
 bb=/bin/busybox
@@ -42,12 +44,97 @@ observe() {
     fi
     echo "OBS $1 bus=$bus module=$module driver=$driver sys=$sys fs=$fs node=$node"
 }
-observe initial
+'''
+
+INIT = INIT_COMMON + r'''observe initial
 $bb insmod /virtio_blk.ko
 observe loaded
 $bb mount -t devtmpfs devtmpfs /dev
 observe mounted
 echo 'END virtio'
+$bb poweroff -f
+'''
+
+
+HOTPLUG_INIT = INIT_COMMON + r'''$bb mount -t devtmpfs devtmpfs /dev
+$bb ln -s busybox /bin/sh
+mods=/lib/modules/$($bb uname -r)
+$bb mkdir -p "$mods" /etc
+$bb mv /virtio_blk.ko "$mods/"
+$bb depmod -a
+mode=$($bb cat /proc/cmdline)
+mode=${mode##*lab=}
+
+# A completed file signals that the rule has finished, even on loader failure.
+echo '$MODALIAS=virtio:d00000002.* 0:0 660 @/bin/sh /action' >/etc/mdev.conf
+$bb cat >/action <<'RULE'
+set -eu
+bb=/bin/busybox
+status=skipped
+if [ ! -e /skip ]; then
+    status=0
+    $bb modprobe "$MODALIAS" 2>/loader.log || status=$?
+fi
+echo "EVENT action=$ACTION bus=${DEVPATH##*/} alias=$MODALIAS modprobe=$status" >/pending
+$bb mv /pending /event
+RULE
+
+check_index() {
+    dep=0
+    if [ -r "$mods/modules.dep" ]; then dep=1; fi
+    [ -s "$mods/virtio_blk.ko" ] && [ -s "$mods/modules.alias" ] || exit 4
+    echo "INDEX ko=1 alias=1 dep=$dep"
+}
+case "$mode" in
+    scan) $bb mdev -s ;;
+    listen) $bb touch /skip; $bb mdev -d ;;
+    missing) $bb rm "$mods/modules.dep"; $bb mdev -d ;;
+    load) $bb mdev -d ;;
+    *) exit 5 ;;
+esac
+check_index
+observe initial
+helper=0
+if [ -e /proc/sys/kernel/hotplug ]; then helper=1; fi
+echo "READY add helper=$helper"
+while :; do
+    for path in /sys/bus/virtio/devices/virtio*; do
+        [ -r "$path/modalias" ] || continue
+        alias=$($bb cat "$path/modalias")
+        case "$alias" in virtio:d00000002*) break 2 ;; esac
+    done
+    $bb sleep 0.1
+done
+echo "ALIAS bus=${path##*/} alias=$alias"
+if [ "$mode" = scan ]; then
+    $bb mdev -s
+    [ ! -e /event ]
+    echo 'SCAN again'
+else
+    while [ ! -s /event ]; do $bb sleep 0.1; done
+    $bb cat /event
+    if [ -s /loader.log ]; then $bb cat /loader.log; fi
+fi
+observe inserted
+if [ "$mode" != load ]; then
+    if [ "$mode" = missing ]; then
+        $bb depmod -a
+        check_index
+    fi
+    $bb modprobe "$alias"
+    observe manual
+else
+    echo 'READY remove'
+    while [ -L "$path" ] || [ -b /dev/vda ]; do $bb sleep 0.1; done
+    observe removed
+    $bb touch /skip
+    $bb rm /event
+    echo 'READY reinsert'
+    while [ ! -s /event ] || [ ! -b /dev/vda ]; do $bb sleep 0.1; done
+    $bb cat /event
+    observe reinserted
+fi
+echo 'END hotplug'
 $bb poweroff -f
 '''
 
@@ -82,12 +169,12 @@ def verify(log):
     return number
 
 
-def build_initramfs(root, busybox, module):
+def build_initramfs(root, busybox, module, init=INIT):
     for dirname in ('bin', 'sys', 'dev', 'proc'):
         (root / dirname).mkdir()
     shutil.copyfile(busybox, root / 'bin/busybox')
     (root / 'bin/busybox').chmod(0o755)
-    (root / 'init').write_text(INIT, encoding='ascii')
+    (root / 'init').write_text(init, encoding='ascii')
     (root / 'init').chmod(0o755)
     opener = lzma.open if module.name.endswith('.xz') else open
     with opener(module, 'rb') as src, (root / 'virtio_blk.ko').open('wb') as out:
@@ -98,17 +185,131 @@ def build_initramfs(root, busybox, module):
                        input=files, cwd=root, stdout=archive, check=True)
 
 
+HOTPLUG_MODES = ('scan', 'listen', 'missing', 'load')
+
+
+def verify_hotplug(log):
+    """Check each boot, device identity and transition. No QMP or guest is needed."""
+    if 'Kernel panic' in log:
+        raise ValueError('客体内核 panic，热插拔记录不完整')
+    tags = ('RUN ', 'GUEST ', 'INDEX ', 'OBS ', 'READY ', 'ALIAS ', 'EVENT ', 'SCAN ', 'modprobe:', 'END ')
+    rows = iter(row for row in log.splitlines() if row.startswith(tags))
+
+    def take(pattern):
+        row = next(rows, '')
+        match = re.fullmatch(pattern, row)
+        if not match:
+            raise ValueError(f'{mode} 组记录缺失或不符，预期 {pattern.split()[0]}，实际 {row or "记录结束"}')
+        return match.groups()
+
+    def bound(stage, bus):
+        take(rf'OBS {stage} bus={bus} module=1 driver=virtio_blk sys=(\d+:\d+) fs=devtmpfs node=\1')
+
+    kernel = alias = None
+    for mode in HOTPLUG_MODES:
+        take(f'RUN hotplug={mode}')
+        version, = take(r'GUEST kernel=(\S+)')
+        take(f'INDEX ko=1 alias=1 dep={int(mode != "missing")}')
+        take('OBS initial bus=none module=0 driver=none sys=none fs=devtmpfs node=none')
+        take('READY add helper=0')
+        bus, device = take(r'ALIAS bus=(virtio\d+) alias=(virtio:d00000002v[0-9a-fA-F]{8})')
+        if kernel is None:
+            kernel, alias = version, device
+        if (kernel, alias) != (version, device):
+            raise ValueError('四组应使用同一内核版本和同一类虚拟盘')
+        if mode == 'scan':
+            take('SCAN again')
+        else:
+            status = {'listen': 'skipped', 'missing': '1', 'load': '0'}[mode]
+            take(f'EVENT action=add bus={bus} alias={alias} modprobe={status}')
+            if mode == 'missing':
+                take(r"modprobe: can't open 'modules\.dep': No such file or directory")
+        if mode == 'load':
+            bound('inserted', bus)
+            take('READY remove')
+            take('OBS removed bus=none module=1 driver=none sys=none fs=devtmpfs node=none')
+            take('READY reinsert')
+            new_bus, = take(rf'EVENT action=add bus=(virtio\d+) alias={alias} modprobe=skipped')
+            bound('reinserted', new_bus)
+        else:
+            take(f'OBS inserted bus={bus} module=0 driver=none sys=none fs=devtmpfs node=none')
+            if mode == 'missing':
+                take('INDEX ko=1 alias=1 dep=1')
+            bound('manual', bus)
+        take('END hotplug')
+    if next(rows, None) is not None:
+        raise ValueError('存在重复或多余的热插拔记录')
+
+
+def hotplug_run(base, root, mode):
+    """Wait for guest milestones before sending QMP commands over private pipes."""
+    serial = root / f'{mode}.log'
+    qmp = root / f'{mode}.jsonl'
+    cmd = base + ['-serial', f'file:{serial.name}', '-qmp', 'stdio',
+                  '-append', f'console=ttyS0 panic=1 loglevel=4 lab={mode}',
+                  '-blockdev', 'driver=raw,node-name=labdisk,file.driver=file,'
+                               'file.filename=disk.img,read-only=on']
+    steps = [('READY add helper=', 'device_add', dict(driver='virtio-blk-pci', drive='labdisk', id='first'))]
+    if mode == 'load':
+        steps.extend([('READY remove', 'device_del', dict(id='first')),
+                      ('READY reinsert', 'device_add', dict(driver='virtio-blk-pci', drive='labdisk', id='second'))])
+    replies = []
+    with qmp.open('wb') as output, subprocess.Popen(cmd, cwd=root, stdin=subprocess.PIPE, stdout=output) as proc:
+        def send(command, params):
+            data = json.dumps({'execute': command, 'arguments': params})
+            proc.stdin.write((data + '\n').encode())
+            proc.stdin.flush()
+
+        deadline = time.monotonic() + 90
+        try:
+            send('qmp_capabilities', {})
+            while proc.poll() is None:
+                if time.monotonic() >= deadline:
+                    raise ValueError(f'{mode} 组等待超过 90 秒，请查最后一条串口记录与热插拔支持')
+                # Read only complete replies. device_del acknowledges the request
+                # before ACPI unplug completes. Wait for the matching device event.
+                lines = qmp.read_bytes().split(b'\n')[:-1]
+                for line in lines[len(replies):]:
+                    reply = json.loads(line)
+                    if 'error' in reply:
+                        raise ValueError(f"QMP 命令失败：{reply['error']}")
+                    replies.append(reply)
+                if steps and serial.exists():
+                    marker, command, params = steps[0]
+                    deleted = any(r.get('event') == 'DEVICE_DELETED' and
+                                  r.get('data', {}).get('device') == 'first' for r in replies)
+                    if (marker != 'READY reinsert' or deleted) and marker.encode() in serial.read_bytes():
+                        send(command, params)
+                        steps.pop(0)
+                time.sleep(0.05)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+            log = serial.read_text(errors='replace') if serial.exists() else ''
+            print(log, end='' if log.endswith('\n') else '\n', flush=True)
+    if proc.returncode or steps:
+        raise ValueError(f'{mode} 组未完成热插拔，QEMU 退出码 {proc.returncode}')
+    return log
+
+
 def boot(args):
     logs = []
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
-        build_initramfs(root, args.busybox, args.module)
+        build_initramfs(root, args.busybox, args.module, HOTPLUG_INIT if args.hotplug else INIT)
         with (root / 'disk.img').open('wb') as disk:
             disk.truncate(1024 * 1024)
         base = [args.qemu, '-machine', 'pc', '-accel', 'tcg', '-m', '384M', '-nodefaults',
-                '-display', 'none', '-monitor', 'none', '-serial', 'stdio', '-nic', 'none',
-                '-no-reboot', '-kernel', str(args.kernel.resolve()), '-initrd', 'root.cpio',
-                '-append', 'console=ttyS0 panic=1 loglevel=4']
+                '-display', 'none', '-nic', 'none', '-no-reboot',
+                '-kernel', str(args.kernel.resolve()), '-initrd', 'root.cpio']
+        if args.hotplug:
+            for mode in HOTPLUG_MODES:
+                marker = f'RUN hotplug={mode}\n'
+                print(marker, end='', flush=True)
+                logs.append(marker + hotplug_run(base, root, mode))
+            return '\n'.join(logs)
+        base += ['-monitor', 'none', '-serial', 'stdio', '-append', 'console=ttyS0 panic=1 loglevel=4']
         for mode in ('off', 'on'):
             drive = ['-drive', 'file=disk.img,format=raw,if=virtio,readonly=on'] if mode == 'on' else []
             marker = f'RUN disk={mode}\n'
@@ -134,6 +335,7 @@ def main():
     parser.add_argument('--module', type=Path, help='与客体内核配套的 virtio_blk.ko 或 .ko.xz')
     parser.add_argument('--busybox', type=Path, help='静态链接的 x86-64 BusyBox')
     parser.add_argument('--qemu', default='qemu-system-x86_64', help='QEMU 命令名或绝对路径')
+    parser.add_argument('--hotplug', action='store_true', help='运行或核对四组 BusyBox mdev 热插拔实验')
     args = parser.parse_args()
     if args.kernel and not (args.module and args.busybox):
         parser.error('--kernel 需要同时指定 --module 和 --busybox')
@@ -145,7 +347,11 @@ def main():
             label = '记录核对通过（未启动虚拟机）'
         else:
             log = boot(args)
-            label = '两次 QEMU 启动通过'
+            label = '四次 QEMU 启动通过' if args.hotplug else '两次 QEMU 启动通过'
+        if args.hotplug:
+            verify_hotplug(log)
+            print(f'{label}。已核对扫描、监听、索引缺失与按别名加载，以及拔盘和重插。', file=sys.stderr)
+            return 0
         number = verify(log)
     except (OSError, EOFError, ValueError, lzma.LZMAError, subprocess.CalledProcessError) as exc:
         print(f'实验未通过。{exc}', file=sys.stderr)

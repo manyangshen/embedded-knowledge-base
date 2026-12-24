@@ -4,7 +4,7 @@ import subprocess
 import sys
 import unittest
 
-from tools.qemu_virtio_lab import verify
+from tools.qemu_virtio_lab import verify, verify_hotplug
 
 ROOT = Path(__file__).resolve().parents[2]
 TRACE = ROOT / 'tools/data/qemu-virtio.txt'
@@ -49,3 +49,55 @@ class VirtioTraceTests(unittest.TestCase):
         for trace in ('', 'reboot: Power down\n', self.log.split('RUN disk=on')[0]):
             with self.assertRaises(ValueError):
                 verify(trace)
+
+
+class HotplugTraceTests(unittest.TestCase):
+    trace = ROOT / 'tools/data/qemu-virtio-hotplug.txt'
+    log = trace.read_text(encoding='utf-8')
+
+    def test_replay_does_not_require_qemu(self):
+        result = subprocess.run([sys.executable, 'tools/qemu_virtio_lab.py', '--hotplug',
+                                 '--replay', str(self.trace), '--qemu', 'no-such-qemu'],
+                                cwd=ROOT, check=True, text=True, capture_output=True)
+        self.assertIn('未启动虚拟机', result.stderr)
+        self.assertIn('重插', result.stderr)
+        with self.assertRaises(ValueError):
+            verify_hotplug(TRACE.read_text(encoding='utf-8'))
+        with self.assertRaises(ValueError):
+            verify(self.log)
+
+    def test_replug_can_change_bus_and_number(self):
+        before, after = self.log.split('READY reinsert\n')
+        verify_hotplug(before + 'READY reinsert\n' + after.replace('virtio0', 'virtio14')
+                       .replace('254:0', '252:16'))
+
+    def test_incomplete_or_mixed_runs_fail(self):
+        for row in self.log.splitlines(keepends=True):
+            if row.startswith('['):
+                continue
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                verify_hotplug(self.log.replace(row, '', 1))
+        for trace in [self.log + 'END hotplug\n', self.log + 'Kernel panic',
+                      self.log.replace('READY remove', 'READY reinsert'),
+                      self.log.replace('SCAN again', 'SCAN again\nSCAN again')]:
+            with self.assertRaises(ValueError):
+                verify_hotplug(trace)
+
+    def test_event_is_not_binding_and_unplug_is_not_unloading(self):
+        for old, new in [
+            ('GUEST kernel=', 'GUEST kernel=other-'),
+            ('READY add helper=0', 'READY add helper=1'),
+            ('INDEX ko=1 alias=1 dep=0', 'INDEX ko=0 alias=1 dep=0'),
+            ('EVENT action=add bus=virtio0', 'EVENT action=remove bus=virtio0'),
+            ('EVENT action=add bus=virtio0', 'EVENT action=add bus=virtio8'),
+            ('v00001AF4 modprobe=1', 'v00001234 modprobe=1'),
+            ('modprobe=skipped', 'modprobe=0'),
+            ('modprobe=1', 'modprobe=skipped'),
+            ('driver=virtio_blk', 'driver=none'),
+            ('node=254:0', 'node=254:1'),
+            ('removed bus=none module=1', 'removed bus=none module=0'),
+            ('reinserted bus=virtio0', 'reinserted bus=virtio1'),
+        ]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                self.assertIn(old, self.log)
+                verify_hotplug(self.log.replace(old, new, 1))
