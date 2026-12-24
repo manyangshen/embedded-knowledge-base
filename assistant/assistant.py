@@ -625,7 +625,15 @@ def analyze_input(text, input_format):
         if not rows or any(None in row or None in row.values() for row in rows):
             raise ValueError('CSV 需要至少一行且每行列数必须与表头一致。')
         required = {'firmware', 'hardware', 'observed', 'returns', 'window_start', 'window_end'}
-        if required.issubset(fields):
+        from tools import current_trace
+        if set(fields) == set(current_trace.FIELDS):
+            duration, charge, _ = current_trace.analyze(rows)
+            print('引用位置：docs/problems/battery-standby-current.md / 唤醒脉冲和平均电流')
+            print('适用条件：同一测点连续记录，时间单位 µs，电流为区间均值 µA。')
+            print('当前判断：' + current_trace.summary(duration, charge))
+            print('仍缺的证据：证据不足以推算续航。请确认完整周期、供电路径、仪表带宽和量程切换。')
+            print('成本最低的下一次验证：保持负载不变，改变采样相位或提高带宽和采样率，对比每周期电荷。')
+        elif required.issubset(fields):
             from tools.repair_groups import analyze_rows
             window, groups, totals = analyze_rows(rows)
             print('引用位置：docs/decisions/repair-analysis.md / 示例记录（合成数据）；docs/problems/production-intermittent-fault.md / 分支判据')
