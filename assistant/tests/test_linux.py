@@ -101,6 +101,7 @@ class LinuxSearchTests(unittest.TestCase):
             ('deferred probe pending', 'deferred probe pending 与设备树匹配'),
             ('[   13.267451] platform kb-keys: deferred probe pending: gpio-keys: failed to get gpio',
              'deferred probe pending 与设备树匹配'),
+            ('Buildroot start-qemu.sh 找不到', 'Buildroot 找不到 start-qemu.sh 怎么排查'),
             ('Waiting for root device', 'Buildroot 串口登录'),
             ('cannot use stdio by multiple character devices', 'Buildroot 串口登录'),
         ]:

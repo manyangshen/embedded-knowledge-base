@@ -172,6 +172,39 @@ grep -E '^CONFIG_(VIRTIO_PCI|VIRTIO_BLK|SERIAL_8250_CONSOLE|DEVTMPFS|EXT4_FS)=' 
 
 只有构建成功并确认 `output/images/bzImage`、`rootfs.ext2` 和 `start-qemu.sh` 均由这次构建生成，才进入下一步。
 
+### Buildroot 找不到 start-qemu.sh 怎么排查
+
+先分清缺的是镜像还是启动脚本。`bzImage` 和 `rootfs.ext2` 存在，仍可能没有 `start-qemu.sh`。反过来，旧目录里留着一个脚本，也不能证明本轮已经更新了它。
+
+在 Buildroot 2024.02.11 的源码根目录做下面的主机实验。不编译、不启动 QEMU，只在新目录里单独运行[镜像后处理脚本](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/post-image.sh)。两份配置内容相同，只有文件名不同。
+
+```sh
+(
+  set -eu
+  lab=$(mktemp -d)
+  echo "lab=$lab"
+  export HOST_DIR="$lab/host"
+  cp configs/qemu_x86_64_defconfig "$lab/lab_defconfig"
+  for cfg in configs/qemu_x86_64_defconfig "$lab/lab_defconfig"; do
+    export BINARIES_DIR="$lab/${cfg##*/}.images"
+    mkdir "$BINARIES_DIR"
+    bash board/qemu/post-image.sh "$BINARIES_DIR" "$cfg"
+    echo "${cfg##*/} rc=$?"
+    if test -x "$BINARIES_DIR/start-qemu.sh"; then
+      grep '^exec ' "$BINARIES_DIR/start-qemu.sh"
+    else
+      echo 'start-qemu.sh absent'
+    fi
+  done
+)
+```
+
+实测两个调用都返回 0。原名组生成了调用 `qemu-system-x86_64` 的脚本，改名组输出 `start-qemu.sh absent`。这里没有构建镜像，不能直接运行实验生成的脚本。
+
+原因在于[默认配置](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/configs/qemu_x86_64_defconfig)把 `$(BR2_DEFCONFIG)` 作为参数传给后处理脚本。脚本取路径的文件名，在 `board/qemu/*/readme.txt` 里按行尾标记查启动命令。本例命中的是 `# qemu_x86_64_defconfig`。找不到命令时它直接成功退出。
+
+回到实际构建，先看最后一次 make 的退出状态和本次输出目录。若镜像齐全，核对该目录的 `.config` 中 `BR2_DEFCONFIG`、`BR2_ROOTFS_POST_IMAGE_SCRIPT`、`BR2_ROOTFS_POST_SCRIPT_ARGS`，再查构建日志是否执行了后处理。沿用原板型做实验时，可在新目录从原名 defconfig 开始，再改输出目录内的配置。自定义板型要核对内核、驱动、盘和串口参数，不能仅把旧脚本复制过去。
+
 ## Buildroot 串口登录
 
 固定版本的[原始命令](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/x86_64/readme.txt)使用图形窗口和串口，说明中将登录提示放在图形窗口。若只有终端，优先在 Buildroot 根目录运行生成的[启动脚本](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/start-qemu.sh.in)。
