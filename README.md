@@ -14,7 +14,7 @@ versions: [{"component": "目标硬件和软件", "scope": "未知"}]
 sources: [{"location": "README.md", "note": "原文定位；不代表独立验证证据"}]
 verification_level: simulated
 verification: {"status": "待复核", "basis": "主机运行 README 排障模拟，证据见 docs/stage19-host-verification.md；仅覆盖模拟输入"}
-updated: "2026-12-02"
+updated: "2026-12-24"
 relations: []
 ---
 # 嵌入式学习与求职知识库
@@ -27,6 +27,13 @@ relations: []
 | [我带着故障来](docs/diagnosis/README.md) | 按症状选择诊断路径，或将日志交给[助理](assistant/README.md#分析日志配置或表格)。 |
 | [我要比较方案](docs/decisions/uart-buffer-budget.md) | 用 UART 可写空间预算比较缓冲方案，并核对模型假设。 |
 | [我要验证发版](workflows/firmware-release.md) | 依据发布工作流检查候选镜像、升级、回滚及证据。 |
+
+## 没有开发板也能先排一次故障
+
+- [串口丢了第 43 帧](docs/problems/uart-layer-loss.md#uart-的-ore-和队列满怎么区分)。比较三个窗口，找出哪一处记录能证明帧在入队时被拒绝。
+- [I2C 读到最后一个字节出现 NACK](docs/problems/i2c-speedup-read-errors.md#i2c-最后一个字节的-nack-是谁发的)。对比第 18、27、45 拍，判断谁在应答，何时需要继续排查。
+
+有 Python 3 就能运行这两组[助理练习](assistant/README.md#通信取证练习)。想离线查资料，在仓库根目录运行 `python3 tools/build_site.py --offline`，再打开 `site/index.html`。构建会重新生成 `site/`。在搜索框用空格分开关键词，如 `UART ORE 队列满`，点结果可直接进入小节。结果旁的证据标签描述该文档已有的验证范围，具体限制见正文。
 
 ## 三条学习路径
 

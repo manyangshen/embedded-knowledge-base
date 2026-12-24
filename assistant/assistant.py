@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if __name__ == '__main__':
+    sys.path.insert(0, str(ROOT))
 WORD = re.compile(r'[a-z0-9_]+|[\u3400-\u9fff]+', re.I)
 HEADING = re.compile(r'^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$')
 
@@ -42,7 +44,7 @@ def metadata(text):
                     data[active] = [scalar(x) for x in next(csv.reader([value[1:-1]], skipinitialspace=True)) if x.strip()]
                 else:
                     data[active] = []
-            elif active in ('id', 'title', 'content_form', 'depth', 'verification_status'):
+            elif active in ('id', 'title', 'content_form', 'depth', 'verification_level', 'verification_status'):
                 data[active] = scalar(value)
             elif active == 'verification':
                 status = re.search(r'["\']?status["\']?\s*:\s*(["\']?)([^,}\"\']+)\1', value)
@@ -82,35 +84,44 @@ def sections(body):
     return result
 
 
+def document_metadata(path, text):
+    """CLI 和站点共用同一份文档或 Skill 元数据。"""
+    relative = path.relative_to(ROOT)
+    meta, body = metadata(text)
+    if len(relative.parts) == 3 and relative.parts[0] == 'skills' and path.name == 'SKILL.md':
+        manifest = path.with_name('kb-manifest.json')
+        if manifest.is_file():
+            data = json.loads(manifest.read_text(encoding='utf-8'))
+            for key in ('id', 'title', 'aliases', 'keywords', 'platforms', 'content_form', 'depth', 'verification_level'):
+                if key in data:
+                    meta[key] = data[key]
+            if isinstance(data.get('verification'), dict) and data['verification'].get('status'):
+                meta['status'] = data['verification']['status']
+    return meta, body
+
+
+def searchable(relative):
+    """公开题集和维护批次日志可按链接查阅，不参与读者检索。"""
+    return relative.parts[0] != 'eval' and not (
+        relative.parts[0] == 'docs' and relative.name.startswith('batch-log-'))
+
+
 def index():
     paths = []
     for directory, dirs, files in os.walk(ROOT):
         relative_dir = Path(directory).relative_to(ROOT)
         dirs[:] = [d for d in dirs if d not in {'.git', '.venv', 'node_modules', '__pycache__'}
-                   and not (relative_dir == Path('.') and d == 'eval')]
+                   and not (relative_dir == Path('.') and d in {'eval', 'site'})]
         paths.extend(Path(directory) / name for name in files if name.endswith('.md'))
     for path in sorted(paths):
-        # 评测题、批次日志及运行记录不是知识文档，也不能作为检索答案。
-        relative = path.relative_to(ROOT)
-        if (relative.parts[0] == 'eval' or
-                (relative.parts[0] == 'docs' and path.name.startswith('batch-log-')) or
-                any(part in {'.git', '.venv', 'node_modules', '__pycache__'} for part in path.parts)):
+        if not searchable(path.relative_to(ROOT)):
             continue
         try:
             text = path.read_text(encoding='utf-8')
         except (OSError, UnicodeError) as exc:
             print(f'无法读取 {path.relative_to(ROOT)}：{exc}', file=sys.stderr)
             continue
-        meta, body = metadata(text)
-        if len(relative.parts) == 3 and relative.parts[0] == 'skills' and path.name == 'SKILL.md':
-            manifest = path.with_name('kb-manifest.json')
-            if manifest.is_file():
-                data = json.loads(manifest.read_text(encoding='utf-8'))
-                for key in ('id', 'title', 'aliases', 'keywords', 'platforms', 'content_form', 'depth'):
-                    if key in data:
-                        meta[key] = data[key]
-                if isinstance(data.get('verification'), dict) and data['verification'].get('status'):
-                    meta['status'] = data['verification']['status']
+        meta, body = document_metadata(path, text)
         parts = sections(body)
         title = meta.get('title') or next((h for h, _ in parts if h != '文首'), path.stem)
         yield path.relative_to(ROOT), meta, title, parts
@@ -321,7 +332,8 @@ def search(query, top, documents):
     bigrams = list(dict.fromkeys(t[i:i+2] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-1)))
     trigrams = {t[i:i+3] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-2)}
     learning_query = bool(re.search(r'零基础|入门|怎么学|如何学|学习路径|从零开始', query))
-    fault_query = not learning_query and bool(re.search(r'错误|报错|异常|失败|不对|降不下来|没电|偶尔.{0,5}坏|不[了足起]|不出来|不工作|没有|找不到|没(?:有)?绑定|掉线|断连|发不出去|偶尔|偶发|卡住|拖住|拖慢|总被|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|先查|怎么判断|如何判断|迟到|抖动|先看哪一层|先查哪一层|从哪一层|旧数据|旧值|旧半区|上一(?:个)?半区|上一包|上一帧|前一帧|上帧|上一次.{0,6}(?:数据|序号|内容)|发热|发烫|过热|毛刺|尖峰|窄脉冲|拉低.{0,6}不释放|一直.{0,4}低|唤醒推迟|probe\s*(?:推迟|延迟|deferred)|中间.{0,8}任务.{0,6}(?:在跑|运行)|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
+    fault_query = not learning_query and bool(re.search(r'超时|错误|报错|异常|失败|不对|降不下来|没电|偶尔.{0,5}坏|不[了足起]|不出来|不工作|没有|找不到|没(?:有)?绑定|掉线|断连|发不出去|偶尔|偶发|卡住|拖住|拖慢|总被|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|先查|怎么判断|如何判断|迟到|抖动|先看哪一层|先查哪一层|从哪一层|旧数据|旧值|旧半区|上一(?:个)?半区|上一包|上一帧|前一帧|上帧|上一次.{0,6}(?:数据|序号|内容)|发热|发烫|过热|毛刺|尖峰|窄脉冲|拉低.{0,6}不释放|一直.{0,4}低|唤醒推迟|probe\s*(?:推迟|延迟|deferred)|中间.{0,8}任务.{0,6}(?:在跑|运行)|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
+    identifiers = {term for term in original if re.fullmatch(r'[a-z][a-z0-9_]{2,}', term)}
     # 症状与判据的主题须同时匹配，避免把无关的热门标题普遍抬高。
     symptom_topics = [
         (r'关中断|临界区|迟到|抖动|唤醒推迟', r'关中断|临界区'),
@@ -358,8 +370,10 @@ def search(query, top, documents):
             branch_evidence = (fault_query and path.as_posix().startswith('docs/problems/')
                                and '分支判据' in heading and not forbidden and not suffixes
                                and branch_matches(query, text, exact_keywords, terms, expanded))
-            score = (3 * len(hits) + min(len(grams), 8) + 3 * len(term_hits(heading, terms))
-                     + min(4 * len(heading_core), 8) + min(len(body_core), 3))
+            score = 3 * len(hits) + min(len(grams), 8) + min(len(body_core), 3)
+            # 文档名已在整页计分，长问句不能再靠同名一级标题压过正文小节。
+            if heading != title or query.strip().lower() == title.lower():
+                score += 3 * len(term_hits(heading, terms)) + min(4 * len(heading_core), 8)
             if forbidden and score:
                 if any(tool in heading for tool in forbidden) or ('仪器' in forbidden and re.search(TOOL_PATTERN, heading)):
                     score -= 35
@@ -414,6 +428,12 @@ def search(query, top, documents):
         if ranked_sections:
             score += min(ranked_sections[0][0], 20)
             score += min(sum(min(section[0], 4) for section in ranked_sections[1:]), 4)
+            # 小节加分有上限。保留原问明确提到的标识符和同一小节的连续中文证据，
+            # 避免只凭“失败”“连接”等常用词和内容类型把不相关的故障排到前面。
+            _, best_heading, best_hits, _ = ranked_sections[0]
+            score += 12 * min(len(identifiers.intersection(best_hits)), 2)
+            best_text = next(text for heading, text in parts if heading == best_heading)
+            score += 3 * min(sum(gram in best_text for gram in trigrams), 6)
         # 标题中的连续中文片段比正文中分散的二元组更能体现主题。
         title_grams = {b for b in bigrams if b in title}
         score += 4 * min(len(title_grams), 5)
@@ -539,10 +559,45 @@ def stack_analysis(input_path, output_path, limit):
     return 0
 
 
+def analyze_uart(text):
+    from docs.problems.uart_layer_diag import FIELDS, findings, next_probe, parse_counts
+
+    counts = parse_counts(text)
+    clues = list(findings(counts))
+    missing = [key for key in FIELDS if key not in counts]
+    print('引用位置：docs/problems/uart-layer-loss.md / UART 的 ORE 和队列满怎么区分 / 分层观测')
+    print('适用条件：同一接收链路、同一窗口内的非负整数增量。事件数不能换算成丢失字节数。')
+    print('当前判断：' + (''.join(obs for obs, _ in clues) or '现有计数未定位丢失层。'))
+    if 'sequence_gaps' in counts:
+        print(f'  序号缺口 {counts["sequence_gaps"]} 帧。')
+    if missing:
+        print('  未采集或未知（不能按零处理）：' + '、'.join(missing))
+    print('仍缺的证据：证据不足以确定根因。需核实计数器启用、回绕和复位，按时间与序号对齐首个缺口。')
+    print('成本最低的下一次验证：' + (''.join(step for _, step in clues) if clues else next_probe(counts)))
+
+
+def analyze_i2c(text):
+    from docs.problems.i2c_ack import analyze_trace
+
+    segments = analyze_trace(text)
+    print('引用位置：docs/problems/i2c-speedup-read-errors.md / I2C 最后一个字节的 NACK 是谁发的')
+    print('适用条件：单主机、普通七位地址。拍号从 S 后第一个地址位起连续计数，Sr 不清零。')
+    print('当前判断：')
+    for observation, _ in segments:
+        print('  ' + observation)
+    print('仍缺的证据：解码记录证据不足以判断电气裕量和根因，还需预期帧长、器件手册及原始 SDA/SCL 波形。')
+    checks = dict.fromkeys(check for _, check in segments)
+    print('成本最低的下一次验证：' + ''.join(checks))
+
+
 def analyze_input(text, input_format):
     """Conservative, bounded triage for supplied evidence, never a root-cause oracle."""
     if not text.strip():
-        raise ValueError('输入为空；请提供原始文本或 CSV。')
+        raise ValueError('输入为空，请按所选格式提供证据。')
+    if input_format == 'uart':
+        return analyze_uart(text)
+    if input_format == 'i2c':
+        return analyze_i2c(text)
     if input_format == 'csv':
         reader = csv.DictReader(io.StringIO(text, newline=''), strict=True)
         fields = reader.fieldnames
@@ -553,7 +608,6 @@ def analyze_input(text, input_format):
             raise ValueError('CSV 需要至少一行且每行列数必须与表头一致。')
         required = {'firmware', 'hardware', 'observed', 'returns', 'window_start', 'window_end'}
         if required.issubset(fields):
-            sys.path.insert(0, str(ROOT))
             from tools.repair_groups import analyze_rows
             window, groups, totals = analyze_rows(rows)
             print('引用位置：docs/decisions/repair-analysis.md / 示例记录（合成数据）；docs/problems/production-intermittent-fault.md / 分支判据')
@@ -605,9 +659,10 @@ def main():
     find = sub.add_parser('search', help='关键词检索')
     find.add_argument('query', help='查询文本')
     find.add_argument('--top', type=positive, default=5, help='最多返回条数，默认 5')
-    triage = sub.add_parser('analyze', help='分析日志、配置片段或 CSV（文件或标准输入）')
+    triage = sub.add_parser('analyze', help='分析文本、CSV、UART 计数或 I2C 事务')
     triage.add_argument('--input', default='-', help='UTF-8 文件；- 或省略表示标准输入')
-    triage.add_argument('--format', choices=('text', 'csv'), default='text', help='输入格式，默认 text')
+    triage.add_argument('--format', choices=('text', 'csv', 'uart', 'i2c'), default='text',
+                        help='默认 text。uart 为单窗口计数 JSON，i2c 为 S 到 P 的单笔解码记录')
     sub.add_parser('demo-troubleshoot', help='串口丢字节多轮排障演示')
     tool = sub.add_parser('tool', help='执行工具')
     tool_sub = tool.add_subparsers(dest='tool', required=True)

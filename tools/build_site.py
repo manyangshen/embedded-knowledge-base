@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the knowledge base as a static site, using only the standard library."""
+import argparse
 import html
 from html.parser import HTMLParser
 import json
@@ -11,9 +12,11 @@ import sys
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from assistant.assistant import document_metadata, searchable
+
 SITE = ROOT / 'site'
 EXCLUDED_DIRS = {'.git', 'site', '__pycache__', 'node_modules', '.venv', '.agents', '.codex'}
-EXCLUDED_FILE = Path('eval/holdout-corrected-results-2026-12-03.md')
 INLINE = re.compile(r'(`+)(.+?)\1|(!?)\[([^\]]+)\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+["\'][^)]*["\'])?\s*\)|\*\*(.+?)\*\*|(?<!\*)\*([^*]+)\*')
 HEADING = re.compile(r'^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$')
 LIST = re.compile(r'^\s*(?:([-+*])|(\d+)[.)])\s+(.+)$')
@@ -25,7 +28,7 @@ def excluded(path):
     except ValueError:
         return True
     return (any(part in EXCLUDED_DIRS for part in rel.parts)
-            or rel.parts[:2] == ('eval', 'holdout') or rel == EXCLUDED_FILE)
+            or (len(rel.parts) >= 2 and rel.parts[0] == 'eval' and rel.parts[1].startswith('holdout')))
 
 
 def source_files():
@@ -212,27 +215,72 @@ STYLE = '''
 * { box-sizing: border-box; } body { margin: 0; } .site-header { background: #12334a; color: white; padding: 1rem max(1rem, calc((100% - 1050px) / 2)); display: flex; justify-content: space-between; gap: 1rem; } .site-header a { color: white; text-decoration: none; font-weight: 700; }
 main { max-width: 1050px; margin: 1.5rem auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem); background: white; border-radius: 12px; } footer { text-align: center; color: #5a6875; padding: 1.5rem; } a { color: #075a93; overflow-wrap: anywhere; } a:hover { text-decoration-thickness: 2px; } h1, h2, h3 { line-height: 1.3; color: #14334b; } h2 { margin-top: 2em; } p, li { overflow-wrap: anywhere; } pre { overflow-x: auto; background: #102b3c; color: #ecf6ff; padding: 1rem; border-radius: 8px; line-height: 1.5; } code { font-family: ui-monospace, monospace; } :not(pre) > code { background: #edf2f6; padding: .1em .25em; border-radius: 3px; } .table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #cbd6df; text-align: left; vertical-align: top; padding: .5rem; } th { background: #eef5fa; } blockquote { border-left: 4px solid #6da8c8; margin-left: 0; padding-left: 1rem; } img { max-width: 100%; height: auto; } .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; } .card { display: block; border: 1px solid #d1dee7; border-radius: 10px; padding: 1rem; text-decoration: none; } .card strong { display: block; font-size: 1.1rem; } input { font: inherit; width: 100%; padding: .7rem; border: 1px solid #71899a; border-radius: 6px; } #results li { margin: .6rem 0; } @media (max-width: 600px) { main { margin: 0; border-radius: 0; } th, td { min-width: 8rem; } }
 '''
-SEARCH = '''<script>
-(async () => {
-  const field = document.getElementById('query'), results = document.getElementById('results'), status = document.getElementById('search-status');
-  try {
-    const response = await fetch('search-index.json');
-    if (!response.ok) throw new Error('index');
-    const pages = await response.json();
-    function search() {
-      const q = field.value.trim().toLocaleLowerCase(); results.replaceChildren();
-      if (!q) { status.textContent = '输入关键词搜索全文'; return; }
-      const found = pages.filter(page => (page.title + ' ' + page.text).toLocaleLowerCase().includes(q));
-      status.textContent = `找到 ${found.length} 个页面`;
-      for (const page of found.slice(0, 50)) {
-        const li = document.createElement('li'), a = document.createElement('a');
-        a.href = page.url; a.textContent = page.title; li.append(a); results.append(li);
-      }
+STYLE += """
+.examples { display: flex; gap: .5rem; flex-wrap: wrap; margin: .75rem 0; }
+.examples button, #results small { font: inherit; font-size: .88rem; border-radius: .45rem; padding: .15rem .5rem; }
+.examples button { background: #f0f7fc; color: #075a93; border: 1px solid #abc7de; min-height: 2.25rem; cursor: pointer; }
+.examples button:hover { background: #dceeff; }
+#results { list-style: none; padding: 0; }
+#results li { border-top: 1px solid #d1dee7; padding-top: .75rem; }
+#results a { font-weight: 600; }
+#results small { display: inline-block; background: #e9f3f1; color: #23504b; margin-left: .5rem; }
+#results p, #search-status { color: #45596d; margin: .35rem 0 1rem; font-size: .95rem; }
+:target { scroll-margin-top: 1rem; }
+"""
+
+SEARCH = '<script src="search.js"></script>'
+EVIDENCE = {
+    'simulated': '模拟或纸面走查', 'source-listed': '已列来源',
+    'host-compiled': '主机编译运行', 'host-tested': '主机测试',
+    'pending': '待验证',
+}
+
+
+class SearchSections(HTMLParser):
+    """Use the rendered IDs, including suffixes on duplicate headings."""
+
+    def __init__(self):
+        super().__init__()
+        self.sections = []
+        self.anchor = ''
+        self.label, self.body = [], []
+        self.in_heading = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
+            self.flush()
+            self.anchor = dict(attrs)['id']
+            self.in_heading = True
+        elif tag in ('td', 'th', 'li', 'p', 'pre', 'blockquote', 'summary'):
+            self.body.append(' ')
+
+    def handle_endtag(self, tag):
+        if tag in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
+            self.in_heading = False
+
+    def handle_data(self, data):
+        (self.label if self.in_heading else self.body).append(data)
+
+    def flush(self):
+        text = ' '.join(''.join(self.body).split())
+        if self.label or text:
+            self.sections.append({'id': self.anchor, 'heading': ''.join(self.label), 'text': text})
+        self.label, self.body = [], []
+
+
+def search_entry(source, output, text, title, body):
+    meta, _ = document_metadata(source, text)
+    parser = SearchSections()
+    parser.feed(body)
+    parser.close()
+    parser.flush()
+    return {
+        'title': meta.get('title') or title,
+        'url': quote(output.relative_to(SITE).as_posix(), safe='/'),
+        'aliases': meta.get('aliases', []), 'keywords': meta.get('keywords', []),
+        'evidence': EVIDENCE.get(meta.get('verification_level'), ''),
+        'sections': parser.sections or [{'id': '', 'heading': '', 'text': ''}],
     }
-    field.addEventListener('input', search);
-  } catch (_) { status.textContent = '搜索索引加载失败，请通过网站服务器访问。'; }
-})();
-</script>'''
 
 
 class LinkCollector(HTMLParser):
@@ -265,6 +313,9 @@ def check_links():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--offline', action='store_true', help='将索引嵌入首页，支持直接打开本地文件')
+    args = parser.parse_args()
     if SITE.is_symlink():
         raise SystemExit('site/ 不能是符号链接')
     if SITE.exists(): shutil.rmtree(SITE)
@@ -279,16 +330,32 @@ def main():
         body = render(text, source, output, assets)
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(document(title, body, output), encoding='utf-8')
-        index.append({'title': title, 'url': quote(output.relative_to(SITE).as_posix(), safe='/'), 'text': body_text})
+        if searchable(source.relative_to(ROOT)):
+            index.append(search_entry(source, output, text, title, body))
     for source in sorted(assets):
         dest = SITE / source.relative_to(ROOT)
         dest.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(source, dest)
     (SITE / 'style.css').write_text(STYLE, encoding='utf-8')
-    (SITE / 'search-index.json').write_text(json.dumps(index, ensure_ascii=False), encoding='utf-8')
+    shutil.copyfile(ROOT / 'tools/site_search.js', SITE / 'search.js')
+    data = json.dumps(index, ensure_ascii=False, separators=(',', ':'))
+    scripts = SEARCH
+    if args.offline:
+        # Escape '<' so literal code examples cannot close the embedded data block.
+        escaped = data.replace('<', r'\u003c')
+        scripts = f'<script type="application/json" id="search-data">{escaped}</script>' + scripts
+    else:
+        (SITE / 'search-index.json').write_text(data, encoding='utf-8')
     problem_pages = [p for p in index if p['url'].startswith('docs/problems/')]
     problem_links = ''.join(f'<li><a href="{html.escape(p["url"], quote=True)}">{html.escape(p["title"])}</a></li>' for p in problem_pages)
-    home = '''<h1>嵌入式学习与求职知识库</h1><p>从当前目标直接进入。</p><div class="cards"><a class="card" href="docs/routes/README.html"><strong>我要从零学习</strong>选择先修路线与实验</a><a class="card" href="docs/diagnosis/README.html"><strong>我带着故障来</strong>按症状查找诊断路径</a><a class="card" href="docs/decisions/uart-buffer-budget.html"><strong>我要比较方案</strong>比较 UART 缓冲预算与假设</a><a class="card" href="workflows/firmware-release.html"><strong>我要验证发版</strong>检查测试、升级与回滚证据</a></div><p><a href="assistant/README.html">助理：分析日志、配置或表格</a> · <a href="CONTRIBUTING.html">贡献一条线索</a> · <a href="README.html">知识库总览</a></p><h2 id="search">全文搜索</h2><label for="query">搜索知识库页面</label><input id="query" type="search" placeholder="输入关键词" autocomplete="off"><p id="search-status" role="status">输入关键词搜索全文</p><ul id="results"></ul><h2 id="problems">问题页入口</h2>''' + '<ul>' + problem_links + '</ul>'
-    (SITE / 'index.html').write_text(document('首页', home, SITE / 'index.html', SEARCH), encoding='utf-8')
+    home = '''<h1>嵌入式学习与求职知识库</h1><p>从当前目标直接进入。</p><div class="cards"><a class="card" href="docs/routes/README.html"><strong>我要从零学习</strong>选择先修路线与实验</a><a class="card" href="docs/diagnosis/README.html"><strong>我带着故障来</strong>按症状查找诊断路径</a><a class="card" href="docs/decisions/uart-buffer-budget.html"><strong>我要比较方案</strong>比较 UART 缓冲预算与假设</a><a class="card" href="workflows/firmware-release.html"><strong>我要验证发版</strong>检查测试、升级与回滚证据</a></div><p><a href="assistant/README.html">助理：分析日志、配置或表格</a> · <a href="CONTRIBUTING.html">贡献一条线索</a> · <a href="README.html">知识库总览</a></p>
+<h2 id="search"><label for="query">搜索知识库</label></h2>
+<input id="query" type="search" placeholder="输入症状、器件或报错原文" autocomplete="off">
+<div class="examples"><button type="button">UART ORE 队列满</button><button type="button">I2C 最后一个字节 NACK</button><button type="button">睡眠电流偏大</button><button type="button">NET-01 断网恢复</button></div>
+<p id="search-status" role="status">正在加载搜索索引…</p>
+<noscript>请启用 JavaScript，或直接从下方问题页进入。</noscript>
+<ul id="results"></ul>
+<h2 id="problems">问题页入口</h2>''' + '<ul>' + problem_links + '</ul>'
+    (SITE / 'index.html').write_text(document('首页', home, SITE / 'index.html', scripts), encoding='utf-8')
     broken = check_links()
     for file, link, reason in broken:
         print(f'{file.relative_to(SITE)}: {link} ({reason})')

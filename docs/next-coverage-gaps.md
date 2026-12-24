@@ -12,3 +12,9 @@
 | 6 量产维护 | M / H / L-M：现场返修及 OTA 掉电代价高，但分母和掉电证据常受限 | 总体返修率变化是否由硬件批次混杂；回滚后校准值是否保留 | 分层统计、暴露与随访、原子写入、启动状态机 | [MCUboot](https://github.com/mcu-tools/mcuboot)、[Zephyr](https://github.com/zephyrproject-rtos/zephyr) | 匿名分层 CSV 与混杂反例；逐写入点掉电矩阵及目标设备数据读回记录 |
 
 现有[覆盖矩阵](coverage-matrix.md)记录领域状态；[返修分组](decisions/repair-analysis.md)和 [OTA 模拟](../projects/connected-gateway-device/ota-persistence.md)可作为下一轮题目起点，均不是现场因果或目标板证据。
+
+## 通信方向进展（2026-12-24）
+
+[UART 三个接收窗口](problems/uart-layer-loss.md#uart-的-ore-和队列满怎么区分)和 [I2C 三笔事务](problems/i2c-speedup-read-errors.md#i2c-最后一个字节的-nack-是谁发的)已配套[主机练习](../assistant/README.md#通信取证练习)和[反例测试](../assistant/tests/test_communication.py)。两组数据均为合成输入。现有[传感器基准](../projects/sensor-node-benchmark/README.md)注入的是字节丢失、读值错误和队列满，不会生成真实的 ORE 或 NACK。
+
+仍缺同一目标设备上的原始记录与修复回归。UART 需要首个缺口前后的收发序号、带时间戳的 ORE、队列拒入记录和驱动版本。I2C 需要带触发条件的 SDA/SCL 波形、器件与手册版本、期望长度和失败位置。取得授权公开的记录后，在同一负载下比较修改前后，只改变一个因素。

@@ -46,6 +46,7 @@ class RouteAcceptanceTest(unittest.TestCase):
         self.assertNotEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn(f'承诺路线（失败计入门槛）：正确小节 0 题；命中文章但错小节 0 题；未命中 {sum(len(q) for name, q in self.groups.items() if isinstance(self.config[name], list))} 题。', proc.stdout)
         self.assertIn('新增 CLI 三类：通过 3 题；失败 0 题', report)
+        self.assertIn('承诺路线首条命中正确小节 0/', report)
 
     def test_wrong_section_fails_and_exploratory_does_not(self):
         name = 'I2C 提速读错'

@@ -4,7 +4,7 @@ title: Linux 驱动启动后没有设备节点
 entity_type: doc
 content_form: 操作指南
 aliases: ["Linux 驱动未创建设备节点", "Linux 驱动没有设备节点", "设备节点不出来", "driver链接缺失", "设备节点不见", "/dev 找不到设备", "dev 下面找不到设备"]
-keywords: ["Linux", "驱动", "设备节点", "/dev", "设备树", "compatible", "probe", "probe推迟", "probe deferred", "-517", "EPROBE_DEFER", "regulator未就绪", "依赖未就绪", "设备节点不出来", "driver链接缺失", "模块未加载", "devtmpfs", "udev", "driver", "绑定", "dev下面", "dev 下面", "/dev 找不到", "找不到设备", "进系统", "能进系统", "没有节点", "设备节点不见", "我的设备", "启动后", "用户空间", "设备节点缺失"]
+keywords: ["Linux", "驱动", "设备节点", "/dev", "设备树", "compatible", "probe", "probe推迟", "probe defer", "probe deferred", "-517", "EPROBE_DEFER", "regulator未就绪", "依赖未就绪", "设备节点不出来", "driver链接缺失", "模块未加载", "devtmpfs", "udev", "driver", "绑定", "dev下面", "dev 下面", "/dev 找不到", "找不到设备", "进系统", "能进系统", "没有节点", "设备节点不见", "我的设备", "启动后", "用户空间", "设备节点缺失"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "调试", "验证", "维护"]
 user_tasks: ["分层定位 Linux 驱动不绑定或设备节点缺失"]
@@ -24,7 +24,7 @@ verification_level: simulated
 verification:
   status: 待复核
   basis: "正文记录合成日志输入及主机脚本实际输出；无实板证据"
-updated: "2026-12-03"
+updated: "2026-12-24"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
 
