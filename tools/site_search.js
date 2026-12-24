@@ -28,6 +28,9 @@ function prepare(pages) {
 }
 
 function search(pages, query) {
+  // A kernel timestamp changes between boots. Match the message after it,
+  // leaving numbers inside the message and timestamp-only queries intact.
+  query = query.trim().replace(/^\[\s*\d+\.\d+\]\s+(?=\S)/u, '');
   const terms = termsFor(query);
   if (!terms.length) return [];
   const phrase = normalize(query);

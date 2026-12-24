@@ -10,8 +10,11 @@ from pathlib import Path
 RULES = (
     (r'(?<![a-z0-9_])compatible\s*(?:mismatch\b|不匹配)',
      '设备树匹配层：出现 compatible 不匹配提示。',
-     '比较运行中的设备树、目标驱动匹配表及绑定文档。'),
-    (r'(?<![\w-])-EPROBE_DEFER\b|\bprobe\b[ :]*(?:(?:failed|error|err|with|returned|ret)[ :=]*)*-517(?![\w.]|,\d)',
+     '比较运行中的设备树、驱动匹配表及绑定文档，按总线核对其他匹配方式和当前 driver 链接。'),
+    (r'\bdeferred\s+probe\s+pending\b(?=\s*(?:[:：]|$))',
+     '驱动 probe 层：打印这条警告时设备仍在延迟探测队列中，当前状态未知。',
+     '按同一设备核对后续日志和 driver 链接。若可读，查看 /sys/kernel/debug/devices_deferred，再按原始原因查资源供应者。'),
+    (r'(?<![\w-])-EPROBE_DEFER\b|\bprobe\b[ :]*(?:(?:failed|error|err|with|returned|ret)[ :=]*)*-517(?!\w|[.,]\d)',
      '驱动 probe 层：出现延迟探测提示。',
      '检查同一设备后续是否重试成功，再核对 deferred 列表和资源供应者。'),
     (r'(?:\bmodule\b|模块)\s*(?:[\w.-]+\s+)?(?:not loaded\b|未加载|未自动加载)',

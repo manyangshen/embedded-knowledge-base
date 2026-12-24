@@ -91,6 +91,10 @@ class LinuxSearchTests(unittest.TestCase):
             ('QEMU 找不到 /dev/vda', 'QEMU 没有 /dev/vda'),
             ('QEMU 没有 /dev/vda1', '分支判据'),
             ('Linux /dev 节点找不到', '分支判据'),
+            ('probe defer', '分支判据'),
+            ('deferred probe pending', 'deferred probe pending 与设备树匹配'),
+            ('[   13.267451] platform kb-keys: deferred probe pending: gpio-keys: failed to get gpio',
+             'deferred probe pending 与设备树匹配'),
             ('Waiting for root device', 'Buildroot 串口登录'),
             ('cannot use stdio by multiple character devices', 'Buildroot 串口登录'),
         ]:
@@ -105,3 +109,58 @@ class LinuxSearchTests(unittest.TestCase):
                           ['dev'], [], set())
         self.assertIn('/sys/class/<类>/<设备>/dev', snippet)
         self.assertNotIn('summary', snippet)
+
+
+class DeferredProbeTests(unittest.TestCase):
+    trace = ROOT / 'tools/data/qemu-gpio-probe.txt'
+
+    def test_actual_warning_and_missing_evidence(self):
+        log = self.trace.read_text(encoding='utf-8')
+        lines = log.splitlines()
+        warnings = [i for i, line in enumerate(lines, 1) if 'deferred probe pending:' in line]
+        self.assertEqual(len(warnings), 2)
+        article = (ROOT / 'docs/problems/linux-driver-no-dev-node.md').read_text(encoding='utf-8')
+        self.assertIn(lines[warnings[0] - 1], article)
+        clues = list(findings(log))
+        self.assertEqual([c[0] for c in clues], warnings)
+        self.assertIn('当前状态未知', clues[0][1])
+        self.assertIn('devices_deferred', clues[0][2])
+        # A GPIO error alone says nothing about whether a retry was scheduled.
+        for number in reversed(warnings):
+            self.assertIn('platform kb-keys:', lines.pop(number - 1))
+        self.assertIn('failed to get gpio', '\n'.join(lines))
+        self.assertEqual(list(findings('\n'.join(lines))), [])
+
+    def test_same_warning_different_outcome_within_one_boot(self):
+        log = self.trace.read_text(encoding='utf-8')
+        cases = {case.splitlines()[0]: case for case in log.split('RUN ')[1:]}
+        for name in ('defer', 'retry'):
+            self.assertIn('OBS after module=yes driver=none deferred=yes', cases[name])
+            self.assertEqual(len(list(findings(cases[name]))), 1)
+        self.assertNotIn('OBS restored', cases['defer'])
+        warning = cases['retry'].index('deferred probe pending:')
+        rebound = cases['retry'].index('STEP pl061 rebound')
+        restored = cases['retry'].index('OBS restored module=yes driver=gpio-keys deferred=no')
+        self.assertLess(warning, rebound)
+        self.assertLess(rebound, restored)
+
+    def test_pending_does_not_mean_permanent_failure(self):
+        clues = list(findings('platform foo: deferred probe pending: supplier unavailable\n'
+                              'foo probe success'))
+        self.assertEqual([c[0] for c in clues], [1, 2])
+        self.assertIn('延迟探测', clues[0][1])
+        self.assertIn('探测成功', clues[1][1])
+        self.assertEqual(len(list(findings('probe failed with error -517.'))), 1)
+        for msg in ('no deferred probe pending', 'not deferred probe pending: foo',
+                    '未见 deferred probe pending', 'deferred probe pending list empty',
+                    'deferred_probe_timeout=3', 'error -517', 'probe error -517.2'):
+            with self.subTest(msg=msg):
+                self.assertEqual(list(findings(msg)), [])
+
+    def test_both_log_entry_points_handle_the_guest_trace(self):
+        for command in (['docs/problems/linux_boot_log_diag.py', str(self.trace)],
+                        ['assistant/assistant.py', 'analyze', '--format', 'linux', '--input', str(self.trace)]):
+            p = subprocess.run([sys.executable, *command], cwd=ROOT, text=True,
+                               check=True, capture_output=True)
+            self.assertIn('当前状态未知', p.stdout)
+            self.assertIn('devices_deferred', p.stdout)

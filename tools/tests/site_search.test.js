@@ -20,6 +20,7 @@ test('搜索结果链接指向真实小节，摘要有正文', () => {
     ['QEMU 找不到 /dev/vda', 'linux-driver-no-dev-node', 'QEMU 没有 /dev/vda'],
     ['Linux sysfs 设备号', 'linux-driver-no-dev-node', 'Linux 主机实测：sysfs 有设备号，为什么 /dev 没有节点'],
     ['唤醒脉冲 平均电流', 'battery-standby-current', '唤醒脉冲和平均电流'],
+    ['deferred probe pending', 'linux-driver-no-dev-node', 'deferred probe pending 与设备树匹配'],
     ['probe defer', 'linux-driver-no-dev-node', '分支判据'],
     ['Rx buffer should be placed in a nocache memory region',
       'zephyr-stm32-uart-dma-nocache', '上游现象与证据'],
@@ -76,4 +77,13 @@ test('QEMU 启动问题与客体节点缺失分开定位', () => {
     assert.ok(result.url.startsWith('docs/routes/buildroot-qemu-linux.html#'));
   }
   assert.equal(search(pages, 'QEMU 启动')[0]?.heading, 'QEMU 两次启动实验');
+});
+
+test('内核行首时间不影响搜索，报错内数字仍用于匹配', () => {
+  const warning = 'platform kb-keys: deferred probe pending: gpio-keys: failed to get gpio';
+  const [first] = search(pages, warning);
+  assert.equal(first.heading, '从内核警告回到设备');
+  assert.equal(search(pages, '[   13.267451] ' + warning)[0]?.url, first.url);
+  assert.deepEqual(search(pages, '[   13.267451] ' + warning + ' 9876543210123'), []);
+  assert.equal(search(pages, 'ARM64 设备树 GPIO')[0]?.heading, 'ARM64 设备树与 GPIO 按键实验');
 });

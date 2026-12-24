@@ -315,7 +315,13 @@ def negated_requirement(query, term):
                 or re.search(r'(?<![a-z0-9_])' + escaped + r'\s*(?:未启用|未使用|没有启用|没有使用|已关闭|关闭)', query, re.I))
 
 
+def log_phrases(value):
+    """Extract overlapping three-word phrases, preserving word boundaries."""
+    return set(re.findall(r'(?=\b([a-z]\w* [a-z]\w* [a-z]\w*)\b)', value.lower(), re.ASCII))
+
+
 def search(query, top, documents):
+    query = re.sub(r'^\s*\[\s*\d+\.\d+\]\s+(?=\S)', '', query)
     forbidden = constraints(query)
     positive_query = re.sub(r'(?:没有|无|不用|不能用|无法使用|不能使用|没(?:有)?)(?:任何|可用的?|一台|一个|使用|用)?\s*(?=' + TOOL_PATTERN + ')', '', query)
     for tool in forbidden:
@@ -334,10 +340,11 @@ def search(query, top, documents):
     bigrams = list(dict.fromkeys(t[i:i+2] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-1)))
     trigrams = {t[i:i+3] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-2)}
     learning_query = bool(re.search(r'零基础|入门|怎么学|如何学|学习路径|从零开始', query))
-    fault_query = not learning_query and bool(re.search(r'超时|错误|报错|异常|失败|不对|降不下来|没电|偶尔.{0,5}坏|不[了足起]|不出来|不工作|没有|找不到|没(?:有)?绑定|掉线|断连|发不出去|偶尔|偶发|卡住|拖住|拖慢|总被|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|先查|怎么判断|如何判断|迟到|抖动|先看哪一层|先查哪一层|从哪一层|旧数据|旧值|旧半区|上一(?:个)?半区|上一包|上一帧|前一帧|上帧|上一次.{0,6}(?:数据|序号|内容)|发热|发烫|过热|毛刺|尖峰|窄脉冲|拉低.{0,6}不释放|一直.{0,4}低|唤醒推迟|probe\s*(?:推迟|延迟|deferred)|中间.{0,8}任务.{0,6}(?:在跑|运行)|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
+    fault_query = not learning_query and bool(re.search(r'超时|错误|报错|异常|失败|不对|降不下来|没电|偶尔.{0,5}坏|不[了足起]|不出来|不工作|没有|找不到|没(?:有)?绑定|掉线|断连|发不出去|偶尔|偶发|卡住|拖住|拖慢|总被|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|先查|怎么判断|如何判断|迟到|抖动|先看哪一层|先查哪一层|从哪一层|旧数据|旧值|旧半区|上一(?:个)?半区|上一包|上一帧|前一帧|上帧|上一次.{0,6}(?:数据|序号|内容)|发热|发烫|过热|毛刺|尖峰|窄脉冲|拉低.{0,6}不释放|一直.{0,4}低|唤醒推迟|probe\s*(?:推迟|延迟|defer(?:red)?(?![a-z0-9_]))|中间.{0,8}任务.{0,6}(?:在跑|运行)|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
     identifiers = {term for term in original if re.fullmatch(r'[a-z][a-z0-9_]{2,}', term)}
     # 保留多级绝对路径的边界，避免把 /dev/vda1 或 /dev 整体指向 /dev/vda。
     paths = set(ABS_PATH.findall(positive_query)) if fault_query and not forbidden and not suffixes else set()
+    phrases = log_phrases(positive_query) if len(identifiers) >= 3 and not (paths or forbidden or suffixes) else set()
     # 症状与判据的主题须同时匹配，避免把无关的热门标题普遍抬高。
     symptom_topics = [
         (r'关中断|临界区|迟到|抖动|唤醒推迟', r'关中断|临界区'),
@@ -413,6 +420,11 @@ def search(query, top, documents):
                 if (paths and heading != title and paths.issubset(ABS_PATH.findall(heading))
                         and paths.issubset(ABS_PATH.findall(text))):
                     specific_headings.add(heading)
+                # 同一段原始警告同时出现在标题与正文时，优先于分散的通用关键词。
+                elif phrases and heading != title:
+                    matched = phrases.intersection(log_phrases(heading))
+                    if matched and not matched.isdisjoint(log_phrases(text)):
+                        specific_headings.add(heading)
                 ranked_sections.append((score, heading, hits, grams))
         ranked_sections.sort(key=lambda item: (item[1] not in specific_headings, -item[0]))
         body_hits = list(dict.fromkeys(hit for _, _, hits, _ in ranked_sections for hit in hits))
@@ -602,7 +614,7 @@ def analyze_i2c(text):
 def analyze_linux(text):
     from docs.problems.linux_boot_log_diag import findings
 
-    print('引用位置：docs/problems/linux-driver-no-dev-node.md / 分支判据 / 合成日志与主机模拟')
+    print('引用位置：docs/problems/linux-driver-no-dev-node.md / 分支判据 / deferred probe pending 与设备树匹配 / 合成日志与主机模拟')
     print('适用条件：Linux 启动日志或人工状态摘要，仅识别有限短语。')
     checks = {}
     print('当前判断：')

@@ -60,6 +60,16 @@ UART 字段需唯一且是非负整数增量。I2C 只接受普通七位地址�
 
 ## Linux 启动日志
 
+遇到 `deferred probe pending` 时，可以把内核原文贴到搜索框，或把日志文件交给助理。站内搜索和命令行搜索会忽略开头形如 `[    5.406544]` 的时间戳，分析日志时仍保留原始行号。
+
+```sh
+python3 assistant/assistant.py analyze --format linux --input tools/data/qemu-gpio-probe.txt
+```
+
+[ARM64 客体的串口记录](../tools/data/qemu-gpio-probe.txt)中，两次相同的警告对应不同的后续结果。逐段检查 `OBS after` 和 `OBS restored`，再按[五组实验](../docs/problems/linux-driver-no-dev-node.md#deferred-probe-pending-与设备树匹配)区分加载、匹配和资源依赖。文件包含五次独立启动，不能把某一组的成功当成另一组已经恢复。
+
+以下短例用合成输入练习区分不同设备。
+
 ```sh
 printf '%s\n' 'sensor0 probe error -517' 'sensor0 probe success' 'sensor1 /dev node missing' | python3 assistant/assistant.py analyze --format linux
 ```
