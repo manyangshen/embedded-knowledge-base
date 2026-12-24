@@ -157,7 +157,7 @@ Linux 设备节点问题的口语检索已修复：负责人问法「板子能�
 
 ## 阶段 18 批次 1 补充（2026-12-02）
 
-新增 [传感器节点故障注入基准](../projects/sensor-node-benchmark/README.md)，按项目目录含 Makefile 的既有口径，项目现为 4 个；三类注入及恢复的主机证据见[运行记录](../projects/sensor-node-benchmark/build-record.md)，不代表目标硬件验证。新增[无板 Buildroot + QEMU Linux 路线](routes/buildroot-qemu-linux.md)，2026-12-24 补做了 Buildroot 默认配置和依赖检查，完整编译和登录待验证。另用预编译 Debian 内核实际完成 [QEMU 无盘与有盘对照](problems/linux-driver-no-dev-node.md#qemu-没有-devvda)。项目与路线不计入知识实体数量；上文各阶段为历史快照，未据此提升成熟度。
+新增 [传感器节点故障注入基准](../projects/sensor-node-benchmark/README.md)，按项目目录含 Makefile 的既有口径，项目现为 4 个；三类注入及恢复的主机证据见[运行记录](../projects/sensor-node-benchmark/build-record.md)，不代表目标硬件验证。新增[无板 Buildroot + QEMU Linux 路线](routes/buildroot-qemu-linux.md)，2026-12-24 验证了 Buildroot 默认配置与依赖检查，并用[外部工具链](routes/buildroot-qemu-linux.md#用外部工具链构建-buildroot-镜像)构建 Linux 6.1.44 和 ext2 根盘，在 QEMU 中完成串口登录和读回。默认自编工具链路径尚未完整构建。另用预编译 Debian 内核实际完成 [QEMU 无盘与有盘对照](problems/linux-driver-no-dev-node.md#qemu-没有-devvda)。项目与路线不计入知识实体数量；上文各阶段为历史快照，未据此提升成熟度。
 
 ## 阶段 19 批次 1 更新（2026-12-02 UTC）
 

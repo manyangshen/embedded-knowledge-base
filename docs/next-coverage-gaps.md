@@ -26,6 +26,6 @@
 | 方向 | 现有证据 | 仍待验证 |
 | --- | --- | --- |
 | MCU 与 RTOS | [同一完成时刻的不同原因](problems/rtos-priority-inversion.md#rtos-对照实验分开量中断延迟和等锁时间)与[共用缓存行的数据丢失](problems/dma-cache-stale-data.md#dma-与计数器共用缓存行会丢掉谁的写入)均可在主机复现 | 目标内核版本、调度轨迹、缓存属性及真实 DMA 缓冲布局 |
-| Linux | [主机设备号核对](problems/linux-driver-no-dev-node.md#linux-主机实测sysfs-有设备号为什么-dev-没有节点)、[VirtIO 块设备](routes/buildroot-qemu-linux.md#qemu-两次启动实验)和 [ARM64 按键](problems/linux-driver-no-dev-node.md#deferred-probe-pending-与设备树匹配)已有主机或 QEMU 记录，覆盖设备树匹配、模块加载、延迟探测、提供者恢复后重新绑定和节点可见性。[按键读回](routes/buildroot-qemu-linux.md#冷插拔与按键读回)已验证启动脚本按别名加载及两种键码 | Buildroot 完整镜像构建与登录、用户空间热插拔服务和实板输入 |
+| Linux | [主机设备号核对](problems/linux-driver-no-dev-node.md#linux-主机实测sysfs-有设备号为什么-dev-没有节点)、[VirtIO 块设备](routes/buildroot-qemu-linux.md#qemu-两次启动实验)和 [ARM64 按键](problems/linux-driver-no-dev-node.md#deferred-probe-pending-与设备树匹配)已有主机或 QEMU 记录，覆盖设备树匹配、模块加载、延迟探测、提供者恢复后重新绑定和节点可见性。[按键读回](routes/buildroot-qemu-linux.md#冷插拔与按键读回)已验证启动脚本按别名加载及两种键码。[Buildroot 外部工具链](routes/buildroot-qemu-linux.md#用外部工具链构建-buildroot-镜像)已构建镜像，在 QEMU 登录读回并对照错误根设备与控制台顺序 | 默认 glibc 工具链与主机 QEMU 从源码构建、用户空间热插拔服务和实板输入 |
 | 上电与测量 | [复位监控器的四种情况](../02-进阶知识/复位电路与电平转换故障排查.md#四条合成波形)与[电荷积分](problems/battery-standby-current.md#唤醒脉冲和平均电流)使用合成数据 | 同步模拟波形、量程切换、带宽和测量电路压降 |
 | OTA | [配置前缀写入](../projects/connected-gateway-device/ota-persistence.md#逐字节检查配置写入中断)覆盖 0～13 字节和校准值读回 | 真实擦写单元、确认记录损坏后的恢复策略与实机掉电读回 |

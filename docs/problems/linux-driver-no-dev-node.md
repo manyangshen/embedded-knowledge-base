@@ -69,6 +69,7 @@ relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "�
 | 日志 `-EPROBE_DEFER`（通常数值为 `-517`） | 检查内核支持时的 `/sys/kernel/debug/devices_deferred` 和首次资源错误；核对供应者是否绑定、时钟、稳压器及引用。可能重试，不应把延迟直接当永久失败。 |
 | 驱动为模块且未加载或未自动加载 | 先区分内建与模块：核对目标配置、`lsmod`、`modinfo` 的别名/依赖、[设备别名与模块索引](#gpio-keys-手动加载成功但自动加载失败)、模块与内核版本及用户空间热插拔机制；`lsmod` 看不到内建驱动。 |
 | probe 报其他错误 | 记录首个失败资源及错误码，追查供电、时钟、复位、中断、地址、依赖和驱动自身失败路径。 |
+| 整盘已出现，却没有预期的分区节点 | 读 `/proc/partitions`，核对镜像中是否真的有分区表。例如 [Buildroot 的整盘 ext2](../routes/buildroot-qemu-linux.md#根盘与分区为什么有设备号却挂载失败)只出现 `vda`，不应手动补建 `vda1`。 |
 | `driver` 链接存在且 probe 成功，但应有的 `/dev` 节点缺失 | 先确认驱动是否注册对应字符/块设备及设备号，查看对应 `/sys/class` 的 `dev`；检查 `mount` 中 devtmpfs、内核配置与挂载位置，再查 udev 是否运行及事件和规则。节点存在却 `Permission denied` 时用 `ls -l`、用户组和规则核对权限；权限问题与缺节点不同。 |
 
 例如现场可保存 `dmesg`、`ls -l /sys/bus/<总线>/devices/<设备>/driver`、运行时 compatible 和实际模块状态。命令的权限及日志文字因系统而异；不存在 `driver` 链接是未绑定的状态观察，不足以独立判断是哪种原因。

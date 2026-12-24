@@ -85,6 +85,33 @@ test('QEMU 启动问题与客体节点缺失分开定位', () => {
   }
 });
 
+test('从根盘打开错误和登录前的网络超时找到独立对照', () => {
+  const disk = '根盘与分区为什么有设备号却挂载失败';
+  const login = 'Buildroot 有内核日志却没有登录提示怎么排查';
+  for (const [query, heading] of [
+    ['Buildroot 外部工具链', '用外部工具链构建 Buildroot 镜像'],
+    ['Waiting for root device /dev/vdb...', disk],
+    ['VFS: Cannot open root device "vda1" or unknown-block(254,1): error -6', disk],
+    ['unknown-block(254,1)', disk],
+    ['Waiting for interface eth0 to appear', login],
+    ['Buildroot 有内核日志 没有登录提示', login],
+  ]) {
+    const [first] = search(pages, query);
+    assert.equal(first?.heading, heading, query);
+    assert.ok(first.url.startsWith('docs/routes/buildroot-qemu-linux.html#'));
+  }
+  const log = fs.readFileSync(path.join(site, 'tools/data/qemu-root-boot.txt'), 'utf8');
+  for (const [prefix, heading] of [
+    ['Kernel panic - not syncing:', disk],
+    ['Starting network:', login],
+    ['bochs-drm ', '图形窗口也停在早期日志怎么办'],
+  ]) {
+    const line = log.split('\n').find(s => s.startsWith(prefix));
+    assert.ok(line, prefix);
+    assert.equal(search(pages, line)[0]?.heading, heading, line);
+  }
+});
+
 test('内核行首时间不影响搜索，报错内数字仍用于匹配', () => {
   const warning = 'platform kb-keys: deferred probe pending: gpio-keys: failed to get gpio';
   const [first] = search(pages, warning);

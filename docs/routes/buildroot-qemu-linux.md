@@ -8,7 +8,7 @@
 | [观察模块加载与设备节点出现](#qemu-两次启动实验) | QEMU、GNU cpio、预编译客体内核和静态 BusyBox | 实际启动无盘和有盘两组，自动检查 6 个观测点后关机 |
 | [观察设备树匹配和延迟探测](#arm64-设备树与-gpio-按键实验) | QEMU ARM64、设备树工具、预编译客体文件 | 五组实测，比较相同模块在不同设备名、compatible 与控制器状态下的绑定 |
 | [观察驱动绑定后的按键事件](#冷插拔与按键读回) | 沿用 ARM64 客体文件，另需 Python 3 | 四组实测，区分模块别名和打包路径，比较两种键码的按下与松开 |
-| [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 已获取固定源码、生成默认配置、通过依赖检查并核对启动参数。尚未完整编译或登录这份 Buildroot 镜像 |
+| [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 默认配置通过依赖检查。[外部工具链路径](#用外部工具链构建-buildroot-镜像)已构建镜像，在 QEMU 登录、读回并关机 |
 
 ## QEMU 两次启动实验
 
@@ -125,7 +125,7 @@
 sudo apt-get update
 sudo apt-get install build-essential git wget cpio rsync bc file unzip \
   python3 perl patch gzip bzip2 tar sed diffutils findutils gawk \
-  libncurses-dev qemu-system-x86
+  libncurses-dev curl qemu-system-x86 ipxe-qemu
 ```
 
 `libncurses-dev` 用于可选的菜单配置。此版本的默认配置包含主机 QEMU 构建选项，独立安装的系统 QEMU 也可用于前面的实验。主机 GCC 用于编译构建工具，目标程序的工具链由 Buildroot 配置决定。
@@ -158,11 +158,11 @@ grep -E '^(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE|BR2_LINUX_KERNEL_BZIMAGE|BR2_TA
 grep -E '^CONFIG_(VIRTIO_PCI|VIRTIO_BLK|SERIAL_8250_CONSOLE|DEVTMPFS|EXT4_FS)=' board/qemu/x86_64/linux.config
 ```
 
-这里的[内核配置输入](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/x86_64/linux.config)指定 `CONFIG_VIRTIO_BLK=y`。若最终内核仍采用该值，块驱动随内核启动，不会出现上面 Debian 客体等待加载模块的阶段。构建后要再看生成的内核 `.config`。
+这里的[内核配置输入](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/x86_64/linux.config)指定 `CONFIG_VIRTIO_BLK=y`。本次外部工具链构建的最终 `.config` 也保留了该值，块驱动随内核启动，挂载根盘前无需从 initramfs 加载该模块。
 
 ### 编译并检查镜像
 
-以下为待执行步骤。构建耗时和占用随配置及缓存变化，先确保工作分区有足够空间。保留首次报错，失败后先排除下载、依赖或空间问题。
+下列两条构建路径任选一条。保留默认配置时，在源码根目录执行以下命令。默认路径包含编译工具链和主机 QEMU，本次只验证到配置与依赖检查。需要从头跟做本次实验，直接转到[外部工具链路径](#用外部工具链构建-buildroot-镜像)。
 
 ```sh
 make
@@ -170,7 +170,52 @@ ls -lh output/images/
 grep -E '^CONFIG_(VIRTIO_PCI|VIRTIO_BLK|SERIAL_8250_CONSOLE|DEVTMPFS|EXT4_FS)=' output/build/linux-6.1.44/.config
 ```
 
-只有构建成功并确认 `output/images/bzImage`、`rootfs.ext2` 和 `start-qemu.sh` 均由这次构建生成，才进入下一步。
+默认路径下的输出目录是 `output`。构建成功后应在 `output/images/` 看到本次生成的 `bzImage`、`rootfs.ext2` 和 `start-qemu.sh`。
+
+### 用外部工具链构建 Buildroot 镜像
+
+这条路线由 Buildroot 编译 Linux 6.1.44、BusyBox 1.36.1 并生成根文件系统。与上方默认配置有三处区别。
+
+- 使用 [Bootlin x86-64 musl stable 2023.11-1](https://toolchains.bootlin.com/downloads/releases/toolchains/x86-64/tarballs/) 预编译工具链。默认是自行构建的 glibc 工具链，两个环境的动态程序不能直接混用。
+- 关闭 host-qemu 的编译，改用已安装的 `qemu-system-x86_64`。
+- 包内编译并行度设为 3。按主机资源调整。换工具链时使用独立的 `O=` 目录，避免旧的库和编译结果混入。
+
+本次构建结束后，输出目录占约 2.9 GiB，下载缓存约 323 MiB。编译中还需预留临时空间。请确认 `mktemp -d` 所在分区空间充足、允许执行程序，且路径没有空格。
+
+在 Buildroot 2024.02.11 源码根目录运行。示例先校验[内核源码包](https://www.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc)，工具链散列来自[此版 Buildroot 的清单](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/toolchain/toolchain-external/toolchain-external-bootlin/toolchain-external-bootlin.hash)。首次构建还需要下载其他源码。本次在 Debian 13 上预先缓存了部分源码包，工具链、BusyBox 和主机构建工具由 Buildroot 按各自的散列清单核对。
+
+```sh
+(
+  set -eu
+  lab=$(mktemp -d)
+  out="$lab/out"
+  echo "out=$out"
+  export BR2_DL_DIR="$lab/dl"
+  mkdir -p "$BR2_DL_DIR/linux"
+  (
+    cd "$BR2_DL_DIR/linux"
+    curl -fLsS https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.1.44.tar.xz -o linux-6.1.44.tar.xz
+    echo '2e51d41fe11d082ae167cee05772bb07ca7f19448d2b46772d8ca2db7673a1a5  linux-6.1.44.tar.xz' | sha256sum -c -
+  )
+  make O="$out" qemu_x86_64_defconfig
+  utils/config --file "$out/.config" \
+    -d BR2_TOOLCHAIN_BUILDROOT -e BR2_TOOLCHAIN_EXTERNAL \
+    -e BR2_TOOLCHAIN_EXTERNAL_BOOTLIN \
+    -e BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_MUSL_STABLE \
+    -d BR2_PACKAGE_HOST_QEMU -d BR2_PACKAGE_HOST_QEMU_SYSTEM_MODE \
+    --set-val BR2_JLEVEL 3
+  make O="$out" olddefconfig
+  grep -x 'BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_MUSL_STABLE=y' "$out/.config"
+  make O="$out"
+  test -s "$out/images/bzImage"
+  test -s "$out/images/rootfs.ext2"
+  test -x "$out/images/start-qemu.sh"
+  grep -E '^CONFIG_(VIRTIO_PCI|VIRTIO_BLK|SERIAL_8250_CONSOLE|DEVTMPFS|EXT4_FS)=' "$out/build/linux-6.1.44/.config"
+  grep -E '^[^#].*/sbin/getty' "$out/target/etc/inittab"
+)
+```
+
+圆括号内的变量不会留在当前终端。记下 `out=` 后面的绝对路径。若编译中断，先确认原 make 和编译进程已退出。在源码根目录用 `IFS= read -r out` 读入原路径，确认 `"$out/.config"` 是原文件后，再运行 `make O="$out" BR2_DL_DIR="$out/../dl"`。这次内核编译就从原目录续编，没有更改配置。若只有启动脚本缺失，先查[后处理参数](#buildroot-找不到-start-qemush-怎么排查)。
 
 ### Buildroot 找不到 start-qemu.sh 怎么排查
 
@@ -207,32 +252,50 @@ grep -E '^CONFIG_(VIRTIO_PCI|VIRTIO_BLK|SERIAL_8250_CONSOLE|DEVTMPFS|EXT4_FS)=' 
 
 ## Buildroot 串口登录
 
-固定版本的[原始命令](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/x86_64/readme.txt)使用图形窗口和串口，说明中将登录提示放在图形窗口。若只有终端，优先在 Buildroot 根目录运行生成的[启动脚本](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/start-qemu.sh.in)。
+固定版本的[原始命令](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/x86_64/readme.txt)使用图形窗口和串口，说明中将登录提示放在图形窗口。若只有终端，可以给生成的[启动脚本](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/start-qemu.sh.in)传入 `--serial-only`。只在隔离的教学环境运行。默认脚本启用了用户网络，`-snapshot` 让临时磁盘写入在退出后丢弃。
+
+使用外部工具链路径时，在下方提示中粘贴构建时输出的 `out=` 后面的路径。`--use-system-qemu` 选取主机 PATH 里的 QEMU。`--` 后才是传给模拟器的选项。这里假设系统 QEMU 能找到固件。本次在工作目录内解包 QEMU，另用 `-L` 和 `-bios` 指向对应的固件目录和 BIOS 文件。
 
 ```sh
-output/images/start-qemu.sh --serial-only -- -snapshot
+(
+  set -eu
+  printf 'Buildroot 输出目录：'
+  IFS= read -r out
+  test -x "$out/images/start-qemu.sh"
+  "$out/images/start-qemu.sh" --use-system-qemu --serial-only -- -snapshot
+)
 ```
 
-实测时在独立目录执行该版本的 `board/qemu/post-image.sh`，让临时程序打印收到的参数。确认上述调用选择 `-nographic`，保留 `rootwait root=/dev/vda console=tty1 console=ttyS0`，使用 VirtIO 原始盘并传入 `-snapshot`。这是启动参数核对，尚无这份镜像的登录记录。快照模式下正常退出会丢弃盘上改动。脚本默认启用用户网络，教学镜像请在隔离环境运行。
+若已走完默认构建路径，可从源码根目录执行 `output/images/start-qemu.sh --serial-only -- -snapshot`，优先使用输出目录里的 QEMU。
 
 | 卡在哪里 | 最先核查的证据 |
 | --- | --- |
+| QEMU 报 `failed to find romfile "efi-virtio.rom"` | 先查主机上的网卡固件和 QEMU 固件搜索目录。Debian 13 本地解包实验中，把 `ipxe-qemu` 的同名文件放入 `-L` 指定的目录后模拟器才通过设备初始化。此时 Linux 还没启动。 |
 | 终端出现 `cannot use stdio by multiple character devices` | 使用 `--serial-only` 时不要再加 `-serial stdio`，避免默认监视器和显式串口争用标准输入输出。QEMU 10.0.13 已复现。 |
 | 有内核输出，停在 `Waiting for root device` | [对照有盘与无盘两种情况](#接了盘为什么也会等待根设备)，核对接入方式、`root=` 和 `[vda]`。无 initramfs 时，根盘所需驱动须在挂载根文件系统前可用。仅把模块放进尚未挂载的根盘无法加载它。 |
-| 已有 `[vda]` 但报 `VFS: Unable to mount root fs` | 对照 `root=`、整盘或分区、镜像格式和内核文件系统支持。不要把单独的 ext2 镜像误当成含分区表的系统盘。 |
-| 看到内核启动，始终没有登录提示 | 核对是否已启动 init、最终 `/etc/inittab` 的 getty 与实际控制台。只有内核输出不能证明登录服务已运行。 |
+| 已有 `[vda]` 但报 `VFS: Unable to mount root fs` | [对比根盘与分区](#根盘与分区为什么有设备号却挂载失败)，再核对镜像格式和内核文件系统支持。 |
+| 看到内核启动，始终没有登录提示 | [比较启动脚本、getty 和控制台](#buildroot-有内核日志却没有登录提示怎么排查)。只有内核输出不能证明登录服务已运行。 |
 
-若看到 `buildroot login:`，按当前配置登录。默认用户名通常为 `root`，口令取决于配置。以下命令在 **QEMU 客体** 内执行。
+看到 `buildroot login:` 后按当前配置登录。本次全新实验镜像输入 `root` 回车即进入 shell，没有设置口令，切勿暴露在外部网络中。以下命令在 **QEMU 客体** 内执行。
 
 ```sh
-uname -a
+uname -r
 cat /etc/os-release
 cat /proc/cmdline
-ls -l /dev/vda
+cat /proc/consoles
+grep getty /etc/inittab
+cat /proc/partitions
+ls -l /dev/vda*
 cat /sys/class/block/vda/dev
+grep " / " /proc/mounts
 ```
 
-先用 `poweroff` 正常关机。若仍需强制退出 `-nographic`，依次按 Ctrl+a、x。保存主机和工具版本、Buildroot 提交、配置、命令退出码、构建与启动日志和客体读回结果。虚拟机检查无法代替真实板级驱动与电气验证。
+本次用外部工具链生成的 `rootfs.ext2` 为 60 MiB。用 QEMU 10.0.13 启动两次，一次运行生成的脚本，一次直接指定同一对镜像并禁用网卡。两次登录后都读到 Linux `6.1.44` 和 `Buildroot 2024.02.11`。两次 `/proc/partitions` 都只有 `vda`，设备号为 `254:0`。设备号随系统而变，应在同一次启动内比较。
+
+- 为什么看到 `EXT4-fs` 却挂载了 ext2？最终内核开启了 `CONFIG_EXT4_FS=y` 和 [CONFIG_EXT4_USE_FOR_EXT2=y](https://github.com/gregkh/linux/blob/v6.1.44/fs/ext4/Kconfig#L62-L71)。日志明确写着 `mounting ext2 file system using the ext4 subsystem`。
+- 为什么启动时 `readonly`，登录后却是 `/dev/root / ext2 rw,relatime 0 0`？先由内核挂载，随后 BusyBox init 按 `/etc/inittab` 执行 `mount -o remount,rw /`。两条记录对应不同时间。
+
+在客体内用 `poweroff` 正常关机。两次都见到 `reboot: Power down`，主机侧进程退出码为 0。使用快照前后，两份镜像的 SHA-256 均未变化。若仍需强制退出 `-nographic`，依次按 Ctrl+a、x。保存主机和工具版本、Buildroot 提交、配置、命令退出码、构建与启动日志和客体读回结果。虚拟机检查无法代替真实板级驱动与电气验证。
 
 ### 接了盘为什么也会等待根设备
 
@@ -245,7 +308,7 @@ cat /sys/class/block/vda/dev
 | 不接盘 | 未观察到 | 是 |
 | 接一块只读 VirtIO 空盘 | 出现 | 是 |
 
-在[启动摘录](../../tools/data/qemu-root-boot.txt)中，`RUN` 是主机标记，方括号开头的行来自客体。第二组已经枚举到这次配置的 VirtIO 块设备，仍需要块驱动注册磁盘。即使补齐驱动，空盘也没有可挂载的根文件系统。单独一条等待消息无法区分没接盘与驱动尚不可用。
+在[启动摘录前两组](../../tools/data/qemu-root-boot.txt)中，`RUN` 是主机标记，方括号开头的行来自客体。第二组已经枚举到这次配置的 VirtIO 块设备，仍需要块驱动注册磁盘。即使补齐驱动，空盘也没有可挂载的根文件系统。单独一条等待消息无法区分没接盘与驱动尚不可用。
 
 要复现，请先完成页首 x86-64 实验，在下面的提示中输入那次 `lab=` 后面的路径。每组最多观察 30 秒。预期两组都打印等待消息，并由主机 `timeout` 结束，退出码 124。若只有超时没有消息，先检查串口和启动日志，不能据此认定内核正在等待根盘。
 
@@ -275,3 +338,114 @@ cat /sys/class/block/vda/dev
   done
 )
 ```
+
+### 根盘与分区为什么有设备号却挂载失败
+
+同一块盘、同一个内核，只改变 `root=`，能不能让 `rootwait` 等到一个不存在的分区？先看[后四组串口摘录](../../tools/data/qemu-root-boot.txt)。在知识库根目录运行 `python3 assistant/assistant.py analyze --format linux --input tools/data/qemu-root-boot.txt` 可以按行核对。每个 `RUN` 都是一次独立启动。
+
+| 指定的根设备 | 内核和串口实测 | 下一步 |
+| --- | --- | --- |
+| `/dev/vda` | `[vda]`，随后 `VFS: Mounted root (ext2 filesystem) readonly on device 254:0.` | 已挂载。查 init 和登录提示。 |
+| `/dev/vdb` | 仍枚举出 `[vda]`，停在 `Waiting for root device /dev/vdb...` | 检查指定盘名。等待期间没有第二块盘出现。 |
+| `/dev/vda1` | `VFS: Cannot open root device "vda1" or unknown-block(254,1): error -6`，可用分区列表只有 `vda`，随后 panic | 核对镜像布局。本例的 ext2 从整盘起点开始，改回 `root=/dev/vda` 即可。 |
+
+第三组末尾的 `Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(254,1)` 只告诉我们挂载失败。往前找才知道，尝试打开设备时就已报错，不能直接归因于缺少 ext2 支持。
+
+Linux 6.1.44 会[把设备名拆为盘名和分区号](https://github.com/gregkh/linux/blob/v6.1.44/init/do_mounts.c#L183-L223)。本例 [VirtIO 块驱动](https://github.com/gregkh/linux/blob/v6.1.44/drivers/block/virtio_blk.c#L983)为每块盘预留 16 个次设备号。[查找函数](https://github.com/gregkh/linux/blob/v6.1.44/block/genhd.c#L1355-L1382)在这个范围内可以直接算出 `254:1`，即使分区还不存在。[等待逻辑](https://github.com/gregkh/linux/blob/v6.1.44/init/do_mounts.c#L634-L644)只在根设备号仍为零且启用了 `rootwait` 时进入循环。因此第三组已经走到尝试打开设备的步骤，再多等也不会生成分区。换成有分区表的镜像，必须按其实际布局选根分区。
+
+### 用同一对镜像复现四种启动结果
+
+在主机执行，输入外部工具链构建的输出目录。前三组只改盘名或分区，第四组 `video` 与第一组相比只交换控制台顺序。实验全部使用快照、不接网卡、不输入用户名。主机每组观察 35 秒后结束 QEMU，预期退出码均为 124。**以日志判定阶段**，超时本身无法判断启动成败。较慢主机可适当延长观察时间。模拟器报错单独保存在 `*.log.stderr`，避免退出消息接在无换行的登录提示后面。
+
+```sh
+(
+  set -eu
+  printf 'Buildroot 输出目录：'
+  IFS= read -r out
+  cd "$out/images"
+  logs=$(mktemp -d)
+  echo "logs=$logs"
+  for case_id in vda vdb vda1 video; do
+    disk=$case_id
+    ports='console=tty1 console=ttyS0'
+    if test "$case_id" = video; then
+      disk=vda
+      ports='console=ttyS0 console=tty1'
+    fi
+    log="$logs/$case_id.log"
+    rc=0
+    timeout 35s qemu-system-x86_64 -M pc -kernel bzImage \
+      -drive file=rootfs.ext2,if=virtio,format=raw -snapshot \
+      -append "rootwait root=/dev/$disk $ports" \
+      -nic none -display none -monitor none -serial stdio \
+      </dev/null >"$log" 2>"$log.stderr" || rc=$?
+    echo "$case_id rc=$rc"
+    grep -E '\[vda\]|Waiting for root|VFS:|Run /sbin/init|Waiting for interface|login:' "$log" || true
+  done
+)
+```
+
+要像本次一样不接网卡并交互登录，保留 `vda` 组的镜像与参数，去掉超时和重定向。在主机执行下列命令，登录后按[串口登录步骤](#buildroot-串口登录)读回并关闭客体。若要提前退出，使用 `-nographic` 提供的 Ctrl+a、x。
+
+```sh
+(
+  set -eu
+  printf 'Buildroot 输出目录：'
+  IFS= read -r out
+  cd "$out/images"
+  qemu-system-x86_64 -M pc -kernel bzImage \
+    -drive file=rootfs.ext2,if=virtio,format=raw -snapshot \
+    -append 'rootwait root=/dev/vda console=tty1 console=ttyS0' \
+    -nic none -nographic
+)
+```
+
+### Buildroot 有内核日志却没有登录提示怎么排查
+
+先找 `VFS: Mounted root`，再找 `Run /sbin/init as init process`。后者只表明内核开始尝试执行 init。前面 `vda` 和 `video` 两组都有这两行，只有 `vda` 组在串口看到登录提示。
+
+1. **启动脚本还在等网络吗？** `vda` 组出现 `Starting network: Waiting for interface eth0 to appear............... timeout!`。这串点对应约 15 秒的等待。脚本打印 `FAIL`，随后仍出现 `buildroot login:`。这份镜像[为 eth0 配置了等待时间](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/package/ifupdown-scripts/ifupdown-scripts.mk#L23-32)，而 `-nic none` 没有提供网卡。[等待脚本](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/package/ifupdown-scripts/network/if-pre-up.d/wait_iface)失败只说明这次接口等待超时。
+2. **getty 监听哪里？** 编译中途曾看到 `#ttyS0::respawn:...`，整行被注释。构建收尾时 [BusyBox 的配置步骤](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/package/busybox/busybox.mk#L242-252)才把通用登录口设为 `console`，[板级脚本](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/x86_64/post-build.sh)另加 `tty1`。本次最终镜像中有两个有效的 getty 条目，均未直接指定 `ttyS0`。
+3. **串口是否接收用户空间输出？** 在这份内核中，视频和串口两类控制台都成功注册，内核消息可写到两处。根据 [Linux 串口说明](https://github.com/gregkh/linux/blob/v6.1.44/Documentation/admin-guide/serial-console.rst#L35-L45)，这里打开 `/dev/console` 时用最后指定的那一类。`console=tty1 console=ttyS0` 组登录后，[/proc/consoles](https://github.com/gregkh/linux/blob/v6.1.44/Documentation/filesystems/proc.rst#L1528-L1551) 两行都有 `E`，只有 `ttyS0` 有 `C`，即首选控制台。交换顺序后串口仍有内核消息，却看不到登录提示。不能把这条规则套在多个同类串口或直接绑定 `ttyS0` 的 getty 上。
+
+无需登录也能检查自己的实验镜像。主机用 Buildroot 生成的 debugfs 只读打开文件，免挂载。将结果与 `"$out/target/etc/inittab"` 比较。本次完整文件逐字节一致。
+
+```sh
+(
+  set -eu
+  printf 'Buildroot 输出目录：'
+  IFS= read -r out
+  "$out/host/sbin/debugfs" -R 'cat /etc/inittab' "$out/images/rootfs.ext2" |
+    grep -E '^[^#].*(/sbin/getty|/etc/init.d/rcS|remount,rw)'
+)
+```
+
+### 图形窗口也停在早期日志怎么办
+
+`video` 组还有一处容易误判。串口已出现 `Run /sbin/init`，但虚拟屏幕仍是早期的 PCI 输出。串口中有 `bochs-drm 0000:00:02.0: vgaarb: deactivate vga console` 和 `Console: switching to colour dummy device 80x25`。这份内核有 `CONFIG_DRM_BOCHS=y`，没有启用 `CONFIG_FB`。不能仅凭屏幕静止推断系统卡在 PCI 初始化。
+
+沿用 `video` 的参数，在主机分别截取两次启动的虚拟屏幕。每次等 35 秒，通过 [QEMU 监视器](https://www.qemu.org/docs/master/system/monitor.html)保存截图并退出。串口单独写入文件。路径请勿含空格。
+
+```sh
+(
+  set -eu
+  printf 'Buildroot 输出目录：'
+  IFS= read -r out
+  cd "$out/images"
+  lab=$(mktemp -d)
+  echo "lab=$lab"
+  for mode in normal nomodeset; do
+    extra=
+    if test "$mode" = nomodeset; then extra=nomodeset; fi
+    { sleep 35; echo "screendump $lab/$mode.ppm"; echo quit; } |
+      timeout 50s qemu-system-x86_64 -M pc -kernel bzImage \
+        -drive file=rootfs.ext2,if=virtio,format=raw -snapshot \
+        -append "rootwait root=/dev/vda console=ttyS0 console=tty1 $extra" \
+        -nic none -display none -monitor stdio -serial "file:$lab/$mode.log" \
+        >"$lab/$mode.monitor" 2>&1
+    test -s "$lab/$mode.ppm"
+  done
+)
+```
+
+打开输出目录里的两张 PPM 图片。实测 `normal.ppm` 停在早期输出，`nomodeset.ppm` 出现 `buildroot login:`。两份串口日志都有挂载成功和尝试运行 init 的记录，都未出现登录提示。这里只用 [nomodeset](https://github.com/gregkh/linux/blob/v6.1.44/Documentation/admin-guide/kernel-parameters.txt#L3818-L3823) 临时禁用内核显示模式设置做对照。要在终端登录，恢复 `console=tty1 console=ttyS0` 并保留串口连接即可。

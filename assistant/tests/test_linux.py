@@ -104,6 +104,12 @@ class LinuxSearchTests(unittest.TestCase):
             ('Buildroot start-qemu.sh 找不到', 'Buildroot 找不到 start-qemu.sh 怎么排查'),
             ('Waiting for root device', 'Buildroot 串口登录'),
             ('[   3.123400] Waiting for root device /dev/vda...', '接了盘为什么也会等待根设备'),
+            ('Buildroot 外部工具链', '用外部工具链构建 Buildroot 镜像'),
+            ('Waiting for root device /dev/vdb...', '根盘与分区为什么有设备号却挂载失败'),
+            ('VFS: Cannot open root device "vda1" or unknown-block(254,1): error -6',
+             '根盘与分区为什么有设备号却挂载失败'),
+            ('Buildroot 有内核日志 没有登录提示', 'Buildroot 有内核日志却没有登录提示怎么排查'),
+            ('Waiting for interface eth0 to appear', 'Buildroot 有内核日志却没有登录提示怎么排查'),
             ('cannot use stdio by multiple character devices', 'Buildroot 串口登录'),
         ]:
             with self.subTest(query=query):
@@ -239,6 +245,37 @@ class RootBootTests(unittest.TestCase):
             self.assertIn('后续是否挂载未知', obs)
             self.assertIn('initramfs', check)
             self.assertEqual(list(findings(log.split('Waiting for root device')[0])), [])
+
+    def test_buildroot_disk_and_console_controls(self):
+        path = ROOT / 'tools/data/qemu-root-boot.txt'
+        logs = {run.splitlines()[0].split('case=')[1]: run
+                for run in path.read_text(encoding='utf-8').split('RUN ') if 'case=' in run}
+        for case, expected in [
+            ('serial', ['挂载成功', '等待接口超时', '无法据此认定登录成功']),
+            ('video', ['挂载成功']),
+            ('wrongdisk', ['等待根设备']),
+            ('partition', ['不能证明分区存在', '挂载失败']),
+        ]:
+            with self.subTest(case=case):
+                log = logs[case]
+                self.assertIn('[vda]', log)
+                observed = [obs for _, obs, _ in findings(log)]
+                self.assertEqual(len(observed), len(expected))
+                for fragment, obs in zip(expected, observed):
+                    self.assertIn(fragment, obs)
+        self.assertIn('buildroot login: root', logs['serial'])
+        self.assertNotIn('buildroot login:', logs['video'])
+
+    def test_boot_messages_require_evidence(self):
+        for log in ['VFS: Cannot open root device "test"',
+                    'VFS: Cannot open root device "test" or unknown-block(8,1): error',
+                    'Starting network: Waiting for interface eth0 to appear...',
+                    'Starting network: OK', 'FAIL', 'no buildroot login:', 'buildroot login: not seen']:
+            with self.subTest(log=log):
+                self.assertEqual(list(findings(log)), [])
+        for prompt in ('buildroot login:', 'buildroot login: alice'):
+            [(line, obs, check)] = findings(prompt)
+            self.assertIn('无法据此认定登录成功', obs)
 
     def test_wait_can_be_followed_by_mount(self):
         log = ('Waiting for root device /dev/vda...\n'

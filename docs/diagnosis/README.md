@@ -19,6 +19,8 @@
 | 中断和任务切换时间戳 | [分别量就绪延迟和等锁时间](../problems/rtos-priority-inversion.md#rtos-对照实验分开量中断延迟和等锁时间)。 |
 | DMA 接收区地址、分区和行长 | [核对最后一行和中间分界](../problems/dma-cache-stale-data.md#dma-与计数器共用缓存行会丢掉谁的写入)。 |
 | 内核正在等根设备 | [对照有盘与无盘的 PCI 记录](../routes/buildroot-qemu-linux.md#接了盘为什么也会等待根设备)，再看块驱动能否在挂载根盘之前加载。 |
+| 能看到磁盘，内核却打不开根设备 | [对照整盘与分区](../routes/buildroot-qemu-linux.md#根盘与分区为什么有设备号却挂载失败)，核对错误中的设备号和可用分区。 |
+| 根盘已挂载，串口只有内核输出 | [查网络等待、最终 getty 和控制台顺序](../routes/buildroot-qemu-linux.md#buildroot-有内核日志却没有登录提示怎么排查)。 |
 | QEMU 能启动，客体中没有 /dev/vda | [核对总线、驱动链接和挂载视图](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda)。如果尚未进入用户空间，先查[串口和根盘启动](../routes/buildroot-qemu-linux.md#buildroot-串口登录)。 |
 | 内核警告 `deferred probe pending` | [对比模块未加载、匹配失败和等待资源](../problems/linux-driver-no-dev-node.md#deferred-probe-pending-与设备树匹配)，再核对同一设备当前是否绑定。 |
 | 模块按名称能加载，启动时却报找不到 | [对比实际设备别名和模块索引](../problems/linux-driver-no-dev-node.md#gpio-keys-手动加载成功但自动加载失败)。 |

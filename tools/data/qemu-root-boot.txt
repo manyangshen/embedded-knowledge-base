@@ -5,3 +5,44 @@ RUN debian-6.12.107+deb13-cloud-amd64 initrd=none disk=on
 [    0.064877] Kernel command line: console=ttyS0 rootwait root=/dev/vda
 [    1.793049] pci 0000:00:02.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
 [    4.359636] Waiting for root device /dev/vda...
+RUN buildroot-2024.02.11 linux=6.1.44 nic=none case=serial
+Kernel command line: rootwait root=/dev/vda console=tty1 console=ttyS0
+virtio_blk virtio0: [vda] 122880 512-byte logical blocks (62.9 MB/60.0 MiB)
+EXT4-fs (vda): mounting ext2 file system using the ext4 subsystem
+VFS: Mounted root (ext2 filesystem) readonly on device 254:0.
+Run /sbin/init as init process
+Starting network: Waiting for interface eth0 to appear............... timeout!
+run-parts: /etc/network/if-pre-up.d/wait_iface: exit status 1
+FAIL
+buildroot login: root
+# uname -r
+6.1.44
+# cat /proc/consoles
+ttyS0                -W- (EC p a)    4:64
+tty1                 -WU (E  p  )    4:1
+# cat /proc/partitions
+major minor  #blocks  name
+ 254        0      61440 vda
+# grep " / " /proc/mounts
+/dev/root / ext2 rw,relatime 0 0
+reboot: Power down
+RUN buildroot-2024.02.11 linux=6.1.44 nic=none case=wrongdisk
+Kernel command line: rootwait root=/dev/vdb console=tty1 console=ttyS0
+virtio_blk virtio0: [vda] 122880 512-byte logical blocks (62.9 MB/60.0 MiB)
+Waiting for root device /dev/vdb...
+RUN buildroot-2024.02.11 linux=6.1.44 nic=none case=partition
+Kernel command line: rootwait root=/dev/vda1 console=tty1 console=ttyS0
+virtio_blk virtio0: [vda] 122880 512-byte logical blocks (62.9 MB/60.0 MiB)
+VFS: Cannot open root device "vda1" or unknown-block(254,1): error -6
+Please append a correct "root=" boot option; here are the available partitions:
+fe00           61440 vda
+ driver: virtio_blk
+Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(254,1)
+RUN buildroot-2024.02.11 linux=6.1.44 nic=none case=video
+Kernel command line: rootwait root=/dev/vda console=ttyS0 console=tty1
+bochs-drm 0000:00:02.0: vgaarb: deactivate vga console
+Console: switching to colour dummy device 80x25
+virtio_blk virtio0: [vda] 122880 512-byte logical blocks (62.9 MB/60.0 MiB)
+EXT4-fs (vda): mounting ext2 file system using the ext4 subsystem
+VFS: Mounted root (ext2 filesystem) readonly on device 254:0.
+Run /sbin/init as init process
