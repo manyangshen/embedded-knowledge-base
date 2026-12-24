@@ -7,12 +7,23 @@ function termsFor(query) {
   // Keep identifiers such as NET-01, .su and C++ intact. Split Chinese and Latin
   // at script boundaries, so I²C地址 and I2C 地址 work the same way.
   const words = normalize(query).match(/[\p{Script=Han}]+|[^\p{Script=Han}\s,，。、;；:：?!？！()（）]+/gu) || [];
-  return [...new Set(words)].map(word => {
+  const paths = [];
+  const terms = [...new Set(words)].map(word => {
+    // A kernel wait message can end in e.g. /dev/vda1... . Keep device
+    // numbers and path components intact, even when the last one is numeric.
+    const path = word.replace(/\.\.\.$/, '');
+    if (/^(?:\/[a-z0-9_+.-]+){2,}$/.test(path)) {
+      const exact = new RegExp('(?<![a-z0-9_./+-])' + path.replace(/[.+]/g, '\\$&')
+        + '(?![a-z0-9_/+-]|\\.[a-z0-9_])');
+      paths.push(exact);
+      return exact;
+    }
     const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const start = /^[a-z0-9_]/.test(word) ? '(?<![a-z0-9_])' : '';
     const end = /[a-z_]$/.test(word) ? '(?![a-z0-9_])' : '';
     return new RegExp(start + escaped + end);
   });
+  return {terms, paths};
 }
 
 function prepare(pages) {
@@ -31,7 +42,7 @@ function search(pages, query) {
   // A kernel timestamp changes between boots. Match the message after it,
   // leaving numbers inside the message and timestamp-only queries intact.
   query = query.trim().replace(/^\[\s*\d+\.\d+\]\s+(?=\S)/u, '');
-  const terms = termsFor(query);
+  const {terms, paths} = termsFor(query);
   if (!terms.length) return [];
   const phrase = normalize(query);
   const results = [];
@@ -49,7 +60,11 @@ function search(pages, query) {
     if (!matches) continue;
     if (page.name === phrase || page.aliases.includes(phrase)) score += 24;
     let best = null, max = -1;
-    for (const section of page.sections) {
+    // A generic heading on the same page must not outrank the section
+    // containing the requested path. Allow metadata-only and split matches.
+    const specific = paths.length ? page.sections.filter(section =>
+      paths.every(term => term.test(section.name) || term.test(section.body))) : [];
+    for (const section of specific.length ? specific : page.sections) {
       // A title may have no paragraph of its own. Let the first useful
       // paragraph win when the only hit is in metadata or a bare h1.
       let weight = section.body ? 1 : 0;

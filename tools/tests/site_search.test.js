@@ -107,3 +107,20 @@ test('从按键加载报错、节点与键码定位到各自的检查步骤', ()
   assert.ok(fs.readFileSync(path.join(site, 'tools/data/qemu-gpio-events.txt'), 'utf8')
     .includes('EVENT 1 116 0'));
 });
+
+test('设备路径约束落点，数字后缀、目录层级和内核省略号可区分', () => {
+  const sample = prepare([{
+    title: '系统', url: 'x.html', aliases: [], keywords: [],
+    sections: [
+      {heading: '启动 找不到', id: 'other', text: '启动时找不到 /dev/input/event10 或 /tmp/dev/vda1'},
+      {heading: '按键', id: 'input', text: '/dev/input/event1'},
+      {heading: '磁盘', id: 'disk', text: 'Waiting for root device /dev/vda1...'},
+    ],
+  }]);
+  assert.equal(search(sample, '启动 找不到 /dev/input/event1')[0]?.heading, '按键');
+  assert.equal(search(sample, '启动 找不到 /dev/vda1')[0]?.heading, '磁盘');
+  assert.equal(search(sample, '/dev/vda1...')[0]?.heading, '磁盘');
+  for (const q of ['/dev/input/event', '/dev/vda', '/dev/input', '/dev/input/event11']) {
+    assert.deepEqual(search(sample, q), [], q);
+  }
+});
