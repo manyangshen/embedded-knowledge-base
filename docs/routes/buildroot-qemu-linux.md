@@ -7,6 +7,7 @@
 | [核对串口记录](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda) | Python 3 | 读现成记录，含错误设备号反例，不启动虚拟机 |
 | [观察模块加载与设备节点出现](#qemu-两次启动实验) | QEMU、GNU cpio、预编译客体内核和静态 BusyBox | 实际启动无盘和有盘两组，自动检查 6 个观测点后关机 |
 | [在运行中插拔虚拟盘](#qemu-热插拔与-mdev-实验) | 沿用 x86-64 客体文件 | 四组实测，区分扫描、收到事件、执行加载和驱动重新绑定 |
+| [节点存在却无法读取](#qemu-udev-权限实验) | 沿用 x86-64 客体文件，另需主机 udev、setpriv 与 ldd | 核对规则重载、事件类型和加组前后非 root 进程的读回 |
 | [观察设备树匹配和延迟探测](#arm64-设备树与-gpio-按键实验) | QEMU ARM64、设备树工具、预编译客体文件 | 五组实测，比较相同模块在不同设备名、compatible 与控制器状态下的绑定 |
 | [观察驱动绑定后的按键事件](#冷插拔与按键读回) | 沿用 ARM64 客体文件，另需 Python 3 | 四组实测，区分模块别名和打包路径，比较两种键码的按下与松开 |
 | [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 默认配置通过依赖检查。[外部工具链路径](#用外部工具链构建-buildroot-镜像)已构建镜像，在 QEMU 登录、读回并关机 |
@@ -97,6 +98,53 @@ $MODALIAS=virtio:d00000002.* 0:0 660 @/bin/sh /action
 - 有 `READY add` 却没有 `ALIAS`，先查 QMP 报错、PCI 热插拔支持和 VirtIO 传输驱动。本例内核有 `CONFIG_HOTPLUG_PCI_ACPI=y`。
 - 已有 `ALIAS`，根据[扫描和守护进程的区别](../problems/linux-driver-no-dev-node.md#mdev--s-和-mdev--d-如何处理热插拔)核对 `SCAN` 或 `EVENT`。`modprobe=0` 后仍要检查绑定和设备号。
 - 停在拔盘阶段，区分[删除请求与删除完成](https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#command-QMP-qdev.device_del)。程序同时等客体确认设备与节点消失，以及 QMP 对首个设备发出 `DEVICE_DELETED`，再插第二个实例。离线核对只读取串口证据，无法独立核实主机的 QMP 通知。
+
+## QEMU udev 权限实验
+
+先预测两个结果。规则改对后，只重载就能读盘吗？用户加入目标组后，已经运行的应用会立刻得到权限吗？在知识库根目录执行下面的命令，只用 Python 核对[原始串口记录](../../tools/data/qemu-udev-access.txt)。若单独下载脚本，将[主程序](../../tools/qemu_virtio_lab.py)和[权限实验模块](../../tools/qemu_udev_access.py)放在同一目录，按记录文件的实际位置调整路径。再看[规则与进程对照表](../problems/linux-driver-no-dev-node.md#设备节点存在却打不开为什么-devvda-报-permission-denied)。
+
+```sh
+python3 tools/qemu_virtio_lab.py --udev --replay tools/data/qemu-udev-access.txt
+```
+
+反例保留最后一次读取成功的记录，只删除加组后旧进程的身份。下面应退出 1。缺少这行，无法证明加组前后比较的是同一进程。
+
+```sh
+copy=$(mktemp)
+sed '/^APP retained /d' tools/data/qemu-udev-access.txt > "$copy"
+python3 tools/qemu_virtio_lab.py --udev --replay "$copy"
+```
+
+### 实际运行权限实验
+
+沿用[两次启动实验](#qemu-两次启动实验)的 x86-64 内核、模块和静态 BusyBox。主机另需可信的 Debian 13 amd64 系统工具。2026-12-24 实测 QEMU 10.0.13、Linux `6.12.107+deb13-cloud-amd64`、BusyBox 1.37.0、udev `257.13-1~deb13u1` 和 util-linux `2.41.5-0+deb13u1`。以下命令在知识库根目录执行，粘贴第一次实验的 `lab=` 后面的路径。
+
+```sh
+(
+  set -eu
+  for file in /usr/bin/udevadm /usr/bin/setpriv /usr/bin/ldd; do
+    test -x "$file" || { echo "缺少 $file"; exit 1; }
+  done
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  ver=6.12.107+deb13-cloud-amd64
+  out=$(mktemp -d)
+  echo "out=$out"
+  python3 tools/qemu_virtio_lab.py --udev \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$out/access.txt"
+  cat "$out/access.txt"
+)
+```
+
+[权限实验实现](../../tools/qemu_udev_access.py)用 [ldd](https://man7.org/linux/man-pages/man1/ldd.1.html) 查找两份固定系统程序的依赖，将程序和库复制进临时 initramfs。不要对不可信程序运行 ldd。若本机缺少这些工具，先用记录核对模式。实验不会复制主机账号或规则，也不在主机加载模块、改组或触发设备事件。
+
+客体禁用网络，从内存启动。唯一的 VirtIO 盘是临时生成的 1 MiB 只读盘，首字节为 `Q`。客体使用独立的教学规则和虚构账号，不带发行版默认规则。**不要把实验中的整盘权限规则装到实际系统。**
+
+- `RULE` 记录 udev 数据库中的最后一次事件和节点属性。若停在这里，核对 systemd-udevd 是否启动、规则内容、实际事件与设备名。
+- `APP` 与 `READ` 记录非 root 进程身份及真实读回。权限判断要同时看 PID、组列表、退出码和读到的字节。若报 `setpriv: unrecognized option`，核对调用的是 util-linux 的 `/usr/bin/setpriv`。本次 BusyBox 同名命令不支持 `--reuid`。
+- `EXEC rc=126` 是预期反例，表示最后一次从受限路径调用工具失败。只有整组记录核对通过才算完成。此实验未测实板、磁盘写入、服务沙箱或完整发行版的规则优先级。
 
 ## ARM64 设备树与 GPIO 按键实验
 

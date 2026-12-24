@@ -30,7 +30,16 @@ BOOT_RULES = (
 )
 BOOT_OBSERVATIONS = {obs for _, obs, _ in BOOT_RULES}
 INDEX_OPEN_ERROR = '驱动加载层：modprobe 打不开依赖索引，报告路径不存在。不能判断模块文件是否缺失。'
-RULES = BOOT_RULES + (
+ACCESS_RULES = (
+    (r"^\s*dd: (?:can't|failed to) open '/dev/[^']+': Permission denied\s*$",
+     '设备访问层：dd 打开 /dev 路径时被拒绝，不能据此确定哪项权限检查失败。',
+     '核对实际访问路径、目录搜索权限、节点属组与模式，再查访问进程的 Gid、Groups 和设备访问限制。'),
+    (r'^\s*/[\w./+-]+: line \d+: /[\w./+-]+: Permission denied\s*$',
+     '命令执行层：脚本报告路径访问被拒，不能据此认定设备打开失败。',
+     '查看报错行要执行的命令、重定向和退出码，检查工具路径及其父目录的搜索权限。'),
+)
+ACCESS_OBSERVATIONS = {obs for _, obs, _ in ACCESS_RULES}
+RULES = BOOT_RULES + ACCESS_RULES + (
     (KERNEL_PREFIX + r"modprobe: can't open 'modules\.dep': No such file or directory\s*$",
      INDEX_OPEN_ERROR,
      '先核对 uname -r、实际根文件系统和对应 /lib/modules 目录中的 modules.dep，再查模块打包和索引生成步骤。'),

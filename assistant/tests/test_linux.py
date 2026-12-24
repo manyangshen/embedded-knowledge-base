@@ -55,6 +55,39 @@ class LinuxLogTests(unittest.TestCase):
         self.assertIn('未加载', clues[1][1])
 
 
+class AccessLogTests(unittest.TestCase):
+    def test_denied_device_open_and_denied_tool_path(self):
+        trace = ROOT / 'tools/data/qemu-udev-access.txt'
+        log = trace.read_text(encoding='utf-8')
+        lines = log.splitlines()
+        clues = list(findings(log))
+        self.assertEqual([n for n, _, _ in clues], [
+            i for i, row in enumerate(lines, 1) if row.endswith('Permission denied')])
+        self.assertEqual(len(clues), 5)
+        for _, observation, check in clues[:4]:
+            self.assertIn('dd 打开 /dev 路径时被拒绝', observation)
+            self.assertIn('Groups', check)
+        self.assertIn('不能据此认定设备打开失败', clues[-1][1])
+        self.assertIn('工具路径', clues[-1][2])
+        result = subprocess.run([sys.executable, 'assistant/assistant.py', 'analyze', '--format',
+                                 'linux', '--input', str(trace)], cwd=ROOT, check=True,
+                                text=True, capture_output=True)
+        self.assertIn('设备节点存在却打不开', result.stdout)
+        self.assertNotIn('节点缺失提示', result.stdout)
+        self.assertEqual(result.stdout.count('Groups'), 1)
+
+    def test_denied_alone_is_ambiguous(self):
+        for msg in ['Permission denied', 'EXEC rc=126', 'READ rc=1 byte=',
+                    "dd: can't open '/tmp/log': Permission denied",
+                    "dd: can't open '/dev/vda': No such file or directory",
+                    "not dd: can't open '/dev/vda': Permission denied",
+                    '/probe: line 10: /tool: Permission denied (expected)']:
+            with self.subTest(msg=msg):
+                self.assertEqual(list(findings(msg)), [])
+        [(line, observation, check)] = findings("dd: failed to open '/dev/input/event0': Permission denied")
+        self.assertIn('设备访问层', observation)
+
+
 class DeviceNumberTests(unittest.TestCase):
     def test_number_and_type_must_both_match(self):
         node = SimpleNamespace(st_mode=stat.S_IFCHR, st_rdev=os.makedev(1, 3))
@@ -91,6 +124,13 @@ class LinuxSearchTests(unittest.TestCase):
             ('QEMU 找不到 /dev/vda', 'QEMU 没有 /dev/vda'),
             ('QEMU 没有 /dev/vda1', '分支判据'),
             ('Linux /dev 节点找不到', '分支判据'),
+            ('udev 规则不生效', 'udev 规则不生效，重载后还缺什么'),
+            ('udevadm control --reload', 'udev 规则不生效，重载后还缺什么'),
+            ('用户已加组 还是没权限', '用户已加组，旧进程为什么还是没权限'),
+            ('/dev/vda Permission denied', '设备节点存在却打不开，为什么 /dev/vda 报 Permission denied'),
+            ("dd: can't open '/dev/vda': Permission denied", '设备节点存在却打不开，为什么 /dev/vda 报 Permission denied'),
+            ('设备节点存在 但打不开', '设备节点存在却打不开，为什么 /dev/vda 报 Permission denied'),
+            ('QEMU udev', 'QEMU udev 权限实验'),
             ('mdev 热插拔后没有 /dev/vda', 'mdev 热插拔后没有 /dev/vda'),
             ('mdev -s 热插拔', 'mdev -s 和 mdev -d 如何处理热插拔'),
             ('/proc/sys/kernel/hotplug 不存在', 'mdev -s 和 mdev -d 如何处理热插拔'),

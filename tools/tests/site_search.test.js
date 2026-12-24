@@ -131,6 +131,26 @@ test('插盘后的事件、加载器原错与设备移除各自指向对应证�
   }
 });
 
+test('节点缺失、权限被拒与重载规则指向不同的核对步骤', () => {
+  const trace = fs.readFileSync(path.join(site, 'tools/data/qemu-udev-access.txt'), 'utf8');
+  const denied = [...new Set(trace.split('\n').filter(line => line.endsWith('Permission denied')))];
+  assert.equal(denied.length, 2);
+  const access = '设备节点存在却打不开，为什么 /dev/vda 报 Permission denied';
+  for (const [query, section] of [
+    ...denied.map(line => [line, access]),
+    ['设备节点存在 但打不开', access],
+    ['/dev/vda Permission denied', access],
+    ['udev 规则不生效', 'udev 规则不生效，重载后还缺什么'],
+    ['udevadm control --reload', 'udev 规则不生效，重载后还缺什么'],
+    ['用户已加组 还是没权限', '用户已加组，旧进程为什么还是没权限'],
+    ['QEMU udev', 'QEMU udev 权限实验'],
+  ]) {
+    const [first] = search(pages, query);
+    assert.equal(first?.heading, section, query);
+    assert.ok(first.snippet.length, query);
+  }
+});
+
 test('内核行首时间不影响搜索，报错内数字仍用于匹配', () => {
   const warning = 'platform kb-keys: deferred probe pending: gpio-keys: failed to get gpio';
   const [first] = search(pages, warning);

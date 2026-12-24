@@ -62,6 +62,8 @@ UART 字段需唯一且是非负整数增量。I2C 只接受普通七位地址�
 
 若内核在等根设备，先用 `python3 assistant/assistant.py analyze --format linux --input tools/data/qemu-root-boot.txt` 查看[六组启动摘录](../tools/data/qemu-root-boot.txt)。前两组 Debian 客体都有相同的等待消息，只有一组[枚举到实验所接的 PCI 块设备](../docs/routes/buildroot-qemu-linux.md#接了盘为什么也会等待根设备)。后四组用同一份 Buildroot 镜像[对比盘名、分区和控制台](../docs/routes/buildroot-qemu-linux.md#用同一对镜像复现四种启动结果)。按 `RUN` 分组看证据。挂载成功不能证明能登录，出现提示也不能证明已进入 shell。
 
+设备已经出现却无法读取时，用 `python3 assistant/assistant.py analyze --format linux --input tools/data/qemu-udev-access.txt` 区分[设备打开和工具执行](../docs/problems/linux-driver-no-dev-node.md#设备节点存在却打不开为什么-devvda-报-permission-denied)的报错。分析器只报告单行线索。要核对用户加组前后是否跟踪了同一进程，见 [udev 记录核对](../docs/routes/buildroot-qemu-linux.md#qemu-udev-权限实验)。
+
 BusyBox 若无法打开模块依赖文件，先查[版本目录和依赖索引](../docs/problems/linux-driver-no-dev-node.md#modulesdep-不存在和查不到模块有什么区别)。用 `python3 assistant/assistant.py analyze --format linux --input tools/data/qemu-virtio-hotplug.txt` 定位原错。要比较同一次插入的总线事件、加载动作和节点状态，另用 `python3 tools/qemu_virtio_lab.py --hotplug --replay tools/data/qemu-virtio-hotplug.txt` 核对[四组记录](../docs/routes/buildroot-qemu-linux.md#qemu-热插拔与-mdev-实验)。
 
 遇到 BusyBox 的 `modprobe: module … not found in modules.dep` 时，先保存完整请求。运行 `python3 assistant/assistant.py analyze --format linux --input tools/data/qemu-gpio-events.txt` 可定位三条报错。对照[两组加载失败记录](../docs/problems/linux-driver-no-dev-node.md#gpio-keys-手动加载成功但自动加载失败)，检查其中哪一组仍能按模块名加载。要验证按键事件是否完整，运行 `python3 tools/qemu_gpio_events.py tools/data/qemu-gpio-events.txt`。

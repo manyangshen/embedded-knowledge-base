@@ -18,6 +18,8 @@ versions:
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-udev-access.txt"
+    note: "QEMU 内运行 systemd-udevd 257，记录事件、节点权限、进程身份及一个字节的读取结果"
   - location: "tools/data/qemu-virtio-hotplug.txt"
     note: "四次 QEMU 启动，BusyBox mdev 扫描、事件动作、索引恢复及重新插入"
   - location: "tools/data/qemu-gpio-events.txt"
@@ -37,7 +39,7 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则与非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
 updated: "2026-12-24"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -72,7 +74,7 @@ relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "�
 | 驱动为模块且未加载或未自动加载 | 先区分内建与模块：核对目标配置、`lsmod`、`modinfo` 的别名/依赖、[设备别名与模块索引](#gpio-keys-手动加载成功但自动加载失败)、模块与内核版本及[用户空间热插拔机制](#mdev-热插拔后没有-devvda)；`lsmod` 看不到内建驱动。 |
 | probe 报其他错误 | 记录首个失败资源及错误码，追查供电、时钟、复位、中断、地址、依赖和驱动自身失败路径。 |
 | 整盘已出现，却没有预期的分区节点 | 读 `/proc/partitions`，核对镜像中是否真的有分区表。例如 [Buildroot 的整盘 ext2](../routes/buildroot-qemu-linux.md#根盘与分区为什么有设备号却挂载失败)只出现 `vda`，不应手动补建 `vda1`。 |
-| `driver` 链接存在且 probe 成功，但应有的 `/dev` 节点缺失 | 先确认驱动是否注册对应字符/块设备及设备号，查看对应 `/sys/class` 的 `dev`；检查 `mount` 中 devtmpfs、内核配置与挂载位置，再查 udev 是否运行及事件和规则。节点存在却 `Permission denied` 时用 `ls -l`、用户组和规则核对权限；权限问题与缺节点不同。 |
+| `driver` 链接存在且 probe 成功，但应有的 `/dev` 节点缺失 | 先确认驱动是否注册对应字符/块设备及设备号，查看对应 `/sys/class` 的 `dev`；检查 `mount` 中 devtmpfs、内核配置与挂载位置，再查 udev 是否运行及事件和规则。节点存在却报 [Permission denied](#设备节点存在却打不开为什么-devvda-报-permission-denied) 时，另查实际失败路径、进程组列表与节点权限。 |
 
 例如现场可保存 `dmesg`、`ls -l /sys/bus/<总线>/devices/<设备>/driver`、运行时 compatible 和实际模块状态。命令的权限及日志文字因系统而异；不存在 `driver` 链接是未绑定的状态观察，不足以独立判断是哪种原因。
 
@@ -399,6 +401,67 @@ mods=/lib/modules/$("$bb" uname -r)
 load 组拔盘后，`OBS removed` 显示总线设备、块设备号和节点都消失了，`module=1`。重插时规则明确跳过了加载，仍有 `driver=virtio_blk`，sysfs 与节点的设备号仍相符。已经注册的驱动可以匹配新设备。**重插成功无法证明首次自动加载有效**。要测试首次加载，应从确认模块未加载的干净客体重新开始。不要在运行中的系统卸载根盘驱动来制造初始状态。
 
 这次重插复用了 `virtio0` 和 `254:0`。名称和编号相同也不能证明设备实例一直存在。核对时先找移除记录，再在新一次添加内比较总线实例和设备号。见[复现实验与删行反例](../routes/buildroot-qemu-linux.md#qemu-热插拔与-mdev-实验)。
+
+## 设备节点存在却打不开，为什么 /dev/vda 报 Permission denied
+
+节点存在但打不开时，先看报错里**哪个路径**被拒绝。下面两行来自[同一次启动的串口记录](../../tools/data/qemu-udev-access.txt)，下一步检查的对象不同。
+
+```text
+dd: can't open '/dev/vda': Permission denied
+/probe: line 10: /restricted/busybox: Permission denied
+```
+
+- 第一行由已经运行的 `dd` 打印。它尝试打开 `/dev/vda` 时被拒，退出码为 1。先比较[节点实际属组和模式](#udev-规则不生效重载后还缺什么)与[应用进程的组列表](#用户已加组旧进程为什么还是没权限)。
+- 第二行由 shell 打印。这个进程刚刚通过 `/bin/busybox` 从虚拟盘读出了 `Q`。再次调用时，指向同一工具的链接位于 root 所有的 `0700` 目录下，应用不能穿过该目录。shell 返回 126，读取程序没有启动。修改设备权限对此无效。
+
+只剩 `Permission denied` 就无法区分两者。先补回报错原文、访问路径、进程身份和请求的读写方式。下面只验证了对一块教学虚拟盘的**只读访问**。不要在实机照抄裸盘读取或赋权命令。
+
+### udev 规则不生效，重载后还缺什么
+
+实验先手动加载 `virtio_blk` 并挂载 devtmpfs。驱动已绑定，sysfs 和块节点设备号都是 `254:0`。接下来才启动 systemd-udevd。这里研究已有节点的权限，驱动自动加载另见 [mdev 热插拔](#mdev-热插拔后没有-devvda)。
+
+下面是客体中修正后的两条规则。第一条独立记录最后一次事件的类型和序号。第二条才负责权限与别名。按 [udev 257 匹配规则](https://www.freedesktop.org/software/systemd/man/257/udev.html#ACTION)，同一行里的匹配条件要同时成立。初始故意把第二行的 `KERNEL` 写成 `vda1`，而这块盘只有 `vda`。
+
+```text
+SUBSYSTEM=="block", KERNEL=="vda", ENV{LAB_ACTION}="$env{ACTION}", ENV{LAB_SEQ}="$env{SEQNUM}"
+ACTION=="add", SUBSYSTEM=="block", KERNEL=="vda", GROUP="1900", MODE="0640", SYMLINK+="lab-disk"
+```
+
+| 客体中的操作 | 从 udev 数据库读回的最后事件 | 节点 GID、模式、别名 | 含组 1900 的进程 |
+| --- | --- | --- | --- |
+| mismatch，名称写错，发送 add | add，694 | 0，0600，无 | 打开被拒 |
+| reload，修正名称，执行 `udevadm control --reload` | add，仍是 694 | 0，0600，无 | 未试读 |
+| change，触发时省略 `--action` | change，695 | 0，0600，无 | 打开被拒 |
+| add，明确触发 add | add，696 | 1900，0640，`lab-disk → vda` | 读得 `Q` |
+
+[重载规则](https://www.freedesktop.org/software/systemd/man/257/udevadm.html#-R)不会给已有设备重放事件。第二行读到的是上一次 add 的记录。[trigger 默认发送 change](https://www.freedesktop.org/software/systemd/man/257/udevadm.html#-c1)，所以第三行已经处理了新事件，却不符合 `ACTION=="add"`。`--settle` 等待事件处理结束，不能保证某条规则命中。事件序号可能跳号，应比较同一设备前后的变化。
+
+实际排查时，先只读核对 `udevadm info --query=property --name=/dev/vda` 和 `ls -ln /dev/vda`，将路径换成目标设备。`LAB_ACTION` 与 `LAB_SEQ` 只由这份教学规则写入。普通系统可在正常插拔时用 `udevadm monitor --kernel --udev --property` 观察，按设备路径、动作与序号核对内核事件和处理结果。对外分享前去掉序列号等标识。若动作和设备都对，继续核查后续规则是否改写了属组或模式。
+
+### 用户已加组，旧进程为什么还是没权限
+
+节点固定为 `root:1900`、`0640`，应用的 UID 和主 GID 均为 1100。这一轮改的是实验账号 `labapp` 的附加组。每次试读都重新打开设备，不沿用之前的文件描述符。
+
+| 时刻 | 账号查询 `id -G labapp` | 进程自身 `id -G` | 读回 |
+| --- | --- | --- | --- |
+| old，加组前 | 1100 | PID 191，1100 | 拒绝 |
+| retained，加组后，同一进程 | 1100 1900 | PID 191，仍为 1100 | 拒绝 |
+| fresh，按新组列表启动 | 1100 1900 | PID 204，1100 1900 | `Q` |
+
+[附加组是进程凭据的一部分](https://man7.org/linux/man-pages/man7/credentials.7.html)。修改账号数据库不会回写已运行进程的凭据。仅从旧进程派生一个子进程也可能继承原组列表。本例用 [setpriv 的 --init-groups](https://man7.org/linux/man-pages/man1/setpriv.1.html) 按账号重新初始化组列表。前三次规则对照则显式指定了组 1900，与账号当时的组配置无关。
+
+在有权限查看的 Linux 系统中，输入真正执行访问的进程 PID。看 [proc 状态字段](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html)中 `Gid` 的第四个数字（文件系统 GID）和 `Groups` 的附加组，再与节点数值 GID 比较。`id -G` 含主组，输出不一定与 `Groups` 逐字一致。
+
+```sh
+(
+  printf '应用 PID：'
+  IFS= read -r pid
+  case "$pid" in ''|*[!0-9]*) exit 2 ;; esac
+  grep -E '^(Uid|Gid|Groups):' "/proc/$pid/status"
+)
+```
+
+不要拿当前终端的 `id` 替代服务进程的凭据。确认授权后，交互用户可重新建立登录会话。服务要检查启动身份和附加组配置，按维护流程重新启动并复核新进程。若组和模式已符合请求，继续查路径各级目录的搜索权限、ACL、服务或容器的设备限制和安全策略。不要用 `chmod 666` 掩盖原因。可[重跑权限实验](../routes/buildroot-qemu-linux.md#qemu-udev-权限实验)验证每个判断。
 
 ## 修复后验证
 
