@@ -112,6 +112,25 @@ test('从根盘打开错误和登录前的网络超时找到独立对照', () =>
   }
 });
 
+test('插盘后的事件、加载器原错与设备移除各自指向对应证据', () => {
+  const trace = fs.readFileSync(path.join(site, 'tools/data/qemu-virtio-hotplug.txt'), 'utf8');
+  const error = trace.split('\n').find(s => s.startsWith('modprobe:'));
+  assert.ok(error);
+  for (const [query, section] of [
+    ['mdev 热插拔后没有 /dev/vda', 'mdev 热插拔后没有 /dev/vda'],
+    ['mdev -s 热插拔', 'mdev -s 和 mdev -d 如何处理热插拔'],
+    ['/proc/sys/kernel/hotplug 不存在', 'mdev -s 和 mdev -d 如何处理热插拔'],
+    ['mdev 自动加载失败', 'mdev 自动加载失败怎么排查'],
+    [error, 'modules.dep 不存在和查不到模块有什么区别'],
+    ['拔掉设备 模块还在', '拔掉设备后模块还在，重插成功说明什么'],
+    ['QEMU 热插拔', 'QEMU 热插拔与 mdev 实验'],
+  ]) {
+    const [first] = search(pages, query);
+    assert.equal(first?.heading, section, query);
+    assert.ok(first.snippet.length, query);
+  }
+});
+
 test('内核行首时间不影响搜索，报错内数字仍用于匹配', () => {
   const warning = 'platform kb-keys: deferred probe pending: gpio-keys: failed to get gpio';
   const [first] = search(pages, warning);

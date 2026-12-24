@@ -91,6 +91,13 @@ class LinuxSearchTests(unittest.TestCase):
             ('QEMU 找不到 /dev/vda', 'QEMU 没有 /dev/vda'),
             ('QEMU 没有 /dev/vda1', '分支判据'),
             ('Linux /dev 节点找不到', '分支判据'),
+            ('mdev 热插拔后没有 /dev/vda', 'mdev 热插拔后没有 /dev/vda'),
+            ('mdev -s 热插拔', 'mdev -s 和 mdev -d 如何处理热插拔'),
+            ('/proc/sys/kernel/hotplug 不存在', 'mdev -s 和 mdev -d 如何处理热插拔'),
+            ('mdev 自动加载失败', 'mdev 自动加载失败怎么排查'),
+            ("modprobe: can't open 'modules.dep': No such file or directory", 'modules.dep 不存在和查不到模块有什么区别'),
+            ('拔掉设备 模块还在', '拔掉设备后模块还在，重插成功说明什么'),
+            ('QEMU 热插拔', 'QEMU 热插拔与 mdev 实验'),
             ('gpio-keys 手动加载成功 自动加载失败', 'gpio-keys 手动加载成功但自动加载失败'),
             ('modprobe: module of:Ngpio-keysT(null)Ckb,wrong-key not found in modules.dep',
              'gpio-keys 手动加载成功但自动加载失败'),
@@ -222,6 +229,26 @@ class ModprobeTests(unittest.TestCase):
                                 text=True, capture_output=True)
         self.assertEqual(result.stdout.count('modprobe 未找到'), 3)
         self.assertEqual(result.stdout.count('modules.alias'), 1)
+
+    def test_unreadable_dependency_index_is_not_an_alias_miss(self):
+        trace = ROOT / 'tools/data/qemu-virtio-hotplug.txt'
+        log = trace.read_text(encoding='utf-8')
+        [(line, observation, check)] = findings(log)
+        msg = "modprobe: can't open 'modules.dep': No such file or directory"
+        self.assertEqual(log.splitlines()[line - 1], msg)
+        self.assertIn('打不开依赖索引', observation)
+        self.assertIn('不能判断模块文件是否缺失', observation)
+        self.assertIn('uname -r', check)
+        result = subprocess.run([sys.executable, 'assistant/assistant.py', 'analyze', '--format',
+                                 'linux', '--input', str(trace)], cwd=ROOT, check=True,
+                                text=True, capture_output=True)
+        self.assertIn('modules.dep 不存在和查不到模块有什么区别', result.stdout)
+        self.assertNotIn('modprobe 未找到', result.stdout)
+        self.assertEqual(len(list(findings('[ 12.300] ' + msg))), 1)
+        for other in ['not ' + msg, msg + ' (expected)', msg.split(': No')[0],
+                      msg.replace('modules.dep', 'modules.alias'),
+                      msg.replace('No such file or directory', 'Permission denied')]:
+            self.assertEqual(list(findings(other)), [])
 
     def test_incomplete_negated_and_other_messages(self):
         msg = 'modprobe: module gpio_keys not found in modules.dep'

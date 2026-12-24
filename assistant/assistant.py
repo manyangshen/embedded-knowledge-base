@@ -635,13 +635,15 @@ def analyze_i2c(text):
 
 
 def analyze_linux(text):
-    from docs.problems.linux_boot_log_diag import BOOT_OBSERVATIONS, findings
+    from docs.problems.linux_boot_log_diag import BOOT_OBSERVATIONS, INDEX_OPEN_ERROR, findings
 
     clues = list(findings(text))
     observations = {obs for _, obs, _ in clues}
     if observations & BOOT_OBSERVATIONS:
         print('引用位置：docs/routes/buildroot-qemu-linux.md / Buildroot 串口登录 / 根盘与分区为什么有设备号却挂载失败 / Buildroot 有内核日志却没有登录提示怎么排查')
-    if not clues or observations - BOOT_OBSERVATIONS:
+    if INDEX_OPEN_ERROR in observations:
+        print('引用位置：docs/problems/linux-driver-no-dev-node.md / modules.dep 不存在和查不到模块有什么区别')
+    if not clues or observations - BOOT_OBSERVATIONS - {INDEX_OPEN_ERROR}:
         print('引用位置：docs/problems/linux-driver-no-dev-node.md / 分支判据 / deferred probe pending 与设备树匹配 / gpio-keys 手动加载成功但自动加载失败 / 合成日志与主机模拟')
     print('适用条件：Linux 启动日志或人工状态摘要，仅识别有限短语。')
     checks = {}

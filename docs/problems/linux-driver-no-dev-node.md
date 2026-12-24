@@ -18,6 +18,8 @@ versions:
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-virtio-hotplug.txt"
+    note: "四次 QEMU 启动，BusyBox mdev 扫描、事件动作、索引恢复及重新插入"
   - location: "tools/data/qemu-gpio-events.txt"
     note: "ARM64 冷插拔四组对照，含模块索引、设备别名、字符设备号和按键事件"
   - location: "tools/data/qemu-gpio-probe.txt"
@@ -35,7 +37,7 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
 updated: "2026-12-24"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -67,7 +69,7 @@ relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "�
 | 设备存在但 `driver` 链接不存在 | 按总线比较设备标识和驱动匹配表。设备树平台核对 compatible 及 binding。再查驱动是否注册和 probe 返回值。 |
 | compatible 不匹配 | 比较运行时字符串列表、驱动匹配表及 binding。平台总线还可能[按设备名匹配](#deferred-probe-pending-与设备树匹配)，绑定成功本身不能证明设备描述正确。 |
 | 日志 `-EPROBE_DEFER`（通常数值为 `-517`） | 检查内核支持时的 `/sys/kernel/debug/devices_deferred` 和首次资源错误；核对供应者是否绑定、时钟、稳压器及引用。可能重试，不应把延迟直接当永久失败。 |
-| 驱动为模块且未加载或未自动加载 | 先区分内建与模块：核对目标配置、`lsmod`、`modinfo` 的别名/依赖、[设备别名与模块索引](#gpio-keys-手动加载成功但自动加载失败)、模块与内核版本及用户空间热插拔机制；`lsmod` 看不到内建驱动。 |
+| 驱动为模块且未加载或未自动加载 | 先区分内建与模块：核对目标配置、`lsmod`、`modinfo` 的别名/依赖、[设备别名与模块索引](#gpio-keys-手动加载成功但自动加载失败)、模块与内核版本及[用户空间热插拔机制](#mdev-热插拔后没有-devvda)；`lsmod` 看不到内建驱动。 |
 | probe 报其他错误 | 记录首个失败资源及错误码，追查供电、时钟、复位、中断、地址、依赖和驱动自身失败路径。 |
 | 整盘已出现，却没有预期的分区节点 | 读 `/proc/partitions`，核对镜像中是否真的有分区表。例如 [Buildroot 的整盘 ext2](../routes/buildroot-qemu-linux.md#根盘与分区为什么有设备号却挂载失败)只出现 `vda`，不应手动补建 `vda1`。 |
 | `driver` 链接存在且 probe 成功，但应有的 `/dev` 节点缺失 | 先确认驱动是否注册对应字符/块设备及设备号，查看对应 `/sys/class` 的 `dev`；检查 `mount` 中 devtmpfs、内核配置与挂载位置，再查 udev 是否运行及事件和规则。节点存在却 `Permission denied` 时用 `ls -l`、用户组和规则核对权限；权限问题与缺节点不同。 |
@@ -183,7 +185,7 @@ grep -F gpio_keys "$mods/modules.alias" "$mods/modules.dep"
 find "$mods" -name 'gpio_keys.ko*'
 ```
 
-索引不可读时先查路径和工具版本。使用 kmod 的系统还可用 `modprobe -R "$(cat "$dev/modalias")"` 查询解析结果，不加载模块。若能解析却没有自动加载，再查冷插拔扫描、uevent 处理及加载策略。这组实验没有运行 udev 守护进程。
+如果加载器[连依赖索引都打不开](#modulesdep-不存在和查不到模块有什么区别)，先查路径和工具版本。使用 kmod 的系统还可用 `modprobe -R "$(cat "$dev/modalias")"` 查询解析结果，不加载模块。若能解析却没有自动加载，再查冷插拔扫描、uevent 处理及加载策略。这组实验没有运行 udev 守护进程。
 
 ## gpio-keys 已绑定却没有 /dev/input/event0
 
@@ -322,7 +324,81 @@ sed 's/node=254:0/node=254:1/' tools/data/qemu-virtio.txt > "$copy"
 python3 tools/qemu_virtio_lab.py --replay "$copy"
 ```
 
-第二条核对命令预期退出 1。要实际启动，按[两次启动实验](../routes/buildroot-qemu-linux.md#qemu-两次启动实验)准备工具和客体文件。此例验证到块节点可见和设备号一致，未验证文件系统挂载或读写。这里的空盘也没有根文件系统。若系统仍在等待根盘，还没进入可执行上述检查的用户空间，转查[根盘和串口启动](../routes/buildroot-qemu-linux.md#buildroot-串口登录)。
+第二条核对命令预期退出 1。要实际启动，按[两次启动实验](../routes/buildroot-qemu-linux.md#qemu-两次启动实验)准备工具和客体文件。此例验证到块节点可见和设备号一致，未验证文件系统挂载或读写。若盘在系统启动后才接入，转查 [mdev 事件与自动加载](#mdev-热插拔后没有-devvda)。这里的空盘也没有根文件系统。若系统仍在等待根盘，还没进入可执行上述检查的用户空间，转查[根盘和串口启动](../routes/buildroot-qemu-linux.md#buildroot-串口登录)。
+
+## mdev 热插拔后没有 /dev/vda
+
+**正在运行的客体插入第一块虚拟盘，能读到设备的 modalias，为什么没有 `/dev/vda`？** 先看是否有处理程序收到了这次添加事件，再查规则有没有请求加载、加载是否成功，最后检查驱动链接与块设备号。仅挂载 devtmpfs 不能让尚未绑定的驱动注册磁盘。
+
+[四组串口原文](../../tools/data/qemu-virtio-hotplug.txt)使用同一套 x86-64 客体文件。每组启动时均无盘、没有加载 `virtio_blk`，已挂载 devtmpfs。主机等客体准备好后再插入同一类只读虚拟盘。先遮住 `EVENT` 行，只看 `OBS inserted`，能区分前三组吗？
+
+| 组别 | 本次插入时做了什么 | 自动处理后的结果 | 同次启动的对照 |
+| --- | --- | --- | --- |
+| scan | 插入前后各运行一次 `mdev -s` | 找到 VirtIO 设备，规则没有留下事件记录，无节点 | 按设备别名手动加载后有节点 |
+| listen | `mdev -d` 收到 `add`，规则只做记录 | `modprobe=skipped`，无节点 | 按同一别名手动加载后有节点 |
+| missing | 守护进程收到 `add`，规则尝试加载，依赖索引缺失 | `modprobe=1`，无节点 | 在客体内重建索引后按原别名加载成功 |
+| load | 守护进程收到 `add`，规则按别名加载 | `modprobe=0`，驱动链接指向 `virtio_blk`，节点号与 sysfs 一致 | 拔盘再插，故意跳过加载仍能绑定 |
+
+`RUN` 由主机标记，其他行来自客体。`EVENT` 是本实验规则写出的记录，`modprobe` 字段记录退出码或明确跳过。没有这一行时，只知道缺少动作证据。不能仅据此判断内核有没有发事件。
+
+### mdev -s 和 mdev -d 如何处理热插拔
+
+`mdev -s` 扫描一次就退出。即使在插入后重扫，scan 组也没有触发这条加载规则。BusyBox 1.37.0 的[扫描函数](https://sources.debian.org/src/busybox/1%3A1.37.0-6/util-linux/mdev.c/#L1137)从 `/sys/dev` 进入，寻找[已有设备号的 dev 文件](https://sources.debian.org/src/busybox/1%3A1.37.0-6/util-linux/mdev.c/#L855)。此时只有未绑定的 VirtIO 总线设备，还没有 `block/vda/dev`。重扫不会为这个父设备重放带 `MODALIAS` 的原始总线事件。
+
+`mdev -d` 在这个版本中[先订阅内核 uevent 的 netlink 组，再做初始扫描](https://sources.debian.org/src/busybox/1%3A1.37.0-6/util-linux/mdev.c/#L1172)，之后持续监听。这里先启动监听，再插盘。若设备在监听前已有，先核对启动时谁负责枚举总线别名，可对照 [ARM64 冷插拔](#gpio-keys-手动加载成功但自动加载失败)。
+
+**/proc/sys/kernel/hotplug 不存在，还能收事件吗？** 实验内核未启用 `CONFIG_UEVENT_HELPER`，四组 `helper=0`，后三组照样收到事件。旧教程让内核为每次事件启动助手，需要该接口。这里运行的是常驻进程。不要为此手工创建 proc 文件，也不要在已有 udev 的系统上再启动一个管理器。
+
+### mdev 自动加载失败怎么排查
+
+对照 listen 和 missing。两组都收到了同一个 [VirtIO 总线别名](https://github.com/gregkh/linux/blob/v6.12.107/drivers/virtio/virtio.c#L98-L104)，两组都没有驱动链接。前者没有调用加载器，后者调用了却没能打开索引。
+
+按下面三个问题取证，注意保留同一次插入的设备路径。
+
+1. 谁收到事件？先看 mdev 启动时机，再看规则匹配的 `ACTION`、`DEVPATH` 和 `MODALIAS`。只有进程名不能证明规则执行过。
+2. 规则实际执行了哪条命令？同时保留退出码和标准错误。`skipped` 表示这次实验明确跳过，不能当成退出 0。
+3. 命令成功后有驱动链接吗？沿同一个 VirtIO 实例检查 `driver` 与 `block/vda/dev`，再比较应用视图里的节点。设备出现和异步处理结束之间可能有时间差。
+
+如果删去 `EVENT`、错误行和索引状态，只留下 `bus=virtio0 module=0 driver=none`，前三组证据相同。后补一次成功的手动加载无法还原之前的动作。
+
+### modules.dep 不存在和查不到模块有什么区别
+
+在 missing 组，规则实际调用了加载器，留下两条相关记录。
+
+```text
+EVENT action=add bus=virtio0 alias=virtio:d00000002v00001AF4 modprobe=1
+modprobe: can't open 'modules.dep': No such file or directory
+```
+
+此处 [BusyBox modprobe](https://sources.debian.org/src/busybox/1%3A1.37.0-6/modutils/modprobe.c/#L511)打不开依赖文件。另一种错误 [module … not found in modules.dep](#gpio-keys-手动加载成功但自动加载失败)发生在查找模块时。先区分这两种报错，别急着重编驱动。
+
+在能登录的 BusyBox 系统里，可以只读检查以下内容。按实际情况替换设备路径和 BusyBox 位置。实验会自动关机，不等待交互输入。本次另在 missing 组的恢复前后各插入一次下列检查。索引缺失时 `ls` 和 `grep` 会报错，需保留错误并继续收集其余结果。
+
+```sh
+bb=/bin/busybox
+dev=/sys/bus/virtio/devices/virtio0
+mods=/lib/modules/$("$bb" uname -r)
+"$bb" cat "$dev/modalias"
+"$bb" readlink "$dev/driver" || echo 'driver link unavailable'
+"$bb" ls -l "$mods/modules.dep" "$mods/modules.alias"
+"$bb" find "$mods" -name 'virtio_blk.ko*'
+"$bb" grep -F virtio_blk "$mods/modules.dep" "$mods/modules.alias"
+```
+
+| 同一次启动的读回 | 重建索引前 | 重建索引并按原别名加载后 |
+| --- | --- | --- |
+| `find` 找到模块文件 | `virtio_blk.ko` | `virtio_blk.ko` |
+| `modules.alias` 中的规则 | `alias virtio:d00000002v* virtio_blk` | 规则相同 |
+| `modules.dep` | `No such file or directory` | `virtio_blk.ko:` |
+| `driver` 链接 | 读不到 | 指向 `virtio_blk` |
+
+在 missing 组，`INDEX ko=1 alias=1 dep=0` 表示模块文件和别名索引非空，依赖索引不可读。本实验只移除了内存文件系统内的 `modules.dep`。执行 `depmod -a` 后依赖索引可读，再用**原别名**加载才出现节点。现场还要核对运行内核版本、实际根文件系统及模块打包步骤。使用 kmod 时需检查它采用的二进制索引，不能直接套用本例的文本文件判据。
+
+### 拔掉设备后模块还在，重插成功说明什么
+
+load 组拔盘后，`OBS removed` 显示总线设备、块设备号和节点都消失了，`module=1`。重插时规则明确跳过了加载，仍有 `driver=virtio_blk`，sysfs 与节点的设备号仍相符。已经注册的驱动可以匹配新设备。**重插成功无法证明首次自动加载有效**。要测试首次加载，应从确认模块未加载的干净客体重新开始。不要在运行中的系统卸载根盘驱动来制造初始状态。
+
+这次重插复用了 `virtio0` 和 `254:0`。名称和编号相同也不能证明设备实例一直存在。核对时先找移除记录，再在新一次添加内比较总线实例和设备号。见[复现实验与删行反例](../routes/buildroot-qemu-linux.md#qemu-热插拔与-mdev-实验)。
 
 ## 修复后验证
 

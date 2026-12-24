@@ -29,7 +29,11 @@ BOOT_RULES = (
      '核对登录后客体内的 uname 和 /proc/cmdline 读回。'),
 )
 BOOT_OBSERVATIONS = {obs for _, obs, _ in BOOT_RULES}
+INDEX_OPEN_ERROR = '驱动加载层：modprobe 打不开依赖索引，报告路径不存在。不能判断模块文件是否缺失。'
 RULES = BOOT_RULES + (
+    (KERNEL_PREFIX + r"modprobe: can't open 'modules\.dep': No such file or directory\s*$",
+     INDEX_OPEN_ERROR,
+     '先核对 uname -r、实际根文件系统和对应 /lib/modules 目录中的 modules.dep，再查模块打包和索引生成步骤。'),
     (r'(?<![a-z0-9_])compatible\s*(?:mismatch\b|不匹配)',
      '设备树匹配层：出现 compatible 不匹配提示。',
      '比较运行中的设备树、驱动匹配表及绑定文档，按总线核对其他匹配方式和当前 driver 链接。'),

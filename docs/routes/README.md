@@ -14,6 +14,8 @@
 
 想知道为什么 `/dev/vda` 没出现，先看[两次启动的六个观测点](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda)，只需 Python 就能核对记录。装有 QEMU 可以[亲自启动两次 Linux](buildroot-qemu-linux.md#qemu-两次启动实验)，观察加载驱动和挂载 devtmpfs 前后的区别。
 
+想查开机后插入的盘为什么没有节点，做 [QEMU 热插拔与 mdev 实验](buildroot-qemu-linux.md#qemu-热插拔与-mdev-实验)。先判断[拔盘后模块还在](../problems/linux-driver-no-dev-node.md#拔掉设备后模块还在重插成功说明什么)会怎样影响下一次插入。
+
 想排查设备树绑定，试试 [ARM64 按键实验](buildroot-qemu-linux.md#arm64-设备树与-gpio-按键实验)。先猜一猜，为什么改错 compatible 以后仍能绑定？再用[五组实际观测](../problems/linux-driver-no-dev-node.md#deferred-probe-pending-与设备树匹配)核对。
 
 想从源码构建系统，进入 [Buildroot 配置与依赖检查](buildroot-qemu-linux.md#buildroot-配置与依赖检查)。可用[外部工具链构建镜像](buildroot-qemu-linux.md#用外部工具链构建-buildroot-镜像)，在 QEMU 串口登录后再[故意改错根盘或控制台](buildroot-qemu-linux.md#用同一对镜像复现四种启动结果)。

@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | [核对串口记录](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda) | Python 3 | 读现成记录，含错误设备号反例，不启动虚拟机 |
 | [观察模块加载与设备节点出现](#qemu-两次启动实验) | QEMU、GNU cpio、预编译客体内核和静态 BusyBox | 实际启动无盘和有盘两组，自动检查 6 个观测点后关机 |
+| [在运行中插拔虚拟盘](#qemu-热插拔与-mdev-实验) | 沿用 x86-64 客体文件 | 四组实测，区分扫描、收到事件、执行加载和驱动重新绑定 |
 | [观察设备树匹配和延迟探测](#arm64-设备树与-gpio-按键实验) | QEMU ARM64、设备树工具、预编译客体文件 | 五组实测，比较相同模块在不同设备名、compatible 与控制器状态下的绑定 |
 | [观察驱动绑定后的按键事件](#冷插拔与按键读回) | 沿用 ARM64 客体文件，另需 Python 3 | 四组实测，区分模块别名和打包路径，比较两种键码的按下与松开 |
 | [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 默认配置通过依赖检查。[外部工具链路径](#用外部工具链构建-buildroot-镜像)已构建镜像，在 QEMU 登录、读回并关机 |
@@ -49,6 +50,53 @@
 - 只有内核消息或出现 `Failed to execute /init` 时，先核对 BusyBox 架构、静态链接及内核的 initramfs 支持。
 - 在 `initial` 后停止时，先检查模块与客体内核是否出自同一个包。此例要求 `CONFIG_VIRTIO_PCI=y`、`CONFIG_VIRTIO_BLK=m` 和 `CONFIG_DEVTMPFS=y`。内建块驱动的系统会有不同的观测顺序。
 - 记录不完整时可以在另一台机器用 `--replay` 核对，缺失字段不能当作设备不存在。
+
+## QEMU 热插拔与 mdev 实验
+
+想区分“没收到事件”和“收到事件却没有加载驱动”，先读[四组排障对照](../problems/linux-driver-no-dev-node.md#mdev-热插拔后没有-devvda)。不装 QEMU 也能核对记录。在知识库根目录执行以下命令。
+
+```sh
+python3 tools/qemu_virtio_lab.py --hotplug --replay tools/data/qemu-virtio-hotplug.txt
+```
+
+试着在副本里只删除一条 `EVENT`，其余观测都不变。即使最后有正确节点，下面的核对也应退出 1。缺了一次动作记录，无法证明规则做了什么。
+
+```sh
+copy=$(mktemp)
+sed '/^EVENT .*modprobe=0$/d' tools/data/qemu-virtio-hotplug.txt > "$copy"
+python3 tools/qemu_virtio_lab.py --hotplug --replay "$copy"
+```
+
+要亲自插拔虚拟盘，沿用[两次启动实验](#qemu-两次启动实验)解包的 x86-64 客体文件。提示时粘贴当时 `lab=` 后面的路径。下面在新目录保存串口输出，约需四次启动的时间，每组最多等待 90 秒。
+
+```sh
+(
+  set -eu
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  ver=6.12.107+deb13-cloud-amd64
+  out=$(mktemp -d)
+  echo "out=$out"
+  python3 tools/qemu_virtio_lab.py --hotplug \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$out/hotplug.txt"
+  cat "$out/hotplug.txt"
+)
+```
+
+2026-12-24 在 QEMU 10.0.13、Debian Linux 6.12.107 和静态 BusyBox 1.37.0 上实测。客体从内存启动，禁用网络。主机用 QMP 在运行中接入 1 MiB 空白只读盘。客体实际运行 BusyBox mdev。没有启动 udev，也没有操作主机模块、物理磁盘或实板。
+
+[实验代码](../../tools/qemu_virtio_lab.py)在客体内放入以下 `/etc/mdev.conf` 规则。只匹配本例 VirtIO 块设备的别名。`@` 表示添加时运行，`/action` 是实验脚本生成的处理程序。它记录 `ACTION`、总线实例、`MODALIAS` 和执行结果。加载时调用 `/bin/busybox modprobe "$MODALIAS"`。这行依赖客体里的脚本，不能单独复制到主机使用。
+
+```text
+$MODALIAS=virtio:d00000002.* 0:0 660 @/bin/sh /action
+```
+
+- 没有 `READY add`，先查 initramfs、模块解压、`depmod` 和 BusyBox 是否支持 `mdev -d`、配置文件与命令执行。
+- 有 `READY add` 却没有 `ALIAS`，先查 QMP 报错、PCI 热插拔支持和 VirtIO 传输驱动。本例内核有 `CONFIG_HOTPLUG_PCI_ACPI=y`。
+- 已有 `ALIAS`，根据[扫描和守护进程的区别](../problems/linux-driver-no-dev-node.md#mdev--s-和-mdev--d-如何处理热插拔)核对 `SCAN` 或 `EVENT`。`modprobe=0` 后仍要检查绑定和设备号。
+- 停在拔盘阶段，区分[删除请求与删除完成](https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#command-QMP-qdev.device_del)。程序同时等客体确认设备与节点消失，以及 QMP 对首个设备发出 `DEVICE_DELETED`，再插第二个实例。离线核对只读取串口证据，无法独立核实主机的 QMP 通知。
 
 ## ARM64 设备树与 GPIO 按键实验
 

@@ -22,6 +22,7 @@
 | 能看到磁盘，内核却打不开根设备 | [对照整盘与分区](../routes/buildroot-qemu-linux.md#根盘与分区为什么有设备号却挂载失败)，核对错误中的设备号和可用分区。 |
 | 根盘已挂载，串口只有内核输出 | [查网络等待、最终 getty 和控制台顺序](../routes/buildroot-qemu-linux.md#buildroot-有内核日志却没有登录提示怎么排查)。 |
 | QEMU 能启动，客体中没有 /dev/vda | [核对总线、驱动链接和挂载视图](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda)。如果尚未进入用户空间，先查[串口和根盘启动](../routes/buildroot-qemu-linux.md#buildroot-串口登录)。 |
+| 开机后插入设备，节点没出现 | [查 mdev 扫描、监听和加载动作](../problems/linux-driver-no-dev-node.md#mdev-热插拔后没有-devvda)。有添加事件也要核对规则动作和返回码。 |
 | 内核警告 `deferred probe pending` | [对比模块未加载、匹配失败和等待资源](../problems/linux-driver-no-dev-node.md#deferred-probe-pending-与设备树匹配)，再核对同一设备当前是否绑定。 |
 | 模块按名称能加载，启动时却报找不到 | [对比实际设备别名和模块索引](../problems/linux-driver-no-dev-node.md#gpio-keys-手动加载成功但自动加载失败)。 |
 | 按键驱动已绑定，应用仍无响应 | [找对应的输入事件节点](../problems/linux-driver-no-dev-node.md#gpio-keys-已绑定却没有-devinputevent0)，再对照[按下和松开的键码](../problems/linux-driver-no-dev-node.md#有事件节点为什么收不到电源键)。 |
