@@ -15,6 +15,10 @@ test('搜索结果链接指向真实小节，摘要有正文', () => {
     ['I²C最后一个字节 NACK', 'i2c-speedup-read-errors', 'I2C 最后一个字节的 NACK 是谁发的'],
     ['睡眠电流偏大', 'battery-standby-current', '电池设备待机电流过高与续航不足'],
     ['net-01 断网恢复', 'net01-offline-recovery', '零基础原理与最小实验'],
+    ['RTOS 中断延迟 等锁', 'rtos-priority-inversion', 'RTOS 对照实验：分开量中断延迟和等锁时间'],
+    ['DMA 共用缓存行', 'dma-cache-stale-data', 'DMA 与计数器共用缓存行会丢掉谁的写入'],
+    ['Linux sysfs 设备号', 'linux-driver-no-dev-node', 'Linux 主机实测：sysfs 有设备号，为什么 /dev 没有节点'],
+    ['唤醒脉冲 平均电流', 'battery-standby-current', '唤醒脉冲和平均电流'],
     ['probe defer', 'linux-driver-no-dev-node', '分支判据'],
     ['Rx buffer should be placed in a nocache memory region',
       'zephyr-stm32-uart-dma-nocache', '上游现象与证据'],
@@ -47,4 +51,18 @@ test('多关键词取交集，缩写按词匹配，标点按字面处理', () =>
     assert.deepEqual(search(sample, query), [], query);
   }
   assert.equal(search(sample, '通信 总线 C++ nack')[0].url, 'x.html#stage');
+});
+
+test('从首页找到无板排障自测和对应实验', () => {
+  const quiz = 'docs/routes/README.html#无板排障自测';
+  assert.ok(home.includes('href="' + quiz + '"'));
+  assert.equal(decodeURIComponent(search(pages, '无板排障自测')[0].url), quiz);
+  const html = fs.readFileSync(path.join(site, quiz.split('#')[0]), 'utf8');
+  const questions = [...html.matchAll(/<details>\s*<summary>[^<]+<\/summary>(.*?)<\/details>/gs)];
+  assert.ok(questions.length >= 6);
+  for (const [, answer] of questions) assert.match(answer, /<a href="[^"]+\.html#[^"]+">/);
+  for (const [query, section] of [
+    ['TPS3820', '新板上电不启动：先查电源、复位还是时钟'],
+    ['OTA 校准值', '校准值能否通过确认'],
+  ]) assert.equal(search(pages, query)[0]?.heading, section);
 });

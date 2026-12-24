@@ -216,6 +216,10 @@ STYLE = '''
 main { max-width: 1050px; margin: 1.5rem auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem); background: white; border-radius: 12px; } footer { text-align: center; color: #5a6875; padding: 1.5rem; } a { color: #075a93; overflow-wrap: anywhere; } a:hover { text-decoration-thickness: 2px; } h1, h2, h3 { line-height: 1.3; color: #14334b; } h2 { margin-top: 2em; } p, li { overflow-wrap: anywhere; } pre { overflow-x: auto; background: #102b3c; color: #ecf6ff; padding: 1rem; border-radius: 8px; line-height: 1.5; } code { font-family: ui-monospace, monospace; } :not(pre) > code { background: #edf2f6; padding: .1em .25em; border-radius: 3px; } .table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #cbd6df; text-align: left; vertical-align: top; padding: .5rem; } th { background: #eef5fa; } blockquote { border-left: 4px solid #6da8c8; margin-left: 0; padding-left: 1rem; } img { max-width: 100%; height: auto; } .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; } .card { display: block; border: 1px solid #d1dee7; border-radius: 10px; padding: 1rem; text-decoration: none; } .card strong { display: block; font-size: 1.1rem; } input { font: inherit; width: 100%; padding: .7rem; border: 1px solid #71899a; border-radius: 6px; } #results li { margin: .6rem 0; } @media (max-width: 600px) { main { margin: 0; border-radius: 0; } th, td { min-width: 8rem; } }
 '''
 STYLE += """
+details { border: 1px solid #c5d8e6; border-radius: .5rem; padding: .75rem 1rem; margin: .75rem 0; }
+summary { font-weight: 600; color: #164b6b; cursor: pointer; overflow-wrap: anywhere; }
+details[open] { background: #f5faff; }
+details > :last-child { margin-bottom: 0; }
 .examples { display: flex; gap: .5rem; flex-wrap: wrap; margin: .75rem 0; }
 .examples button, #results small { font: inherit; font-size: .88rem; border-radius: .45rem; padding: .15rem .5rem; }
 .examples button { background: #f0f7fc; color: #075a93; border: 1px solid #abc7de; min-height: 2.25rem; cursor: pointer; }
@@ -347,7 +351,7 @@ def main():
         (SITE / 'search-index.json').write_text(data, encoding='utf-8')
     problem_pages = [p for p in index if p['url'].startswith('docs/problems/')]
     problem_links = ''.join(f'<li><a href="{html.escape(p["url"], quote=True)}">{html.escape(p["title"])}</a></li>' for p in problem_pages)
-    home = '''<h1>嵌入式学习与求职知识库</h1><p>从当前目标直接进入。</p><div class="cards"><a class="card" href="docs/routes/README.html"><strong>我要从零学习</strong>选择先修路线与实验</a><a class="card" href="docs/diagnosis/README.html"><strong>我带着故障来</strong>按症状查找诊断路径</a><a class="card" href="docs/decisions/uart-buffer-budget.html"><strong>我要比较方案</strong>比较 UART 缓冲预算与假设</a><a class="card" href="workflows/firmware-release.html"><strong>我要验证发版</strong>检查测试、升级与回滚证据</a></div><p><a href="assistant/README.html">助理：分析日志、配置或表格</a> · <a href="CONTRIBUTING.html">贡献一条线索</a> · <a href="README.html">知识库总览</a></p>
+    home = '''<h1>嵌入式学习与求职知识库</h1><p>从当前目标直接进入。</p><div class="cards"><a class="card" href="docs/routes/README.html"><strong>我要从零学习</strong>选择先修路线与实验</a><a class="card" href="docs/diagnosis/README.html"><strong>我带着故障来</strong>按症状查找诊断路径</a><a class="card" href="docs/decisions/uart-buffer-budget.html"><strong>我要比较方案</strong>比较 UART 缓冲预算与假设</a><a class="card" href="workflows/firmware-release.html"><strong>我要验证发版</strong>检查测试、升级与回滚证据</a></div><p><a href="docs/routes/README.html#无板排障自测">无板排障自测</a> · <a href="assistant/README.html">助理：分析日志、配置或表格</a> · <a href="CONTRIBUTING.html">贡献一条线索</a> · <a href="README.html">知识库总览</a></p>
 <h2 id="search"><label for="query">搜索知识库</label></h2>
 <input id="query" type="search" placeholder="输入症状、器件或报错原文" autocomplete="off">
 <div class="examples"><button type="button">UART ORE 队列满</button><button type="button">I2C 最后一个字节 NACK</button><button type="button">睡眠电流偏大</button><button type="button">NET-01 断网恢复</button></div>

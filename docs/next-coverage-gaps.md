@@ -18,3 +18,14 @@
 [UART 三个接收窗口](problems/uart-layer-loss.md#uart-的-ore-和队列满怎么区分)和 [I2C 三笔事务](problems/i2c-speedup-read-errors.md#i2c-最后一个字节的-nack-是谁发的)已配套[主机练习](../assistant/README.md#通信取证练习)和[反例测试](../assistant/tests/test_communication.py)。两组数据均为合成输入。现有[传感器基准](../projects/sensor-node-benchmark/README.md)注入的是字节丢失、读值错误和队列满，不会生成真实的 ORE 或 NACK。
 
 仍缺同一目标设备上的原始记录与修复回归。UART 需要首个缺口前后的收发序号、带时间戳的 ORE、队列拒入记录和驱动版本。I2C 需要带触发条件的 SDA/SCL 波形、器件与手册版本、期望长度和失败位置。取得授权公开的记录后，在同一负载下比较修改前后，只改变一个因素。
+
+## 主机实验能回答哪些问题（2026-12-24）
+
+从[无板排障自测](routes/README.md#无板排障自测)进入六个对照。接手复核时，可以按下表收集缺失证据。
+
+| 方向 | 现有证据 | 仍待验证 |
+| --- | --- | --- |
+| MCU 与 RTOS | [同一完成时刻的不同原因](problems/rtos-priority-inversion.md#rtos-对照实验分开量中断延迟和等锁时间)与[共用缓存行的数据丢失](problems/dma-cache-stale-data.md#dma-与计数器共用缓存行会丢掉谁的写入)均可在主机复现 | 目标内核版本、调度轨迹、缓存属性及真实 DMA 缓冲布局 |
+| Linux | [设备号核对](problems/linux-driver-no-dev-node.md#linux-主机实测sysfs-有设备号为什么-dev-没有节点)有主机记录，探测分支目前使用合成日志 | 固定版本的完整启动、真实设备树和同一设备的绑定过程 |
+| 上电与测量 | [复位监控器的四种情况](../02-进阶知识/复位电路与电平转换故障排查.md#四条合成波形)与[电荷积分](problems/battery-standby-current.md#唤醒脉冲和平均电流)使用合成数据 | 同步模拟波形、量程切换、带宽和测量电路压降 |
+| OTA | [配置前缀写入](../projects/connected-gateway-device/ota-persistence.md#逐字节检查配置写入中断)覆盖 0～13 字节和校准值读回 | 真实擦写单元、确认记录损坏后的恢复策略与实机掉电读回 |

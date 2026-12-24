@@ -14,7 +14,7 @@ versions: [{component: "目标硬件和软件", scope: "未知"}]
 sources:
   - {location: "03-企业级项目全流程/固件版本管理与发布流程.md", note: "工作流背景；具体任务须核对实际型号、版本和原厂资料"}
 verification: {status: 待复核, basis: "执行方案尚无具体项目的完整实测及独立评审；实际结果按项目记录"}
-updated: "2026-12-02"
+updated: "2026-12-24"
 relations: []
 ---
 # 固件发布

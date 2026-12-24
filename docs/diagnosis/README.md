@@ -15,6 +15,12 @@
 | I2C 每字节的 ACK/NACK | [从起始位数到第九拍](../problems/i2c-speedup-read-errors.md#i2c-最后一个字节的-nack-是谁发的)，区分地址、写数据和读结束。 |
 | Zephyr 串口接收的 nocache 报错 | [核对版本、配置和缓冲区地址](../problems/zephyr-stm32-uart-dma-nocache.md#迁移核对表)。 |
 | 断网前后的缓存深度和发送记录 | [比较恢复时有无新采样](../problems/net01-offline-recovery.md#零基础原理与最小实验)，区分未调度和发送后未送达。 |
+| 电源、手动复位和复位输出波形 | [从正确的边沿计时](../../02-进阶知识/复位电路与电平转换故障排查.md#四条合成波形)，先判断是否已满足释放条件。 |
+| 中断和任务切换时间戳 | [分别量就绪延迟和等锁时间](../problems/rtos-priority-inversion.md#rtos-对照实验分开量中断延迟和等锁时间)。 |
+| DMA 接收区地址、分区和行长 | [核对最后一行和中间分界](../problems/dma-cache-stale-data.md#dma-与计数器共用缓存行会丢掉谁的写入)。 |
+| sysfs 设备号和预期节点路径 | [只读核对设备类型和主次设备号](../problems/linux-driver-no-dev-node.md#linux-主机实测sysfs-有设备号为什么-dev-没有节点)。 |
+| 电流记录及各区间时长 | [算电荷并检查是否漏采唤醒脉冲](../problems/battery-standby-current.md#唤醒脉冲和平均电流)。 |
+| 升级前后校准值和配置文件 | [核对确认时机与冷启动读值](../../projects/connected-gateway-device/ota-persistence.md#校准值能否通过确认)。 |
 
 ## 写法说明
 
