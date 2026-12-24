@@ -31,3 +31,16 @@ class ModelTests(unittest.TestCase):
             ('3', '0'): ('4', '8', '9', '3', '4'),
             ('3', '1'): ('4', '5', '6', '3', '1'),
         })
+
+    def test_cache_directions(self):
+        self.assertEqual(run_model('dma_cache_sim.c').splitlines(), [
+            'DMA写入2: invalidate前CPU=1, invalidate后CPU=2',
+            'CPU写入11: clean前DMA=10, clean后DMA=11',
+        ])
+
+    def test_shared_line_can_lose_either_object(self):
+        self.assertEqual(run_model('dma_cache_sim.c', '--sharing').splitlines(), [
+            'discard: seq=2 counter=0',
+            'writeback: seq=1 counter=1',
+            'isolated: seq=2 counter=1',
+        ])
