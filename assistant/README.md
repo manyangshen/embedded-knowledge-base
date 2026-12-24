@@ -57,3 +57,11 @@ printf '%s\n' 'S A0 A 10 A Sr A1 A 12 A 34 N P' | python3 assistant/assistant.py
 | [I2C 单笔解码记录](../docs/problems/i2c-speedup-read-errors.md#i2c-最后一个字节的-nack-是谁发的) | `A0` 和 `A1` 都指向七位地址 `0x50`。第 45 拍由主机结束读取，另查预期长度。 | 把 `Sr` 后面换成 `A1 N P`，检查第 27 拍是否变成读地址无应答。 |
 
 UART 字段需唯一且是非负整数增量。I2C 只接受普通七位地址和明确的应答位。格式不支持或输入不完整会退出 2。两种格式都不会自动识别原始仪器文件，也不会判定整机合格。
+
+## Linux 启动日志
+
+```sh
+printf '%s\n' 'sensor0 probe error -517' 'sensor0 probe success' 'sensor1 /dev node missing' | python3 assistant/assistant.py analyze --format linux
+```
+
+输出标明原始行号。前两条可能是同一设备延迟后重试，最后一条来自另一个设备。看[不同设备的反例](../docs/problems/linux-driver-no-dev-node.md#反例两条消息来自不同设备)，再按[设备号对照](../docs/problems/linux-driver-no-dev-node.md#linux-主机实测sysfs-有设备号为什么-dev-没有节点)核对节点。日志缺少某个标记时，不能反推对应操作没有发生。

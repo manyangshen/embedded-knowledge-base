@@ -590,10 +590,28 @@ def analyze_i2c(text):
     print('成本最低的下一次验证：' + ''.join(checks))
 
 
+def analyze_linux(text):
+    from docs.problems.linux_boot_log_diag import findings
+
+    print('引用位置：docs/problems/linux-driver-no-dev-node.md / 分支判据 / 合成日志与主机模拟')
+    print('适用条件：Linux 启动日志或人工状态摘要，仅识别有限短语。')
+    checks = {}
+    print('当前判断：')
+    for number, observation, check in findings(text):
+        print(f'  第 {number} 行 {observation}')
+        checks[check] = None
+    if not checks:
+        print('  没有识别出明确线索。')
+    print('仍缺的证据：证据不足以确定根因。请按同一次启动、同一设备和时间核实，不能把各行直接关联。')
+    print('成本最低的下一次验证：' + (''.join(checks) or '先确认接口是否应有设备节点，保存 sysfs 设备与 driver 链接。'))
+
+
 def analyze_input(text, input_format):
     """Conservative, bounded triage for supplied evidence, never a root-cause oracle."""
     if not text.strip():
         raise ValueError('输入为空，请按所选格式提供证据。')
+    if input_format == 'linux':
+        return analyze_linux(text)
     if input_format == 'uart':
         return analyze_uart(text)
     if input_format == 'i2c':
@@ -659,10 +677,10 @@ def main():
     find = sub.add_parser('search', help='关键词检索')
     find.add_argument('query', help='查询文本')
     find.add_argument('--top', type=positive, default=5, help='最多返回条数，默认 5')
-    triage = sub.add_parser('analyze', help='分析文本、CSV、UART 计数或 I2C 事务')
+    triage = sub.add_parser('analyze', help='分析文本、CSV、UART 计数、I2C 事务或 Linux 启动日志')
     triage.add_argument('--input', default='-', help='UTF-8 文件；- 或省略表示标准输入')
-    triage.add_argument('--format', choices=('text', 'csv', 'uart', 'i2c'), default='text',
-                        help='默认 text。uart 为单窗口计数 JSON，i2c 为 S 到 P 的单笔解码记录')
+    triage.add_argument('--format', choices=('text', 'csv', 'uart', 'i2c', 'linux'), default='text',
+                        help='默认 text。uart 为单窗口计数 JSON，i2c 为单笔解码记录，linux 为启动日志')
     sub.add_parser('demo-troubleshoot', help='串口丢字节多轮排障演示')
     tool = sub.add_parser('tool', help='执行工具')
     tool_sub = tool.add_subparsers(dest='tool', required=True)

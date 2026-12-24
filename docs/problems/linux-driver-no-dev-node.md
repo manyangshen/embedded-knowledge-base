@@ -20,10 +20,12 @@ sources:
     note: "运行时设备树与绑定检查"
   - location: "docs/problems/linux_boot_log_diag.py"
     note: "合成日志的主机分支演示"
+  - location: "docs/problems/linux_device_check.py"
+    note: "Linux 6.18.64 下只读比较类设备号与节点，未访问外设"
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "正文记录合成日志输入及主机脚本实际输出；无实板证据"
+  basis: "探测线索来自合成日志，另有当前 Linux 主机设备号与节点对照。未进行目标板回归"
 updated: "2026-12-24"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -61,9 +63,7 @@ probe推迟（probe deferred、`-EPROBE_DEFER` 或 `-517`）、regulator未就�
 
 ## 合成日志与主机模拟
 
-以下是**合成日志和人工状态摘要，不是实板日志**。真实内核未必打印这些英文标记；[脚本](linux_boot_log_diag.py)接受标准输入或文件，识别摘要中的明确线索，支持同时报告多项，无法凭日志缺失推断模块未加载。无法识别时提示补证；文件读取失败退出 2。脚本不读取真实 sysfs，也不证明设备状态。
-
-2026-12-02 在仓库根目录使用 Python 3.13.5 实际运行，以下四条命令均退出 0（每条输出末行相同）：
+先保留完整启动记录，再按设备标识和时间定位。[日志脚本](linux_boot_log_diag.py)从标准输入或文件读取人工摘要，按行输出可见线索。下列输入均为合成记录，真实驱动的日志格式可能不同。
 
 ```sh
 printf '%s\n' 'sysfs: compatible mismatch; driver link absent' | python3 docs/problems/linux_boot_log_diag.py
@@ -72,15 +72,39 @@ printf '%s\n' 'sysfs: module not loaded; driver link absent' | python3 docs/prob
 printf '%s\n' 'dmesg: probe success; sysfs: driver link present; /dev node missing' | python3 docs/problems/linux_boot_log_diag.py
 ```
 
-```text
-设备树匹配层：compatible 不匹配。下一步：比较运行中设备树、目标驱动匹配表及绑定文档。
-驱动 probe 层：探测被延迟。下一步：检查 deferred 设备列表及电源、时钟等供应者和引用。
-驱动加载层：模块未加载。下一步：核对内建配置、模块版本、modalias 和自动加载机制。
-用户接口层：probe 成功但 /dev 节点缺失。下一步：确认驱动是否应创建节点，再查设备号、devtmpfs 和 udev。
-以上是文本线索，需结合实际设备、时间和系统状态核实；多项线索可能并存。
+在 Python 3.12.14 上复跑，四次都退出 0。前三条依次提示检查运行中设备树、延迟探测和模块加载。最后一条分别给出探测成功与节点缺失两个提示。读取文件失败时退出 2。不要把历史上的一次 `-517` 当成设备当前状态，还要查后续探测、解绑及当前 `driver` 链接。
+
+### 反例：两条消息来自不同设备
+
+```sh
+printf '%s\n' 'sensor0 probe success' 'sensor1 /dev node missing' 'no compatible mismatch' | python3 assistant/assistant.py analyze --format linux
 ```
 
-上述四行分别是四次运行的首行，最后一行为每次的共同末行。合成状态中的 `driver link` 是人工摘要，不能代替实际符号链接检查。
+第 1 行只说 sensor0 探测成功，第 2 行只说 sensor1 缺节点。两者都不能回答 sensor1 是否绑定。第 3 行明确否定不匹配，不能作为设备树错误的证据。删去第 1 行再试，节点缺失提示应当保留。工具只处理有限的短语和相邻否定词，不会核实设备身份、解析所有自然语言或读取系统状态。[回归测试](../../assistant/tests/test_linux.py)还检查了相似错误码、重试成功和权限不足。
+
+## Linux 主机实测：sysfs 有设备号，为什么 /dev 没有节点
+
+先从设备接口文档或 sysfs 的 `uevent` 确认应有的节点名。当前进程看到的 `/sys` 和 `/dev` 可能来自不同的挂载视图。已注册设备号、路径存在、指向正确设备、应用有权使用是四件独立的事。
+
+在 Linux 主机的仓库根目录运行[只读核对脚本](linux_device_check.py)。三个参数依次是设备类、类下的设备名、期望节点路径。脚本读 `/sys/class/<类>/<设备>/dev`，用 `stat` 查看节点目标的类型和 `st_rdev`。只检查元数据，不打开或创建设备。适用于 `block` 类的块设备及有字符设备号的其他类。
+
+```sh
+python3 docs/problems/linux_device_check.py mem null /dev/null
+python3 docs/problems/linux_device_check.py mem null /dev/zero
+python3 docs/problems/linux_device_check.py tty ttyS0 /dev/ttyS0
+python3 docs/problems/linux_device_check.py net lo /dev/lo
+```
+
+2026-12-24 在 Linux 6.18.64、Python 3.12.14 的当前运行环境只读观察。第二组故意传错期望路径。其他环境未必有 ttyS0，不要求复现相同设备布局。
+
+| 设备与对照 | 本次观察 | 能判断什么 |
+| --- | --- | --- |
+| null 与 /dev/null | sysfs 和字符节点均为 `1:3` | 设备号一致，还没验证应用权限与功能。 |
+| null 与 /dev/zero | sysfs 为 `1:3`，节点为 `1:5` | 两个路径都存在也可能配错设备。 |
+| ttyS0 与 /dev/ttyS0 | sysfs 为 `4:64`，`uevent` 中有 `DEVNAME=ttyS0`，当前视图无对应路径 | 先核实挂载视图、节点创建规则与运行环境的设备映射。缺节点本身不能证明 probe 失败，也不能单凭此例确定原因。 |
+| lo 与 /dev/lo | 没有对应的 sysfs `dev` 属性 | 回环网络接口按网络设备检查，不要求存在同名字符节点。 |
+
+脚本退出 0 表示已报告观察结果，可能包括缺失或不符。参数错误、权限不足、设备号格式异常等退出 2。若设备热插拔，分两步取得的状态可能来自不同瞬间，需在同一启动、相同挂载视图和设备稳定时复核。上述观察没有验证实际外设读写、板级驱动或 QEMU 启动。
 
 ## 修复后验证
 
