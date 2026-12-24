@@ -12,7 +12,9 @@
 
 ## 无板实践路线
 
-[Buildroot + QEMU Linux](buildroot-qemu-linux.md)：从主机检查、获取源码到构建与虚拟启动的入门步骤；仅主机前置检查已实测，构建及启动尚未实测。
+想知道为什么 `/dev/vda` 没出现，先看[两次启动的六个观测点](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda)，只需 Python 就能核对记录。装有 QEMU 可以[亲自启动两次 Linux](buildroot-qemu-linux.md#qemu-两次启动实验)，观察加载驱动和挂载 devtmpfs 前后的区别。
+
+想从源码构建系统，进入 [Buildroot 配置与依赖检查](buildroot-qemu-linux.md#buildroot-配置与依赖检查)。此路线已验证到默认配置和依赖检查，完整镜像编译与登录待验证。
 
 ## 无板排障自测
 

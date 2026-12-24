@@ -33,6 +33,8 @@ relations: []
 - [串口丢了第 43 帧](docs/problems/uart-layer-loss.md#uart-的-ore-和队列满怎么区分)。比较三个窗口，找出哪一处记录能证明帧在入队时被拒绝。
 - [I2C 读到最后一个字节出现 NACK](docs/problems/i2c-speedup-read-errors.md#i2c-最后一个字节的-nack-是谁发的)。对比第 18、27、45 拍，判断谁在应答，何时需要继续排查。
 
+想看一次 Linux 启动时设备节点是怎么出现的，可以[核对两份 QEMU 串口记录](docs/problems/linux-driver-no-dev-node.md#qemu-没有-devvda)，也可以[自己启动虚拟机](docs/routes/buildroot-qemu-linux.md#qemu-两次启动实验)。
+
 还可以试试[无板排障自测](docs/routes/README.md#无板排障自测)。六道题从上电复位讲到 OTA 迁移，每题展开后都有推理和复现实验。
 
 有 Python 3 就能运行这两组[助理练习](assistant/README.md#通信取证练习)。想离线查资料，在仓库根目录运行 `python3 tools/build_site.py --offline`，再打开 `site/index.html`。构建会重新生成 `site/`。在搜索框用空格分开关键词，如 `UART ORE 队列满`，点结果可直接进入小节。结果旁的证据标签描述该文档已有的验证范围，具体限制见正文。

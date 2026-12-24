@@ -26,6 +26,6 @@
 | 方向 | 现有证据 | 仍待验证 |
 | --- | --- | --- |
 | MCU 与 RTOS | [同一完成时刻的不同原因](problems/rtos-priority-inversion.md#rtos-对照实验分开量中断延迟和等锁时间)与[共用缓存行的数据丢失](problems/dma-cache-stale-data.md#dma-与计数器共用缓存行会丢掉谁的写入)均可在主机复现 | 目标内核版本、调度轨迹、缓存属性及真实 DMA 缓冲布局 |
-| Linux | [设备号核对](problems/linux-driver-no-dev-node.md#linux-主机实测sysfs-有设备号为什么-dev-没有节点)有主机记录，探测分支目前使用合成日志 | 固定版本的完整启动、真实设备树和同一设备的绑定过程 |
+| Linux | [主机设备号核对](problems/linux-driver-no-dev-node.md#linux-主机实测sysfs-有设备号为什么-dev-没有节点)和 [QEMU 两次启动](routes/buildroot-qemu-linux.md#qemu-两次启动实验)已实测，覆盖 VirtIO 设备枚举、模块加载、绑定和节点可见性 | Buildroot 完整镜像构建与登录、设备树不匹配及延迟探测的实际日志 |
 | 上电与测量 | [复位监控器的四种情况](../02-进阶知识/复位电路与电平转换故障排查.md#四条合成波形)与[电荷积分](problems/battery-standby-current.md#唤醒脉冲和平均电流)使用合成数据 | 同步模拟波形、量程切换、带宽和测量电路压降 |
 | OTA | [配置前缀写入](../projects/connected-gateway-device/ota-persistence.md#逐字节检查配置写入中断)覆盖 0～13 字节和校准值读回 | 真实擦写单元、确认记录损坏后的恢复策略与实机掉电读回 |
