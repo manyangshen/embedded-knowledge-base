@@ -63,12 +63,15 @@ class AccessLogTests(unittest.TestCase):
         clues = list(findings(log))
         self.assertEqual([n for n, _, _ in clues], [
             i for i, row in enumerate(lines, 1) if row.endswith('Permission denied')])
-        self.assertEqual(len(clues), 5)
-        for _, observation, check in clues[:4]:
+        devices = [(obs, check) for n, obs, check in clues if lines[n - 1].startswith('dd:')]
+        self.assertEqual(len(devices), 5)
+        for observation, check in devices:
             self.assertIn('dd 打开 /dev 路径时被拒绝', observation)
             self.assertIn('Groups', check)
-        self.assertIn('不能据此认定设备打开失败', clues[-1][1])
-        self.assertIn('工具路径', clues[-1][2])
+            self.assertIn('nodev', check)
+        [(tool, advice)] = [(obs, check) for n, obs, check in clues if not lines[n - 1].startswith('dd:')]
+        self.assertIn('不能据此认定设备打开失败', tool)
+        self.assertIn('工具路径', advice)
         result = subprocess.run([sys.executable, 'assistant/assistant.py', 'analyze', '--format',
                                  'linux', '--input', str(trace)], cwd=ROOT, check=True,
                                 text=True, capture_output=True)
@@ -130,6 +133,8 @@ class LinuxSearchTests(unittest.TestCase):
             ('/dev/vda Permission denied', '设备节点存在却打不开，为什么 /dev/vda 报 Permission denied'),
             ("dd: can't open '/dev/vda': Permission denied", '设备节点存在却打不开，为什么 /dev/vda 报 Permission denied'),
             ('设备节点存在 但打不开', '设备节点存在却打不开，为什么 /dev/vda 报 Permission denied'),
+            ('nodev 挂载', '组和权限都对，为什么 nodev 挂载仍报 Permission denied'),
+            ('nodev Permission denied', '组和权限都对，为什么 nodev 挂载仍报 Permission denied'),
             ('QEMU udev', 'QEMU udev 权限实验'),
             ('mdev 热插拔后没有 /dev/vda', 'mdev 热插拔后没有 /dev/vda'),
             ('mdev -s 热插拔', 'mdev -s 和 mdev -d 如何处理热插拔'),

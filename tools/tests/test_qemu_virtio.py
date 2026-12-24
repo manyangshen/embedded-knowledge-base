@@ -1,5 +1,6 @@
 """Check real QEMU traces and negative controls, without requiring QEMU in CI."""
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -129,6 +130,24 @@ class UdevAccessTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn('同版本的 qemu_udev_access.py', result.stderr)
             self.assertNotIn('Traceback', result.stderr)
+
+    def test_mount_flags_namespace_and_device_are_independent_evidence(self):
+        child, _, parent = re.findall(r'VIEW \w+ ns=mnt:\[(\d+)\]', self.log)
+        changed = self.log.replace(child, '820').replace(parent, '830')
+        qemu_udev_access.verify(changed.replace('ro,nodev,relatime', 'ro,relatime,nodev'))
+        for old, new in [
+            ('VIEW nodev ns=mnt:[820]', 'VIEW nodev ns=mnt:[821]'),
+            ('VIEW parent ns=mnt:[830]', 'VIEW parent ns=mnt:[820]'),
+            ('ro,relatime', 'ro,nodev,relatime'),
+            ('ro,nodev,relatime', 'ro,relatime'),
+            ('ro,nodev,relatime', 'ro,nodev,nosuid,relatime'),
+            ('rw,relatime', 'rw,nodev,relatime'),
+            ('dev=254:0', 'dev=254:1'),
+            ('dev=254:0 uid=0 gid=1900 mode=640', 'dev=254:0 uid=0 gid=1900 mode=600'),
+        ]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                self.assertIn(old, changed)
+                qemu_udev_access.verify(changed.replace(old, new, 1))
 
     def test_variable_numbers_and_unrelated_events(self):
         log = self.log.replace('virtio0', 'virtio2').replace('254:0', '253:0')

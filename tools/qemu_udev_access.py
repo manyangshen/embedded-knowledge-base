@@ -87,6 +87,16 @@ read_disk() {
         echo "EXEC rc=$rc"
     fi
 }
+# Observe the mount from the unprivileged process that will run dd.
+case "$1" in
+    ro|nodev|parent)
+        ns=$($bb readlink /proc/$$/ns/mnt)
+        opts=$($bb awk '$5=="/dev" {print $6}' /proc/$$/mountinfo)
+        dev=$($bb stat -c '%t:%T' /dev/vda)
+        dev=$($bb printf '%d:%d' "0x${dev%:*}" "0x${dev#*:}")
+        echo "VIEW $1 ns=$ns opts=$opts dev=$dev $($bb stat -c 'uid=%u gid=%g mode=%a' /dev/vda)"
+        ;;
+esac
 read_disk "$1"
 if [ "$1" = old ]; then
     echo ready > /run/ready
@@ -124,17 +134,29 @@ $bb touch /run/updated
 wait "$child"
 read_as --init-groups fresh
 udevadm control --exit
+
+# Run the nodev probe last in the private namespace. Even /dev/null is restricted there.
+$bb cat > /view <<'VIEW'
+set -eu
+bb=/bin/busybox
+$bb mount -o remount,bind,ro /dev /dev
+/usr/bin/setpriv --reuid=1100 --regid=1100 --init-groups -- /bin/sh /probe ro
+$bb mount -o remount,bind,ro,nodev /dev /dev
+/usr/bin/setpriv --reuid=1100 --regid=1100 --init-groups -- /bin/sh /probe nodev
+VIEW
+$bb unshare -m --propagation private /bin/sh /view
+read_as --init-groups parent
 echo 'END access'
 $bb poweroff -f
 '''
 
 
 def verify(log):
-    """Check the rule, same-process and fresh-process controls in order."""
+    """Check rule changes, process credentials and mount views in order."""
     if 'Kernel panic' in log:
         raise ValueError('客体内核 panic，权限实验记录不完整')
     tags = ('RUN ', 'GUEST ', 'OBS ', 'TOOLS ', 'RULE ', 'APP ', 'READ ', 'ACCOUNT ',
-            'DIR ', 'EXEC ', 'END ', 'dd:', '/probe:')
+            'DIR ', 'EXEC ', 'VIEW ', 'END ', 'dd:', '/probe:')
     rows = iter(row for row in log.splitlines() if row.startswith(tags))
 
     def expect(pattern):
@@ -156,7 +178,7 @@ def verify(log):
 
     expect('RUN disk=on')
     expect(r'GUEST kernel=\S+')
-    expect(r'OBS loaded bus=virtio\d+ module=1 driver=virtio_blk sys=(\d+:\d+) fs=devtmpfs node=\1')
+    number, = expect(r'OBS loaded bus=virtio\d+ module=1 driver=virtio_blk sys=(\d+:\d+) fs=devtmpfs node=\1')
     expect(r'TOOLS udev=\d+ setpriv=\d+[\d.]*')
     first, = expect(r'RULE mismatch last=add seq=(\d+) uid=0 gid=0 mode=600 link=none')
     check_read('mismatch', member=True, allowed=False)
@@ -177,6 +199,21 @@ def verify(log):
         raise ValueError('缺少新进程的独立对照')
     expect(r'/probe: line \d+: /restricted/busybox: Permission denied')
     expect('EXEC rc=126')
+
+    def check_view(step, allowed):
+        ns, options = expect(rf'VIEW {step} ns=mnt:\[(\d+)\] opts=(\S+) dev={number} uid=0 gid=1900 mode=640')
+        check_read(step, member=True, allowed=allowed)
+        return ns, set(options.split(','))
+
+    child, ro = check_view('ro', allowed=True)
+    again, nodev = check_view('nodev', allowed=False)
+    parent, original = check_view('parent', allowed=True)
+    if child != again or child == parent:
+        raise ValueError('两次子进程观测须在同一挂载命名空间，且与父进程隔离')
+    if 'ro' not in ro or ro & {'rw', 'nodev'} or nodev != ro | {'nodev'}:
+        raise ValueError('只读对照与拒绝访问时的挂载选项应仅相差 nodev')
+    if 'rw' not in original or original & {'ro', 'nodev'}:
+        raise ValueError('父进程的 /dev 应保持可读写且不含 nodev')
     expect('END access')
     if next(rows, None) is not None:
         raise ValueError('存在重复或多余的权限记录')

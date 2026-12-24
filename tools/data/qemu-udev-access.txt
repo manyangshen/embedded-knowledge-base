@@ -28,5 +28,15 @@ APP fresh pid=204 uid=1100 gid=1100 groups=1100 1900
 READ rc=0 byte=Q
 /probe: line 10: /restricted/busybox: Permission denied
 EXEC rc=126
+VIEW ro ns=mnt:[4026532132] opts=ro,relatime dev=254:0 uid=0 gid=1900 mode=640
+APP ro pid=214 uid=1100 gid=1100 groups=1100 1900
+READ rc=0 byte=Q
+VIEW nodev ns=mnt:[4026532132] opts=ro,nodev,relatime dev=254:0 uid=0 gid=1900 mode=640
+APP nodev pid=225 uid=1100 gid=1100 groups=1100 1900
+dd: can't open '/dev/vda': Permission denied
+READ rc=1 byte=
+VIEW parent ns=mnt:[4026531841] opts=rw,relatime dev=254:0 uid=0 gid=1900 mode=640
+APP parent pid=235 uid=1100 gid=1100 groups=1100 1900
+READ rc=0 byte=Q
 END access
-[    4.598285] reboot: Power down
+[    4.321565] reboot: Power down

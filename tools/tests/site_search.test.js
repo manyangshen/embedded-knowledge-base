@@ -143,6 +143,8 @@ test('节点缺失、权限被拒与重载规则指向不同的核对步骤', ()
     ['udev 规则不生效', 'udev 规则不生效，重载后还缺什么'],
     ['udevadm control --reload', 'udev 规则不生效，重载后还缺什么'],
     ['用户已加组 还是没权限', '用户已加组，旧进程为什么还是没权限'],
+    ['nodev 挂载', '组和权限都对，为什么 nodev 挂载仍报 Permission denied'],
+    ['nodev Permission denied', '组和权限都对，为什么 nodev 挂载仍报 Permission denied'],
     ['QEMU udev', 'QEMU udev 权限实验'],
   ]) {
     const [first] = search(pages, query);

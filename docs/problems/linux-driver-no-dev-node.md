@@ -461,7 +461,39 @@ ACTION=="add", SUBSYSTEM=="block", KERNEL=="vda", GROUP="1900", MODE="0640", SYM
 )
 ```
 
-不要拿当前终端的 `id` 替代服务进程的凭据。确认授权后，交互用户可重新建立登录会话。服务要检查启动身份和附加组配置，按维护流程重新启动并复核新进程。若组和模式已符合请求，继续查路径各级目录的搜索权限、ACL、服务或容器的设备限制和安全策略。不要用 `chmod 666` 掩盖原因。可[重跑权限实验](../routes/buildroot-qemu-linux.md#qemu-udev-权限实验)验证每个判断。
+不要拿当前终端的 `id` 替代服务进程的凭据。确认授权后，交互用户可重新建立登录会话。服务要检查启动身份和附加组配置，按维护流程重新启动并复核新进程。若组和模式已符合请求，继续查[应用看到的挂载选项](#组和权限都对为什么-nodev-挂载仍报-permission-denied)、目录搜索权限、ACL 和安全策略。不要用 `chmod 666` 掩盖原因。可[重跑权限实验](../routes/buildroot-qemu-linux.md#qemu-udev-权限实验)验证每个判断。
+
+### 组和权限都对，为什么 nodev 挂载仍报 Permission denied
+
+`ls -l` 能看到块设备，`stat` 也能读出正确的设备号，打开时仍可能被拒绝。检查**访问进程所在的挂载命名空间**，特别是设备路径所在挂载点有没有 `nodev`。只看自己终端里的 `mount` 可能漏掉这项限制。
+
+在[同一次 QEMU 启动](../../tools/data/qemu-udev-access.txt)中，客体先创建私有挂载命名空间，在其中对 `/dev` 做两次对照，再回原命名空间复测。三个应用进程都是 UID 1100、主 GID 1100、附加组含 1900。每次都能看到 `254:0`、`root:1900`、`0640`，随后重新打开同一块只读虚拟盘。
+
+| 串口标记 | 挂载命名空间编号 | `/dev` 的挂载选项 | 读取首字节 |
+| --- | --- | --- | --- |
+| `VIEW ro` | 4026532132 | `ro,relatime` | `Q` |
+| `VIEW nodev` | 4026532132 | `ro,nodev,relatime` | 打开被拒，退出码 1 |
+| `VIEW parent` | 4026531841 | `rw,relatime` | `Q` |
+
+前两行只差 `nodev`。把 `/dev` 设为只读挂载（`ro`）后，应用仍能打开设备读取。加上 [nodev](https://man7.org/linux/man-pages/man8/mount.8.html) 后，[Linux 6.12.107 的 may_open](https://github.com/gregkh/linux/blob/v6.12.107/fs/namei.c#L3385-L3413) 对块设备和字符设备检查 `may_open_dev`，失败返回 `-EACCES`。第三行说明改动只作用于子命名空间。`rw` 也不能证明虚拟盘可写。
+
+在有权限查看的系统上，输入仍在运行的应用 PID。下面只读检查应用和当前 shell 的视图，适用于本例中 `/dev/vda` 直接位于单一 `/dev` 挂载点的情况。
+
+```sh
+(
+  set -eu
+  printf '应用 PID：'
+  IFS= read -r pid
+  case "$pid" in ''|*[!0-9]*) exit 2 ;; esac
+  for who in "$pid" "$$"; do
+    printf 'PID %s ' "$who"
+    readlink "/proc/$who/ns/mnt"
+    awk '$5 == "/dev" {print $5, $6}' "/proc/$who/mountinfo"
+  done
+)
+```
+
+按 [mountinfo 字段说明](https://man7.org/linux/man-pages/man5/proc_pid_mountinfo.5.html)，第 5 列是挂载点，**第 6 列**才是该挂载点的选项。行尾的超级块选项可能仍显示 `rw`。若访问的是符号链接、单独挂载的设备文件或叠加挂载，先在目标视图定位实际生效的挂载点。没读到记录或两个命名空间编号不同，都不能单独断定有 `nodev`。若没有这项限制，再核对服务的设备访问策略和安全审计日志，保留原隔离设置。
 
 ## 修复后验证
 

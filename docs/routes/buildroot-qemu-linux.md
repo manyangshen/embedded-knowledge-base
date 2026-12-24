@@ -7,7 +7,7 @@
 | [核对串口记录](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda) | Python 3 | 读现成记录，含错误设备号反例，不启动虚拟机 |
 | [观察模块加载与设备节点出现](#qemu-两次启动实验) | QEMU、GNU cpio、预编译客体内核和静态 BusyBox | 实际启动无盘和有盘两组，自动检查 6 个观测点后关机 |
 | [在运行中插拔虚拟盘](#qemu-热插拔与-mdev-实验) | 沿用 x86-64 客体文件 | 四组实测，区分扫描、收到事件、执行加载和驱动重新绑定 |
-| [节点存在却无法读取](#qemu-udev-权限实验) | 沿用 x86-64 客体文件，另需主机 udev、setpriv 与 ldd | 核对规则重载、事件类型和加组前后非 root 进程的读回 |
+| [节点存在却无法读取](#qemu-udev-权限实验) | 沿用 x86-64 客体文件，另需主机 udev、setpriv 与 ldd | 核对规则重载、加组前后的进程凭据和不同挂载选项下的读回 |
 | [观察设备树匹配和延迟探测](#arm64-设备树与-gpio-按键实验) | QEMU ARM64、设备树工具、预编译客体文件 | 五组实测，比较相同模块在不同设备名、compatible 与控制器状态下的绑定 |
 | [观察驱动绑定后的按键事件](#冷插拔与按键读回) | 沿用 ARM64 客体文件，另需 Python 3 | 四组实测，区分模块别名和打包路径，比较两种键码的按下与松开 |
 | [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 默认配置通过依赖检查。[外部工具链路径](#用外部工具链构建-buildroot-镜像)已构建镜像，在 QEMU 登录、读回并关机 |
@@ -144,7 +144,10 @@ python3 tools/qemu_virtio_lab.py --udev --replay "$copy"
 
 - `RULE` 记录 udev 数据库中的最后一次事件和节点属性。若停在这里，核对 systemd-udevd 是否启动、规则内容、实际事件与设备名。
 - `APP` 与 `READ` 记录非 root 进程身份及真实读回。权限判断要同时看 PID、组列表、退出码和读到的字节。若报 `setpriv: unrecognized option`，核对调用的是 util-linux 的 `/usr/bin/setpriv`。本次 BusyBox 同名命令不支持 `--reuid`。
-- `EXEC rc=126` 是预期反例，表示最后一次从受限路径调用工具失败。只有整组记录核对通过才算完成。此实验未测实板、磁盘写入、服务沙箱或完整发行版的规则优先级。
+- `EXEC rc=126` 是预期反例，表示从受限路径调用工具失败。
+- `VIEW` 记录访问进程看到的 `/dev` 挂载选项和设备属性。预期 `ro` 和 `parent` 都读出 `Q`，只有 `nodev` 被拒。对照[挂载选项与实际读回](../problems/linux-driver-no-dev-node.md#组和权限都对为什么-nodev-挂载仍报-permission-denied)，不要按固定的 PID 或命名空间编号判断。若没有 `VIEW`，检查客体内核是否启用挂载命名空间、静态 BusyBox 是否带 `unshare` 和 `mount`。
+
+只有整组记录核对通过才算完成。这里在客体内用私有挂载命名空间隔离改动，未测实板、磁盘写入、systemd 服务沙箱或完整发行版的规则优先级。
 
 ## ARM64 设备树与 GPIO 按键实验
 

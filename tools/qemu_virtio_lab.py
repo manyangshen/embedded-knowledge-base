@@ -371,7 +371,7 @@ def main():
                      '四次 QEMU 启动通过' if args.hotplug else '两次 QEMU 启动通过')
         if args.udev:
             access_lab().verify(log)
-            print(f'{label}。已核对 udev 事件、进程组列表、读取结果与命令执行失败。', file=sys.stderr)
+            print(f'{label}。已核对 udev 事件、进程组列表、挂载选项、读取结果与命令执行失败。', file=sys.stderr)
             return 0
         if args.hotplug:
             verify_hotplug(log)
