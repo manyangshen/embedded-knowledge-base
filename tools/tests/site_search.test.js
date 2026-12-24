@@ -87,3 +87,20 @@ test('内核行首时间不影响搜索，报错内数字仍用于匹配', () =>
   assert.deepEqual(search(pages, '[   13.267451] ' + warning + ' 9876543210123'), []);
   assert.equal(search(pages, 'ARM64 设备树 GPIO')[0]?.heading, 'ARM64 设备树与 GPIO 按键实验');
 });
+
+test('从按键加载报错、节点与键码定位到各自的检查步骤', () => {
+  for (const [query, expected] of [
+    ['modprobe: module of:Ngpio-keysT(null)Ckb,wrong-key not found in modules.dep',
+      'gpio-keys 手动加载成功但自动加载失败'],
+    ['gpio-keys 手动加载成功 自动加载失败', 'gpio-keys 手动加载成功但自动加载失败'],
+    ['gpio-keys 已绑定 /dev/input/event0', 'gpio-keys 已绑定却没有 /dev/input/event0'],
+    ['evdev 事件节点', 'gpio-keys 已绑定却没有 /dev/input/event0'],
+    ['KEY_POWER KEY_VOLUMEUP', '有事件节点，为什么收不到电源键'],
+  ]) {
+    const [result] = search(pages, query);
+    assert.equal(result?.heading, expected, query);
+    assert.ok(result.url.startsWith('docs/problems/linux-driver-no-dev-node.html#'));
+  }
+  assert.ok(fs.readFileSync(path.join(site, 'tools/data/qemu-gpio-events.txt'), 'utf8')
+    .includes('EVENT 1 116 0'));
+});

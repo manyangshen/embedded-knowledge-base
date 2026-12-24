@@ -16,8 +16,10 @@ versions:
   - component: "虚拟机与实验内核"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-cloud-amd64，virtio_blk 为模块"
   - component: "设备树实验"
-    scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 为模块"
+    scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-gpio-events.txt"
+    note: "ARM64 冷插拔四组对照，含模块索引、设备别名、字符设备号和按键事件"
   - location: "tools/data/qemu-gpio-probe.txt"
     note: "ARM64 客体五次启动，含运行时属性、驱动链接、延迟队列和内核警告"
   - location: "tools/data/qemu-virtio.txt"
@@ -33,7 +35,7 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备及 ARM64 平台设备的匹配和延迟探测实测。未进行目标板回归"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
 updated: "2026-12-24"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -65,7 +67,7 @@ relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "�
 | 设备存在但 `driver` 链接不存在 | 按总线比较设备标识和驱动匹配表。设备树平台核对 compatible 及 binding。再查驱动是否注册和 probe 返回值。 |
 | compatible 不匹配 | 比较运行时字符串列表、驱动匹配表及 binding。平台总线还可能[按设备名匹配](#deferred-probe-pending-与设备树匹配)，绑定成功本身不能证明设备描述正确。 |
 | 日志 `-EPROBE_DEFER`（通常数值为 `-517`） | 检查内核支持时的 `/sys/kernel/debug/devices_deferred` 和首次资源错误；核对供应者是否绑定、时钟、稳压器及引用。可能重试，不应把延迟直接当永久失败。 |
-| 驱动为模块且未加载或未自动加载 | 先区分内建与模块：核对目标配置、`lsmod`、`modinfo` 的别名/依赖、`/sys/bus/.../modalias`、模块与内核版本及用户空间热插拔机制；`lsmod` 看不到内建驱动。 |
+| 驱动为模块且未加载或未自动加载 | 先区分内建与模块：核对目标配置、`lsmod`、`modinfo` 的别名/依赖、[设备别名与模块索引](#gpio-keys-手动加载成功但自动加载失败)、模块与内核版本及用户空间热插拔机制；`lsmod` 看不到内建驱动。 |
 | probe 报其他错误 | 记录首个失败资源及错误码，追查供电、时钟、复位、中断、地址、依赖和驱动自身失败路径。 |
 | `driver` 链接存在且 probe 成功，但应有的 `/dev` 节点缺失 | 先确认驱动是否注册对应字符/块设备及设备号，查看对应 `/sys/class` 的 `dev`；检查 `mount` 中 devtmpfs、内核配置与挂载位置，再查 udev 是否运行及事件和规则。节点存在却 `Permission denied` 时用 `ls -l`、用户组和规则核对权限；权限问题与缺节点不同。 |
 
@@ -147,7 +149,97 @@ cat "$dev/modalias"
 cat /sys/kernel/debug/devices_deferred
 ```
 
-读不到队列时记为未知。若已绑定但应用仍看不到按键，还要沿输入子系统查事件接口、权限和真实按键事件。本例只验证到平台驱动绑定，没有验证按键输入、实板或其他总线。要亲自启动五组，见 [ARM64 实验步骤](../routes/buildroot-qemu-linux.md#arm64-设备树与-gpio-按键实验)。
+读不到队列时记为未知。这五组只验证到平台驱动绑定。若已绑定但应用仍看不到按键，继续[查输入设备和事件节点](#gpio-keys-已绑定却没有-devinputevent0)。要亲自启动五组，见 [ARM64 实验步骤](../routes/buildroot-qemu-linux.md#arm64-设备树与-gpio-按键实验)。
+
+## gpio-keys 手动加载成功但自动加载失败
+
+**先比较两次请求。** 手动加载成功时，modprobe 收到的可能是模块名，自动加载失败时，它收到的可能是设备别名。 BusyBox 报 `not found in modules.dep` 时，模块文件仍可能在。下面是 [ARM64 四组串口记录](../../tools/data/qemu-gpio-events.txt)里的两条原文。
+
+```text
+modprobe: module of:Ngpio-keysT(null)Ckb,wrong-key not found in modules.dep
+modprobe: module of:Nkb-keysT(null)Cgpio-keys not found in modules.dep
+```
+
+在同一版 QEMU 和 Debian ARM64 内核上，客体的启动脚本用 BusyBox 1.37.0 的 `depmod -a` 生成索引，读取平台设备的 `modalias` 后执行 `modprobe "$alias"`。这一步模拟用户空间在启动时扫描已有设备，称为冷插拔。两组失败后都在**各自同一次启动中**改用 `modprobe gpio_keys` 对照。
+
+| 组别 | 设备树 compatible | 索引含 gpio_keys.ko | 按平台设备的别名加载 | 再按模块名加载 |
+| --- | --- | --- | --- | --- |
+| cold-fallback | kb,wrong-key | 有 | 报错，未绑定 | 成功，按设备名绑定 |
+| cold-missing | gpio-keys | 无 | 报错，未绑定 | 同样报错，未绑定 |
+| power | gpio-keys | 有 | 成功并绑定 | 无需再试 |
+
+第一组的 `modules.dep` 明明有 `gpio_keys.ko:`。关键在于 [platform 的 modalias_show](https://github.com/gregkh/linux/blob/v6.12.107/drivers/base/platform.c#L1236-L1258) 优先返回设备树别名。这里得到的字符串以 `of:` 开头，末尾的 `Ckb,wrong-key` 不匹配模块声明的 `of:N*T*Cgpio-keys`。即使索引里另有 `platform:gpio-keys`，这一次请求也用不上。手动按模块名加载后，才轮到[总线按设备名匹配](#deferred-probe-pending-与设备树匹配)。
+
+第二组与 power 用同一份设备树。实验只在第二组客体内将 `gpio_keys.ko` 移出版本目录再生成索引。别名和模块名都找不到它，但文件仍在客体别处。只看错误行就让人重新编译内核，会漏查根文件系统的打包路径。
+
+现场先确认内核配置是内建、模块还是未启用。对编成模块的驱动，可在运行系统只读核对以下信息。把 `kb-keys` 换成实际的平台设备名。
+
+```sh
+dev=/sys/bus/platform/devices/kb-keys
+mods=/lib/modules/$(uname -r)
+cat "$dev/modalias"
+grep -F gpio_keys "$mods/modules.alias" "$mods/modules.dep"
+find "$mods" -name 'gpio_keys.ko*'
+```
+
+索引不可读时先查路径和工具版本。使用 kmod 的系统还可用 `modprobe -R "$(cat "$dev/modalias")"` 查询解析结果，不加载模块。若能解析却没有自动加载，再查冷插拔扫描、uevent 处理及加载策略。这组实验没有运行 udev 守护进程。
+
+## gpio-keys 已绑定却没有 /dev/input/event0
+
+**gpio-keys 已绑定却没有 `/dev/input/event0`，先从绑定的设备找 input，再从 input 找 event。** `event0` 只是这次分配的编号。按键驱动注册输入设备后，还需要 evdev 提供用户空间事件接口。若已有 `event3` 对应这颗按键，继续找 `event0` 就会查错设备。
+
+在 power 组，`CONFIG_KEYBOARD_GPIO=m` 和 `CONFIG_INPUT_EVDEV=m`，devtmpfs 从一开始就已挂载。绑定后已能读到 `input0/modalias`，这时没有事件节点。启动脚本用**输入设备**的别名再执行一次 modprobe，加载 evdev 后才有下列变化。
+
+```text
+OBS alias module=yes driver=gpio-keys deferred=no
+OBS linux,code=116
+ALIAS input0=input:b0019v0001p0001e0100-e0,1,k74,ramlsfw
+OBS input evdev=no event=none node=none
+OBS input evdev=yes event=event0 sys=13:64 node=13:64
+READY /dev/input/event0
+```
+
+在能访问 sysfs 的目标系统上，沿实际的父子关系检查。第一条列出输入设备，循环只查看它们的事件接口，不打开节点。
+
+```sh
+dev=/sys/bus/platform/devices/kb-keys
+ls -ld "$dev/driver" "$dev"/input/input*
+for ev in "$dev"/input/input*/event*; do
+    [ -d "$ev" ] || continue
+    cat "$ev/dev"
+    ls -l "/dev/input/${ev##*/}"
+done
+```
+
+- 有 `driver` 但看不到输入设备，先核对选中的父设备、驱动设计和注册日志。
+- 已有输入设备却没有 `event*`，查内核配置、evdev 是否可用和接口注册错误。[evdev_connect](https://github.com/gregkh/linux/blob/v6.12.107/drivers/input/evdev.c#L1339-L1390) 分配编号并注册字符设备。此时只改 `/dev` 权限没有帮助。
+- 已有 `event*/dev`，应用却看不到或打不开节点，按[设备号与挂载视图](#linux-主机实测sysfs-有设备号为什么-dev-没有节点)核对字符节点和访问权限。可在目标系统的仓库根目录运行 `python3 docs/problems/linux_device_check.py input event0 /dev/input/event0`，两处编号都要换成实际值。
+
+## 有事件节点，为什么收不到电源键
+
+在 [power 和 volume 两组记录](../../tools/data/qemu-gpio-events.txt)中，驱动相同，应用都能打开 `/dev/input/event0`，设备号都是 `13:64`。两次向虚拟机发送相同的按键请求，只把设备树按键子节点的 `linux,code` 从 116 改为 115。下面每行依次是事件类型、键码和取值。
+
+| 观察点 | power | volume |
+| --- | --- | --- |
+| 按下 | `EVENT 1 116 1` | `EVENT 1 115 1` |
+| 同步 | `EVENT 0 0 0` | `EVENT 0 0 0` |
+| 松开 | `EVENT 1 116 0` | `EVENT 1 115 0` |
+| 同步 | `EVENT 0 0 0` | `EVENT 0 0 0` |
+
+[Linux 键码表](https://github.com/gregkh/linux/blob/v6.12.107/include/uapi/linux/input-event-codes.h#L190-L191)中 116 是 `KEY_POWER`，115 是 `KEY_VOLUMEUP`。如果应用只处理电源键，第二组会被过滤掉。此时先比较运行中的 `linux,code`、实际键码和应用过滤条件。若打开了对应设备却没有任何事件，再查测试动作、输入设备是否被独占、中断和 GPIO 电平。
+
+[事件协议](https://github.com/gregkh/linux/blob/v6.12.107/Documentation/input/event-codes.rst#L97-L128)规定 `EV_KEY` 的值 1 表示按下，0 表示松开，2 表示重复。`SYN_REPORT` 标记一组变化结束。删掉松开事件，剩余记录无法证明按键已经释放，也不能证明按键卡住。
+
+仅用 Python 3 就能[核对记录](../../tools/qemu_gpio_events.py)。第二次核对从临时副本删去电源键松开这一行，预期报错并退出 1。
+
+```sh
+python3 tools/qemu_gpio_events.py tools/data/qemu-gpio-events.txt
+copy=$(mktemp)
+sed '/^EVENT 1 116 0$/d' tools/data/qemu-gpio-events.txt > "$copy"
+python3 tools/qemu_gpio_events.py "$copy"
+```
+
+要重新生成这四组记录，见[冷插拔与按键读回](../routes/buildroot-qemu-linux.md#冷插拔与按键读回)。核对条件仅适用于该虚拟按键的这次操作，不能拿固定四行去判断其他输入设备。
 
 ## 合成日志与主机模拟
 

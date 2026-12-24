@@ -7,6 +7,7 @@
 | [核对串口记录](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda) | Python 3 | 读现成记录，含错误设备号反例，不启动虚拟机 |
 | [观察模块加载与设备节点出现](#qemu-两次启动实验) | QEMU、GNU cpio、预编译客体内核和静态 BusyBox | 实际启动无盘和有盘两组，自动检查 6 个观测点后关机 |
 | [观察设备树匹配和延迟探测](#arm64-设备树与-gpio-按键实验) | QEMU ARM64、设备树工具、预编译客体文件 | 五组实测，比较相同模块在不同设备名、compatible 与控制器状态下的绑定 |
+| [观察驱动绑定后的按键事件](#冷插拔与按键读回) | 沿用 ARM64 客体文件，另需 Python 3 | 四组实测，区分模块别名和打包路径，比较两种键码的按下与松开 |
 | [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 已获取固定源码、生成默认配置、通过依赖检查并核对启动参数。尚未完整编译或登录这份 Buildroot 镜像 |
 
 ## QEMU 两次启动实验
@@ -85,6 +86,32 @@
 - 若没有 `GUEST`，先确认内核和 BusyBox 都为 arm64，再查串口 `ttyAMA0` 和 `/init` 的首个报错。
 - 若只到 `OBS before`，检查 `gpio_keys.ko.xz` 是否来自同一个内核包，以及模块加载报错。
 - 若修改 DTB 时出错，先查本机 QEMU 生成的树中是否仍有 `/gpio-keys` 和 `/pl061@9030000`。这些路径针对本次虚拟机，不可套用到实板。
+
+### 冷插拔与按键读回
+
+没有模拟器也可以从[按键事件对照](../problems/linux-driver-no-dev-node.md#有事件节点为什么收不到电源键)开始，只用 Python 检查随库串口记录。要在同一台 ARM64 虚拟机配置上复现，请先按上方步骤准备客体文件，再在仓库根目录运行下列命令。提示时粘贴上一步 `lab=` 后面的目录路径，不含 `lab=`。
+
+```sh
+(
+  set -eu
+  printf '客体包解压目录的上一级路径：'
+  IFS= read -r lab
+  events=$(mktemp "$lab/events.XXXXXX")
+  echo "events=$events"
+  bash tools/qemu_gpio_probe.sh "$lab/guest" --events > "$events"
+  cat "$events"
+  python3 assistant/assistant.py analyze --format linux --input "$events"
+)
+```
+
+[启动脚本](../../tools/qemu_gpio_probe.sh)的 `--events` 选项另起四个临时客体，每个最多 90 秒。新模式从同一内核包再取 `evdev.ko.xz`，客体使用 BusyBox 建立模块索引，先按平台设备的别名查找驱动。实验只扫描目标设备及其输入子设备，未验证通用热插拔服务。
+
+1. 在 cold-fallback 和 cold-missing 段找 `STEP platform rc=1`。两次解析都失败，再按模块名加载时只有第一组绑定。对照[别名、模块路径和错误原文](../problems/linux-driver-no-dev-node.md#gpio-keys-手动加载成功但自动加载失败)。助理逐行提示检查方向，不替代实验验收。
+2. 在 power 和 volume 段核对 `OBS input`。两组都已绑定按键驱动，按输入设备的别名加载 evdev 后才有[对应的事件节点](../problems/linux-driver-no-dev-node.md#gpio-keys-已绑定却没有-devinputevent0)。若停在这一步，检查 `CONFIG_INPUT_EVDEV`、模块版本和 `input*/modalias`。
+3. 客体打开事件节点并输出 `READY` 后，主机脚本通过专用管道向**本次启动的 QEMU** 发送 `system_powerdown`。在这个未使用 ACPI 电源按钮的 [virt 配置](https://github.com/qemu/qemu/blob/v10.0.13/hw/arm/virt.c#L1011-L1043)上，请求触发[虚拟 GPIO 按下和定时松开](https://github.com/qemu/qemu/blob/v10.0.13/hw/gpio/gpio_key.c#L61-L76)。请勿对工作中的虚拟机尝试，其他客体可能直接关机。
+4. 脚本自动[核对四组完整记录](../../tools/qemu_gpio_events.py)。前两组比较索引与模块状态，后两组比较设备号、打开的节点、运行时键码和两对按键与同步事件。只有 `READY` 时先查 QEMU 控制请求和设备树中按键所接的引脚，不要把虚拟机退出当成读回成功。
+
+本次按客体原生 ARM64 [input_event 布局](https://github.com/gregkh/linux/blob/v6.12.107/include/uapi/linux/input.h#L28-L47)每次读 24 字节，跳过前 16 字节时间戳。其他 ABI 的布局可能不同。实验没有验证实板的引脚接线、电平、机械消抖或产品电源策略。
 
 ## Buildroot 配置与依赖检查
 

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if __name__ == '__main__':
     sys.path.insert(0, str(ROOT))
 ABS_PATH = re.compile(r'(?<![a-zA-Z0-9_./:-])(?:/[a-zA-Z0-9_+-]+){2,}(?![a-zA-Z0-9_./+-])')
+COMPOUND_ID = re.compile(r'(?<![\w-])[a-z][a-z0-9_]*(?:-[a-z0-9_]+)+(?![\w-])', re.ASCII)
 WORD = re.compile(r'[a-z0-9_]+|[\u3400-\u9fff]+', re.I)
 HEADING = re.compile(r'^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$')
 
@@ -281,7 +282,8 @@ def excerpt(text, terms, bigrams, forbidden):
             line = re.sub(r'!?\[([^]]+)\]\([^)]+\)', r'\1', line)
             # 保留 /sys/class/<类>/<设备>/dev 等占位符，避免删掉路径分量。
             line = re.sub(r'</?(?:details|summary|br|strong|em|code|kbd|sup|sub)\s*/?>', '', line, flags=re.I)
-            line = re.sub(r'[`*]', '', line)
+            # 清理强调标记，但保留行内代码里的文件通配符、别名模式和指针。
+            line = re.sub(r'(`+)(.+?)\1|[`*]', lambda m: m[2] or '', line)
             line = re.sub(r'^\s*(?:[-+]|\d+\.)\s+', '', line)
             line = re.sub(r'\s*\|\s*', '；', line).strip('； \n')
             line = re.sub(r'\s+', ' ', line)
@@ -345,6 +347,11 @@ def search(query, top, documents):
     # 保留多级绝对路径的边界，避免把 /dev/vda1 或 /dev 整体指向 /dev/vda。
     paths = set(ABS_PATH.findall(positive_query)) if fault_query and not forbidden and not suffixes else set()
     phrases = log_phrases(positive_query) if len(identifiers) >= 3 and not (paths or forbidden or suffixes) else set()
+    # 带连字符的设备名和完整症状同时出现在标题中时，保留设备名的边界。
+    names = set()
+    if (fault_query and not (paths or forbidden or suffixes)
+            and any(re.fullmatch(r'[\u3400-\u9fff]{4,}', t) for t in original)):
+        names.update(COMPOUND_ID.findall(positive_query.lower()))
     # 症状与判据的主题须同时匹配，避免把无关的热门标题普遍抬高。
     symptom_topics = [
         (r'关中断|临界区|迟到|抖动|唤醒推迟', r'关中断|临界区'),
@@ -419,6 +426,11 @@ def search(query, top, documents):
                 # 只有标题和正文都写明完整路径时，才优先于通用排查小节。
                 if (paths and heading != title and paths.issubset(ABS_PATH.findall(heading))
                         and paths.issubset(ABS_PATH.findall(text))):
+                    specific_headings.add(heading)
+                # 标题直接覆盖完整问法，且正文确实在讨论同名设备。
+                elif (names and heading != title and all(contains(heading, t) for t in original)
+                      and names.issubset(COMPOUND_ID.findall(heading.lower()))
+                      and names.issubset(COMPOUND_ID.findall(text.lower()))):
                     specific_headings.add(heading)
                 # 同一段原始警告同时出现在标题与正文时，优先于分散的通用关键词。
                 elif phrases and heading != title:
@@ -614,7 +626,7 @@ def analyze_i2c(text):
 def analyze_linux(text):
     from docs.problems.linux_boot_log_diag import findings
 
-    print('引用位置：docs/problems/linux-driver-no-dev-node.md / 分支判据 / deferred probe pending 与设备树匹配 / 合成日志与主机模拟')
+    print('引用位置：docs/problems/linux-driver-no-dev-node.md / 分支判据 / deferred probe pending 与设备树匹配 / gpio-keys 手动加载成功但自动加载失败 / 合成日志与主机模拟')
     print('适用条件：Linux 启动日志或人工状态摘要，仅识别有限短语。')
     checks = {}
     print('当前判断：')

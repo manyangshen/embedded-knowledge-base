@@ -91,6 +91,12 @@ class LinuxSearchTests(unittest.TestCase):
             ('QEMU 找不到 /dev/vda', 'QEMU 没有 /dev/vda'),
             ('QEMU 没有 /dev/vda1', '分支判据'),
             ('Linux /dev 节点找不到', '分支判据'),
+            ('gpio-keys 手动加载成功 自动加载失败', 'gpio-keys 手动加载成功但自动加载失败'),
+            ('modprobe: module of:Ngpio-keysT(null)Ckb,wrong-key not found in modules.dep',
+             'gpio-keys 手动加载成功但自动加载失败'),
+            ('gpio-keys 已绑定 /dev/input/event0', 'gpio-keys 已绑定却没有 /dev/input/event0'),
+            ('evdev 事件节点', 'gpio-keys 已绑定却没有 /dev/input/event0'),
+            ('KEY_POWER KEY_VOLUMEUP', '有事件节点，为什么收不到电源键'),
             ('probe defer', '分支判据'),
             ('deferred probe pending', 'deferred probe pending 与设备树匹配'),
             ('[   13.267451] platform kb-keys: deferred probe pending: gpio-keys: failed to get gpio',
@@ -103,6 +109,22 @@ class LinuxSearchTests(unittest.TestCase):
                 with redirect_stdout(output):
                     search(query, 1, documents)
                 self.assertIn(' / ' + expected + ' / ', output.getvalue())
+
+    def test_device_names_keep_their_boundaries(self):
+        doc = (Path('docs/problems/sample.md'), {}, '驱动测试', [
+            ('分支判据', 'demo-key 启动失败时，先核对实际使用的加载机制和设备。'),
+            ('demo-key-extra 自动加载失败', '查看 demo-key-extra 的完整设备名与模块别名。'),
+        ])
+        for name, section in [('demo-key', '分支判据'), ('demo-key-extra', 'demo-key-extra 自动加载失败')]:
+            output = StringIO()
+            with redirect_stdout(output):
+                search(name + ' 自动加载失败', 1, [doc])
+            self.assertIn(' / ' + section + ' / ', output.getvalue())
+
+    def test_excerpt_keeps_globs_in_inline_code(self):
+        line = '**先看** `input*/event*/dev` 和 `of:N*T*Cgpio-keys` 的匹配结果。'
+        self.assertEqual(excerpt(line, [], [], set()),
+                         '先看 input*/event*/dev 和 of:N*T*Cgpio-keys 的匹配结果。')
 
     def test_excerpt_preserves_sysfs_placeholders(self):
         snippet = excerpt('<summary>先读取 `/sys/class/<类>/<设备>/dev` 中的设备号。</summary>',
@@ -164,3 +186,30 @@ class DeferredProbeTests(unittest.TestCase):
                                check=True, capture_output=True)
             self.assertIn('当前状态未知', p.stdout)
             self.assertIn('devices_deferred', p.stdout)
+
+
+class ModprobeTests(unittest.TestCase):
+    def test_alias_and_name_errors_are_observations_not_root_causes(self):
+        trace = ROOT / 'tools/data/qemu-gpio-events.txt'
+        data = trace.read_text(encoding='utf-8')
+        expected = [i for i, row in enumerate(data.splitlines(), 1) if row.startswith('modprobe:')]
+        self.assertEqual(len(expected), 3)
+        clues = list(findings(data))
+        self.assertEqual([n for n, _, _ in clues], expected)
+        for _, observation, check in clues:
+            self.assertIn('不能判断模块文件是否缺失', observation)
+            self.assertIn('modules.alias', check)
+        result = subprocess.run([sys.executable, 'assistant/assistant.py', 'analyze', '--format',
+                                 'linux', '--input', str(trace)], cwd=ROOT, check=True,
+                                text=True, capture_output=True)
+        self.assertEqual(result.stdout.count('modprobe 未找到'), 3)
+        self.assertEqual(result.stdout.count('modules.alias'), 1)
+
+    def test_incomplete_negated_and_other_messages(self):
+        msg = 'modprobe: module gpio_keys not found in modules.dep'
+        self.assertEqual(len(list(findings('[   1.500] ' + msg))), 1)
+        for line in ['未见 ' + msg, 'not ' + msg, msg + '.bin', msg + ' was expected',
+                     msg.replace('gpio_keys', ''), 'modprobe: module gpio_keys not found',
+                     'gpio_keys.ko:', 'module not found in modules.dep']:
+            with self.subTest(line=line):
+                self.assertEqual(list(findings(line)), [])
