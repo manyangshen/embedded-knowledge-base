@@ -11,6 +11,11 @@ import sys
 import tempfile
 import time
 
+if __package__:
+    from . import qemu_udev_access
+else:
+    import qemu_udev_access
+
 # This runs as PID 1 only inside the guest. Its root is the initramfs, not vda.
 INIT_COMMON = r'''#!/bin/busybox sh
 set -eu
@@ -169,7 +174,7 @@ def verify(log):
     return number
 
 
-def build_initramfs(root, busybox, module, init=INIT):
+def build_initramfs(root, busybox, module, init=INIT, *, udev=False):
     for dirname in ('bin', 'sys', 'dev', 'proc'):
         (root / dirname).mkdir()
     shutil.copyfile(busybox, root / 'bin/busybox')
@@ -180,6 +185,8 @@ def build_initramfs(root, busybox, module, init=INIT):
     with opener(module, 'rb') as src, (root / 'virtio_blk.ko').open('wb') as out:
         shutil.copyfileobj(src, out)
     files = b'bin\nbin/busybox\nsys\ndev\nproc\ninit\nvirtio_blk.ko\n'
+    if udev:
+        files += b''.join(str(p).encode() + b'\n' for p in qemu_udev_access.stage_tools(root))
     with (root / 'root.cpio').open('wb') as archive:
         subprocess.run(['cpio', '--quiet', '-o', '-H', 'newc', '--owner=0:0'],
                        input=files, cwd=root, stdout=archive, check=True)
@@ -297,8 +304,13 @@ def boot(args):
     logs = []
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
-        build_initramfs(root, args.busybox, args.module, HOTPLUG_INIT if args.hotplug else INIT)
+        init = HOTPLUG_INIT if args.hotplug else INIT
+        if args.udev:
+            init = INIT_COMMON + qemu_udev_access.INIT
+        build_initramfs(root, args.busybox, args.module, init, udev=args.udev)
         with (root / 'disk.img').open('wb') as disk:
+            if args.udev:
+                disk.write(b'Q')
             disk.truncate(1024 * 1024)
         base = [args.qemu, '-machine', 'pc', '-accel', 'tcg', '-m', '384M', '-nodefaults',
                 '-display', 'none', '-nic', 'none', '-no-reboot',
@@ -310,7 +322,7 @@ def boot(args):
                 logs.append(marker + hotplug_run(base, root, mode))
             return '\n'.join(logs)
         base += ['-monitor', 'none', '-serial', 'stdio', '-append', 'console=ttyS0 panic=1 loglevel=4']
-        for mode in ('off', 'on'):
+        for mode in (('on',) if args.udev else ('off', 'on')):
             drive = ['-drive', 'file=disk.img,format=raw,if=virtio,readonly=on'] if mode == 'on' else []
             marker = f'RUN disk={mode}\n'
             print(marker, end='', flush=True)
@@ -335,7 +347,9 @@ def main():
     parser.add_argument('--module', type=Path, help='与客体内核配套的 virtio_blk.ko 或 .ko.xz')
     parser.add_argument('--busybox', type=Path, help='静态链接的 x86-64 BusyBox')
     parser.add_argument('--qemu', default='qemu-system-x86_64', help='QEMU 命令名或绝对路径')
-    parser.add_argument('--hotplug', action='store_true', help='运行或核对四组 BusyBox mdev 热插拔实验')
+    lab = parser.add_mutually_exclusive_group()
+    lab.add_argument('--udev', action='store_true', help='运行或核对 udev 规则和进程权限实验')
+    lab.add_argument('--hotplug', action='store_true', help='运行或核对四组 BusyBox mdev 热插拔实验')
     args = parser.parse_args()
     if args.kernel and not (args.module and args.busybox):
         parser.error('--kernel 需要同时指定 --module 和 --busybox')
@@ -347,7 +361,12 @@ def main():
             label = '记录核对通过（未启动虚拟机）'
         else:
             log = boot(args)
-            label = '四次 QEMU 启动通过' if args.hotplug else '两次 QEMU 启动通过'
+            label = ('QEMU 权限实验通过' if args.udev else
+                     '四次 QEMU 启动通过' if args.hotplug else '两次 QEMU 启动通过')
+        if args.udev:
+            qemu_udev_access.verify(log)
+            print(f'{label}。已核对 udev 事件、进程组列表、读取结果与命令执行失败。', file=sys.stderr)
+            return 0
         if args.hotplug:
             verify_hotplug(log)
             print(f'{label}。已核对扫描、监听、索引缺失与按别名加载，以及拔盘和重插。', file=sys.stderr)

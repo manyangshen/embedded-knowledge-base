@@ -4,6 +4,7 @@ import subprocess
 import sys
 import unittest
 
+from tools import qemu_udev_access
 from tools.qemu_virtio_lab import verify, verify_hotplug
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -101,3 +102,52 @@ class HotplugTraceTests(unittest.TestCase):
             with self.subTest(old=old), self.assertRaises(ValueError):
                 self.assertIn(old, self.log)
                 verify_hotplug(self.log.replace(old, new, 1))
+
+
+class UdevAccessTests(unittest.TestCase):
+    trace = ROOT / 'tools/data/qemu-udev-access.txt'
+    log = trace.read_text(encoding='utf-8')
+
+    def test_replay_works_without_guest_binaries(self):
+        command = [sys.executable, 'tools/qemu_virtio_lab.py', '--udev', '--replay', str(self.trace),
+                   '--qemu', 'no-such-qemu']
+        result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=True)
+        self.assertIn('未启动虚拟机', result.stderr)
+        result = subprocess.run(command + ['--hotplug'], cwd=ROOT, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 2)
+
+    def test_variable_numbers_and_unrelated_events(self):
+        log = self.log.replace('virtio0', 'virtio2').replace('254:0', '253:0')
+        log = log.replace('seq=694', 'seq=42').replace('seq=695', 'seq=47').replace('seq=696', 'seq=100')
+        qemu_udev_access.verify(log.replace('pid=191', 'pid=921'))
+
+    def test_missing_duplicate_or_out_of_order_observations(self):
+        for row in self.log.splitlines(keepends=True):
+            if row.startswith(('[', 'Starting ')):
+                continue
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                qemu_udev_access.verify(self.log.replace(row, '', 1))
+        for bad in [self.log + 'END access\n', self.log + 'Kernel panic', self.log.replace('old', 'fresh')]:
+            with self.assertRaises(ValueError):
+                qemu_udev_access.verify(bad)
+
+    def test_event_process_and_read_are_independent_evidence(self):
+        for old, new in [
+            ('node=254:0', 'node=254:1'),
+            ('reload last=add seq=694', 'reload last=add seq=695'),
+            ('last=change', 'last=add'),
+            ('seq=696', 'seq=694'),
+            ('mode=640', 'mode=666'),
+            ('gid=1900', 'gid=1100'),
+            ('APP retained pid=191', 'APP retained pid=192'),
+            ('APP fresh pid=204', 'APP fresh pid=191'),
+            ('groups=1100 1900', 'groups=1100'),
+            ('ACCOUNT after groups=1100 1900', 'ACCOUNT after groups=1100'),
+            ('READ rc=0 byte=Q', 'READ rc=0 byte='),
+            ("can't open '/dev/vda'", "can't open '/dev/vda1'"),
+            ('/restricted/busybox: Permission denied', '/dev/vda: Permission denied'),
+            ('EXEC rc=126', 'EXEC rc=1'),
+        ]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                self.assertIn(old, self.log)
+                qemu_udev_access.verify(self.log.replace(old, new, 1))
