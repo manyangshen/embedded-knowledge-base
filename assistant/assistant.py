@@ -624,8 +624,7 @@ def analyze_input(text, input_format):
         rows = list(reader)
         if not rows or any(None in row or None in row.values() for row in rows):
             raise ValueError('CSV 需要至少一行且每行列数必须与表头一致。')
-        required = {'firmware', 'hardware', 'observed', 'returns', 'window_start', 'window_end'}
-        from tools import current_trace
+        from tools import current_trace, repair_groups
         if set(fields) == set(current_trace.FIELDS):
             duration, charge, _ = current_trace.analyze(rows)
             print('引用位置：docs/problems/battery-standby-current.md / 唤醒脉冲和平均电流')
@@ -633,9 +632,8 @@ def analyze_input(text, input_format):
             print('当前判断：' + current_trace.summary(duration, charge))
             print('仍缺的证据：证据不足以推算续航。请确认完整周期、供电路径、仪表带宽和量程切换。')
             print('成本最低的下一次验证：保持负载不变，改变采样相位或提高带宽和采样率，对比每周期电荷。')
-        elif required.issubset(fields):
-            from tools.repair_groups import analyze_rows
-            window, groups, totals = analyze_rows(rows)
+        elif repair_groups.REQUIRED.issubset(fields):
+            window, groups, totals = repair_groups.analyze_rows(rows)
             print('引用位置：docs/decisions/repair-analysis.md / 示例记录（合成数据）；docs/problems/production-intermittent-fault.md / 分支判据')
             print('适用条件：各行是同一观察期内、固件和硬件组合唯一的设备数与返修设备数；还需核实去重及随访。')
             print(f'当前判断：输入有 {len(groups)} 组，观察期 {window[0]} 至 {window[1]}；描述性比例如下：')
@@ -643,6 +641,7 @@ def analyze_input(text, input_format):
                 print(f'  固件={fw} 硬件={hw}: {returns}/{n} ({100*returns/n:.1f}%)')
             for fw, (returns, n) in sorted(totals.items()):
                 print(f'  固件={fw} 总体: {returns}/{n} ({100*returns/n:.1f}%)')
+            print(repair_groups.mix_summary(groups))
             print('仍缺的证据：证据不足以归因；缺少随访、暴露时长、批次、失效模式和其他混杂因素。')
             print('成本最低的下一次验证：先核对各组分母、去重和观察期，并按硬件逐层比较，再补小组样本。')
         else:

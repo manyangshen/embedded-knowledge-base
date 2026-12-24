@@ -40,7 +40,7 @@ printf '%s\n' 'CONFIG_DCACHE=y' | python3 assistant/assistant.py analyze
 python3 assistant/assistant.py analyze --format csv --input tools/data/repair-simpson.csv
 ```
 
-输出包含引用文档和小节、适用条件、当前判断、缺失证据及成本最低的下一次验证。报错原文和相关配置项使用有限规则匹配；未知文本给出通用补证建议。CSV 若有 `firmware,hardware,observed,returns,window_start,window_end` 表头，则按[返修分组工具](../docs/decisions/repair-analysis.md#示例记录合成数据)验证并描述各组及总体比例；另支持表头恰为 `start_us,end_us,current_ua` 的[电流测量区间](../docs/problems/battery-standby-current.md#唤醒脉冲和平均电流)，按时长加权积分。其他结构只报告行列数并要求字段解释。输入格式错误或空输入退出 2，成功处理退出 0 不代表诊断正确或测试通过。规则不理解所有否定、格式及上下文；配置片段不能代替最终构建结果，比例不能证明因果关系。请去除密钥及敏感信息并人工核对引用。
+输出包含引用文档和小节、适用条件、当前判断、缺失证据及成本最低的下一次验证。报错原文和相关配置项使用有限规则匹配；未知文本给出通用补证建议。CSV 若有 `firmware,hardware,observed,returns,window_start,window_end` 表头，则按[返修分组工具](../docs/decisions/repair-analysis.md#示例记录合成数据)验证并描述各组及总体比例。固件和硬件交叉分组完整时，还可[按统一硬件构成比较](../docs/decisions/repair-analysis.md#固定硬件构成后再比返修率)。另支持表头恰为 `start_us,end_us,current_ua` 的[电流测量区间](../docs/problems/battery-standby-current.md#唤醒脉冲和平均电流)，按时长加权积分。其他结构只报告行列数并要求字段解释。输入格式错误或空输入退出 2，成功处理退出 0 不代表诊断正确或测试通过。规则不理解所有否定、格式及上下文；配置片段不能代替最终构建结果，比例不能证明因果关系。请去除密钥及敏感信息并人工核对引用。
 
 ## 通信取证练习
 

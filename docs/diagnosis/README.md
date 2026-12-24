@@ -21,6 +21,7 @@
 | sysfs 设备号和预期节点路径 | [只读核对设备类型和主次设备号](../problems/linux-driver-no-dev-node.md#linux-主机实测sysfs-有设备号为什么-dev-没有节点)。 |
 | 电流记录及各区间时长 | [算电荷并检查是否漏采唤醒脉冲](../problems/battery-standby-current.md#唤醒脉冲和平均电流)。 |
 | 升级前后校准值和配置文件 | [核对确认时机与冷启动读值](../../projects/connected-gateway-device/ota-persistence.md#校准值能否通过确认)。 |
+| 新旧版本按硬件分组的观察数与返修数 | [比较实际比例和加权比例](../decisions/repair-analysis.md#固定硬件构成后再比返修率)，检查是否缺少可比组。 |
 
 ## 写法说明
 
