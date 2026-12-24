@@ -347,6 +347,12 @@ def search(query, top, documents):
     # 保留多级绝对路径的边界，避免把 /dev/vda1 或 /dev 整体指向 /dev/vda。
     paths = set(ABS_PATH.findall(positive_query)) if fault_query and not forbidden and not suffixes else set()
     phrases = log_phrases(positive_query) if len(identifiers) >= 3 and not (paths or forbidden or suffixes) else set()
+    # 带设备路径的完整日志比页面内零散出现的路径分量更有指向性。
+    message = None
+    if phrases:
+        literal = re.sub(r'\.\.\.$', '', positive_query.strip())
+        if ABS_PATH.search(literal):
+            message = re.compile(r'(?<![a-z0-9_])' + re.escape(literal) + r'(?![a-z0-9_/+-]|\.[a-z0-9_])', re.I)
     # 带连字符的设备名和完整症状同时出现在标题中时，保留设备名的边界。
     names = set()
     if (fault_query and not (paths or forbidden or suffixes)
@@ -359,6 +365,7 @@ def search(query, top, documents):
         (r'优先级继承|优先级反转|持锁|中优先级|中间.{0,8}任务.{0,6}(?:在跑|运行)', r'三任务时序|分支判据'),
     ]
     results = []
+    exact_logs = set()
     for path, meta, title, parts in documents:
         # 明确排除与用户所述条件矛盾的专门案例；缺少条件不等于否定。
         if any(negated_requirement(query, term) for term in meta.get('requires', [])):
@@ -423,6 +430,8 @@ def search(query, top, documents):
                         score -= 10
                 elif learning_query and re.search(r'零基础|正向路径|学习地图|入门', heading):
                     score += 24
+                if message and message.search(text):
+                    specific_headings.add(heading)
                 # 只有标题和正文都写明完整路径时，才优先于通用排查小节。
                 if (paths and heading != title and paths.issubset(ABS_PATH.findall(heading))
                         and paths.issubset(ABS_PATH.findall(text))):
@@ -519,9 +528,11 @@ def search(query, top, documents):
         if broad and not (len(title) >= 2 and contains(query.lower(), title.lower())):
             score *= 0.7
 
+        if message and ranked_sections and message.search(best_text):
+            exact_logs.add(path.as_posix())
         results.append((score, path.as_posix(), meta, title, title_hits, alias_hits,
                         keyword_hits, body_hits, all_grams, ranked_sections))
-    results.sort(key=lambda row: (-row[0], row[1]))
+    results.sort(key=lambda row: (row[1] not in exact_logs, -row[0], row[1]))
     if not results:
         print('没有找到匹配结果。建议换关键词、缩写或报错原文，或查看覆盖矩阵 docs/coverage-matrix.md 中的缺口。')
         return
@@ -624,13 +635,18 @@ def analyze_i2c(text):
 
 
 def analyze_linux(text):
-    from docs.problems.linux_boot_log_diag import findings
+    from docs.problems.linux_boot_log_diag import ROOT_OBSERVATIONS, findings
 
-    print('引用位置：docs/problems/linux-driver-no-dev-node.md / 分支判据 / deferred probe pending 与设备树匹配 / gpio-keys 手动加载成功但自动加载失败 / 合成日志与主机模拟')
+    clues = list(findings(text))
+    observations = {obs for _, obs, _ in clues}
+    if observations & ROOT_OBSERVATIONS:
+        print('引用位置：docs/routes/buildroot-qemu-linux.md / Buildroot 串口登录')
+    if not clues or observations - ROOT_OBSERVATIONS:
+        print('引用位置：docs/problems/linux-driver-no-dev-node.md / 分支判据 / deferred probe pending 与设备树匹配 / gpio-keys 手动加载成功但自动加载失败 / 合成日志与主机模拟')
     print('适用条件：Linux 启动日志或人工状态摘要，仅识别有限短语。')
     checks = {}
     print('当前判断：')
-    for number, observation, check in findings(text):
+    for number, observation, check in clues:
         print(f'  第 {number} 行 {observation}')
         checks[check] = None
     if not checks:

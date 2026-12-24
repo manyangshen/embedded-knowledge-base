@@ -7,7 +7,20 @@ from pathlib import Path
 
 
 # 仅识别肯定的短语，保留原始行号。不能靠两条消息推断它们属于同一设备。
-RULES = (
+KERNEL_PREFIX = r'^\s*(?:\[\s*\d+\.\d+\]\s+)?'
+ROOT_RULES = (
+    (KERNEL_PREFIX + r'Waiting for root device\s+(?:/dev/(?:[\w+.-]+/)*[\w+-](?:[\w+.-]*[\w+-])?|PARTUUID=[\w-]+)(?:\.\.\.)?\s*$',
+     '根设备层：打印时内核正在等待根设备，后续是否挂载未知。',
+     '先看后续 VFS 挂载记录，再对照 root=、磁盘枚举、内建驱动和 initramfs。单行不能判断是否接盘。'),
+    (KERNEL_PREFIX + r'(?:Kernel panic - not syncing:\s*)?VFS: Unable to mount root fs on (?:unknown-block\(\d+,\d+\)|[\w./+-]+)\s*$',
+     '根文件系统层：内核报告根文件系统挂载失败，具体原因未知。',
+     '保存此前的打开错误、可用分区和文件系统列表，核对 root= 指向整盘还是分区及内核文件系统支持。'),
+    (KERNEL_PREFIX + r'VFS: Mounted root \([\w.-]+ filesystem\)(?: readonly)? on device \d+:\d+\.\s*$',
+     '根文件系统层：已记录根文件系统挂载成功，登录状态未知。',
+     '若仍看不到登录提示，检查 init、getty 和 console= 的顺序。'),
+)
+ROOT_OBSERVATIONS = {obs for _, obs, _ in ROOT_RULES}
+RULES = ROOT_RULES + (
     (r'(?<![a-z0-9_])compatible\s*(?:mismatch\b|不匹配)',
      '设备树匹配层：出现 compatible 不匹配提示。',
      '比较运行中的设备树、驱动匹配表及绑定文档，按总线核对其他匹配方式和当前 driver 链接。'),

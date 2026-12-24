@@ -1,0 +1,7 @@
+RUN debian-6.12.107+deb13-cloud-amd64 initrd=none disk=off
+[    0.000000] Kernel command line: console=ttyS0 rootwait root=/dev/vda
+[    2.747195] Waiting for root device /dev/vda...
+RUN debian-6.12.107+deb13-cloud-amd64 initrd=none disk=on
+[    0.064877] Kernel command line: console=ttyS0 rootwait root=/dev/vda
+[    1.793049] pci 0000:00:02.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    4.359636] Waiting for root device /dev/vda...

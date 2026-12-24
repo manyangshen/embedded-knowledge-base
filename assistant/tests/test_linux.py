@@ -103,6 +103,7 @@ class LinuxSearchTests(unittest.TestCase):
              'deferred probe pending 与设备树匹配'),
             ('Buildroot start-qemu.sh 找不到', 'Buildroot 找不到 start-qemu.sh 怎么排查'),
             ('Waiting for root device', 'Buildroot 串口登录'),
+            ('[   3.123400] Waiting for root device /dev/vda...', '接了盘为什么也会等待根设备'),
             ('cannot use stdio by multiple character devices', 'Buildroot 串口登录'),
         ]:
             with self.subTest(query=query):
@@ -110,6 +111,16 @@ class LinuxSearchTests(unittest.TestCase):
                 with redirect_stdout(output):
                     search(query, 1, documents)
                 self.assertIn(' / ' + expected + ' / ', output.getvalue())
+
+    def test_log_path_is_not_a_prefix(self):
+        docs = [(Path('a.md'), {'keywords': ['mmcblk0']}, '存储设备',
+                 [('分区', 'Waiting for root device /dev/mmcblk0p1... 应检查分区是否存在。')]),
+                (Path('b.md'), {}, '等待记录',
+                 [('整盘', 'Waiting for root device /dev/mmcblk0... 先检查枚举。')])]
+        output = StringIO()
+        with redirect_stdout(output):
+            search('Waiting for root device /dev/mmcblk0...', 1, docs)
+        self.assertIn(' / 整盘 / ', output.getvalue())
 
     def test_device_names_keep_their_boundaries(self):
         doc = (Path('docs/problems/sample.md'), {}, '驱动测试', [
@@ -214,3 +225,39 @@ class ModprobeTests(unittest.TestCase):
                      'gpio_keys.ko:', 'module not found in modules.dep']:
             with self.subTest(line=line):
                 self.assertEqual(list(findings(line)), [])
+
+
+class RootBootTests(unittest.TestCase):
+    def test_same_wait_with_and_without_pci_disk(self):
+        path = ROOT / 'tools/data/qemu-root-boot.txt'
+        off, on = path.read_text(encoding='utf-8').split('RUN ')[1:3]
+        self.assertNotIn('[1af4:1001]', off)
+        self.assertIn('[1af4:1001]', on)
+        for log in (off, on):
+            [(line, obs, check)] = findings(log)
+            self.assertIn('Waiting for root device /dev/vda...', log.splitlines()[line - 1])
+            self.assertIn('后续是否挂载未知', obs)
+            self.assertIn('initramfs', check)
+            self.assertEqual(list(findings(log.split('Waiting for root device')[0])), [])
+
+    def test_wait_can_be_followed_by_mount(self):
+        log = ('Waiting for root device /dev/vda...\n'
+               '[    3.006532] VFS: Mounted root (ext4 filesystem) readonly on device 254:0.\n'
+               'sensor0 probe error -517\n')
+        result = subprocess.run([sys.executable, 'assistant/assistant.py', 'analyze', '--format', 'linux'],
+                                input=log, text=True, check=True, cwd=ROOT, capture_output=True)
+        for term in ('第 1 行 根设备层', '第 2 行 根文件系统层', '登录状态未知',
+                     '第 3 行 驱动 probe 层', 'buildroot-qemu-linux.md', 'linux-driver-no-dev-node.md'):
+            self.assertIn(term, result.stdout)
+
+    def test_mount_failure_and_missing_fields(self):
+        panic = 'Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(254,1)'
+        [(line, obs, check)] = findings(panic)
+        self.assertIn('挂载失败', obs)
+        self.assertIn('整盘还是分区', check)
+        for msg in ['Waiting for root device', 'Waiting for root device /dev/...',
+                    'not Waiting for root device /dev/vda...', 'Waiting for root device /dev/vda timed out',
+                    'VFS: Unable to mount root fs on', 'no ' + panic,
+                    'VFS: Mounted root (ext4 filesystem)', 'VFS: Mounted root does not appear']:
+            with self.subTest(msg=msg):
+                self.assertEqual(list(findings(msg)), [])

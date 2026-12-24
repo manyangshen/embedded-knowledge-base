@@ -60,6 +60,8 @@ UART 字段需唯一且是非负整数增量。I2C 只接受普通七位地址�
 
 ## Linux 启动日志
 
+若内核在等根设备，先用 `python3 assistant/assistant.py analyze --format linux --input tools/data/qemu-root-boot.txt` 查看[两次启动摘录](../tools/data/qemu-root-boot.txt)。前两组都有相同的等待消息，只有一组枚举到实验所接的 PCI 块设备。先核对同一次启动的挂载结果，能进入用户空间后再查设备节点。见[接盘与无盘对照](../docs/routes/buildroot-qemu-linux.md#接了盘为什么也会等待根设备)。
+
 遇到 BusyBox 的 `modprobe: module … not found in modules.dep` 时，先保存完整请求。运行 `python3 assistant/assistant.py analyze --format linux --input tools/data/qemu-gpio-events.txt` 可定位三条报错。对照[两组加载失败记录](../docs/problems/linux-driver-no-dev-node.md#gpio-keys-手动加载成功但自动加载失败)，检查其中哪一组仍能按模块名加载。要验证按键事件是否完整，运行 `python3 tools/qemu_gpio_events.py tools/data/qemu-gpio-events.txt`。
 
 遇到 `deferred probe pending` 时，可以把内核原文贴到搜索框，或把日志文件交给助理。站内搜索和命令行搜索会忽略开头形如 `[    5.406544]` 的时间戳，分析日志时仍保留原始行号。

@@ -218,7 +218,7 @@ output/images/start-qemu.sh --serial-only -- -snapshot
 | 卡在哪里 | 最先核查的证据 |
 | --- | --- |
 | 终端出现 `cannot use stdio by multiple character devices` | 使用 `--serial-only` 时不要再加 `-serial stdio`，避免默认监视器和显式串口争用标准输入输出。QEMU 10.0.13 已复现。 |
-| 有内核输出，停在 `Waiting for root device /dev/vda` | 核对磁盘是否接入、是否为 VirtIO、是否看到 `[vda]`。无 initramfs 时，根盘所需驱动须在挂载根文件系统前可用。仅把模块放进尚未挂载的根盘无法加载它。 |
+| 有内核输出，停在 `Waiting for root device` | [对照有盘与无盘两种情况](#接了盘为什么也会等待根设备)，核对接入方式、`root=` 和 `[vda]`。无 initramfs 时，根盘所需驱动须在挂载根文件系统前可用。仅把模块放进尚未挂载的根盘无法加载它。 |
 | 已有 `[vda]` 但报 `VFS: Unable to mount root fs` | 对照 `root=`、整盘或分区、镜像格式和内核文件系统支持。不要把单独的 ext2 镜像误当成含分区表的系统盘。 |
 | 看到内核启动，始终没有登录提示 | 核对是否已启动 init、最终 `/etc/inittab` 的 getty 与实际控制台。只有内核输出不能证明登录服务已运行。 |
 
@@ -233,3 +233,45 @@ cat /sys/class/block/vda/dev
 ```
 
 先用 `poweroff` 正常关机。若仍需强制退出 `-nographic`，依次按 Ctrl+a、x。保存主机和工具版本、Buildroot 提交、配置、命令退出码、构建与启动日志和客体读回结果。虚拟机检查无法代替真实板级驱动与电气验证。
+
+### 接了盘为什么也会等待根设备
+
+`Waiting for root device /dev/vda...` 只说明当时还在等根设备。先看后面有没有挂载成功的记录。若启动停在这里，客体还没运行普通用户空间里的设备管理服务，改 udev 规则解决不了这个阶段的问题。
+
+用[前面的 x86-64 Debian 内核](#qemu-两次启动实验)再做两次启动。这次不传 initramfs，也就没有早期的 `/init` 来加载 `virtio_blk.ko`。客体内核 `6.12.107+deb13-cloud-amd64` 把 VirtIO PCI 传输编进了内核，块驱动却是模块。
+
+| QEMU 10.0.13 实测 | PCI 日志中的 `[1af4:1001]` | 内核等待 `/dev/vda` |
+| --- | --- | --- |
+| 不接盘 | 未观察到 | 是 |
+| 接一块只读 VirtIO 空盘 | 出现 | 是 |
+
+在[启动摘录](../../tools/data/qemu-root-boot.txt)中，`RUN` 是主机标记，方括号开头的行来自客体。第二组已经枚举到这次配置的 VirtIO 块设备，仍需要块驱动注册磁盘。即使补齐驱动，空盘也没有可挂载的根文件系统。单独一条等待消息无法区分没接盘与驱动尚不可用。
+
+要复现，请先完成页首 x86-64 实验，在下面的提示中输入那次 `lab=` 后面的路径。每组最多观察 30 秒。预期两组都打印等待消息，并由主机 `timeout` 结束，退出码 124。若只有超时没有消息，先检查串口和启动日志，不能据此认定内核正在等待根盘。
+
+```sh
+(
+  set -eu
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  kernel="$lab/guest/boot/vmlinuz-6.12.107+deb13-cloud-amd64"
+  test -s "$kernel"
+  dir=$(mktemp -d)
+  echo "logs=$dir"
+  cd "$dir"
+  truncate -s 1M empty.img
+  for disk in off on; do
+    set --
+    if test "$disk" = on; then
+      set -- -drive file=empty.img,if=virtio,format=raw,readonly=on
+    fi
+    rc=0
+    timeout 30 qemu-system-x86_64 -M pc -accel tcg -m 384M -nic none -nodefaults \
+      -display none -monitor none -serial stdio -no-reboot \
+      -kernel "$kernel" -append 'console=ttyS0 rootwait root=/dev/vda' \
+      "$@" </dev/null > "$disk.log" 2>&1 || rc=$?
+    echo "$disk rc=$rc"
+    grep -E '1af4:1001|Waiting for root device' "$disk.log" || true
+  done
+)
+```

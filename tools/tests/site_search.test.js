@@ -77,6 +77,9 @@ test('QEMU 启动问题与客体节点缺失分开定位', () => {
     assert.ok(result.url.startsWith('docs/routes/buildroot-qemu-linux.html#'));
   }
   assert.equal(search(pages, 'QEMU 启动')[0]?.heading, 'QEMU 两次启动实验');
+  for (const query of ['Waiting for root device /dev/vda', '[  9.239500] Waiting for root device /dev/vda...']) {
+    assert.equal(search(pages, query)[0]?.heading, '接了盘为什么也会等待根设备', query);
+  }
   for (const query of ['Buildroot 找不到 start-qemu.sh', 'Buildroot 没有 start-qemu.sh']) {
     assert.equal(search(pages, query)[0]?.heading, 'Buildroot 找不到 start-qemu.sh 怎么排查', query);
   }
