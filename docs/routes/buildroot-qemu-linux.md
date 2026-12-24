@@ -1,90 +1,137 @@
 # 无板入门：Buildroot + QEMU Linux
 
-目标是在 Linux 主机上生成一个 x86-64 最小 Linux 系统并用 QEMU 启动，在虚拟串口登录和运行命令。Buildroot 组织工具链、内核及根文件系统构建；QEMU 模拟目标机器。以下选择固定的 Buildroot 2024.02.11 和 `qemu_x86_64_defconfig`，用于可复现的入门演示，不代表最新版本或安全维护建议。
+想看 Linux 如何识别一块盘，可以直接运行下表前两项。想自己制作系统，再按 Buildroot 步骤准备工具链和镜像。两条路径的内核、根文件系统和驱动配置不同。
 
-**验证状态：**仅下方主机检查实际运行。下载、安装依赖、配置、构建、QEMU 启动和登录均**未实际执行或验证**；预期输出只是成功时应观察的例子，不是实测记录。缺少 QEMU 及多项构建依赖时不能在本机直接照后续步骤跑通。无需实体开发板，也不能以此代替板级验证。
+| 想做什么 | 需要什么 | 2026-12-24 验证进度 |
+| --- | --- | --- |
+| [核对串口记录](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda) | Python 3 | 读现成记录，含错误设备号反例，不启动虚拟机 |
+| [观察模块加载与设备节点出现](#qemu-两次启动实验) | QEMU、GNU cpio、预编译客体内核和静态 BusyBox | 实际启动无盘和有盘两组，自动检查 6 个观测点后关机 |
+| [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 已获取固定源码、生成默认配置、通过依赖检查并核对启动参数。尚未完整编译或登录这份 Buildroot 镜像 |
 
-## 0. 检查主机与依赖（本机实测）
+## QEMU 两次启动实验
 
-在普通用户终端运行，`command -v` 查找程序，版本命令检查工具链，`df` 检查剩余空间；输出会因机器而异。2026-12-02 在本仓库主机执行：
+在 Linux x86-64 主机准备 Python 3、GNU cpio、QEMU x86、curl、sha256sum、dpkg-deb 和 xz 解压支持。下面用 Debian 13 的同一份内核包取得内核与模块，BusyBox 供客体的 `/init` 使用。示例从[固定的 Debian 快照](https://snapshot.debian.org/archive/debian/20261117T190000Z/)读取约 34 MiB 的包，散列来自该快照的签名索引。只解包到新目录，主机无需安装客体内核。运行前核对可信来源，旧版本限于隔离教学。
 
-```text
-$ uname -m
-x86_64
-$ gcc --version | head -n 1
-gcc (Debian 14.2.0-19) 14.2.0
-$ g++ --version | head -n 1
-g++ (Debian 14.2.0-19) 14.2.0
-$ make --version | head -n 1
-GNU Make 4.4.1
-$ git --version | head -n 1
-git version 2.47.3
-$ command -v qemu-system-x86_64
-（无输出；未找到）
-$ df -h .
-（可用空间 16G）
+在知识库根目录执行。圆括号将变量和出错退出限制在子 shell 内。下载目录会保留，路径在开头打印。
+
+```sh
+(
+  set -eu
+  lab=$(mktemp -d)
+  echo "lab=$lab"
+  base=https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main
+  ver=6.12.107+deb13-cloud-amd64
+  curl -fsSL "$base/l/linux-signed-amd64/linux-image-${ver}_6.12.107-1_amd64.deb" -o "$lab/kernel.deb"
+  curl -fsSL "$base/b/busybox/busybox-static_1.37.0-6+b9_amd64.deb" -o "$lab/busybox.deb"
+  (
+    cd "$lab"
+    echo '04434ff520f860423eafe4203d986a35682ce73c2f71baa39e988ca0da93ac91  kernel.deb' | sha256sum -c -
+    echo '598a3fd92bdafc34cd81196b2952ad36e910e47a4ecf162f8ce5e8e262598e53  busybox.deb' | sha256sum -c -
+    dpkg-deb -x kernel.deb guest
+    dpkg-deb -x busybox.deb guest
+  )
+  python3 tools/qemu_virtio_lab.py \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$lab/serial.txt"
+  cat "$lab/serial.txt"
+)
 ```
 
-另查 `command -v`：`g++` 为 `/usr/bin/g++`、`file` 为 `/usr/bin/file`；`cpio`、`rsync`、`bc`、`wget` 均未找到。以上结果不代表其余所有依赖齐全。构建需联网下载源码、数 GB 空间及较长时间；预留空间因配置和缓存而变。完整系统要求以[官方手册](https://buildroot.org/downloads/manual/manual.html#requirement)及所用版本源码为准。
+本次使用 QEMU 10.0.13、GNU cpio 2.15 和 Python 3.12.14。主机工具放在工作目录，启动时另传 `-bios` 和 `-L` 指向同套 SeaBIOS 和 QEMU 固件目录。系统已正确安装时通常可直接运行上述命令。
 
-## 1. 准备软件（未执行）
+[实验程序](../../tools/qemu_virtio_lab.py)用同一份 initramfs 连续启动两次。它使用 TCG 软件模拟、384 MiB 客体内存、串口输出和禁用网络的配置。第一次无盘，第二次增加 1 MiB 空白只读 VirtIO 盘。两次都从内存运行，客体中的 `insmod`、挂载和关机均由客体自己的 PID 1 执行。不要在宿主机上手动加载这个内核模块。脚本清理临时盘和 initramfs，保留上述下载目录及串口记录。
 
-以下是 Debian/Ubuntu 家族示例，包名随发行版变化；`sudo` 会修改本机软件包，需有管理员权限和网络。在自己的环境中按需执行：
+成功时标准错误显示“两次 QEMU 启动通过”，标准输出是原始记录。看[设备号对照表](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda)解释 6 个观测点。若中途失败，保存首个报错和不完整的 `serial.txt`。脚本只接受这个实验的记录格式，每次启动最多等待 90 秒。QEMU 正常退出也可能没有运行完实验。
+
+- 只有内核消息或出现 `Failed to execute /init` 时，先核对 BusyBox 架构、静态链接及内核的 initramfs 支持。
+- 在 `initial` 后停止时，先检查模块与客体内核是否出自同一个包。此例要求 `CONFIG_VIRTIO_PCI=y`、`CONFIG_VIRTIO_BLK=m` 和 `CONFIG_DEVTMPFS=y`。内建块驱动的系统会有不同的观测顺序。
+- 记录不完整时可以在另一台机器用 `--replay` 核对，缺失字段不能当作设备不存在。
+
+## Buildroot 配置与依赖检查
+
+选择固定的 [Buildroot 2024.02.11 配置](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/configs/qemu_x86_64_defconfig)，用于复现实验。生产项目应另选仍受维护的版本。先在普通用户终端检查 `uname -m`、`gcc --version`、`make --version`、`df -h .` 和网络条件。完整系统要求见[官方手册](https://buildroot.org/downloads/manual/manual.html#requirement)。
+
+### 准备工具
+
+以下是 Debian/Ubuntu 安装示例，需要管理员权限，会更改主机。此次实验在工作目录内准备工具，没有运行这两条系统安装命令。
 
 ```sh
 sudo apt-get update
 sudo apt-get install build-essential git wget cpio rsync bc file unzip \
   python3 perl patch gzip bzip2 tar sed diffutils findutils gawk \
   libncurses-dev qemu-system-x86
-qemu-system-x86_64 --version
 ```
 
-作用：安装编译、下载、归档和 QEMU 工具；`libncurses-dev` 用于可选的配置界面。预期版本命令打印 QEMU 版本；如果包找不到，查发行版的软件仓库和官方依赖清单，不要把主机 GCC 当成目标交叉工具链。代理、证书、磁盘配额或下载限制也可能阻断构建。
+`libncurses-dev` 用于可选的菜单配置。此版本的默认配置包含主机 QEMU 构建选项，独立安装的系统 QEMU 也可用于前面的实验。主机 GCC 用于编译构建工具，目标程序的工具链由 Buildroot 配置决定。
 
-## 2. 获取固定源码（未执行）
+### 生成默认配置
 
-在有足够空间的工作目录执行；克隆会创建 `buildroot` 目录，若已有同名目录先选空目录：
+在空的工作目录执行。保留原项目的配置，勿在已定制过的源码树直接覆盖 `.config`。
 
 ```sh
 git clone --branch 2024.02.11 --depth 1 https://gitlab.com/buildroot.org/buildroot.git buildroot
 cd buildroot
 git describe --tags --always
+git rev-parse HEAD
+make qemu_x86_64_defconfig
+make dependencies
 ```
 
-作用：取得固定版本，避免随上游分支变化；预期最后显示 `2024.02.11` 或该版本提交标识。失败时检查网络、证书和标签；记录 `git rev-parse HEAD` 以便别人复现。
+在 Debian 13 x86-64 主机上，实际提交为 `4d772ebe75a922695e3c0c71ae7236c89ba76e01`。标签检出时显示 detached HEAD 属正常现象。第一次生成 `.config` 成功，接着 `make dependencies` 失败，报出以下三项。
 
-## 3. 加载配置并构建（未执行）
+```text
+You must install 'cpio' on your build machine
+You must install 'rsync' on your build machine
+You must install 'bc' on your build machine
+```
 
-以下命令均在 `buildroot` 目录：
+补齐 GNU cpio 2.15、rsync 3.4.1 和 bc 1.07.1 后，同一目录重跑依赖检查退出 0。依赖通过只能说明这一关成功，还需分别检查下载、编译和镜像生成。默认配置选用 Linux 6.1.44、bzImage 和 ext2 根盘，可用下面的命令检查。
 
 ```sh
-make qemu_x86_64_defconfig
+grep -E '^(BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE|BR2_LINUX_KERNEL_BZIMAGE|BR2_TARGET_ROOTFS_EXT2|BR2_TARGET_GENERIC_GETTY_PORT|BR2_PACKAGE_HOST_QEMU)=' .config
+grep -E '^CONFIG_(VIRTIO_PCI|VIRTIO_BLK|SERIAL_8250_CONSOLE|DEVTMPFS|EXT4_FS)=' board/qemu/x86_64/linux.config
+```
+
+这里的[内核配置输入](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/x86_64/linux.config)指定 `CONFIG_VIRTIO_BLK=y`。若最终内核仍采用该值，块驱动随内核启动，不会出现上面 Debian 客体等待加载模块的阶段。构建后要再看生成的内核 `.config`。
+
+### 编译并检查镜像
+
+以下为待执行步骤。构建耗时和占用随配置及缓存变化，先确保工作分区有足够空间。保留首次报错，失败后先排除下载、依赖或空间问题。
+
+```sh
 make
 ls -lh output/images/
+grep -E '^CONFIG_(VIRTIO_PCI|VIRTIO_BLK|SERIAL_8250_CONSOLE|DEVTMPFS|EXT4_FS)=' output/build/linux-6.1.44/.config
 ```
 
-第一条加载 QEMU x86-64 的现成配置；`make` 下载源码并构建目标工具链、内核和根文件系统。预期构建成功退出码为 0，`output/images/` 出现 `bzImage` 和 `rootfs.ext2`；名称或启动参数应以该版本的 `board/qemu/x86_64/readme.txt` 为准。如果下载失败，保留首次报错并检查网络或镜像；如果依赖缺失，按报错和手册安装后重试；磁盘不足先扩容。未成功前不要继续启动。默认配置够入门；想查看配置可运行 `make menuconfig`，修改后需要重新构建，可能改变下述镜像和参数。
+只有构建成功并确认 `output/images/bzImage`、`rootfs.ext2` 和 `start-qemu.sh` 均由这次构建生成，才进入下一步。
 
-## 4. 启动与登录（未执行）
+## Buildroot 串口登录
 
-仍在 `buildroot` 目录，确认该版本的 `board/qemu/x86_64/readme.txt` 中的 QEMU 参数并以其为准；下列命令是对应内核与 virtio 根盘的入门示例：
+固定版本的[原始命令](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/x86_64/readme.txt)使用图形窗口和串口，说明中将登录提示放在图形窗口。若只有终端，优先在 Buildroot 根目录运行生成的[启动脚本](https://gitlab.com/buildroot.org/buildroot/-/blob/4d772ebe75a922695e3c0c71ae7236c89ba76e01/board/qemu/start-qemu.sh.in)。
 
 ```sh
-qemu-system-x86_64 -M pc -m 256 -kernel output/images/bzImage \
-  -drive file=output/images/rootfs.ext2,if=virtio,format=raw \
-  -append 'rootwait root=/dev/vda console=ttyS0' -nographic
+output/images/start-qemu.sh --serial-only -- -snapshot
 ```
 
-作用：加载内核、将根文件系统接成虚拟磁盘并把串口输出接到终端。预期看到 Linux 启动日志和 `buildroot login:`；输入 `root` 登录（默认配置通常无密码，以所用配置为准），提示符后运行：
+实测时在独立目录执行该版本的 `board/qemu/post-image.sh`，让临时程序打印收到的参数。确认上述调用选择 `-nographic`，保留 `rootwait root=/dev/vda console=tty1 console=ttyS0`，使用 VirtIO 原始盘并传入 `-snapshot`。这是启动参数核对，尚无这份镜像的登录记录。快照模式下正常退出会丢弃盘上改动。脚本默认启用用户网络，教学镜像请在隔离环境运行。
+
+| 卡在哪里 | 最先核查的证据 |
+| --- | --- |
+| 终端出现 `cannot use stdio by multiple character devices` | 使用 `--serial-only` 时不要再加 `-serial stdio`，避免默认监视器和显式串口争用标准输入输出。QEMU 10.0.13 已复现。 |
+| 有内核输出，停在 `Waiting for root device /dev/vda` | 核对磁盘是否接入、是否为 VirtIO、是否看到 `[vda]`。无 initramfs 时，根盘所需驱动须在挂载根文件系统前可用。仅把模块放进尚未挂载的根盘无法加载它。 |
+| 已有 `[vda]` 但报 `VFS: Unable to mount root fs` | 对照 `root=`、整盘或分区、镜像格式和内核文件系统支持。不要把单独的 ext2 镜像误当成含分区表的系统盘。 |
+| 看到内核启动，始终没有登录提示 | 核对是否已启动 init、最终 `/etc/inittab` 的 getty 与实际控制台。只有内核输出不能证明登录服务已运行。 |
+
+若看到 `buildroot login:`，按当前配置登录。默认用户名通常为 `root`，口令取决于配置。以下命令在 **QEMU 客体** 内执行。
 
 ```sh
 uname -a
 cat /etc/os-release
-ls /dev
+cat /proc/cmdline
+ls -l /dev/vda
+cat /sys/class/block/vda/dev
 ```
 
-预期分别显示目标内核信息、系统标识和设备节点；这些命令在 **QEMU 内**执行。退出可先在客体执行 `poweroff`，如需强制退出，使用 QEMU `-nographic` 的 `Ctrl-a`、再按 `x`。QEMU 未找到时先安装；黑屏先核对 `console=ttyS0` 与启动方式；`can't open root device` 或 kernel panic 时核对镜像路径、虚拟磁盘、`root=/dev/vda` 与内核驱动；一直无登录提示时保存完整启动日志和配置。可延伸到[启动日志诊断脚本](../problems/linux_boot_log_diag.py)与[设备节点问题分支](../problems/linux-driver-no-dev-node.md#分支判据)，但它们不证明启动成功。
-
-## 5. 保存证据（未执行）
-
-记录主机系统、QEMU 与 GCC 版本、Buildroot 提交、`.config`、各命令退出码、构建完整日志和启动日志；登录后保存三条命令输出。重跑使用相同版本与配置；首次失败和修复后结果分别记录。虚拟 x86 的成功不能推断其他架构、真实外设或目标板可用。
+先用 `poweroff` 正常关机。若仍需强制退出 `-nographic`，依次按 Ctrl+a、x。保存主机和工具版本、Buildroot 提交、配置、命令退出码、构建与启动日志和客体读回结果。虚拟机检查无法代替真实板级驱动与电气验证。

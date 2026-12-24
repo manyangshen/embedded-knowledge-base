@@ -22,7 +22,7 @@ verification_level: host-compiled
 verification:
   status: 待复核
   basis: "主机 GCC 14.2.0 示例编译运行记录见 docs/deep/linux-driver-model.md 的验证实验及 eval/results-2026-12-02.md；仅覆盖主机固定示例，目标硬件、目标工具链和独立评审仍待验证"
-updated: "2026-12-02"
+updated: "2026-12-24"
 relations: []
 ---
 
@@ -118,11 +118,11 @@ sysfs 的设备路径、driver 链接与内核日志可帮助判断设备是否�
 
 ### 逐层确认设备绑定
 
-先用启动日志确认实际内核版本，再确认系统使用的设备树来自预期构建。
+先用启动日志确认实际内核版本和枚举方式。使用设备树时，再确认运行中的设备树来自预期构建。
 
 在 `/sys/bus/` 下选择实际总线，查设备是否存在以及是否具有 driver 链接。
 
-设备存在但没有驱动时，对照该总线的匹配表、模块加载状态和 compatible。
+设备存在但没有驱动时，核对总线匹配表、设备标识和驱动注册状态。设备树的 compatible 与 VirtIO 的设备类型是不同的匹配依据。可用 [QEMU 有盘与无盘对照](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda)观察设备、驱动链接和块节点出现的先后顺序。
 
 驱动已匹配但 probe 失败时，从最早的资源错误和返回值开始追踪。
 

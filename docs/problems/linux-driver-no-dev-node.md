@@ -4,7 +4,7 @@ title: Linux 驱动启动后没有设备节点
 entity_type: doc
 content_form: 操作指南
 aliases: ["Linux 驱动未创建设备节点", "Linux 驱动没有设备节点", "设备节点不出来", "driver链接缺失", "设备节点不见", "/dev 找不到设备", "dev 下面找不到设备"]
-keywords: ["Linux", "驱动", "设备节点", "/dev", "设备树", "compatible", "probe", "probe推迟", "probe defer", "probe deferred", "-517", "EPROBE_DEFER", "regulator未就绪", "依赖未就绪", "设备节点不出来", "driver链接缺失", "模块未加载", "devtmpfs", "udev", "driver", "绑定", "dev下面", "dev 下面", "/dev 找不到", "找不到设备", "进系统", "能进系统", "没有节点", "设备节点不见", "我的设备", "启动后", "用户空间", "设备节点缺失"]
+keywords: ["Linux", "驱动", "设备节点", "/dev", "virtio_blk", "设备树", "compatible", "probe", "probe推迟", "probe defer", "probe deferred", "-517", "EPROBE_DEFER", "regulator未就绪", "依赖未就绪", "设备节点不出来", "driver链接缺失", "模块未加载", "devtmpfs", "udev", "driver", "绑定", "dev下面", "dev 下面", "/dev 找不到", "找不到设备", "进系统", "能进系统", "没有节点", "设备节点不见", "我的设备", "启动后", "用户空间", "设备节点缺失"]
 domain: ["嵌入式开发"]
 lifecycle: ["学习", "调试", "验证", "维护"]
 user_tasks: ["分层定位 Linux 驱动不绑定或设备节点缺失"]
@@ -13,7 +13,11 @@ platforms: ["嵌入式 Linux；具体板卡与内核未知"]
 versions:
   - component: "目标内核、设备树与根文件系统"
     scope: "未知"
+  - component: "虚拟机与实验内核"
+    scope: "QEMU 10.0.13，Debian 6.12.107+deb13-cloud-amd64，virtio_blk 为模块"
 sources:
+  - location: "tools/data/qemu-virtio.txt"
+    note: "两次虚拟机启动的串口输出，含主机标记和客体观测"
   - location: "docs/deep/linux-driver-model.md"
     note: "设备、驱动、probe 和用户接口的解释；目标版本需另核对"
   - location: "02-进阶知识/设备树编写与调试.md"
@@ -25,7 +29,7 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "探测线索来自合成日志，另有当前 Linux 主机设备号与节点对照。未进行目标板回归"
+  basis: "探测线索来自合成日志，另有当前 Linux 主机设备号与节点对照、QEMU 虚拟块设备启动实测。未进行目标板回归"
 updated: "2026-12-24"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -36,7 +40,9 @@ relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "�
 
 ## 零基础正向路径
 
-**Bootloader → 内核 → 设备树 compatible → 驱动 probe → devtmpfs/udev 节点**。Bootloader 装载并传入内核和硬件描述；内核从实际设备树及总线创建相应设备，驱动注册后按总线规则匹配 compatible；匹配后 probe 获取资源并初始化，成功绑定后，只有提供相应设备接口及设备号的驱动才可能产生 `/dev` 节点。devtmpfs 可创建设备节点，udev 可处理事件、命名和权限；具体取决于系统配置。打开节点前还要确认所属接口及访问权限。可沿[驱动模型](../deep/linux-driver-model.md#逐层确认设备绑定)、[设备树从硬件到运行节点](../../02-进阶知识/设备树编写与调试.md#从硬件连接到运行节点)和[驱动资源时序](../../02-进阶知识/嵌入式Linux驱动模型入门.md#匹配到解绑的资源时序)理解。
+使用设备树的典型路径为 **Bootloader → 内核 → 设备树 compatible → 驱动 probe → devtmpfs/udev 节点**。Bootloader 装载并传入内核和硬件描述；内核从实际设备树及总线创建相应设备，驱动注册后按总线规则匹配 compatible；匹配后 probe 获取资源并初始化，成功绑定后，只有提供相应设备接口及设备号的驱动才可能产生 `/dev` 节点。devtmpfs 可创建设备节点，udev 可处理事件、命名和权限；具体取决于系统配置。打开节点前还要确认所属接口及访问权限。可沿[驱动模型](../deep/linux-driver-model.md#逐层确认设备绑定)、[设备树从硬件到运行节点](../../02-进阶知识/设备树编写与调试.md#从硬件连接到运行节点)和[驱动资源时序](../../02-进阶知识/嵌入式Linux驱动模型入门.md#匹配到解绑的资源时序)理解。
+
+先认准实际总线。下方 [QEMU 的 VirtIO 块设备](#qemu-没有-devvda)由 PCI 枚举和 VirtIO 设备标识匹配，不要求先找到设备树 compatible。
 
 ## 故障反向路径
 
@@ -51,8 +57,8 @@ probe推迟（probe deferred、`-EPROBE_DEFER` 或 `-517`）、regulator未就�
 | 观察及判据 | 下一步 |
 | --- | --- |
 | `dmesg` 首条相关错误出现在内核启动或父总线初始化前；实际内核、DTB 与构建不一致 | 保存 Bootloader 启动输出、启动参数、内核版本和 DTB 来源/散列，核对实际加载映像、父总线及节点 `status`。没有日志并不证明代码未执行。 |
-| `/sys/bus/<总线>/devices/<设备>` 不存在 | 核对所选总线、运行中的 `/proc/device-tree`、节点状态和父总线是否创建；不能只看源码 DTS。 |
-| 设备存在但 `driver` 链接不存在 | 比较运行时 compatible 与驱动匹配表及 binding；核对模块是否注册，并检查 probe 返回。绑定规则按总线和内核版本确定。 |
+| `/sys/bus/<总线>/devices/<设备>` 不存在 | 核对所选总线和父总线是否创建。设备树平台另查运行中的 `/proc/device-tree` 和节点状态；不能只看源码 DTS。 |
+| 设备存在但 `driver` 链接不存在 | 按总线比较设备标识和驱动匹配表。设备树平台核对 compatible 及 binding。再查驱动是否注册和 probe 返回值。 |
 | compatible 不匹配 | 比较运行时字符串列表及顺序与目标驱动的匹配表、对应硬件 binding；修正实际加载的 DTB 或正确驱动，不能随意伪造硬件标识。 |
 | 日志 `-EPROBE_DEFER`（通常数值为 `-517`） | 检查内核支持时的 `/sys/kernel/debug/devices_deferred` 和首次资源错误；核对供应者是否绑定、时钟、稳压器及引用。可能重试，不应把延迟直接当永久失败。 |
 | 驱动为模块且未加载或未自动加载 | 先区分内建与模块：核对目标配置、`lsmod`、`modinfo` 的别名/依赖、`/sys/bus/.../modalias`、模块与内核版本及用户空间热插拔机制；`lsmod` 看不到内建驱动。 |
@@ -105,6 +111,43 @@ python3 docs/problems/linux_device_check.py net lo /dev/lo
 | lo 与 /dev/lo | 没有对应的 sysfs `dev` 属性 | 回环网络接口按网络设备检查，不要求存在同名字符节点。 |
 
 脚本退出 0 表示已报告观察结果，可能包括缺失或不符。参数错误、权限不足、设备号格式异常等退出 2。若设备热插拔，分两步取得的状态可能来自不同瞬间，需在同一启动、相同挂载视图和设备稳定时复核。上述观察没有验证实际外设读写、板级驱动或 QEMU 启动。
+
+## QEMU 没有 /dev/vda
+
+**QEMU 没有 /dev/vda，先重新编译驱动吗？** 先查客体有没有看到 VirtIO 块设备，再看 virtio_blk 是否绑定，最后对比设备号和挂载视图。下面三种情况都看不到节点，但下一步各不相同。
+
+2026-12-24 用 QEMU 10.0.13、x86-64 Debian Linux `6.12.107+deb13-cloud-amd64` 和静态 BusyBox 1.37.0 实际启动。客体从内存运行，故意推迟加载块驱动和挂载 devtmpfs。两次启动只改变有无虚拟盘。先打开[串口记录](../../tools/data/qemu-virtio.txt)，遮住每行的 `node` 列，预测哪一步首次出现节点。
+
+| 启动与阶段 | VirtIO 块设备 | 模块与绑定 | sysfs 设备号 | /dev 挂载 | /dev/vda |
+| --- | --- | --- | --- | --- | --- |
+| 无盘 initial | 无 | 未加载 | 无 | 无 | 无 |
+| 无盘 loaded | 无 | 已加载，无设备可绑 | 无 | 无 | 无 |
+| 无盘 mounted | 无 | 已加载，无设备可绑 | 无 | devtmpfs | 无 |
+| 有盘 initial | virtio0 | 未加载，未绑定 | 无 | 无 | 无 |
+| 有盘 loaded | virtio0 | 已绑定 virtio_blk | 254:0 | 无 | 无 |
+| 有盘 mounted | virtio0 | 已绑定 virtio_blk | 254:0 | devtmpfs | 块设备 254:0 |
+
+<details>
+<summary>为什么同样没有节点，排查顺序却不同？</summary>
+
+- 无盘组的 `mounted` 已经加载模块并挂载 devtmpfs，仍然没有块设备。先检查 QEMU 是否接了盘、选了哪种接口，再查 PCI 传输驱动和总线枚举。此处 `bus=none` 只表示没有找到类型为 `0x0002` 的 VirtIO 设备。
+- 有盘组的 `initial` 能看到设备，尚无 `driver` 链接。加载 `virtio_blk` 后要再次检查链接和设备号，模块在内存中并不保证它已绑定。此实验已知块驱动编成模块，下一步对照加载前后。其他系统要先查内核配置，有些驱动已编入内核。
+- 有盘组的 `loaded` 已经看到驱动链接和设备号。只改变挂载视图，`mounted` 就出现相同设备号的块节点。此时优先核对应用所见的 `/dev`、设备管理规则和容器映射。直接重编驱动无法解释这组差异。
+
+</details>
+
+观测来自 `/sys/bus/virtio/devices/*/device`、同一设备的 `driver` 链接和 `block/vda`、`/sys/class/block/vda/dev`、`/proc/mounts` 以及块节点的主次设备号。BusyBox 的 `stat -c '%t:%T'` 输出十六进制，实验转换为十进制再与 sysfs 比较。其他版本的设备名和设备号可能不同，不能硬套 `254:0`。
+
+在知识库根目录运行以下命令，只用 Python 3 即可核对两组记录。再把有盘组末行的节点号改成 `254:1` 写入副本，预期拒绝不匹配的记录。若只删掉一行也应失败，缺记录不能解释为没有设备。
+
+```sh
+python3 tools/qemu_virtio_lab.py --replay tools/data/qemu-virtio.txt
+copy=$(mktemp)
+sed 's/node=254:0/node=254:1/' tools/data/qemu-virtio.txt > "$copy"
+python3 tools/qemu_virtio_lab.py --replay "$copy"
+```
+
+第二条核对命令预期退出 1。要实际启动，按[两次启动实验](../routes/buildroot-qemu-linux.md#qemu-两次启动实验)准备工具和客体文件。此例验证到块节点可见和设备号一致，未验证文件系统挂载或读写。这里的空盘也没有根文件系统。若系统仍在等待根盘，还没进入可执行上述检查的用户空间，转查[根盘和串口启动](../routes/buildroot-qemu-linux.md#buildroot-串口登录)。
 
 ## 修复后验证
 
