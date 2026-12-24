@@ -19,6 +19,7 @@
 | 中断和任务切换时间戳 | [分别量就绪延迟和等锁时间](../problems/rtos-priority-inversion.md#rtos-对照实验分开量中断延迟和等锁时间)。 |
 | DMA 接收区地址、分区和行长 | [核对最后一行和中间分界](../problems/dma-cache-stale-data.md#dma-与计数器共用缓存行会丢掉谁的写入)。 |
 | QEMU 能启动，客体中没有 /dev/vda | [核对总线、驱动链接和挂载视图](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda)。如果尚未进入用户空间，先查[串口和根盘启动](../routes/buildroot-qemu-linux.md#buildroot-串口登录)。 |
+| 内核警告 `deferred probe pending` | [对比模块未加载、匹配失败和等待资源](../problems/linux-driver-no-dev-node.md#deferred-probe-pending-与设备树匹配)，再核对同一设备当前是否绑定。 |
 | sysfs 设备号和预期节点路径 | [只读核对设备类型和主次设备号](../problems/linux-driver-no-dev-node.md#linux-主机实测sysfs-有设备号为什么-dev-没有节点)。 |
 | 电流记录及各区间时长 | [算电荷并检查是否漏采唤醒脉冲](../problems/battery-standby-current.md#唤醒脉冲和平均电流)。 |
 | 升级前后校准值和配置文件 | [核对确认时机与冷启动读值](../../projects/connected-gateway-device/ota-persistence.md#校准值能否通过确认)。 |

@@ -1,11 +1,12 @@
 # 无板入门：Buildroot + QEMU Linux
 
-想看 Linux 如何识别一块盘，可以直接运行下表前两项。想自己制作系统，再按 Buildroot 步骤准备工具链和镜像。两条路径的内核、根文件系统和驱动配置不同。
+想观察设备节点，选 x86-64 虚拟盘。想查设备树匹配和延迟探测，选 ARM64 按键。两个实验都使用预编译的客体内核。想从源码制作系统，再按 Buildroot 步骤准备工具链和镜像。
 
 | 想做什么 | 需要什么 | 2026-12-24 验证进度 |
 | --- | --- | --- |
 | [核对串口记录](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda) | Python 3 | 读现成记录，含错误设备号反例，不启动虚拟机 |
 | [观察模块加载与设备节点出现](#qemu-两次启动实验) | QEMU、GNU cpio、预编译客体内核和静态 BusyBox | 实际启动无盘和有盘两组，自动检查 6 个观测点后关机 |
+| [观察设备树匹配和延迟探测](#arm64-设备树与-gpio-按键实验) | QEMU ARM64、设备树工具、预编译客体文件 | 五组实测，比较相同模块在不同设备名、compatible 与控制器状态下的绑定 |
 | [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 已获取固定源码、生成默认配置、通过依赖检查并核对启动参数。尚未完整编译或登录这份 Buildroot 镜像 |
 
 ## QEMU 两次启动实验
@@ -47,6 +48,43 @@
 - 只有内核消息或出现 `Failed to execute /init` 时，先核对 BusyBox 架构、静态链接及内核的 initramfs 支持。
 - 在 `initial` 后停止时，先检查模块与客体内核是否出自同一个包。此例要求 `CONFIG_VIRTIO_PCI=y`、`CONFIG_VIRTIO_BLK=m` 和 `CONFIG_DEVTMPFS=y`。内建块驱动的系统会有不同的观测顺序。
 - 记录不完整时可以在另一台机器用 `--replay` 核对，缺失字段不能当作设备不存在。
+
+## ARM64 设备树与 GPIO 按键实验
+
+这次用 QEMU 的 `virt` 机器，观察 Linux platform 总线如何绑定一个 GPIO 按键。先读[五组观测和反例](../problems/linux-driver-no-dev-node.md#deferred-probe-pending-与设备树匹配)，再动手。前面的 x86-64 客体文件不能混用。
+
+2026-12-24 实验环境为 Debian 13 x86-64 主机、QEMU 10.0.13、设备树编译器 1.7.2、GNU cpio 2.15。客体用 Linux `6.12.107+deb13-arm64` 和静态 BusyBox 1.37.0。该内核把 PL061 控制器驱动编进了内核，按键驱动为模块。主机需有 Bash、`qemu-system-aarch64`、`dtc`、`fdtput`、GNU cpio、xz、coreutils、curl 和 dpkg-deb。Debian 的模拟器和设备树工具分别在 `qemu-system-arm` 和 `device-tree-compiler` 包里。
+
+在知识库根目录执行。命令从[固定的 Debian 快照](https://snapshot.debian.org/archive/debian/20261117T190000Z/)下载约 90 MiB，先用签名索引里的 SHA-256 校验，再把两个客体包解到同一新目录。无需替换主机内核。只在隔离的教学环境复现这些旧版本。
+
+```sh
+(
+  set -eu
+  lab=$(mktemp -d)
+  echo "lab=$lab"
+  base=https://snapshot.debian.org/archive/debian/20261117T190000Z/pool/main
+  curl -fsSL "$base/l/linux-signed-arm64/linux-image-6.12.107+deb13-arm64_6.12.107-1_arm64.deb" -o "$lab/kernel.deb"
+  curl -fsSL "$base/b/busybox/busybox-static_1.37.0-6+b9_arm64.deb" -o "$lab/busybox.deb"
+  (
+    cd "$lab"
+    echo '20c92f3f97dd466e0400a6fcb792bde85af842fbb5e8b471370065e3de9d9fc9  kernel.deb' | sha256sum -c -
+    echo 'c833be48abfa16bc19c4966ec93e289ff1ce5d2f1476cad3a57bd105378cd15c  busybox.deb' | sha256sum -c -
+    dpkg-deb -x kernel.deb guest
+    dpkg-deb -x busybox.deb guest
+  )
+  bash tools/qemu_gpio_probe.sh "$lab/guest" > "$lab/probe.txt"
+  cat "$lab/probe.txt"
+  python3 assistant/assistant.py analyze --format linux --input "$lab/probe.txt"
+)
+```
+
+[启动脚本](../../tools/qemu_gpio_probe.sh)导出虚拟机的设备树并修改临时副本。五次启动共用一份内核和内存根文件系统，每次最多等 90 秒。客体每次用 512 MiB 内存，不接网络和磁盘，加载模块、挂载 debugfs 和关机都发生在客体里。下载文件、解包目录和串口记录保留在命令开头打印的目录。
+
+**验收**看五个 `RUN` 段的 `GUEST`、`OBS before`、`OBS after` 和 `END gpio`。脚本逐组检查客体内核版本、节点名、运行时属性、模块、绑定和延迟队列。最后一组还检查恢复控制器后的 `OBS restored`，只在临时客体里解绑和重新绑定虚拟控制器。延迟组最多再等 8 秒收集内核警告。超时警告出现的时刻受调度影响，可能缺失，脚本用队列观测判定。助理只读提供的日志，不访问这台客体。
+
+- 若没有 `GUEST`，先确认内核和 BusyBox 都为 arm64，再查串口 `ttyAMA0` 和 `/init` 的首个报错。
+- 若只到 `OBS before`，检查 `gpio_keys.ko.xz` 是否来自同一个内核包，以及模块加载报错。
+- 若修改 DTB 时出错，先查本机 QEMU 生成的树中是否仍有 `/gpio-keys` 和 `/pl061@9030000`。这些路径针对本次虚拟机，不可套用到实板。
 
 ## Buildroot 配置与依赖检查
 

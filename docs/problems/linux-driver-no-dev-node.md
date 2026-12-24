@@ -15,7 +15,11 @@ versions:
     scope: "未知"
   - component: "虚拟机与实验内核"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-cloud-amd64，virtio_blk 为模块"
+  - component: "设备树实验"
+    scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 为模块"
 sources:
+  - location: "tools/data/qemu-gpio-probe.txt"
+    note: "ARM64 客体五次启动，含运行时属性、驱动链接、延迟队列和内核警告"
   - location: "tools/data/qemu-virtio.txt"
     note: "两次虚拟机启动的串口输出，含主机标记和客体观测"
   - location: "docs/deep/linux-driver-model.md"
@@ -23,13 +27,13 @@ sources:
   - location: "02-进阶知识/设备树编写与调试.md"
     note: "运行时设备树与绑定检查"
   - location: "docs/problems/linux_boot_log_diag.py"
-    note: "合成日志的主机分支演示"
+    note: "合成日志与 QEMU 内核警告的主机解析"
   - location: "docs/problems/linux_device_check.py"
     note: "Linux 6.18.64 下只读比较类设备号与节点，未访问外设"
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "探测线索来自合成日志，另有当前 Linux 主机设备号与节点对照、QEMU 虚拟块设备启动实测。未进行目标板回归"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备及 ARM64 平台设备的匹配和延迟探测实测。未进行目标板回归"
 updated: "2026-12-24"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -52,20 +56,98 @@ relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "�
 
 板子能进系统后，在 dev 下面或 /dev 找不到我的设备、没有节点、设备节点不见，先确认设备接口是否应有设备节点，再从用户空间倒查绑定和启动过程。设备节点缺失或找不到设备需按下表分层取证。
 
-probe推迟（probe deferred、`-EPROBE_DEFER` 或 `-517`）、regulator未就绪和其他依赖未就绪都应沿供应者与资源引用检查；设备节点不出来或 driver链接缺失时也要先区分未绑定与节点创建问题。
+**probe defer（延迟探测）** 常见于 regulator 等依赖尚未就绪。遇到 probe 推迟、probe deferred、`-EPROBE_DEFER` 或 `-517`，先沿资源引用核对供应者。设备节点不出来或 driver 链接缺失时，还要分清未绑定与节点创建问题。
 
 | 观察及判据 | 下一步 |
 | --- | --- |
 | `dmesg` 首条相关错误出现在内核启动或父总线初始化前；实际内核、DTB 与构建不一致 | 保存 Bootloader 启动输出、启动参数、内核版本和 DTB 来源/散列，核对实际加载映像、父总线及节点 `status`。没有日志并不证明代码未执行。 |
 | `/sys/bus/<总线>/devices/<设备>` 不存在 | 核对所选总线和父总线是否创建。设备树平台另查运行中的 `/proc/device-tree` 和节点状态；不能只看源码 DTS。 |
 | 设备存在但 `driver` 链接不存在 | 按总线比较设备标识和驱动匹配表。设备树平台核对 compatible 及 binding。再查驱动是否注册和 probe 返回值。 |
-| compatible 不匹配 | 比较运行时字符串列表及顺序与目标驱动的匹配表、对应硬件 binding；修正实际加载的 DTB 或正确驱动，不能随意伪造硬件标识。 |
+| compatible 不匹配 | 比较运行时字符串列表、驱动匹配表及 binding。平台总线还可能[按设备名匹配](#deferred-probe-pending-与设备树匹配)，绑定成功本身不能证明设备描述正确。 |
 | 日志 `-EPROBE_DEFER`（通常数值为 `-517`） | 检查内核支持时的 `/sys/kernel/debug/devices_deferred` 和首次资源错误；核对供应者是否绑定、时钟、稳压器及引用。可能重试，不应把延迟直接当永久失败。 |
 | 驱动为模块且未加载或未自动加载 | 先区分内建与模块：核对目标配置、`lsmod`、`modinfo` 的别名/依赖、`/sys/bus/.../modalias`、模块与内核版本及用户空间热插拔机制；`lsmod` 看不到内建驱动。 |
 | probe 报其他错误 | 记录首个失败资源及错误码，追查供电、时钟、复位、中断、地址、依赖和驱动自身失败路径。 |
 | `driver` 链接存在且 probe 成功，但应有的 `/dev` 节点缺失 | 先确认驱动是否注册对应字符/块设备及设备号，查看对应 `/sys/class` 的 `dev`；检查 `mount` 中 devtmpfs、内核配置与挂载位置，再查 udev 是否运行及事件和规则。节点存在却 `Permission denied` 时用 `ls -l`、用户组和规则核对权限；权限问题与缺节点不同。 |
 
 例如现场可保存 `dmesg`、`ls -l /sys/bus/<总线>/devices/<设备>/driver`、运行时 compatible 和实际模块状态。命令的权限及日志文字因系统而异；不存在 `driver` 链接是未绑定的状态观察，不足以独立判断是哪种原因。
+
+## deferred probe pending 与设备树匹配
+
+**看到 `deferred probe pending` 时，先查同一设备的后续绑定记录和资源供应者。** 这条警告说明内核打印它时，设备仍在延迟探测队列里。当前是否已绑定，需要重新查看 `driver` 链接。仅凭警告不能认定驱动永久失败，也不能推断一定是 GPIO 或电源故障。
+
+### 同样没有 driver 链接，下一步查什么
+
+2026-12-24 在 QEMU 10.0.13 的 ARM64 `virt` 机器上实际启动五次。客体为 Debian Linux `6.12.107+deb13-arm64`。按键驱动 `CONFIG_KEYBOARD_GPIO=m`，控制器驱动 `CONFIG_GPIO_PL061=y`。客体没有自动加载模块的服务，每次先观察，再手动加载同一个 `gpio_keys.ko`，一秒后复查。比较[串口原始观测](../../tools/data/qemu-gpio-probe.txt)时只在同一 `RUN` 段内连读前后状态。
+
+五组加载前都有平台设备，均为 `module=no driver=none deferred=no`。只看到这个快照时，先核对实际运行内核的配置和模块状态。不能从没有链接直接推断设备树写错。
+
+| 组别 | 平台设备名 | 运行中 compatible | PL061 控制器 | 加载后 driver | 延迟队列有此设备 |
+| --- | --- | --- | --- | --- | --- |
+| reference | kb-keys | gpio-keys | 默认启用 | gpio-keys | 否 |
+| mismatch | kb-keys | kb,wrong-key | 默认启用 | 无 | 否 |
+| fallback | gpio-keys | kb,wrong-key | 默认启用 | gpio-keys | 否 |
+| defer | kb-keys | gpio-keys | disabled | 无 | 是 |
+| retry | kb-keys | gpio-keys | 暂时解绑 | 无 | 是 |
+
+五组加载后都能看到模块。记录里的 `pl061_status=absent` 表示该节点没有显式的 status 属性，节点本身存在。两处故意写错的标识只用于虚拟实验。
+
+<details>
+<summary>为什么错误的 compatible 也能绑定？为什么正确的反而要等？</summary>
+
+1. 对比 reference 和 mismatch。仅更改 compatible 就失去绑定。现场应核对运行中的完整字符串列表、设备绑定规范和驱动匹配表。单独一次队列为空不足以证明匹配失败。
+2. 对比 mismatch 和 fallback。保留错误的 compatible，仅将节点名改回 `gpio-keys`，驱动又绑定了。该版本的 [platform_match](https://github.com/gregkh/linux/blob/v6.12.107/drivers/base/platform.c#L1305-L1329) 先看驱动覆盖设置，再看设备树、ACPI 和平台 ID 表。若没有平台 ID 表，最后还会比较平台设备名与驱动名。[gpio_keys 驱动](https://github.com/gregkh/linux/blob/v6.12.107/drivers/input/keyboard/gpio_keys.c#L1099-L1108) 满足这一条件。这里模块已手动加载，不能据此推断自动加载成功，更不能用改节点名替代正确的 binding。
+3. 对比 reference 和 defer。保持按键设备不变，仅在设备树停用它引用的 GPIO 控制器。内核能解析引用，但还找不到已注册的 GPIO 提供者。[GPIO 查找代码](https://github.com/gregkh/linux/blob/v6.12.107/drivers/gpio/gpiolib-of.c#L405-L421)在这种情况下可返回 `-EPROBE_DEFER`。本例等待也不会自行启用被停用的控制器。
+
+</details>
+
+### 同一次启动里，警告后还能恢复吗
+
+在随库保存的这次记录中，defer 与 retry 在加载后都有相同的警告。先遮住 retry 的最后两步，试着从警告判断最终状态。
+
+```text
+STEP pl061 unbound
+OBS before module=no driver=none deferred=no
+OBS after module=yes driver=none deferred=yes
+...
+STEP pl061 rebound
+OBS restored module=yes driver=gpio-keys deferred=no
+```
+
+retry 沿用 reference 的设备树。实验先在虚拟机内暂时解绑 PL061，再加载按键模块，只在打印警告或等待窗口结束后恢复 PL061。全过程没有重启客体、重载按键模块或手动要求按键设备重新探测。恢复提供者后，按键设备的 `driver` 链接出现，队列里也不再有它。这与 [Linux 6.12.107 的 driver_bound](https://github.com/gregkh/linux/blob/v6.12.107/drivers/base/dd.c#L457-L478) 触发[延迟探测重试](https://github.com/gregkh/linux/blob/v6.12.107/drivers/base/dd.c#L158-L187)的机制一致。
+
+第二次完整复跑时，retry 组仍记录了 `deferred=yes`，但在采集窗口内没有读到这条警告。恢复后同样观察到 `driver=gpio-keys deferred=no`。因此，缺少超时警告不能排除曾经等待过资源。
+
+只看到队列清空，仍无法证明绑定成功。复核时要在**同一启动、同一设备**上检查后来的链接和错误记录。生产设备不能照搬解绑控制器的实验，其他使用者可能依赖该控制器。
+
+### 从内核警告回到设备
+
+defer 组的 `devices_deferred` 快照和稍后的内核警告如下。第一行来自 debugfs，第二行来自内核日志。
+
+```text
+kb-keys	gpio-keys: failed to get gpio
+[    5.406544] platform kb-keys: deferred probe pending: gpio-keys: failed to get gpio
+```
+
+在知识库根目录运行下列命令，第一条读取保存的记录，第二条只保留资源报错作反例。
+
+```sh
+python3 assistant/assistant.py analyze --format linux --input tools/data/qemu-gpio-probe.txt
+printf '%s\n' 'gpio-keys: failed to get gpio' | python3 docs/problems/linux_boot_log_diag.py
+```
+
+第一条会指出两条警告所在行。逐段对照后续状态，只有 retry 记录了恢复。第二条缺少队列或错误码上下文，不能单凭取 GPIO 失败断定发生延迟探测。[内核超时处理](https://github.com/gregkh/linux/blob/v6.12.107/drivers/base/dd.c#L304-L319)输出的是当时仍在等待的设备，较早重试成功的设备可能从未打印这条警告。
+
+在可交互的 Linux 系统中，将下面的设备名换成实际枚举到的名字。以下只读检查需要 sysfs，队列还要求内核支持 debugfs、已挂载且当前用户可读。
+
+```sh
+dev=/sys/bus/platform/devices/kb-keys
+ls -ld "$dev" "$dev/driver" /sys/module/gpio_keys
+tr '\0' '\n' < "$dev/of_node/compatible"
+cat "$dev/modalias"
+cat /sys/kernel/debug/devices_deferred
+```
+
+读不到队列时记为未知。若已绑定但应用仍看不到按键，还要沿输入子系统查事件接口、权限和真实按键事件。本例只验证到平台驱动绑定，没有验证按键输入、实板或其他总线。要亲自启动五组，见 [ARM64 实验步骤](../routes/buildroot-qemu-linux.md#arm64-设备树与-gpio-按键实验)。
 
 ## 合成日志与主机模拟
 
