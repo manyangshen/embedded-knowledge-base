@@ -2,6 +2,7 @@
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 from tools import qemu_udev_access
@@ -115,6 +116,19 @@ class UdevAccessTests(unittest.TestCase):
         self.assertIn('未启动虚拟机', result.stderr)
         result = subprocess.run(command + ['--hotplug'], cwd=ROOT, text=True, capture_output=True)
         self.assertEqual(result.returncode, 2)
+
+    def test_downloaded_script_keeps_the_original_replay_modes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / 'qemu_virtio_lab.py'
+            script.write_bytes((ROOT / 'tools/qemu_virtio_lab.py').read_bytes())
+            for flags, trace in [([], TRACE), (['--hotplug'], HotplugTraceTests.trace)]:
+                subprocess.run([sys.executable, str(script), *flags, '--replay', str(trace)],
+                               cwd=tmp, check=True, capture_output=True)
+            result = subprocess.run([sys.executable, str(script), '--udev', '--replay', str(self.trace)],
+                                    cwd=tmp, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn('同版本的 qemu_udev_access.py', result.stderr)
+            self.assertNotIn('Traceback', result.stderr)
 
     def test_variable_numbers_and_unrelated_events(self):
         log = self.log.replace('virtio0', 'virtio2').replace('254:0', '253:0')

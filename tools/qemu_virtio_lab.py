@@ -11,11 +11,6 @@ import sys
 import tempfile
 import time
 
-if __package__:
-    from . import qemu_udev_access
-else:
-    import qemu_udev_access
-
 # This runs as PID 1 only inside the guest. Its root is the initramfs, not vda.
 INIT_COMMON = r'''#!/bin/busybox sh
 set -eu
@@ -174,6 +169,17 @@ def verify(log):
     return number
 
 
+def access_lab():
+    """Keep the original two labs usable from a single downloaded script."""
+    if not Path(__file__).with_name('qemu_udev_access.py').is_file():
+        raise ValueError('使用 --udev 时，请将同版本的 qemu_udev_access.py 放在本脚本旁')
+    if __package__:
+        from . import qemu_udev_access
+    else:
+        import qemu_udev_access
+    return qemu_udev_access
+
+
 def build_initramfs(root, busybox, module, init=INIT, *, udev=False):
     for dirname in ('bin', 'sys', 'dev', 'proc'):
         (root / dirname).mkdir()
@@ -186,7 +192,7 @@ def build_initramfs(root, busybox, module, init=INIT, *, udev=False):
         shutil.copyfileobj(src, out)
     files = b'bin\nbin/busybox\nsys\ndev\nproc\ninit\nvirtio_blk.ko\n'
     if udev:
-        files += b''.join(str(p).encode() + b'\n' for p in qemu_udev_access.stage_tools(root))
+        files += b''.join(str(p).encode() + b'\n' for p in access_lab().stage_tools(root))
     with (root / 'root.cpio').open('wb') as archive:
         subprocess.run(['cpio', '--quiet', '-o', '-H', 'newc', '--owner=0:0'],
                        input=files, cwd=root, stdout=archive, check=True)
@@ -306,7 +312,7 @@ def boot(args):
         root = Path(directory)
         init = HOTPLUG_INIT if args.hotplug else INIT
         if args.udev:
-            init = INIT_COMMON + qemu_udev_access.INIT
+            init = INIT_COMMON + access_lab().INIT
         build_initramfs(root, args.busybox, args.module, init, udev=args.udev)
         with (root / 'disk.img').open('wb') as disk:
             if args.udev:
@@ -364,7 +370,7 @@ def main():
             label = ('QEMU 权限实验通过' if args.udev else
                      '四次 QEMU 启动通过' if args.hotplug else '两次 QEMU 启动通过')
         if args.udev:
-            qemu_udev_access.verify(log)
+            access_lab().verify(log)
             print(f'{label}。已核对 udev 事件、进程组列表、读取结果与命令执行失败。', file=sys.stderr)
             return 0
         if args.hotplug:
