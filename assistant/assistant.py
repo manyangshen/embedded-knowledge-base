@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 if __name__ == '__main__':
     sys.path.insert(0, str(ROOT))
+ABS_PATH = re.compile(r'(?<![a-zA-Z0-9_./:-])(?:/[a-zA-Z0-9_+-]+){2,}(?![a-zA-Z0-9_./+-])')
 WORD = re.compile(r'[a-z0-9_]+|[\u3400-\u9fff]+', re.I)
 HEADING = re.compile(r'^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$')
 
@@ -278,7 +279,8 @@ def excerpt(text, terms, bigrams, forbidden):
     for block in re.split(r'\n\s*\n', text):
         for line in (block.splitlines() if re.match(r'\s*(?:\||[-+]\s|\d+\.\s)', block) else [block]):
             line = re.sub(r'!?\[([^]]+)\]\([^)]+\)', r'\1', line)
-            line = re.sub(r'<[^>]+>', '', line)
+            # 保留 /sys/class/<类>/<设备>/dev 等占位符，避免删掉路径分量。
+            line = re.sub(r'</?(?:details|summary|br|strong|em|code|kbd|sup|sub)\s*/?>', '', line, flags=re.I)
             line = re.sub(r'[`*]', '', line)
             line = re.sub(r'^\s*(?:[-+]|\d+\.)\s+', '', line)
             line = re.sub(r'\s*\|\s*', '；', line).strip('； \n')
@@ -334,6 +336,8 @@ def search(query, top, documents):
     learning_query = bool(re.search(r'零基础|入门|怎么学|如何学|学习路径|从零开始', query))
     fault_query = not learning_query and bool(re.search(r'超时|错误|报错|异常|失败|不对|降不下来|没电|偶尔.{0,5}坏|不[了足起]|不出来|不工作|没有|找不到|没(?:有)?绑定|掉线|断连|发不出去|偶尔|偶发|卡住|拖住|拖慢|总被|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|先查|怎么判断|如何判断|迟到|抖动|先看哪一层|先查哪一层|从哪一层|旧数据|旧值|旧半区|上一(?:个)?半区|上一包|上一帧|前一帧|上帧|上一次.{0,6}(?:数据|序号|内容)|发热|发烫|过热|毛刺|尖峰|窄脉冲|拉低.{0,6}不释放|一直.{0,4}低|唤醒推迟|probe\s*(?:推迟|延迟|deferred)|中间.{0,8}任务.{0,6}(?:在跑|运行)|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
     identifiers = {term for term in original if re.fullmatch(r'[a-z][a-z0-9_]{2,}', term)}
+    # 保留多级绝对路径的边界，避免把 /dev/vda1 或 /dev 整体指向 /dev/vda。
+    paths = set(ABS_PATH.findall(positive_query)) if fault_query and not forbidden and not suffixes else set()
     # 症状与判据的主题须同时匹配，避免把无关的热门标题普遍抬高。
     symptom_topics = [
         (r'关中断|临界区|迟到|抖动|唤醒推迟', r'关中断|临界区'),
@@ -356,6 +360,7 @@ def search(query, top, documents):
                         (len(k) >= 2 and contains(positive_query.lower(), k.lower()))]
         exact_keywords = [k for k in keywords if len(k) >= 2 and contains(positive_query.lower(), k.lower())]
         ranked_sections = []
+        specific_headings = set()
         for heading, text in parts:
             hits = term_hits(heading + '\n' + text, terms)
             grams = [b for b in bigrams if b in (heading + '\n' + text)]
@@ -404,8 +409,12 @@ def search(query, top, documents):
                         score -= 10
                 elif learning_query and re.search(r'零基础|正向路径|学习地图|入门', heading):
                     score += 24
+                # 只有标题和正文都写明完整路径时，才优先于通用排查小节。
+                if (paths and heading != title and paths.issubset(ABS_PATH.findall(heading))
+                        and paths.issubset(ABS_PATH.findall(text))):
+                    specific_headings.add(heading)
                 ranked_sections.append((score, heading, hits, grams))
-        ranked_sections.sort(key=lambda item: -item[0])
+        ranked_sections.sort(key=lambda item: (item[1] not in specific_headings, -item[0]))
         body_hits = list(dict.fromkeys(hit for _, _, hits, _ in ranked_sections for hit in hits))
         all_grams = {g for _, _, _, grams in ranked_sections for g in grams}
         # 单个二元组不构成命中，降低中文偶然重合。

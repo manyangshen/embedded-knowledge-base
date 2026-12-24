@@ -17,6 +17,7 @@ test('搜索结果链接指向真实小节，摘要有正文', () => {
     ['net-01 断网恢复', 'net01-offline-recovery', '零基础原理与最小实验'],
     ['RTOS 中断延迟 等锁', 'rtos-priority-inversion', 'RTOS 对照实验：分开量中断延迟和等锁时间'],
     ['DMA 共用缓存行', 'dma-cache-stale-data', 'DMA 与计数器共用缓存行会丢掉谁的写入'],
+    ['QEMU 找不到 /dev/vda', 'linux-driver-no-dev-node', 'QEMU 没有 /dev/vda'],
     ['Linux sysfs 设备号', 'linux-driver-no-dev-node', 'Linux 主机实测：sysfs 有设备号，为什么 /dev 没有节点'],
     ['唤醒脉冲 平均电流', 'battery-standby-current', '唤醒脉冲和平均电流'],
     ['probe defer', 'linux-driver-no-dev-node', '分支判据'],
@@ -65,4 +66,14 @@ test('从首页找到无板排障自测和对应实验', () => {
     ['TPS3820', '新板上电不启动：先查电源、复位还是时钟'],
     ['OTA 校准值', '校准值能否通过确认'],
   ]) assert.equal(search(pages, query)[0]?.heading, section);
+});
+
+test('QEMU 启动问题与客体节点缺失分开定位', () => {
+  for (const query of ['Waiting for root device', 'cannot use stdio by multiple character devices',
+                       'Buildroot 串口登录']) {
+    const [result] = search(pages, query);
+    assert.equal(result?.heading, 'Buildroot 串口登录', query);
+    assert.ok(result.url.startsWith('docs/routes/buildroot-qemu-linux.html#'));
+  }
+  assert.equal(search(pages, 'QEMU 启动')[0]?.heading, 'QEMU 两次启动实验');
 });

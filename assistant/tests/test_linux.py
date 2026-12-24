@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 import unittest
 
+from assistant.assistant import excerpt, index, search
 from docs.problems.linux_boot_log_diag import findings
 from docs.problems.linux_device_check import compare, inspect
 
@@ -80,3 +81,27 @@ class DeviceNumberTests(unittest.TestCase):
             inspect(attr, node, False)
         node.stat.assert_not_called()
         self.assertIn('缺少 sysfs', output.getvalue())
+
+
+class LinuxSearchTests(unittest.TestCase):
+    def test_complete_device_path_prefers_specific_section(self):
+        documents = list(index())
+        for query, expected in [
+            ('QEMU 没有 /dev/vda', 'QEMU 没有 /dev/vda'),
+            ('QEMU 找不到 /dev/vda', 'QEMU 没有 /dev/vda'),
+            ('QEMU 没有 /dev/vda1', '分支判据'),
+            ('Linux /dev 节点找不到', '分支判据'),
+            ('Waiting for root device', 'Buildroot 串口登录'),
+            ('cannot use stdio by multiple character devices', 'Buildroot 串口登录'),
+        ]:
+            with self.subTest(query=query):
+                output = StringIO()
+                with redirect_stdout(output):
+                    search(query, 1, documents)
+                self.assertIn(' / ' + expected + ' / ', output.getvalue())
+
+    def test_excerpt_preserves_sysfs_placeholders(self):
+        snippet = excerpt('<summary>先读取 `/sys/class/<类>/<设备>/dev` 中的设备号。</summary>',
+                          ['dev'], [], set())
+        self.assertIn('/sys/class/<类>/<设备>/dev', snippet)
+        self.assertNotIn('summary', snippet)
