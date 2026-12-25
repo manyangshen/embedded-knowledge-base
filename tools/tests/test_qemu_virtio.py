@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from tools import qemu_udev_access
+from tools import qemu_systemd_access, qemu_udev_access
 from tools.qemu_virtio_lab import verify, verify_hotplug
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -184,3 +184,65 @@ class UdevAccessTests(unittest.TestCase):
             with self.subTest(old=old), self.assertRaises(ValueError):
                 self.assertIn(old, self.log)
                 qemu_udev_access.verify(self.log.replace(old, new, 1))
+
+
+class SystemdAccessTests(unittest.TestCase):
+    trace = ROOT / 'tools/data/qemu-systemd-access.txt'
+    log = trace.read_text(encoding='utf-8')
+
+    def test_replay_needs_only_the_matching_module_and_trace(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / 'qemu_virtio_lab.py'
+            script.write_bytes((ROOT / 'tools' / script.name).read_bytes())
+            command = [sys.executable, str(script), '--systemd', '--replay', str(self.trace),
+                       '--qemu', 'no-such-qemu']
+            result = subprocess.run(command, cwd=tmp, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn('同版本的 qemu_systemd_access.py', result.stderr)
+            module = Path(tmp) / 'qemu_systemd_access.py'
+            module.write_bytes((ROOT / 'tools' / module.name).read_bytes())
+            result = subprocess.run(command, cwd=tmp, text=True, capture_output=True, check=True)
+            self.assertIn('未启动虚拟机', result.stderr)
+            for other in ['--udev', '--hotplug']:
+                result = subprocess.run(command + [other], cwd=tmp, capture_output=True)
+                self.assertEqual(result.returncode, 2)
+
+    def test_dynamic_ids_and_property_order(self):
+        log = self.log.replace('virtio0', 'virtio3').replace('254:0', '253:16')
+        log = re.sub(r'mnt:\[(\d+)\]', lambda m: f'mnt:[{int(m[1]) + 42}]', log)
+        log = log.replace('ExecMainStatus=0\nDevicePolicy=auto', 'DevicePolicy=auto\nExecMainStatus=0')
+        qemu_systemd_access.verify(log)
+
+    def test_every_observation_is_required_once(self):
+        for row in self.log.splitlines(keepends=True):
+            for replacement in ['', row + row]:
+                with self.subTest(row=row, replacement=replacement), self.assertRaises(ValueError):
+                    qemu_systemd_access.verify(self.log.replace(row, replacement, 1))
+
+    def test_active_unit_does_not_prove_device_access(self):
+        shared, *_, private, again = re.findall(r'ns=mnt:\[\d+\]', self.log)
+        self.assertEqual(shared, again)
+        for old, new in [
+            ('pid1=systemd', 'pid1=sh'),
+            ('cgroup=cgroup2', 'cgroup=tmpfs'),
+            ('Result=success', 'Result=exit-code'),
+            ('MainPID=0', 'MainPID=155'),
+            ('ExecMainStatus=0', 'ExecMainStatus=1'),
+            ('DevicePolicy=closed', 'DevicePolicy=auto'),
+            ('DeviceAllow=/dev/null r', 'DeviceAllow=none'),
+            ('DeviceAllow=/dev/vda r', 'DeviceAllow=/dev/vda rw'),
+            ('PrivateDevices=yes', 'PrivateDevices=no'),
+            ('groups=1100 1900', 'groups=1100'),
+            (private, shared),
+            ('MOUNT fs=tmpfs', 'MOUNT fs=devtmpfs'),
+            ('NODE dev=254:0', 'NODE dev=254:1'),
+            ('mode=640', 'mode=600'),
+            ('Operation not permitted', 'Permission denied'),
+            ('No such file or directory', 'Operation not permitted'),
+            ('READ rc=1 byte=', 'READ rc=0 byte=Q'),
+            ('READ rc=0 byte=Q', 'READ rc=0 byte='),
+            ('END systemd', 'END systemd\nKernel panic'),
+        ]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                self.assertIn(old, self.log)
+                qemu_systemd_access.verify(self.log.replace(old, new, 1))

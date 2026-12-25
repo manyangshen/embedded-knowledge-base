@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""对照 QEMU 启动与运行中热插拔，或只核对已保存的串口记录。"""
+"""对照 QEMU 启动、热插拔与设备访问，或只核对已保存的串口记录。"""
 import argparse
+import importlib
 import json
 import lzma
 from pathlib import Path
@@ -169,18 +170,54 @@ def verify(log):
     return number
 
 
-def access_lab():
-    """Keep the original two labs usable from a single downloaded script."""
-    if not Path(__file__).with_name('qemu_udev_access.py').is_file():
-        raise ValueError('使用 --udev 时，请将同版本的 qemu_udev_access.py 放在本脚本旁')
-    if __package__:
-        from . import qemu_udev_access
-    else:
-        import qemu_udev_access
-    return qemu_udev_access
+def access_lab(args):
+    """Keep the original boot and hotplug labs usable as a standalone script."""
+    if not (args.udev or args.systemd):
+        return None
+    mode = 'systemd' if args.systemd else 'udev'
+    module = f'qemu_{mode}_access'
+    if not Path(__file__).with_name(module + '.py').is_file():
+        raise ValueError(f'使用 --{mode} 时，请将同版本的 {module}.py 放在本脚本旁')
+    lab = importlib.import_module(f'{__package__}.{module}' if __package__ else module)
+    if not hasattr(lab, 'HOST_FILES'):
+        raise ValueError(f'请同步更新 {module}.py 与主脚本')
+    return lab
 
 
-def build_initramfs(root, busybox, module, init=INIT, *, udev=False):
+def stage_tools(root, host_files):
+    """Only stage fixed system files and their dynamic dependencies."""
+    # Never run ldd on a user-supplied guest binary. Ignore host LD_* overrides.
+    programs = tuple(map(Path, host_files))
+    sources = set(programs)
+    for program in programs:
+        if not program.is_file():
+            raise ValueError(f'缺少主机文件 {program}，也可用 --replay 离线核对')
+        output = subprocess.check_output(['/usr/bin/ldd', program], text=True,
+                                         env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C'})
+        if 'not found' in output:
+            raise ValueError(f'{program} 的主机动态库不完整')
+        for line in output.splitlines():
+            name = line.split('=>')[-1].strip()
+            if name.startswith('/'):
+                sources.add(Path(name.split()[0]))
+    paths = set()
+    for source in sources:
+        dest = root / source.relative_to('/')
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, dest)
+        dest.chmod(0o755)
+        paths.add(dest.relative_to(root))
+        for parent in dest.parents:
+            if parent == root:
+                break
+            parent.chmod(0o755)
+            paths.add(parent.relative_to(root))
+    # Make the guest tool reachable even with host umask 077.
+    (root / 'bin').chmod(0o755)
+    return sorted(paths)
+
+
+def build_initramfs(root, busybox, module, init=INIT, *, host_files=()):
     for dirname in ('bin', 'sys', 'dev', 'proc'):
         (root / dirname).mkdir()
     shutil.copyfile(busybox, root / 'bin/busybox')
@@ -191,8 +228,8 @@ def build_initramfs(root, busybox, module, init=INIT, *, udev=False):
     with opener(module, 'rb') as src, (root / 'virtio_blk.ko').open('wb') as out:
         shutil.copyfileobj(src, out)
     files = b'bin\nbin/busybox\nsys\ndev\nproc\ninit\nvirtio_blk.ko\n'
-    if udev:
-        files += b''.join(str(p).encode() + b'\n' for p in access_lab().stage_tools(root))
+    if host_files:
+        files += b''.join(str(p).encode() + b'\n' for p in stage_tools(root, host_files))
     with (root / 'root.cpio').open('wb') as archive:
         subprocess.run(['cpio', '--quiet', '-o', '-H', 'newc', '--owner=0:0'],
                        input=files, cwd=root, stdout=archive, check=True)
@@ -306,16 +343,17 @@ def hotplug_run(base, root, mode):
     return log
 
 
-def boot(args):
+def boot(args, access):
     logs = []
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         init = HOTPLUG_INIT if args.hotplug else INIT
-        if args.udev:
-            init = INIT_COMMON + access_lab().INIT
-        build_initramfs(root, args.busybox, args.module, init, udev=args.udev)
+        if access:
+            init = INIT_COMMON + access.INIT
+        build_initramfs(root, args.busybox, args.module, init,
+                        host_files=access.HOST_FILES if access else ())
         with (root / 'disk.img').open('wb') as disk:
-            if args.udev:
+            if access:
                 disk.write(b'Q')
             disk.truncate(1024 * 1024)
         base = [args.qemu, '-machine', 'pc', '-accel', 'tcg', '-m', '384M', '-nodefaults',
@@ -328,7 +366,7 @@ def boot(args):
                 logs.append(marker + hotplug_run(base, root, mode))
             return '\n'.join(logs)
         base += ['-monitor', 'none', '-serial', 'stdio', '-append', 'console=ttyS0 panic=1 loglevel=4']
-        for mode in (('on',) if args.udev else ('off', 'on')):
+        for mode in (('on',) if access else ('off', 'on')):
             drive = ['-drive', 'file=disk.img,format=raw,if=virtio,readonly=on'] if mode == 'on' else []
             marker = f'RUN disk={mode}\n'
             print(marker, end='', flush=True)
@@ -356,22 +394,24 @@ def main():
     lab = parser.add_mutually_exclusive_group()
     lab.add_argument('--udev', action='store_true', help='运行或核对 udev 规则和进程权限实验')
     lab.add_argument('--hotplug', action='store_true', help='运行或核对四组 BusyBox mdev 热插拔实验')
+    lab.add_argument('--systemd', action='store_true', help='运行或核对 systemd 服务的设备访问实验')
     args = parser.parse_args()
     if args.kernel and not (args.module and args.busybox):
         parser.error('--kernel 需要同时指定 --module 和 --busybox')
     if args.replay and (args.module or args.busybox):
         parser.error('核对记录请只指定 --replay')
     try:
+        access = access_lab(args)
         if args.replay:
             log = args.replay.read_text(encoding='utf-8')
             label = '记录核对通过（未启动虚拟机）'
         else:
-            log = boot(args)
-            label = ('QEMU 权限实验通过' if args.udev else
+            log = boot(args, access)
+            label = ('QEMU 权限实验通过' if access else
                      '四次 QEMU 启动通过' if args.hotplug else '两次 QEMU 启动通过')
-        if args.udev:
-            access_lab().verify(log)
-            print(f'{label}。已核对 udev 事件、进程组列表、挂载选项、读取结果与命令执行失败。', file=sys.stderr)
+        if access:
+            access.verify(log)
+            print(f'{label}。{access.SUMMARY}', file=sys.stderr)
             return 0
         if args.hotplug:
             verify_hotplug(log)

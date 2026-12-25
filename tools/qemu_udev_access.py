@@ -1,40 +1,8 @@
 """Guest setup and trace checks for qemu_virtio_lab.py --udev (Debian 13 amd64)."""
-from pathlib import Path
 import re
-import shutil
-import subprocess
 
-
-def stage_tools(root):
-    """Copy only the two trusted system programs and their dynamic dependencies."""
-    # Never run ldd on a user-supplied guest binary. Ignore host LD_* overrides.
-    programs = (Path('/usr/bin/udevadm'), Path('/usr/bin/setpriv'))
-    sources = set(programs)
-    for program in programs:
-        output = subprocess.check_output(['/usr/bin/ldd', program], text=True,
-                                         env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C'})
-        if 'not found' in output:
-            raise ValueError(f'{program} 的主机动态库不完整')
-        for line in output.splitlines():
-            name = line.split('=>')[-1].strip()
-            if name.startswith('/'):
-                sources.add(Path(name.split()[0]))
-    paths = set()
-    for source in sources:
-        dest = root / source.relative_to('/')
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, dest)
-        dest.chmod(0o755)
-        paths.add(dest.relative_to(root))
-        for parent in dest.parents:
-            if parent == root:
-                break
-            parent.chmod(0o755)
-            paths.add(parent.relative_to(root))
-    # Make the guest tool reachable even with host umask 077.
-    (root / 'bin').chmod(0o755)
-    return sorted(paths)
-
+HOST_FILES = ('/usr/bin/udevadm', '/usr/bin/setpriv')
+SUMMARY = '已核对 udev 事件、进程组列表、挂载选项、读取结果与命令执行失败。'
 
 # Appended to INIT_COMMON, running as PID 1 in the disposable guest.
 INIT = r'''export PATH=/usr/bin:/bin
