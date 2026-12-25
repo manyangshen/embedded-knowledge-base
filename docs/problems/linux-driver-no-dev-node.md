@@ -18,6 +18,8 @@ versions:
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-udev-parallel.txt"
+    note: "两组 QEMU 客体内同时等待的 udev add 事件，按相反顺序放行，逐盘核对权限和非 root 读回"
   - location: "tools/data/qemu-fdseq.txt"
     note: "QEMU 在打开节点前后分别换盘，客体从同一描述符查询磁盘序号并按指定偏移读取"
   - location: "tools/data/qemu-disk-identity.txt"
@@ -51,7 +53,7 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、换盘时的描述符核对、非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、换盘时的描述符核对、重叠事件下的非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
 updated: "2026-12-25"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -452,7 +454,7 @@ ACTION=="add", SUBSYSTEM=="block", KERNEL=="vda", GROUP="1900", MODE="0640", SYM
 
 [重载规则](https://www.freedesktop.org/software/systemd/man/257/udevadm.html#-R)不会给已有设备重放事件。第二行读到的是上一次 add 的记录。[trigger 默认发送 change](https://www.freedesktop.org/software/systemd/man/257/udevadm.html#-c1)，所以第三行已经处理了新事件，却不符合 `ACTION=="add"`。`--settle` 等待事件处理结束，不能保证某条规则命中。事件序号可能跳号，应比较同一设备前后的变化。
 
-实际排查时，先只读核对 `udevadm info --query=property --name=/dev/vda` 和 `ls -ln /dev/vda`，将路径换成目标设备。`LAB_ACTION` 与 `LAB_SEQ` 只由这份教学规则写入。普通系统可在正常插拔时用 `udevadm monitor --kernel --udev --property` 观察，按设备路径、动作与序号核对内核事件和处理结果。对外分享前去掉序列号等标识。若动作和设备都对，继续核查后续规则是否改写了属组或模式。
+实际排查时，先只读核对 `udevadm info --query=property --name=/dev/vda` 和 `ls -ln /dev/vda`，将路径换成目标设备。`LAB_ACTION` 与 `LAB_SEQ` 只由这份教学规则写入。普通系统可在正常插拔时用 `udevadm monitor --kernel --udev --property` 观察，按设备路径、动作与序号核对内核事件和处理结果。对外分享前去掉序列号等标识。若动作和设备都对，继续核查后续规则是否改写了属组或模式。若同一时刻部分节点已经可读，先查[两块盘的事件是否都已处理完](#两块盘同时插入为什么后插的设备先就绪)。
 
 ### 用户已加组，旧进程为什么还是没权限
 
@@ -681,6 +683,47 @@ fi
 在 `live1`，`dev-vda.device` 的 `Wants` 为空，`Following` 指向以 `sys-` 开头的设备单元。它的 `Wants` 里能找到两个服务。systemd v257.13 [按 sysfs 路径确定主单元](https://github.com/systemd/systemd/blob/v257.13/src/core/device.c#L943-L962)，[在主单元处理 udev 依赖](https://github.com/systemd/systemd/blob/v257.13/src/core/device.c#L706-L716)。若主单元也缺少请求，先核对规则命中、标签以及设备首次变为活动时的属性。已有依赖却没启动，再查服务状态、失败原因和日志。
 
 **设备已经活动后才追加服务会怎样？** 按手册描述，只有设备首次变为活动时才会处理这些启动依赖。实验又发了一次 `change`，仅追加 `late.service`。它确实启动了，前两项服务的 PID 和读回次数均未变化。这与 [v257.13 的补偿逻辑](https://github.com/systemd/systemd/blob/v257.13/src/core/device.c#L583-L611) 一致。不要依赖其他版本也会补启动，更不能用重复的 `change` 保证重启。可在 [QEMU 服务自动启停实验](../routes/buildroot-qemu-linux.md#qemu-服务自动启停实验)里复核这次追加和下一次接入的区别。
+
+## 两块盘同时插入，为什么后插的设备先就绪
+
+两块盘同时插入时，先看到 `vda` 的内核事件，却只有 `vdb` 能读。先把**事件产生的先后**和**每个节点何时能被应用打开**分开看。
+
+[并发实验记录](../../tools/data/qemu-udev-parallel.txt)里，两个 `add` 事件都进入了 udev 规则，先暂停在设置权限之前。两组使用相同的只读虚拟盘和相同的进程身份。只改变先让哪个事件继续。观察 `APP one` 后的两次实际读取。
+
+| 时点 | 先完成序号小的事件 `earlier` | 先完成序号大的事件 `later` |
+| --- | --- | --- |
+| `pending` 两个节点都存在 | 都是 GID 0、0600，两次打开均被拒绝 | 同左 |
+| `one` 仅一条规则处理完 | `vda` 已改为 GID 1900、0640，读到 A3。`vdb` 被拒绝 | `vdb` 已改为 GID 1900、0640，读到 B3。`vda` 被拒绝 |
+| `both` 两个事件都处理完 | A3、B3 均读到 | 同左 |
+
+`later` 组先出现 `DONE vdb seq=698`，再出现 `DONE vda seq=691`。这里的 `seq` 取自 Linux [给事件分配的 SEQNUM](https://github.com/gregkh/linux/blob/v6.12.107/lib/kobject_uevent.c#L601-L606)，中间可以夹着其他设备的事件。后插的设备先就绪，说明只按内核事件序号推断处理完成顺序会出错。它也不能代替[磁盘实例序号](#重插后-vda-变成-vdb怎么用-diskseq-核对)。只保留最终读数，就分不清两组。
+
+### udevadm wait 和 udevadm settle 分别等什么
+
+看见 `Timed out while waiting for udev queue to empty.`，先确定应用依赖哪些设备。两组的 `SETTLE one rc=1` 都来自一秒超时。此时指定的第一个节点已通过 `udevadm wait`，并且非 root 程序能读它，另一个事件还在等待放行。
+
+| 需要的证据 | systemd 257 的检查 | 仍需确认 |
+| --- | --- | --- |
+| 目标设备已出现 | `udevadm wait --initialized=no --timeout=8 /dev/vda /dev/vdb` | `NODES rc=0` 时两个节点都存在，权限规则可能还没应用 |
+| 指定设备都完成初始化 | `udevadm wait --timeout=8 /dev/vda /dev/vdb` | 只依赖一个设备就只列它。检查规则属性、节点权限和应用读回 |
+| 当前 udev 队列已空 | `udevadm settle --timeout=1` | 其他设备也可能拖住队列。队列为空不能保证目标设备已到达 |
+| 同时检查目标设备和队列 | `udevadm wait --timeout=8 --settle /dev/vda /dev/vdb` | 仍需核对应用实际打开了谁，是否得到完整样本 |
+
+参见 systemd v257.13 的 [wait 逐设备判断](https://github.com/systemd/systemd/blob/v257.13/src/udev/udevadm-wait.c#L48-L96)与 [settle 队列判断](https://github.com/systemd/systemd/blob/v257.13/src/udev/udevadm-settle.c#L157-L174)。示例超时仅用于实验。旧系统先查本机 `udevadm wait --help` 是否支持相应参数。
+
+### 设备节点有了但 udev 还没处理完，如何取证
+
+在正常接入前启动监听，观察到目标事件后按 Ctrl+C 结束。对外分享前去掉序列号等标识。
+
+```sh
+udevadm monitor --kernel --udev --property --subsystem-match=block
+```
+
+- 按 `DEVPATH`、`ACTION` 和 `SEQNUM` 配对 KERNEL 和 UDEV 记录。只看到前者时，先核对是否从接入前就开始记录、是否漏收消息。两条记录时间接近也不能证明属于同一事件。
+- 在应用报错时及对应 UDEV 事件后，分别核对 `ls -ln`、[实际进程的附加组](#用户已加组旧进程为什么还是没权限)及逐台读回。节点先出现、权限随后才改变，能解释为什么同一身份第一次打开被拒、稍后重试成功。
+- 若两个设备都已初始化却只有一个服务，继续查[服务实例名](#插入第二个设备只启动一个服务)。
+
+[QEMU 并发实验](../routes/buildroot-qemu-linux.md#qemu-并发实验)人为控制了两次完成顺序。它演示了排查方法，不能据此估算实板上乱序的概率或需要等待的毫秒数。
 
 ## 插入第二个设备只启动一个服务
 

@@ -11,6 +11,7 @@
 | [终端看得到设备，服务读不了](#qemu-systemd-服务实验) | 同一套 x86-64 客体文件及主机 systemd 工具和库 | 对照六组服务的设备允许列表、私有视图和实际读回 |
 | [设备重插后原服务读不到数据](#qemu-重插实验) | 沿用 x86-64 系统服务实验的工具与文件 | 对照拔盘后关闭或保留旧描述符，核对设备号、进程和读回 |
 | [让服务随虚拟盘启停](#qemu-服务自动启停实验) | 沿用系统服务实验，另需 udevadm | 比较设备就绪前后、移除以及再次接入时的服务状态与应用数据 |
+| [让两块盘的接入事件重叠](#qemu-并发实验) | 沿用 udev 权限实验的工具 | 对调两个事件的完成顺序，逐盘验证何时能读 |
 | [拔掉一块盘后检查另一块](#qemu-双盘实验) | 同一套系统服务和 udev 工具 | 对照共用服务与每盘一个实例，换盘前后按进程检查新读回 |
 | [换个接入顺序后核对设备配置](#qemu-设备身份实验) | 沿用 udev 权限实验的工具 | 两种顺序、六种异常，逐盘核对应用输出和拒用原因 |
 | [打开节点前后分别换盘](#qemu-换盘实验) | x86-64 客体文件、GCC 和静态 C 库 | 检查设备号复用、旧描述符短读和重新选配置后的读回 |
@@ -287,6 +288,50 @@ python3 tools/qemu_virtio_lab.py --lifecycle --replay "$copy"
 4. 用最后四条 `APP` 对照进程号、磁盘序号和字节 `Q`。`runs` 是服务已写下的读回记录行数。三个服务都只在启动时读一次，控制程序按服务汇总输出，行序不代表调度先后。缺少读回时保留完整串口日志，先查最后一个完成的阶段。
 
 回放不启动虚拟机。仓库记录摘取启动标记、内核版本和 `MANAGER` 至 `END systemd` 的串口原文。实际启动仅在无网卡的客体内应用教学规则，未测实板就绪信号、常驻程序自动重连或多盘并发。不要在主机或业务设备上重放事件或拔盘。
+
+## QEMU 并发实验
+
+两个节点都出现了，为什么等整个 udev 队列会超时，其中一块盘却已经能读？先比较[并发串口记录](../../tools/data/qemu-udev-parallel.txt)里两组 `APP one` 后的读数，再查[每个等待命令的条件](../problems/linux-driver-no-dev-node.md#udevadm-wait-和-udevadm-settle-分别等什么)。
+
+从仓库根目录用 Python 回放。单独下载时将[主程序](../../tools/qemu_virtio_lab.py)、[udev 模块](../../tools/qemu_udev_access.py)和[并发模块](../../tools/qemu_udev_parallel.py)放在一起，调整记录路径。
+
+```sh
+python3 tools/qemu_virtio_lab.py --parallel --replay tools/data/qemu-udev-parallel.txt
+```
+
+反例保留两块盘最后的正确结果，只删去 `later` 组部分就绪时 B 的成功读回。回放应以 1 退出，指出缺少 `READ vdb rc=0 data=B3`。
+
+```sh
+copy=$(mktemp)
+sed '/^RUN parallel=later$/,/^SETTLE both /{ /^READ vdb rc=0 data=B3$/d; }' tools/data/qemu-udev-parallel.txt > "$copy"
+python3 tools/qemu_virtio_lab.py --parallel --replay "$copy"
+```
+
+### 对调两个 add 事件的完成顺序
+
+沿用 [udev 权限实验](#实际运行权限实验)的主机工具及 x86-64 客体。实测 QEMU 10.0.13、Linux `6.12.107+deb13-cloud-amd64`、udev 257.13 和 setpriv 2.41.5。输入第一次实验打印的 `lab=` 目录。
+
+```sh
+(
+  set -eu
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  ver=6.12.107+deb13-cloud-amd64
+  out=$(mktemp -d)
+  echo "out=$out"
+  python3 tools/qemu_virtio_lab.py --parallel \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$out/parallel.txt"
+  cat "$out/parallel.txt"
+)
+```
+
+1. 主机收到 `READY pair` 后连续发出两条 QMP 接入请求，中间不等待首盘初始化。客体在两个规则进程都记录了各自的事件序号后才允许其中一个继续。两行 `PENDING` 按盘名打印，先后关系要看序号。
+2. `earlier` 先放行序号小的事件，`later` 先放行序号大的事件。`DONE` 表示指定节点通过默认初始化检查，并从 udev 数据库读回了规则保存的序号。此时全队列等待应超时，只有该盘能以 UID 1100、附加组 1900 读出正确的两个字节。
+3. 放行另一个事件后，再等两个目标及队列。确认两组最终都按各自的标识读到 A3 和 B3。主机核对完整过程后才返回 0。
+
+这是临时客体内的受控延迟。不要把等待脚本装到主机或产品规则中。[udev 的 PROGRAM](https://github.com/systemd/systemd/blob/v257.13/man/udev.xml#L342-L350) 只适合很短的前台任务。实验要求两个事件确实重叠，若已见 `NODES rc=0` 却等不到两条 `PENDING`，先检查客体的规则匹配和可用工作进程。
 
 ## QEMU 双盘实验
 

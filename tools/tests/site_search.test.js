@@ -353,3 +353,26 @@ test('换盘时从现象、实际返回长度和拒用记录分别定位到两�
     assert.ok(first.snippet.length, query);
   }
 });
+
+test('两个事件重叠时区分节点出现、按设备等待和队列超时', () => {
+  const log = fs.readFileSync(path.join(site, 'tools/data/qemu-udev-parallel.txt'), 'utf8');
+  const timeouts = log.split('\n').filter(line => line.startsWith('SETTLE one rc=1 '));
+  assert.equal(timeouts.length, 2);
+  const order = '两块盘同时插入，为什么后插的设备先就绪';
+  const wait = 'udevadm wait 和 udevadm settle 分别等什么';
+  for (const [query, section] of [
+    ['两块盘同时插入', order],
+    ['后插的设备先就绪', order],
+    ['设备节点有了但 udev 还没处理完', '设备节点有了但 udev 还没处理完，如何取证'],
+    ['udevadm wait', wait],
+    ['udevadm settle', wait],
+    ['--initialized=no', wait],
+    [timeouts[0].slice('SETTLE one rc=1 '.length), wait],
+    ['SETTLE one rc=1', wait],
+    ['QEMU 并发', 'QEMU 并发实验'],
+  ]) {
+    const [first] = search(pages, query);
+    assert.equal(first?.heading, section, query);
+    assert.ok(first.snippet.length, query);
+  }
+});
