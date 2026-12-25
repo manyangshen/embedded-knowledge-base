@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from tools import (qemu_disk_identity, qemu_fdseq, qemu_systemd_access,
-                   qemu_systemd_lifecycle, qemu_systemd_multi, qemu_udev_access)
+                   qemu_systemd_lifecycle, qemu_systemd_multi, qemu_udev_access, qemu_udev_parallel)
 from tools.qemu_virtio_lab import verify, verify_hotplug
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -311,7 +311,7 @@ class ReplugTests(unittest.TestCase):
 
 class DownloadTests(unittest.TestCase):
     def test_replay_from_downloaded_scripts_without_qemu(self):
-        for mode in ('lifecycle', 'multi', 'identity', 'fdseq'):
+        for mode in ('lifecycle', 'multi', 'identity', 'fdseq', 'parallel'):
             with self.subTest(mode=mode):
                 self.check_download(mode)
 
@@ -322,6 +322,7 @@ class DownloadTests(unittest.TestCase):
             stem, deps = {
                 'identity': ('disk_identity', ['qemu_udev_access.py']),
                 'fdseq': ('fdseq', []),
+                'parallel': ('udev_parallel', ['qemu_udev_access.py']),
             }.get(mode, (f'systemd_{mode}', ['qemu_systemd_access.py']))
             trace = ROOT / 'tools/data' / ('qemu-' + stem.replace('_', '-') + '.txt')
             command = [sys.executable, str(script), f'--{mode}', '--replay', str(trace),
@@ -333,7 +334,8 @@ class DownloadTests(unittest.TestCase):
                 (Path(tmp) / module).write_bytes((ROOT / 'tools' / module).read_bytes())
             result = subprocess.run(command, cwd=tmp, text=True, capture_output=True, check=True)
             self.assertIn('未启动虚拟机', result.stderr)
-            for other in ('--replug', '--systemd', '--udev', '--hotplug', '--lifecycle', '--multi', '--identity', '--fdseq'):
+            for other in ('--replug', '--systemd', '--udev', '--hotplug',
+                          '--lifecycle', '--multi', '--identity', '--fdseq', '--parallel'):
                 if other == f'--{mode}':
                     continue
                 result = subprocess.run(command + [other], cwd=tmp, capture_output=True)
@@ -570,3 +572,52 @@ class FdSequenceTests(unittest.TestCase):
                 self.assertEqual(source.tell(), 0)
             self.assertEqual(run.returncode, 2)
             self.assertEqual(run.stdout, 'REJECT reason=type applied=0\n')
+
+
+class ParallelUdevTests(unittest.TestCase):
+    log = (ROOT / 'tools/data/qemu-udev-parallel.txt').read_text(encoding='utf-8')
+
+    def test_event_numbers_can_skip_and_names_do_not_imply_event_order(self):
+        # Make vdb the earlier event and associate it with A. Keep all per-device
+        # observations together when exchanging the observation order.
+        first, sep, last = self.log.partition('RUN parallel=later')
+        first = re.sub(r'seq=(\d+)', lambda m: f'seq={int(m[1])*100}', first)
+        first = re.sub(r'vd[ab]', lambda m: 'vdb' if m[0] == 'vda' else 'vda', first)
+        first = re.sub(r'(?m)^((PENDING|NODE|READ) vdb .*\n)(\2 vda .*\n)', r'\3\1', first)
+        qemu_udev_parallel.verify(first + sep + last)
+
+    def test_every_observation_is_required_once(self):
+        rows = self.log.splitlines(keepends=True)
+        for i, row in enumerate(rows):
+            for copies in (0, 2):
+                with self.subTest(i=i, copies=copies), self.assertRaises(ValueError):
+                    qemu_udev_parallel.verify(''.join(rows[:i] + [row] * copies + rows[i+1:]))
+        for bad in (self.log + 'Kernel panic', self.log + self.log, DiskIdentityTests.log):
+            with self.assertRaises(ValueError):
+                qemu_udev_parallel.verify(bad)
+
+    def test_success_at_the_end_cannot_hide_a_false_ready_signal(self):
+        for old, new in [
+            ('NODES rc=0', 'NODES rc=1'),
+            ('gid:mode=0:600', 'gid:mode=1900:640'),
+            ('APP one uid=1100', 'APP one uid=0'),
+            ('Permission denied', 'No such file or directory'),
+            ('serial=LAB-B', 'serial=LAB-A'),
+            ('SETTLE one rc=1', 'SETTLE one rc=0'),
+            ('Timed out while waiting for udev queue to empty.', 'command not found'),
+            ('SETTLE both rc=0', 'SETTLE both rc=1'),
+            ('data=A3', 'data=B3'),
+        ]:
+            self.assertIn(old, self.log)
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                qemu_udev_parallel.verify(self.log.replace(old, new, 1))
+        for bad in (self.log.replace('earlier', 'later'),
+                    re.sub(r'seq=\d+', 'seq=15', self.log),
+                    re.sub(r'DONE (vd.) seq=\d+', r'DONE \1 seq=999', self.log)):
+            with self.assertRaises(ValueError):
+                qemu_udev_parallel.verify(bad)
+        # The groups have identical final bytes. Replaying the first one twice
+        # under the correct headings must still fail on the first DONE.
+        first, sep, _ = self.log.partition('RUN parallel=later')
+        with self.assertRaisesRegex(ValueError, 'later 组预期 DONE'):
+            qemu_udev_parallel.verify(first + sep + first.split('RUN parallel=earlier')[1])

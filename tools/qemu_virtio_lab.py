@@ -175,7 +175,7 @@ def access_lab(args):
     modules = {'udev': 'qemu_udev_access', 'systemd': 'qemu_systemd_access',
                'replug': 'qemu_systemd_access', 'lifecycle': 'qemu_systemd_lifecycle',
                'multi': 'qemu_systemd_multi', 'identity': 'qemu_disk_identity',
-               'fdseq': 'qemu_fdseq'}
+               'fdseq': 'qemu_fdseq', 'parallel': 'qemu_udev_parallel'}
     flag = next((name for name in modules if getattr(args, name)), None)
     if not flag:
         return None
@@ -183,7 +183,7 @@ def access_lab(args):
     required = [module]
     if args.lifecycle or args.multi:
         required.append('qemu_systemd_access')
-    if args.identity:
+    if args.identity or args.parallel:
         required.append('qemu_udev_access')
     for name in required:
         if not Path(__file__).with_name(name + '.py').is_file():
@@ -314,6 +314,7 @@ def verify_hotplug(log):
 
 REPLUG_MODES = ('release', 'hold')
 FDSEQ_MODES = ('before-open', 'after-open')
+PARALLEL_MODES = ('earlier', 'later')
 
 
 def hotplug_run(base, root, mode, *, pair=None):
@@ -325,7 +326,7 @@ def hotplug_run(base, root, mode, *, pair=None):
                   '-blockdev', 'driver=raw,node-name=labdisk,file.driver=file,'
                                'file.filename=disk.img,read-only=on']
     device = dict(driver='virtio-blk-pci', drive='labdisk')
-    if pair is not None or mode == 'multi' or mode in FDSEQ_MODES:
+    if pair is not None or mode == 'multi' or mode in FDSEQ_MODES + PARALLEL_MODES:
         cmd += ['-blockdev', 'driver=raw,node-name=second,file.driver=file,'
                              'file.filename=second.img,read-only=on']
     if pair is not None:
@@ -343,6 +344,9 @@ def hotplug_run(base, root, mode, *, pair=None):
                  ('READY second', 'device_add', dict(device, id='second', drive='second', serial='LAB-B')),
                  ('READY remove', 'device_del', dict(id='first')),
                  ('READY reinsert', 'device_add', dict(device, id='third', drive='third', serial='LAB-C'))]
+    elif mode in PARALLEL_MODES:
+        steps = [('READY pair', 'device_add', dict(device, id='first', serial='LAB-A')),
+                 ('READY pair', 'device_add', dict(device, id='second', drive='second', serial='LAB-B'))]
     elif mode in FDSEQ_MODES:
         cmd += ['-device', 'virtio-blk-pci,drive=labdisk,id=first,serial=LAB-A']
         steps = [('READY remove', 'device_del', dict(id='first')),
@@ -379,12 +383,14 @@ def hotplug_run(base, root, mode, *, pair=None):
                         raise ValueError(f"QMP 命令失败：{reply['error']}")
                     replies.append(reply)
                 if steps and serial.exists():
-                    marker, command, params = steps[0]
+                    marker = steps[0][0]
                     deleted = any(r.get('event') == 'DEVICE_DELETED' and
                                   r.get('data', {}).get('device') == 'first' for r in replies)
                     if (marker != 'READY reinsert' or deleted) and marker.encode() in serial.read_bytes():
-                        send(command, params)
-                        steps.pop(0)
+                        # Issue all requests for this milestone without a guest round trip.
+                        while steps and steps[0][0] == marker:
+                            _, command, params = steps.pop(0)
+                            send(command, params)
                 time.sleep(0.05)
         finally:
             if proc.poll() is None:
@@ -409,7 +415,7 @@ def boot(args, access):
         images = [('disk', b'Q' if access else b'')]
         if args.multi:
             images = [('disk', b'A'), ('second', b'B'), ('third', b'C')]
-        if args.identity or args.fdseq:
+        if args.identity or args.fdseq or args.parallel:
             images = [('disk', b'A3'), ('second', b'B3')]
         for name, content in images:
             with (root / f'{name}.img').open('wb') as disk:
@@ -429,12 +435,10 @@ def boot(args, access):
             marker = f'RUN {mode}\n'
             print(marker, end='', flush=True)
             return marker + hotplug_run(base, root, mode)
-        if args.hotplug or args.replug or args.fdseq:
-            name, modes = ('hotplug', HOTPLUG_MODES)
-            if args.replug:
-                name, modes = 'replug', REPLUG_MODES
-            if args.fdseq:
-                name, modes = 'fdseq', FDSEQ_MODES
+        for name, modes in [('hotplug', HOTPLUG_MODES), ('replug', REPLUG_MODES),
+                            ('fdseq', FDSEQ_MODES), ('parallel', PARALLEL_MODES)]:
+            if not getattr(args, name):
+                continue
             for mode in modes:
                 marker = f'RUN {name}={mode}\n'
                 print(marker, end='', flush=True)
@@ -475,6 +479,7 @@ def main():
     lab.add_argument('--multi', action='store_true', help='对照两块虚拟盘共用服务和按设备实例化时的实际读回')
     lab.add_argument('--identity', action='store_true', help='交换两块虚拟盘的接入顺序，对照盘名、序列号和应用配置')
     lab.add_argument('--fdseq', action='store_true', help='对照打开节点前后换盘，验证描述符序列号和完整读回')
+    lab.add_argument('--parallel', action='store_true', help='比较两盘 add 事件序号、udev 初始化顺序和非 root 读回')
     args = parser.parse_args()
     if args.kernel and not (args.module and args.busybox):
         parser.error('--kernel 需要同时指定 --module 和 --busybox')
@@ -487,7 +492,8 @@ def main():
             label = '记录核对通过（未启动虚拟机）'
         else:
             log = boot(args, access)
-            label = ('QEMU 换盘实验通过' if args.fdseq else
+            label = ('QEMU 并发实验通过' if args.parallel else
+                     'QEMU 换盘实验通过' if args.fdseq else
                      'QEMU 设备身份实验通过' if args.identity else
                      'QEMU 双盘实验通过' if args.multi else
                      'QEMU 自动启停实验通过' if args.lifecycle else
