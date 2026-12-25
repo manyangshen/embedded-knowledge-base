@@ -15,7 +15,9 @@ if __name__ == '__main__':
     sys.path.insert(0, str(ROOT))
 ABS_PATH = re.compile(r'(?<![a-zA-Z0-9_./:-])(?:/[a-zA-Z0-9_+-]+){2,}(?![a-zA-Z0-9_./+-])')
 COMPOUND_ID = re.compile(r'(?<![\w-])[a-z][a-z0-9_]*(?:-[a-z0-9_]+)+(?![\w-])', re.ASCII)
-WORD = re.compile(r'[a-z0-9_]+|[\u3400-\u9fff]+', re.I)
+# 保留服务实例整体和区分大小写的单字母说明符，避免把 %i 拆成 I/O 的 i。
+WORD = re.compile(r'(?<![a-z0-9_.@-])[a-z0-9_.-]+(?:@[a-z0-9_%.-]*\.service|\.device)(?![a-z0-9_.@-])|'
+                  r'(?<!%)%[a-z](?![a-z0-9_])|[a-z0-9_]+|[\u3400-\u9fff]+', re.I)
 HEADING = re.compile(r'^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$')
 
 
@@ -134,6 +136,10 @@ def index():
 
 
 def contains(text, term):
+    if term.startswith('%') and len(term) == 2:
+        return bool(re.search(r'(?<!%)' + re.escape(term) + r'(?![a-zA-Z0-9_])', text))
+    if term.endswith('.device') or ('@' in term and term.endswith('.service')):
+        return bool(re.search(r'(?<![a-zA-Z0-9_.@-])' + re.escape(term) + r'(?![a-zA-Z0-9_.@-])', text))
     if re.fullmatch(r'[a-z0-9_]+', term):
         return bool(re.search(r'(?<![a-z0-9_])' + re.escape(term) + r'(?![a-z0-9_])', text, re.I))
     return term in text.lower()
@@ -171,7 +177,8 @@ def vocabulary(documents):
 
 
 def query_terms(query, documents):
-    original = list(dict.fromkeys(WORD.findall(query.lower())))
+    original = list(dict.fromkeys(t if '%' in t or '@' in t or t.endswith('.device') else t.lower()
+                                  for t in WORD.findall(query)))
     if len(original) > 1:
         meaningful = [t for t in original if not re.fullmatch(r'[\u3400-\u9fff]', t)]
         original = meaningful or original
@@ -376,6 +383,8 @@ def search(query, top, documents):
     names = set(COMPOUND_ID.findall(literal)) if fault_sentence else set()
     clause = query.strip().rstrip('？?')
     chinese_fault = fault_sentence and re.fullmatch(r'[\u3400-\u9fff]+', clause)
+    # 只比较说明符时，要求同一小节有全部参数。
+    compare_specs = len(original) > 1 and all(t.startswith('%') for t in original)
     # 症状与判据的主题须同时匹配，避免把无关的热门标题普遍抬高。
     symptom_topics = [
         (r'关中断|临界区|迟到|抖动|唤醒推迟', r'关中断|临界区'),
@@ -402,6 +411,8 @@ def search(query, top, documents):
         specific_headings = set()
         for heading, text in parts:
             hits = term_hits(heading + '\n' + text, terms)
+            if compare_specs and not all(t in hits for t in original):
+                continue
             grams = [b for b in bigrams if b in (heading + '\n' + text)]
             heading_core = [p for p in core if contains(heading.lower(), p)]
             body_core = [p for p in core if contains(text.lower(), p)]

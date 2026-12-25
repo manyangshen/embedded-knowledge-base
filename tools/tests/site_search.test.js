@@ -264,3 +264,33 @@ test('设备就绪、设备单元和服务启停分别定位到对应观测', ()
     assert.ok(first.snippet.length, query);
   }
 });
+
+test('双盘服务保留实例名、说明符大小写和模板边界', () => {
+  const log = fs.readFileSync(path.join(site, 'tools/data/qemu-systemd-multi.txt'), 'utf8');
+  assert.match(log, /^APP B reader@vdb .* byte=B$/m);
+  for (const [query, section] of [
+    ['插入第二个设备只启动一个服务', '插入第二个设备只启动一个服务'],
+    ['两台设备只启动一个服务', '插入第二个设备只启动一个服务'],
+    ['拔掉一个设备另一个服务也停了', '拔掉一个设备另一个服务也停了'],
+    ['systemd 多设备', 'systemd 多设备如何使用模板服务'],
+    ['模板服务', 'systemd 多设备如何使用模板服务'],
+    ['reader@vdb.service', 'systemd 多设备如何使用模板服务'],
+    ['reader@%k.service', 'systemd 多设备如何使用模板服务'],
+    ['path@.service', 'systemd 多设备如何使用模板服务'],
+    ['reader@.service', '%k 和 %i 在哪一步替换'],
+    ['dev-vdb.device', '拔掉一个设备另一个服务也停了'],
+    ['reader@vda.service', '拔掉一个设备另一个服务也停了'],
+    ['%k 和 %i', '%k 和 %i 在哪一步替换'],
+    ['%i 和 %I', '模板里的 %i 和 %I 能直接当路径吗'],
+    ['QEMU 双盘', 'QEMU 双盘实验'],
+  ]) {
+    const [first] = search(pages, query);
+    assert.equal(first?.heading, section, query);
+    assert.ok(first.snippet.length, query);
+  }
+  const other = prepare([{title: '参数', url: 'test', aliases: [], keywords: [],
+    sections: [{heading: '测试', text: '%%i %index %I I/O 和 backup-reader@vdb.service reader@vdb.service.bak'}]}]);
+  for (const query of ['%i', '%i 和 %I', 'reader@vdb.service']) {
+    assert.equal(search(other, query).length, 0, query);
+  }
+});

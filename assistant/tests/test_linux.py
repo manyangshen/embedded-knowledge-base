@@ -177,6 +177,20 @@ class LinuxSearchTests(unittest.TestCase):
             ('BindsTo', 'BindsTo 和 After 为什么要一起看'),
             ('BindsTo=dev-vda.device', 'BindsTo 和 After 为什么要一起看'),
             ('QEMU 服务自动启停', 'QEMU 服务自动启停实验'),
+            ('插入第二个设备只启动一个服务', '插入第二个设备只启动一个服务'),
+            ('两台设备只启动一个服务', '插入第二个设备只启动一个服务'),
+            ('拔掉一个设备另一个服务也停了', '拔掉一个设备另一个服务也停了'),
+            ('systemd 多设备', 'systemd 多设备如何使用模板服务'),
+            ('模板服务', 'systemd 多设备如何使用模板服务'),
+            ('reader@vdb.service', 'systemd 多设备如何使用模板服务'),
+            ('reader@%k.service', 'systemd 多设备如何使用模板服务'),
+            ('path@.service', 'systemd 多设备如何使用模板服务'),
+            ('reader@.service', '%k 和 %i 在哪一步替换'),
+            ('dev-vdb.device', '拔掉一个设备另一个服务也停了'),
+            ('reader@vda.service', '拔掉一个设备另一个服务也停了'),
+            ('%k 和 %i', '%k 和 %i 在哪一步替换'),
+            ('%i 和 %I', '模板里的 %i 和 %I 能直接当路径吗'),
+            ('QEMU 双盘', 'QEMU 双盘实验'),
             ('设备重插后服务读不到数据', '设备重插后服务读不到数据'),
             ('设备重插后重新打开', '设备重插后服务读不到数据'),
             ('重插后 vda 变成 vdb', '重插后 vda 变成 vdb，怎么用 diskseq 核对'),
@@ -224,6 +238,16 @@ class LinuxSearchTests(unittest.TestCase):
                 with redirect_stdout(output):
                     search(query, 1, documents)
                 self.assertIn(' / ' + expected + ' / ', output.getvalue())
+
+    def test_specifiers_and_instance_names_cannot_match_lookalikes(self):
+        text = '字段包括 %%i、%index、%I、I/O、backup-reader@vdb.service 和 reader@vdb.service.bak。'
+        docs = [(Path('a.md'), {}, '说明', [('测试', text)])]
+        for query in ('%i', '%i 和 %I', 'reader@vdb.service'):
+            with self.subTest(query=query):
+                output = StringIO()
+                with redirect_stdout(output):
+                    search(query, 1, docs)
+                self.assertIn('没有找到匹配结果', output.getvalue())
 
     def test_log_path_is_not_a_prefix(self):
         docs = [(Path('a.md'), {'keywords': ['mmcblk0']}, '存储设备',

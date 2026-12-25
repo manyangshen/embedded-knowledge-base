@@ -18,6 +18,8 @@ versions:
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-systemd-multi.txt"
+    note: "QEMU 双盘同时在位时的固定服务、按设备命名的实例和 sysfs 实例，含移除与换盘后的读回"
   - location: "tools/data/qemu-systemd-lifecycle.txt"
     note: "QEMU 内 systemd 257.13 与 udev 257 按虚拟盘就绪事件启动服务，比较移除时的状态和重插后的读回"
   - location: "tools/data/qemu-systemd-replug.txt"
@@ -45,7 +47,7 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停与非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例与非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
 updated: "2026-12-25"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -626,7 +628,7 @@ dd: can't open '/dev/lab-disk': Operation not permitted
 
 ## 拔掉设备后服务还在运行，重插后服务没有重新启动
 
-重插后，看到服务仍然是 `active`，先核对这项服务的设计。常驻程序可以自己处理断开和重连。若约定每次接入都启动一个新进程，就要同时核对**谁启动它、谁停止它、新进程读到了哪次接入的数据**。如果新进程已经启动却打不开设备，转查[进程权限与设备视图](#systemd-服务找不到设备终端却能看到)。
+如果是[第二个设备没有独立的服务进程](#插入第二个设备只启动一个服务)，先比较两次请求的单元名。重插后，看到服务仍然是 `active`，先核对这项服务的设计。常驻程序可以自己处理断开和重连。若约定每次接入都启动一个新进程，就要同时核对**谁启动它、谁停止它、新进程读到了哪次接入的数据**。如果新进程已经启动却打不开设备，转查[进程权限与设备视图](#systemd-服务找不到设备终端却能看到)。
 
 [QEMU 串口记录](../../tools/data/qemu-systemd-lifecycle.txt)里，两个非 root 服务都只在启动时读一次 `/dev/vda`，随后保持运行。两次接入的设备号都是 `254:0`，这次启动内的 [diskseq](#重插后-vda-变成-vdb怎么用-diskseq-核对) 从 1 变成 2。对照 `UNIT` 的 PID 和 `APP` 的读回，试着只看最后一行状态，再看整段过程。
 
@@ -675,6 +677,69 @@ fi
 在 `live1`，`dev-vda.device` 的 `Wants` 为空，`Following` 指向以 `sys-` 开头的设备单元。它的 `Wants` 里能找到两个服务。systemd v257.13 [按 sysfs 路径确定主单元](https://github.com/systemd/systemd/blob/v257.13/src/core/device.c#L943-L962)，[在主单元处理 udev 依赖](https://github.com/systemd/systemd/blob/v257.13/src/core/device.c#L706-L716)。若主单元也缺少请求，先核对规则命中、标签以及设备首次变为活动时的属性。已有依赖却没启动，再查服务状态、失败原因和日志。
 
 **设备已经活动后才追加服务会怎样？** 按手册描述，只有设备首次变为活动时才会处理这些启动依赖。实验又发了一次 `change`，仅追加 `late.service`。它确实启动了，前两项服务的 PID 和读回次数均未变化。这与 [v257.13 的补偿逻辑](https://github.com/systemd/systemd/blob/v257.13/src/core/device.c#L583-L611) 一致。不要依赖其他版本也会补启动，更不能用重复的 `change` 保证重启。可在 [QEMU 服务自动启停实验](../routes/buildroot-qemu-linux.md#qemu-服务自动启停实验)里复核这次追加和下一次接入的区别。
+
+## 插入第二个设备只启动一个服务
+
+两台设备只启动一个服务时，先查第二个设备实际请求的**完整服务名**。两个设备都请求 `shared.service` 时，systemd 只管理这一个同名单元。它已在运行，再请求启动它不会自动多出一个进程。若应用本来就负责多个设备，检查它是否发现并打开了第二个节点。若约定每盘一个进程，则要核对模板实例名、绑定对象和实际打开的路径。
+
+[双盘实验记录](../../tools/data/qemu-systemd-multi.txt)中，A、B 依次接入后同时在线。两块盘各请求一次固定名称的服务和各自的读盘实例。看 `APP AB`，固定服务 PID 168 读到 A，两个实例 PID 167 和 224 分别读到 A 和 B。只看两条 udev 请求就断定启动了两个固定服务，会漏掉这个区别。
+
+### systemd 多设备如何使用模板服务
+
+下面是[客体规则](../../tools/qemu_systemd_multi.py)里同一个属性的三种写法，放在同一行做对照。它只匹配实验的 `vda` 和 `vdb`，不要在主机上安装。
+
+```text
+ENV{SYSTEMD_WANTS}+="shared.service reader@%k.service path@.service"
+```
+
+| 规则中的名字 | B 接入时 udev 数据库的 `REQUEST` | systemd 主设备单元的 `PRIMARY` |
+| --- | --- | --- |
+| `shared.service` | `shared.service` | 与 A 指向同一服务 |
+| `reader@%k.service` | `reader@vdb.service` | `reader@vdb.service`，实例名为 `vdb` |
+| `path@.service` | 仍是 `path@.service` | `path@sys-devices-…-block-vdb.service`，实例名来自转义后的 sysfs 路径 |
+
+### %k 和 %i 在哪一步替换
+
+[udev 的 %k](https://www.freedesktop.org/software/systemd/man/257/udev.html#%24kernel,%20%25k) 先取内核设备名。systemd 加载 `reader@.service` 时再把 [`%i`](https://www.freedesktop.org/software/systemd/man/257/systemd.unit.html#Specifiers) 换成实例名。下面摘出读盘模板中必须一起核对的几行。
+
+```ini
+[Unit]
+BindsTo=dev-%i.device
+After=dev-%i.device
+[Service]
+DeviceAllow=/dev/%i r
+ExecStart=/bin/sh /reader %N %i
+```
+
+在 B 上，`%N` 是去掉后缀的 `reader@vdb`，脚本用第二个参数 `vdb` 打开 `/dev/vdb`。本例的 `%k` 只用于简单盘名。其他设备还要核对名称中的转义字符。
+
+### 模板里的 %i 和 %I 能直接当路径吗
+
+若改用[空实例模板](https://www.freedesktop.org/software/systemd/man/257/systemd.device.html#SYSTEMD_WANTS=)，systemd 会[从 sysfs 路径生成实例名](https://github.com/systemd/systemd/blob/v257.13/src/core/device.c#L552-L565)。看 B 的 `PATH seq=2`。短任务 `path@.service` 用第三个参数定位 `diskseq`，再将三个参数和序号一起写入日志。表中省略 PCI 地址中段。
+
+| 说明符 | 记录字段和结果 | 可以怎样用 |
+| --- | --- | --- |
+| `%i` | `instance=sys-devices-…-virtio1-block-vdb` | 作为转义后的实例名，直接拼到 `/dev/` 下会找错节点 |
+| `%I` | `unescaped=sys/devices/…/virtio1/block/vdb` | 反转义后没有开头的 `/`，作为路径使用会受工作目录影响 |
+| `%f` | `sys=/sys/devices/…/virtio1/block/vdb` | 这里给出绝对 sysfs 路径，可查磁盘序号 |
+
+[这些说明符](https://www.freedesktop.org/software/systemd/man/257/systemd.unit.html#Specifiers)取决于实例名的来源。若实例名只是 `vdb`，`%f` 展开为 `/vdb`，不会自动补出 `/dev/`。
+
+### 拔掉一个设备另一个服务也停了
+
+在双盘都在位时执行下面的只读查询，移除 A 后再查一次。实际排查请替换为现场单元名。若找不到设备的启动依赖，先沿 [Following 查看主设备单元](#systemd_wants-已设置为什么设备单元的-wants-为空)。
+
+```sh
+udevadm info -q property --property=SYSTEMD_WANTS /sys/class/block/vdb
+systemctl show shared.service reader@vda.service reader@vdb.service \
+  -p Id -p ActiveState -p MainPID -p BindsTo -p After -p DeviceAllow
+```
+
+- `shared.service` 虽然也受 B 请求，却只绑定 `dev-vda.device`。A 消失后，它和 `reader@vda.service` 一起停止。若 B 的实例也停止，先查它的 [BindsTo 和 After](#bindsto-和-after-为什么要一起看) 是否误写死为 A，再查服务日志。
+- `reader@vdb.service` 绑定 `dev-vdb.device`，仍为 PID 224。控制程序在确认 A 已移除后才请求新读回，`APP B reader@vdb` 显示 `seq=2 byte=B`。若进程还在但读不到 B，检查打开路径和[设备允许列表](#devicepolicyauto-时-deviceallow-怎么影响设备读取)。缺少这次读回，只能确认服务状态。
+- 换入 C 后，盘名 `vda`、设备号 `254:0` 和 `reader@vda.service` 都被复用。新 PID 340 读到 `seq=3 byte=C`，序列号从 `LAB-A` 变为 `LAB-C`。B 的原进程再次读到 B。现场要按用途核验设备身份，[diskseq](#重插后-vda-变成-vdb怎么用-diskseq-核对) 只区分本次启动中的磁盘实例。
+
+可用 [QEMU 双盘实验](../routes/buildroot-qemu-linux.md#qemu-双盘实验)重跑四个阶段。这里验证了各次采样，不能推断采样之间一直没有中断。
 
 ## 修复后验证
 

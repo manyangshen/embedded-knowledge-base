@@ -11,6 +11,7 @@
 | [终端看得到设备，服务读不了](#qemu-systemd-服务实验) | 同一套 x86-64 客体文件及主机 systemd 工具和库 | 对照六组服务的设备允许列表、私有视图和实际读回 |
 | [设备重插后原服务读不到数据](#qemu-重插实验) | 沿用 x86-64 系统服务实验的工具与文件 | 对照拔盘后关闭或保留旧描述符，核对设备号、进程和读回 |
 | [让服务随虚拟盘启停](#qemu-服务自动启停实验) | 沿用系统服务实验，另需 udevadm | 比较设备就绪前后、移除以及再次接入时的服务状态与应用数据 |
+| [拔掉一块盘后检查另一块](#qemu-双盘实验) | 同一套系统服务和 udev 工具 | 对照共用服务与每盘一个实例，换盘前后按进程检查新读回 |
 | [观察设备树匹配和延迟探测](#arm64-设备树与-gpio-按键实验) | QEMU ARM64、设备树工具、预编译客体文件 | 五组实测，比较相同模块在不同设备名、compatible 与控制器状态下的绑定 |
 | [观察驱动绑定后的按键事件](#冷插拔与按键读回) | 沿用 ARM64 客体文件，另需 Python 3 | 四组实测，区分模块别名和打包路径，比较两种键码的按下与松开 |
 | [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 默认配置通过依赖检查。[外部工具链路径](#用外部工具链构建-buildroot-镜像)已构建镜像，在 QEMU 登录、读回并关机 |
@@ -284,6 +285,55 @@ python3 tools/qemu_virtio_lab.py --lifecycle --replay "$copy"
 4. 用最后四条 `APP` 对照进程号、磁盘序号和字节 `Q`。`runs` 是服务已写下的读回记录行数。三个服务都只在启动时读一次，控制程序按服务汇总输出，行序不代表调度先后。缺少读回时保留完整串口日志，先查最后一个完成的阶段。
 
 回放不启动虚拟机。仓库记录摘取启动标记、内核版本和 `MANAGER` 至 `END systemd` 的串口原文。实际启动仅在无网卡的客体内应用教学规则，未测实板就绪信号、常驻程序自动重连或多盘并发。不要在主机或业务设备上重放事件或拔盘。
+
+## QEMU 双盘实验
+
+两块虚拟盘向同一个服务发出启动请求，拔掉第一块后，第二块还能读吗？先用 Python 核对[双盘串口记录](../../tools/data/qemu-systemd-multi.txt)，再看[固定服务和模板实例的对照](../problems/linux-driver-no-dev-node.md#插入第二个设备只启动一个服务)。在仓库根目录执行。单独下载时把[主程序](../../tools/qemu_virtio_lab.py)、[服务模块](../../tools/qemu_systemd_access.py)和[双盘模块](../../tools/qemu_systemd_multi.py)放在一起，调整记录路径。
+
+```sh
+python3 tools/qemu_virtio_lab.py --multi --replay tools/data/qemu-systemd-multi.txt
+```
+
+反例只删掉移除 A 后、接入 C 前 B 的读回，保留 B 的活动状态、进程号和换盘后的成功记录。此时脚本应以 1 退出，提示缺少 `APP B reader@vdb`。
+
+```sh
+copy=$(mktemp)
+sed '/^APP B reader@vdb /d' tools/data/qemu-systemd-multi.txt > "$copy"
+python3 tools/qemu_virtio_lab.py --multi --replay "$copy"
+```
+
+### 让两块盘同时在线，再替换其中一块
+
+沿用[服务自动启停实验](#qemu-服务自动启停实验)的主机依赖和[两次启动实验](#qemu-两次启动实验)的客体文件。2026-12-25 实测 QEMU 10.0.13、Debian Linux `6.12.107+deb13-cloud-amd64`、systemd `257.13-1~deb13u1` 和 udev 257。输入第一次实验的 `lab=` 目录。
+
+```sh
+(
+  set -eu
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  ver=6.12.107+deb13-cloud-amd64
+  out=$(mktemp -d)
+  echo "out=$out"
+  python3 tools/qemu_virtio_lab.py --multi \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$out/multi.txt"
+  cat "$out/multi.txt"
+)
+```
+
+主机用 QMP 依次接入三块临时的 1 MiB 只读虚拟盘，最多两块同时在位。每块盘有不同的教学序列号和首字节。客体控制程序每次发出新采样请求，非 root 读盘服务重新打开节点、读一个字节并写下进程号和磁盘序号。用 `APP` 行的阶段标记对照。
+
+| 阶段 | 先确认的事件 | 应看到的读回 |
+| --- | --- | --- |
+| A | A 挂到 `vda` | 共用服务和 A 实例都读到 A |
+| AB | B 挂到 `vdb`，A 仍在 | 共用服务仍读 A，两个实例分别读 A、B |
+| B | A 的节点和 sysfs 路径消失，绑定 A 的两项服务已停止 | B 原进程再次读到 B |
+| CB | QMP 已确认 A 删除，换入 C | 共用服务和 `vda` 实例换了进程，读到 C。B 原进程仍读到 B |
+
+`REQUEST` 取自 udev 数据库，`PRIMARY` 取自主设备单元，`PATH` 由只查询 sysfs 的短任务写出，可以[比较三个实例参数](../problems/linux-driver-no-dev-node.md#模板里的-i-和-i-能直接当路径吗)。`UNIT` 中 `ordered=1` 表示 `After` 列表包含绑定的设备单元。每个阶段按控制程序请求顺序输出，不据此判断并发调度顺序。失败时保留完整串口日志，核对最后一项完成的操作。
+
+回放只检查记录。仓库摘录保留启动标记、内核版本和 `MANAGER` 至 `END systemd` 的串口输出。实际运行仅在无网卡的客体内插拔虚拟盘，未验证实板、挂载文件系统、并发写入或同时到达的插入事件。不要拔出业务盘做实验。
 
 ## ARM64 设备树与 GPIO 按键实验
 

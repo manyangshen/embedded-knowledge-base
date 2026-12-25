@@ -24,6 +24,8 @@
 
 想让服务随设备启停，做 [QEMU 服务自动启停实验](buildroot-qemu-linux.md#qemu-服务自动启停实验)。两个服务最后都在运行，哪个读到了第二次接入的数据？
 
+两块盘同时在位时，做 [QEMU 双盘实验](buildroot-qemu-linux.md#qemu-双盘实验)。拔掉第一块再换入另一块，怎样确认留下的那块盘仍由原进程读取？
+
 想排查设备树绑定，试试 [ARM64 按键实验](buildroot-qemu-linux.md#arm64-设备树与-gpio-按键实验)。先猜一猜，为什么改错 compatible 以后仍能绑定？再用[五组实际观测](../problems/linux-driver-no-dev-node.md#deferred-probe-pending-与设备树匹配)核对。
 
 想从源码构建系统，进入 [Buildroot 配置与依赖检查](buildroot-qemu-linux.md#buildroot-配置与依赖检查)。可用[外部工具链构建镜像](buildroot-qemu-linux.md#用外部工具链构建-buildroot-镜像)，在 QEMU 串口登录后再[故意改错根盘或控制台](buildroot-qemu-linux.md#用同一对镜像复现四种启动结果)。

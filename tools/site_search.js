@@ -1,6 +1,11 @@
 // Each result points to one real heading in the rendered page.
 function normalize(value) {
-  return value.normalize('NFKC').toLowerCase().trim();
+  const text = value.normalize('NFKC').trim();
+  if (!/[%@]|\.device/i.test(text)) return text.toLowerCase();
+  // 单字母说明符区分大小写，例如 systemd 的 %I 和 %i。
+  const tokens = /((?<![a-z0-9_.@-])[a-z0-9_.-]+(?:@[a-z0-9_%.-]*\.service|\.device)(?![a-z0-9_.@-])|%[a-z](?![a-z0-9_]))/i;
+  return text.split(tokens)
+    .map((part, index) => index % 2 ? part : part.toLowerCase()).join('');
 }
 
 function termsFor(query) {
@@ -19,6 +24,12 @@ function termsFor(query) {
       return exact;
     }
     const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (/^%[a-zA-Z]$/.test(word)) {
+      return new RegExp('(?<!%)' + escaped + '(?![a-zA-Z0-9_])');
+    }
+    if (word.endsWith('.device') || (word.includes('@') && word.endsWith('.service'))) {
+      return new RegExp('(?<![A-Za-z0-9_.@-])' + escaped + '(?![A-Za-z0-9_.@-])');
+    }
     // 整项赋值须保留值的右边界，MainPID=0 不应命中 MainPID=01。
     if (/^[a-z][a-z0-9_]+=[a-z0-9_]+$/.test(word)) {
       return new RegExp('(?<![a-z0-9_])' + escaped + '(?![a-z0-9_/+-]|\\.[a-z0-9_])');
