@@ -98,6 +98,7 @@ def main():
              f"实际运行时间：{datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S UTC}。", "",
              "方法：每条原句单独作为 `search` 的查询参数，取前 5 条；答案配置与题集分离，检索参数不含答案配置。新增 CLI 三题分别检查所有结果摘录、否定约束下首位及后缀查询首位；原有 30 题按前五条中最佳匹配判定：文档 ID 和该配置的全部小节关键词匹配为正确小节；只有可接受文档 ID 为命中文章但错小节；否则未命中。结果反映检索输出，不代表人工已经验证答案或故障原因。", "", "未命中表示未命中配置中的答案，并不表示知识库没有相关内容。原九题按阶段8/9三个问题组的前三条统计，其余为阶段9新增题；DMA 和 RTOS 组各前三条为阶段10子集，其后新增题单独统计；阶段12原有六题单独统计；Linux 组第四题为阶段13修复问法。阶段13两组为新增子集；全部旧回归包括旧23题及修复问法。", ""]
     counts = Counter()
+    first_hits = 0
     exploratory_counts = Counter()
     cli_counts = Counter()
     cli_by_group = Counter()
@@ -149,6 +150,8 @@ def main():
                           *([] if results else ["无返回小节。"]), ""]
                 continue
             counts[category] += 1
+            if judge(results[:1], accepted)[0] == "正确小节":
+                first_hits += 1
             if group == "NET-01 离线缓存恢复不补发":
                 net01_counts[category] += 1
             elif group == "Zephyr STM32 UART DMA 迁移案例":
@@ -182,6 +185,7 @@ def main():
     def distribution(label, counter):
         return f"{label}：正确小节 {counter['正确小节']} 题；命中文章但错小节 {counter['命中文章但错小节']} 题；未命中 {counter['未命中']} 题。"
     summaries = [distribution('承诺路线（失败计入门槛）', counts),
+                 f"承诺路线首条命中正确小节 {first_hits}/{sum(counts.values())}（仅报告，前五条验收门槛不变）。",
                  distribution('探索性路线（不计入门槛）', exploratory_counts),
                  f"新增 CLI 三类：通过 {cli_counts['通过']} 题；失败 {cli_counts['失败']} 题。" + '；'.join(f'{name} {result}' for name, result in cli_by_group.items()) + '。',
                  distribution('NET-01 案例', net01_counts), distribution('本批迁移案例', batch2_counts), distribution('阶段13新增子集', stage13_counts), distribution('全部旧回归（含阶段13修复问法）', old_counts), distribution('旧23题', prior_counts), distribution('阶段13修复问法', repair_counts), distribution('阶段12子集', stage12_counts), distribution('阶段8/9子集', stage89_counts), distribution('原九题', original_counts), distribution('阶段9新增题', added_counts), distribution('阶段10子集', stage10_counts), distribution('阶段10组后续新增题', stage11_counts)]

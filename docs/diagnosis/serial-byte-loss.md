@@ -3,7 +3,7 @@ id: ekb-fault-000001
 title: 串口偶尔丢字节诊断路径
 entity_type: fault
 content_form: 操作指南
-aliases: ["UART 偶发丢字节"]
+aliases: ["UART 偶发丢字节", "串口丢字节"]
 keywords: ["UART", "丢字节", "FIFO", "DMA", "RS485"]
 domain: ["嵌入式开发", "通信协议"]
 lifecycle: ["调试", "验证", "维护"]
@@ -16,7 +16,7 @@ sources:
   - {location: "02-进阶知识/中断与DMA详解.md", note: "中断、DMA 和缓冲区背景"}
 verification_level: simulated
 verification: {status: 待复核, basis: "合成输入的串口演示及核对见 eval/troubleshoot-skill-eval-2026-12-02.md；未进行实际故障或目标板修复回归，独立评审待完成"}
-updated: "2026-12-02"
+updated: "2026-12-24"
 relations: [{"type": "used_by", "target": "ekb-workflow-000003", "evidence": "workflows/field-intermittent-fault.md#条件分支：该流程或任务明确引用本实体"}]
 ---
 # 串口偶尔丢字节诊断路径
@@ -24,6 +24,8 @@ relations: [{"type": "used_by", "target": "ekb-workflow-000003", "evidence": "wo
 ## 现象与影响
 
 发送端序号连续而接收记录缺字节或帧；可导致解析错位或命令丢失。先确认是线路上未发送、接收硬件未接收，还是软件丢弃；仅凭终端显示不能确定位置。
+
+有同一窗口的计数时，先试[第 43 帧丢在哪里](../problems/uart-layer-loss.md#uart-的-ore-和队列满怎么区分)。
 
 ## 缺什么信息
 

@@ -1,0 +1,46 @@
+RUN fdseq=before-open
+GUEST kernel=6.12.107+deb13-cloud-amd64
+DISK vda dev=254:0 seq=1 serial=LAB-A
+FD guard dev=254:0 expected=1 actual=1 profile=LAB-A
+READ offset=0 bytes=2
+RECHECK actual=1
+APPLY data=A3 gain=2 result=6
+ARM fd=closed
+READY remove
+REMOVED sys=none node=none
+READY reinsert
+DISK vda dev=254:0 seq=2 serial=LAB-B
+FD control dev=254:0 expected=1 actual=2 profile=LAB-A
+READ offset=0 bytes=2
+CONTROL data=B3 gain=2 result=6
+RETRY fd=/dev/vda
+FD guard dev=254:0 expected=1 actual=2 profile=LAB-A
+REJECT reason=changed applied=0
+RESULT rc=2
+FD guard dev=254:0 expected=2 actual=2 profile=LAB-B
+READ offset=0 bytes=2
+RECHECK actual=2
+APPLY data=B3 gain=5 result=15
+END fdseq
+RUN fdseq=after-open
+GUEST kernel=6.12.107+deb13-cloud-amd64
+DISK vda dev=254:0 seq=1 serial=LAB-A
+FD guard dev=254:0 expected=1 actual=1 profile=LAB-A
+READ offset=0 bytes=2
+RECHECK actual=1
+APPLY data=A3 gain=2 result=6
+ARM fd=/dev/vda
+READY remove
+REMOVED sys=none node=none
+READY reinsert
+DISK vdb dev=254:16 seq=2 serial=LAB-B
+RETRY fd=/dev/vda (deleted)
+FD guard dev=254:0 expected=1 actual=1 profile=LAB-A
+READ offset=0 bytes=0
+REJECT reason=short applied=0
+RESULT rc=2
+FD guard dev=254:16 expected=2 actual=2 profile=LAB-B
+READ offset=0 bytes=2
+RECHECK actual=2
+APPLY data=B3 gain=5 result=15
+END fdseq

@@ -1,0 +1,42 @@
+RUN disk=on
+GUEST kernel=6.12.107+deb13-cloud-amd64
+OBS loaded bus=virtio0 module=1 driver=virtio_blk sys=254:0 fs=devtmpfs node=254:0
+TOOLS udev=257 setpriv=2.41.5
+Starting systemd-udevd version 257.13-1~deb13u1
+RULE mismatch last=add seq=694 uid=0 gid=0 mode=600 link=none
+APP mismatch pid=156 uid=1100 gid=1100 groups=1100 1900
+dd: can't open '/dev/vda': Permission denied
+READ rc=1 byte=
+RULE reload last=add seq=694 uid=0 gid=0 mode=600 link=none
+RULE change last=change seq=695 uid=0 gid=0 mode=600 link=none
+APP change pid=171 uid=1100 gid=1100 groups=1100 1900
+dd: can't open '/dev/vda': Permission denied
+READ rc=1 byte=
+RULE add last=add seq=696 uid=0 gid=1900 mode=640 link=vda
+APP matched pid=181 uid=1100 gid=1100 groups=1100 1900
+READ rc=0 byte=Q
+DIR restricted uid=0 mode=700
+ACCOUNT before groups=1100
+APP old pid=191 uid=1100 gid=1100 groups=1100
+dd: can't open '/dev/vda': Permission denied
+READ rc=1 byte=
+ACCOUNT after groups=1100 1900
+APP retained pid=191 uid=1100 gid=1100 groups=1100
+dd: can't open '/dev/vda': Permission denied
+READ rc=1 byte=
+APP fresh pid=204 uid=1100 gid=1100 groups=1100 1900
+READ rc=0 byte=Q
+/probe: line 10: /restricted/busybox: Permission denied
+EXEC rc=126
+VIEW ro ns=mnt:[4026532132] opts=ro,relatime dev=254:0 uid=0 gid=1900 mode=640
+APP ro pid=214 uid=1100 gid=1100 groups=1100 1900
+READ rc=0 byte=Q
+VIEW nodev ns=mnt:[4026532132] opts=ro,nodev,relatime dev=254:0 uid=0 gid=1900 mode=640
+APP nodev pid=225 uid=1100 gid=1100 groups=1100 1900
+dd: can't open '/dev/vda': Permission denied
+READ rc=1 byte=
+VIEW parent ns=mnt:[4026531841] opts=rw,relatime dev=254:0 uid=0 gid=1900 mode=640
+APP parent pid=235 uid=1100 gid=1100 groups=1100 1900
+READ rc=0 byte=Q
+END access
+[    4.321565] reboot: Power down

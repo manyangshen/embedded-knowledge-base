@@ -1,0 +1,106 @@
+RUN identity=ab
+GUEST kernel=6.12.107+deb13-cloud-amd64
+TOOLS udev=257 setpriv=2.41.5
+READY add helper=udev
+READY second
+APP uid=1100 groups=1100 1900
+DISK vda dev=254:0 seq=1 action=add serial=LAB-A id=LAB-A link=/dev/vda devlinks=/dev/disk/by-id/virtio-LAB-A
+CONTROL vda data=A3 slot=LAB-A gain=2 result=6
+DISK vdb dev=254:16 seq=2 action=add serial=LAB-B id=LAB-B link=/dev/vdb devlinks=/dev/disk/by-id/virtio-LAB-B
+CONTROL vdb data=B3 slot=LAB-B gain=5 result=15
+APPLY vda profile=LAB-A gain=2 result=6
+APPLY vdb profile=LAB-B gain=5 result=15
+RESULT rc=0
+END identity
+RUN identity=ba
+GUEST kernel=6.12.107+deb13-cloud-amd64
+TOOLS udev=257 setpriv=2.41.5
+READY add helper=udev
+READY second
+APP uid=1100 groups=1100 1900
+DISK vda dev=254:0 seq=1 action=add serial=LAB-B id=LAB-B link=/dev/vda devlinks=/dev/disk/by-id/virtio-LAB-B
+CONTROL vda data=B3 slot=LAB-A gain=2 result=6
+DISK vdb dev=254:16 seq=2 action=add serial=LAB-A id=LAB-A link=/dev/vdb devlinks=/dev/disk/by-id/virtio-LAB-A
+CONTROL vdb data=A3 slot=LAB-B gain=5 result=15
+APPLY vda profile=LAB-B gain=5 result=15
+APPLY vdb profile=LAB-A gain=2 result=6
+RESULT rc=0
+END identity
+RUN identity=duplicate
+GUEST kernel=6.12.107+deb13-cloud-amd64
+TOOLS udev=257 setpriv=2.41.5
+READY add helper=udev
+READY second
+APP uid=1100 groups=1100 1900
+DISK vda dev=254:0 seq=1 action=add serial=LAB-A id=LAB-A link=/dev/vdb devlinks=/dev/disk/by-id/virtio-LAB-A
+CONTROL vda data=A3 slot=LAB-A gain=2 result=6
+DISK vdb dev=254:16 seq=2 action=add serial=LAB-A id=LAB-A link=/dev/vdb devlinks=/dev/disk/by-id/virtio-LAB-A
+CONTROL vdb data=B3 slot=LAB-B gain=5 result=15
+REJECT reason=duplicate applied=0
+RESULT rc=2
+END identity
+RUN identity=missing
+GUEST kernel=6.12.107+deb13-cloud-amd64
+TOOLS udev=257 setpriv=2.41.5
+READY add helper=udev
+READY second
+APP uid=1100 groups=1100 1900
+DISK vda dev=254:0 seq=1 action=add serial=LAB-A id=LAB-A link=/dev/vda devlinks=/dev/disk/by-id/virtio-LAB-A
+CONTROL vda data=A3 slot=LAB-A gain=2 result=6
+DISK vdb dev=254:16 seq=2 action=add serial=none id=none link=none devlinks=none
+CONTROL vdb data=B3 slot=LAB-B gain=5 result=15
+REJECT reason=missing applied=0
+RESULT rc=2
+END identity
+RUN identity=unknown
+GUEST kernel=6.12.107+deb13-cloud-amd64
+TOOLS udev=257 setpriv=2.41.5
+READY add helper=udev
+READY second
+APP uid=1100 groups=1100 1900
+DISK vda dev=254:0 seq=1 action=add serial=LAB-A id=LAB-A link=/dev/vda devlinks=/dev/disk/by-id/virtio-LAB-A
+CONTROL vda data=A3 slot=LAB-A gain=2 result=6
+DISK vdb dev=254:16 seq=2 action=add serial=LAB-X id=LAB-X link=/dev/vdb devlinks=/dev/disk/by-id/virtio-LAB-X
+CONTROL vdb data=B3 slot=LAB-B gain=5 result=15
+REJECT reason=unknown applied=0
+RESULT rc=2
+END identity
+RUN identity=swapped
+GUEST kernel=6.12.107+deb13-cloud-amd64
+TOOLS udev=257 setpriv=2.41.5
+READY add helper=udev
+READY second
+APP uid=1100 groups=1100 1900
+DISK vda dev=254:0 seq=1 action=add serial=LAB-B id=LAB-B link=/dev/vda devlinks=/dev/disk/by-id/virtio-LAB-B
+CONTROL vda data=A3 slot=LAB-A gain=2 result=6
+DISK vdb dev=254:16 seq=2 action=add serial=LAB-A id=LAB-A link=/dev/vdb devlinks=/dev/disk/by-id/virtio-LAB-A
+CONTROL vdb data=B3 slot=LAB-B gain=5 result=15
+REJECT reason=marker applied=0
+RESULT rc=2
+END identity
+RUN identity=property
+GUEST kernel=6.12.107+deb13-cloud-amd64
+TOOLS udev=257 setpriv=2.41.5
+READY add helper=udev
+READY second
+APP uid=1100 groups=1100 1900
+DISK vda dev=254:0 seq=1 action=add serial=LAB-A id=LAB-A link=/dev/vda devlinks=/dev/disk/by-id/virtio-LAB-A
+CONTROL vda data=A3 slot=LAB-A gain=2 result=6
+DISK vdb dev=254:16 seq=2 action=add serial=LAB-B id=LAB-X link=none devlinks=/dev/disk/by-id/virtio-LAB-B
+CONTROL vdb data=B3 slot=LAB-B gain=5 result=15
+REJECT reason=property applied=0
+RESULT rc=2
+END identity
+RUN identity=noalias
+GUEST kernel=6.12.107+deb13-cloud-amd64
+TOOLS udev=257 setpriv=2.41.5
+READY add helper=udev
+READY second
+APP uid=1100 groups=1100 1900
+DISK vda dev=254:0 seq=1 action=add serial=LAB-A id=LAB-A link=/dev/vda devlinks=/dev/disk/by-id/virtio-LAB-A
+CONTROL vda data=A3 slot=LAB-A gain=2 result=6
+DISK vdb dev=254:16 seq=2 action=add serial=LAB-B id=LAB-B link=none devlinks=none
+CONTROL vdb data=B3 slot=LAB-B gain=5 result=15
+REJECT reason=link applied=0
+RESULT rc=2
+END identity

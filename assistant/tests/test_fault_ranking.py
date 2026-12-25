@@ -3,10 +3,60 @@ import io
 from pathlib import Path
 import unittest
 
-from assistant.assistant import branch_matches, index, query_terms, search
+from assistant.assistant import branch_matches, index, query_terms, search, sections
 
 
 class FaultRankingTests(unittest.TestCase):
+    def test_link_anchor_does_not_compete_with_its_target(self):
+        question = '外设拔出后收不到新数据'
+        source = f'## 使用方法\n请先进入[下一节](guide.md#{question})查看具体的操作方法。'
+        docs = [(Path('a.md'), {}, '演示', sections(source)),
+                (Path('b.md'), {}, '诊断', sections(f'## {question}\n核对驱动的当前状态及事件记录。'))]
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            search(question, 1, docs)
+        self.assertIn(f' / {question} / b.md', output.getvalue())
+        self.assertIn('[下一节](guide.md)', docs[0][3][0][1])
+        sample = '`[示例](guide.md#标题)`\n```text\n[示例](guide.md#标题)\n```'
+        self.assertEqual(sections(sample)[0][1], sample)
+
+    def test_complete_chinese_fault_clause_overrides_partial_branch_match(self):
+        question = '拔出后没有停止采集'
+        heading = '节点已消失，' + question
+        for candidate, body, expected in [
+            (heading, '拔出后检查服务进程和设备的最后一次采集记录。', heading),
+            (heading + '的原因还没查清', '拔出后检查服务进程和设备的最后一次采集记录。', '分支判据'),
+            (heading, '此处仅提供其他常见问题的导航。', '分支判据'),
+        ]:
+            docs = [(Path('docs/problems/device.md'), {}, '设备检查', [
+                ('分支判据', '先核对设备拔出后是否还在工作，查看采集记录。'),
+                (candidate, body)])]
+            output = io.StringIO()
+            with self.subTest(candidate=candidate, body=body), contextlib.redirect_stdout(output):
+                search(question, 1, docs)
+                self.assertIn(f' / {expected} / ', output.getvalue())
+
+    def test_exact_clause_beats_cross_page_synonyms_only_with_body_evidence(self):
+        question = '交换通道后读错配置'
+        other = (Path('docs/problems/bus.md'), {'keywords': ['读错', '读回错误', '数据错误']},
+                 '总线读错', [('分支判据', '读错和数据错误都要检查总线波形与应答。')])
+        for body, expected in [
+            ('交换通道前后分别记录通道、设备身份和所选增益。', 'channel.md'),
+            ('这里只有一个导航入口，详情请看其他章节。', 'bus.md'),
+        ]:
+            docs = [other, (Path('channel.md'), {}, '通道编号', [(question + '，先看哪项', body)])]
+            output = io.StringIO()
+            with self.subTest(body=body), contextlib.redirect_stdout(output):
+                search(question, 1, docs)
+                self.assertIn(expected, output.getvalue())
+
+    def test_fragment_only_link_keeps_readable_text_in_excerpt(self):
+        source = '## 简介\n查阅[当前设备的观察步骤](#观察步骤)，记录事件的开始和结束时间。'
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            search('当前设备', 1, [(Path('a.md'), {}, '演示', sections(source))])
+        self.assertIn('查阅当前设备的观察步骤，', output.getvalue())
+
     def test_branch_requires_two_independent_clues(self):
         query = '总线空闲时SCL拉低不释放，复位从机后恢复'
         _, terms, expanded, _ = query_terms(query, [])

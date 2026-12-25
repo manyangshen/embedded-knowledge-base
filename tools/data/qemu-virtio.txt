@@ -1,0 +1,14 @@
+RUN disk=off
+GUEST kernel=6.12.107+deb13-cloud-amd64
+OBS initial bus=none module=0 driver=none sys=none fs=none node=none
+OBS loaded bus=none module=1 driver=none sys=none fs=none node=none
+OBS mounted bus=none module=1 driver=none sys=none fs=devtmpfs node=none
+END virtio
+[    3.413430] reboot: Power down
+RUN disk=on
+GUEST kernel=6.12.107+deb13-cloud-amd64
+OBS initial bus=virtio0 module=0 driver=none sys=none fs=none node=none
+OBS loaded bus=virtio0 module=1 driver=virtio_blk sys=254:0 fs=none node=none
+OBS mounted bus=virtio0 module=1 driver=virtio_blk sys=254:0 fs=devtmpfs node=254:0
+END virtio
+[    3.561916] reboot: Power down
