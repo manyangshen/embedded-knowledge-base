@@ -1,12 +1,14 @@
 """Check real QEMU traces and negative controls, without requiring QEMU in CI."""
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 
-from tools import qemu_disk_identity, qemu_systemd_access, qemu_systemd_lifecycle, qemu_systemd_multi, qemu_udev_access
+from tools import (qemu_disk_identity, qemu_fdseq, qemu_systemd_access,
+                   qemu_systemd_lifecycle, qemu_systemd_multi, qemu_udev_access)
 from tools.qemu_virtio_lab import verify, verify_hotplug
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -308,8 +310,8 @@ class ReplugTests(unittest.TestCase):
 
 
 class DownloadTests(unittest.TestCase):
-    def test_replay_from_three_downloaded_scripts_without_qemu(self):
-        for mode in ('lifecycle', 'multi', 'identity'):
+    def test_replay_from_downloaded_scripts_without_qemu(self):
+        for mode in ('lifecycle', 'multi', 'identity', 'fdseq'):
             with self.subTest(mode=mode):
                 self.check_download(mode)
 
@@ -317,19 +319,21 @@ class DownloadTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             script = Path(tmp) / 'qemu_virtio_lab.py'
             script.write_bytes((ROOT / 'tools' / script.name).read_bytes())
-            stem = 'disk_identity' if mode == 'identity' else f'systemd_{mode}'
-            base = 'udev' if mode == 'identity' else 'systemd'
+            stem, deps = {
+                'identity': ('disk_identity', ['qemu_udev_access.py']),
+                'fdseq': ('fdseq', []),
+            }.get(mode, (f'systemd_{mode}', ['qemu_systemd_access.py']))
             trace = ROOT / 'tools/data' / ('qemu-' + stem.replace('_', '-') + '.txt')
             command = [sys.executable, str(script), f'--{mode}', '--replay', str(trace),
                        '--qemu', 'no-such-qemu']
-            for module in (f'qemu_{stem}.py', f'qemu_{base}_access.py'):
+            for module in [f'qemu_{stem}.py', *deps]:
                 result = subprocess.run(command, cwd=tmp, text=True, capture_output=True)
                 self.assertEqual(result.returncode, 1)
                 self.assertIn('同版本的 ' + module, result.stderr)
                 (Path(tmp) / module).write_bytes((ROOT / 'tools' / module).read_bytes())
             result = subprocess.run(command, cwd=tmp, text=True, capture_output=True, check=True)
             self.assertIn('未启动虚拟机', result.stderr)
-            for other in ('--replug', '--systemd', '--udev', '--hotplug', '--lifecycle', '--multi', '--identity'):
+            for other in ('--replug', '--systemd', '--udev', '--hotplug', '--lifecycle', '--multi', '--identity', '--fdseq'):
                 if other == f'--{mode}':
                     continue
                 result = subprocess.run(command + [other], cwd=tmp, capture_output=True)
@@ -509,3 +513,60 @@ class DiskIdentityTests(unittest.TestCase):
         self.assertIn(correct, after)
         with self.assertRaisesRegex(ValueError, 'ba 组预期 APPLY vda'):
             qemu_disk_identity.verify(before + marker + after.replace(correct, wrong, 1))
+
+
+class FdSequenceTests(unittest.TestCase):
+    log = (ROOT / 'tools/data/qemu-fdseq.txt').read_text(encoding='utf-8')
+
+    def test_numbers_only_correlate_within_each_boot(self):
+        first, marker, second = self.log.partition('RUN fdseq=after-open')
+        # Values can exceed UINT32_MAX and need not be consecutive.
+        changed = re.sub(r'(seq|expected|actual)=([12])\b',
+                         lambda m: f'{m[1]}={2**40 + int(m[2])*8}', first)
+        qemu_fdseq.verify(changed.replace('254:', '253:') + marker + second)
+
+    def test_every_observation_is_required_once(self):
+        rows = self.log.splitlines(keepends=True)
+        for i, row in enumerate(rows):
+            for copies in (0, 2):
+                with self.subTest(i=i, copies=copies), self.assertRaises(ValueError):
+                    qemu_fdseq.verify(''.join(rows[:i] + [row] * copies + rows[i+1:]))
+        for bad in (self.log + 'Kernel panic', self.log + self.log, DiskIdentityTests.log):
+            with self.assertRaises(ValueError):
+                qemu_fdseq.verify(bad)
+
+    def test_reject_misleading_success_or_wrong_failure(self):
+        for old, new in [
+            ('expected=1 actual=2', 'expected=1 actual=1'),
+            ('RECHECK actual=2', 'RECHECK actual=1'),
+            ('CONTROL data=B3', 'CONTROL data=A3'),
+            ('REJECT reason=changed', 'READ offset=0 bytes=2\nREJECT reason=changed'),
+            ('REJECT reason=short', 'REJECT reason=changed'),
+            ('bytes=0', 'bytes=2'),
+            ('offset=0 bytes=0', 'offset=2 bytes=0'),
+            ('RESULT rc=2', 'RESULT rc=0'),
+            ('RETRY fd=/dev/vda (deleted)', 'RETRY fd=/dev/vdb'),
+            ('APPLY data=B3 gain=5 result=15', 'APPLY data=B3 gain=2 result=6'),
+        ]:
+            self.assertIn(old, self.log)
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                qemu_fdseq.verify(self.log.replace(old, new, 1))
+        for bad in (self.log.replace('254:16', '254:0'),
+                    re.sub(r'(seq|expected|actual)=2\b', r'\g<1>=1', self.log)):
+            with self.assertRaises(ValueError):
+                qemu_fdseq.verify(bad)
+
+    @unittest.skipUnless(sys.platform == 'linux' and shutil.which('gcc'), '需要 Linux 和 gcc')
+    def test_regular_file_is_not_a_disk_even_with_the_right_marker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = Path(tmp) / 'fdseq'
+            subprocess.run(['gcc', '-std=c11', '-Wall', '-Wextra', '-Werror',
+                            str(ROOT / 'tools/qemu_fdseq.c'), '-o', str(binary)], check=True)
+            data = Path(tmp) / 'ordinary'
+            data.write_bytes(b'A3')
+            with data.open('rb') as source:
+                run = subprocess.run([str(binary), 'guard', '1', 'LAB-A'],
+                                     stdin=source, text=True, capture_output=True)
+                self.assertEqual(source.tell(), 0)
+            self.assertEqual(run.returncode, 2)
+            self.assertEqual(run.stdout, 'REJECT reason=type applied=0\n')

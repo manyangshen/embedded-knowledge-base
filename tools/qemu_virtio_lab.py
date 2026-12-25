@@ -174,7 +174,8 @@ def access_lab(args):
     """Keep the original boot and hotplug labs usable as a standalone script."""
     modules = {'udev': 'qemu_udev_access', 'systemd': 'qemu_systemd_access',
                'replug': 'qemu_systemd_access', 'lifecycle': 'qemu_systemd_lifecycle',
-               'multi': 'qemu_systemd_multi', 'identity': 'qemu_disk_identity'}
+               'multi': 'qemu_systemd_multi', 'identity': 'qemu_disk_identity',
+               'fdseq': 'qemu_fdseq'}
     flag = next((name for name in modules if getattr(args, name)), None)
     if not flag:
         return None
@@ -229,7 +230,7 @@ def stage_tools(root, host_files):
     return sorted(paths)
 
 
-def build_initramfs(root, busybox, module, init=INIT, *, host_files=()):
+def build_initramfs(root, busybox, module, init=INIT, *, host_files=(), fdseq=False):
     for dirname in ('bin', 'sys', 'dev', 'proc'):
         (root / dirname).mkdir()
     shutil.copyfile(busybox, root / 'bin/busybox')
@@ -240,6 +241,14 @@ def build_initramfs(root, busybox, module, init=INIT, *, host_files=()):
     with opener(module, 'rb') as src, (root / 'virtio_blk.ko').open('wb') as out:
         shutil.copyfileobj(src, out)
     files = b'bin\nbin/busybox\nsys\ndev\nproc\ninit\nvirtio_blk.ko\n'
+    if fdseq:
+        source = Path(__file__).with_name('qemu_fdseq.c')
+        if not source.is_file():
+            raise ValueError('请将同版本的 qemu_fdseq.c 放在本脚本旁')
+        subprocess.run(['gcc', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-static',
+                        str(source), '-o', str(root / 'fdseq')], check=True)
+        (root / 'fdseq').chmod(0o755)
+        files += b'fdseq\n'
     if host_files:
         files += b''.join(str(p).encode() + b'\n' for p in stage_tools(root, host_files))
     with (root / 'root.cpio').open('wb') as archive:
@@ -304,6 +313,7 @@ def verify_hotplug(log):
 
 
 REPLUG_MODES = ('release', 'hold')
+FDSEQ_MODES = ('before-open', 'after-open')
 
 
 def hotplug_run(base, root, mode, *, pair=None):
@@ -315,7 +325,7 @@ def hotplug_run(base, root, mode, *, pair=None):
                   '-blockdev', 'driver=raw,node-name=labdisk,file.driver=file,'
                                'file.filename=disk.img,read-only=on']
     device = dict(driver='virtio-blk-pci', drive='labdisk')
-    if pair is not None or mode == 'multi':
+    if pair is not None or mode == 'multi' or mode in FDSEQ_MODES:
         cmd += ['-blockdev', 'driver=raw,node-name=second,file.driver=file,'
                              'file.filename=second.img,read-only=on']
     if pair is not None:
@@ -333,6 +343,10 @@ def hotplug_run(base, root, mode, *, pair=None):
                  ('READY second', 'device_add', dict(device, id='second', drive='second', serial='LAB-B')),
                  ('READY remove', 'device_del', dict(id='first')),
                  ('READY reinsert', 'device_add', dict(device, id='third', drive='third', serial='LAB-C'))]
+    elif mode in FDSEQ_MODES:
+        cmd += ['-device', 'virtio-blk-pci,drive=labdisk,id=first,serial=LAB-A']
+        steps = [('READY remove', 'device_del', dict(id='first')),
+                 ('READY reinsert', 'device_add', dict(device, id='second', drive='second', serial='LAB-B'))]
     elif mode in REPLUG_MODES:
         # Same read-only backend and synthetic serial on both attachments.
         cmd += ['-device', 'virtio-blk-pci,drive=labdisk,id=first,serial=LAB-Q']
@@ -391,11 +405,11 @@ def boot(args, access):
         if access:
             init = INIT_COMMON + (access.REPLUG_INIT if args.replug else access.INIT)
         build_initramfs(root, args.busybox, args.module, init,
-                        host_files=access.HOST_FILES if access else ())
+                        host_files=access.HOST_FILES if access else (), fdseq=args.fdseq)
         images = [('disk', b'Q' if access else b'')]
         if args.multi:
             images = [('disk', b'A'), ('second', b'B'), ('third', b'C')]
-        if args.identity:
+        if args.identity or args.fdseq:
             images = [('disk', b'A3'), ('second', b'B3')]
         for name, content in images:
             with (root / f'{name}.img').open('wb') as disk:
@@ -415,8 +429,12 @@ def boot(args, access):
             marker = f'RUN {mode}\n'
             print(marker, end='', flush=True)
             return marker + hotplug_run(base, root, mode)
-        if args.hotplug or args.replug:
-            name, modes = ('replug', REPLUG_MODES) if args.replug else ('hotplug', HOTPLUG_MODES)
+        if args.hotplug or args.replug or args.fdseq:
+            name, modes = ('hotplug', HOTPLUG_MODES)
+            if args.replug:
+                name, modes = 'replug', REPLUG_MODES
+            if args.fdseq:
+                name, modes = 'fdseq', FDSEQ_MODES
             for mode in modes:
                 marker = f'RUN {name}={mode}\n'
                 print(marker, end='', flush=True)
@@ -456,6 +474,7 @@ def main():
     lab.add_argument('--lifecycle', action='store_true', help='用 udev 设备事件验证 systemd 服务自动启停和读回')
     lab.add_argument('--multi', action='store_true', help='对照两块虚拟盘共用服务和按设备实例化时的实际读回')
     lab.add_argument('--identity', action='store_true', help='交换两块虚拟盘的接入顺序，对照盘名、序列号和应用配置')
+    lab.add_argument('--fdseq', action='store_true', help='对照打开节点前后换盘，验证描述符序列号和完整读回')
     args = parser.parse_args()
     if args.kernel and not (args.module and args.busybox):
         parser.error('--kernel 需要同时指定 --module 和 --busybox')
@@ -468,7 +487,8 @@ def main():
             label = '记录核对通过（未启动虚拟机）'
         else:
             log = boot(args, access)
-            label = ('QEMU 设备身份实验通过' if args.identity else
+            label = ('QEMU 换盘实验通过' if args.fdseq else
+                     'QEMU 设备身份实验通过' if args.identity else
                      'QEMU 双盘实验通过' if args.multi else
                      'QEMU 自动启停实验通过' if args.lifecycle else
                      'QEMU 权限实验通过' if access else
