@@ -173,13 +173,14 @@ def verify(log):
 def access_lab(args):
     """Keep the original boot and hotplug labs usable as a standalone script."""
     modules = {'udev': 'qemu_udev_access', 'systemd': 'qemu_systemd_access',
-               'replug': 'qemu_systemd_access', 'lifecycle': 'qemu_systemd_lifecycle'}
+               'replug': 'qemu_systemd_access', 'lifecycle': 'qemu_systemd_lifecycle',
+               'multi': 'qemu_systemd_multi'}
     flag = next((name for name in modules if getattr(args, name)), None)
     if not flag:
         return None
     module = modules[flag]
     required = [module]
-    if args.lifecycle:
+    if args.lifecycle or args.multi:
         required.append('qemu_systemd_access')
     for name in required:
         if not Path(__file__).with_name(name + '.py').is_file():
@@ -312,7 +313,16 @@ def hotplug_run(base, root, mode):
                   '-blockdev', 'driver=raw,node-name=labdisk,file.driver=file,'
                                'file.filename=disk.img,read-only=on']
     device = dict(driver='virtio-blk-pci', drive='labdisk')
-    if mode in REPLUG_MODES:
+    if mode == 'multi':
+        # A and B coexist. Replace A with a different disk C after confirmed removal.
+        for name in ('second', 'third'):
+            cmd += ['-blockdev', f'driver=raw,node-name={name},file.driver=file,'
+                    f'file.filename={name}.img,read-only=on']
+        steps = [('READY add helper=', 'device_add', dict(device, id='first', serial='LAB-A')),
+                 ('READY second', 'device_add', dict(device, id='second', drive='second', serial='LAB-B')),
+                 ('READY remove', 'device_del', dict(id='first')),
+                 ('READY reinsert', 'device_add', dict(device, id='third', drive='third', serial='LAB-C'))]
+    elif mode in REPLUG_MODES:
         # Same read-only backend and synthetic serial on both attachments.
         cmd += ['-device', 'virtio-blk-pci,drive=labdisk,id=first,serial=LAB-Q']
         device['serial'] = 'LAB-Q'
@@ -371,17 +381,21 @@ def boot(args, access):
             init = INIT_COMMON + (access.REPLUG_INIT if args.replug else access.INIT)
         build_initramfs(root, args.busybox, args.module, init,
                         host_files=access.HOST_FILES if access else ())
-        with (root / 'disk.img').open('wb') as disk:
-            if access:
-                disk.write(b'Q')
-            disk.truncate(1024 * 1024)
+        images = [('disk', b'Q' if access else b'')]
+        if args.multi:
+            images = [('disk', b'A'), ('second', b'B'), ('third', b'C')]
+        for name, content in images:
+            with (root / f'{name}.img').open('wb') as disk:
+                disk.write(content)
+                disk.truncate(1024 * 1024)
         base = [args.qemu, '-machine', 'pc', '-accel', 'tcg', '-m', '384M', '-nodefaults',
                 '-display', 'none', '-nic', 'none', '-no-reboot',
                 '-kernel', str(args.kernel.resolve()), '-initrd', 'root.cpio']
-        if args.lifecycle:
-            marker = 'RUN lifecycle\n'
+        if args.lifecycle or args.multi:
+            mode = 'multi' if args.multi else 'lifecycle'
+            marker = f'RUN {mode}\n'
             print(marker, end='', flush=True)
-            return marker + hotplug_run(base, root, 'lifecycle')
+            return marker + hotplug_run(base, root, mode)
         if args.hotplug or args.replug:
             name, modes = ('replug', REPLUG_MODES) if args.replug else ('hotplug', HOTPLUG_MODES)
             for mode in modes:
@@ -421,6 +435,7 @@ def main():
     lab.add_argument('--systemd', action='store_true', help='运行或核对 systemd 服务的设备访问实验')
     lab.add_argument('--replug', action='store_true', help='对照设备重插后旧文件描述符和服务的实际读取')
     lab.add_argument('--lifecycle', action='store_true', help='用 udev 设备事件验证 systemd 服务自动启停和读回')
+    lab.add_argument('--multi', action='store_true', help='对照两块虚拟盘共用服务和按设备实例化时的实际读回')
     args = parser.parse_args()
     if args.kernel and not (args.module and args.busybox):
         parser.error('--kernel 需要同时指定 --module 和 --busybox')
@@ -433,7 +448,8 @@ def main():
             label = '记录核对通过（未启动虚拟机）'
         else:
             log = boot(args, access)
-            label = ('QEMU 自动启停实验通过' if args.lifecycle else
+            label = ('QEMU 双盘实验通过' if args.multi else
+                     'QEMU 自动启停实验通过' if args.lifecycle else
                      'QEMU 权限实验通过' if access else
                      '四次 QEMU 启动通过' if args.hotplug else '两次 QEMU 启动通过')
         if args.replug:

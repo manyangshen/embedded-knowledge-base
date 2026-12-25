@@ -2,9 +2,9 @@
 import re
 
 if __package__:
-    from .qemu_systemd_access import HOST_FILES as SYSTEMD_FILES, observations, systemd_init
+    from .qemu_systemd_access import HOST_FILES as SYSTEMD_FILES, observations, udev_init
 else:
-    from qemu_systemd_access import HOST_FILES as SYSTEMD_FILES, observations, systemd_init
+    from qemu_systemd_access import HOST_FILES as SYSTEMD_FILES, observations, udev_init
 
 HOST_FILES = SYSTEMD_FILES + ('/usr/bin/udevadm',)
 SUMMARY = '已核对设备就绪、主设备单元依赖、移除时停止和重插后的实际读回。'
@@ -47,20 +47,7 @@ EOF
 done
 '''
 
-_CONTROLLER = r'''$bb mkdir /run/log
-$bb chown 1100:1100 /run/log
-/bin/systemd-udevd --daemon
-udevadm control --ping
-echo "UDEV version=$(udevadm --version)"
-disk=/sys/class/block/vda
-wait_for() {
-    n=0
-    until "$@"; do
-        n=$((n+1))
-        [ "$n" -lt 60 ] || { echo "TIMEOUT $*"; $bb poweroff -f; }
-        $bb sleep 0.1
-    done
-}
+_CONTROLLER = r'''disk=/sys/class/block/vda
 info() {
     udevadm info -q property --property="$1" --value "$disk"
 }
@@ -140,7 +127,7 @@ activate 2
 $bb cat /run/log/bound /run/log/sticky /run/log/late
 '''
 
-INIT = systemd_init(_UNITS, _CONTROLLER, boot_disk=False)
+INIT = udev_init(_UNITS, _CONTROLLER)
 
 
 def verify(log):

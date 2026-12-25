@@ -121,6 +121,25 @@ def systemd_init(units, controller, *, boot_disk=True):
 
 INIT = systemd_init(_STATIC_UNITS, _STATIC_RUN)
 
+_UDEV_START = r'''$bb mkdir /run/log
+$bb chown 1100:1100 /run/log
+/bin/systemd-udevd --daemon
+udevadm control --ping
+echo "UDEV version=$(udevadm --version)"
+wait_for() {
+    n=0
+    until "$@"; do
+        n=$((n+1))
+        [ "$n" -lt 60 ] || { echo "TIMEOUT $*"; $bb poweroff -f; }
+        $bb sleep 0.1
+    done
+}
+'''
+
+
+def udev_init(units, controller):
+    return systemd_init(units, _UDEV_START + controller, boot_disk=False)
+
 
 def observations(log, extra_tags=()):
     if 'Kernel panic' in log:

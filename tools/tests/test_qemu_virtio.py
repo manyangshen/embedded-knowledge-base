@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from tools import qemu_systemd_access, qemu_systemd_lifecycle, qemu_udev_access
+from tools import qemu_systemd_access, qemu_systemd_lifecycle, qemu_systemd_multi, qemu_udev_access
 from tools.qemu_virtio_lab import verify, verify_hotplug
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -312,19 +312,27 @@ class LifecycleTests(unittest.TestCase):
     log = trace.read_text(encoding='utf-8')
 
     def test_replay_from_three_downloaded_scripts_without_qemu(self):
+        for mode in ('lifecycle', 'multi'):
+            with self.subTest(mode=mode):
+                self.check_download(mode)
+
+    def check_download(self, mode):
         with tempfile.TemporaryDirectory() as tmp:
             script = Path(tmp) / 'qemu_virtio_lab.py'
             script.write_bytes((ROOT / 'tools' / script.name).read_bytes())
-            command = [sys.executable, str(script), '--lifecycle', '--replay', str(self.trace),
+            trace = ROOT / f'tools/data/qemu-systemd-{mode}.txt'
+            command = [sys.executable, str(script), f'--{mode}', '--replay', str(trace),
                        '--qemu', 'no-such-qemu']
-            for module in ('qemu_systemd_lifecycle.py', 'qemu_systemd_access.py'):
+            for module in (f'qemu_systemd_{mode}.py', 'qemu_systemd_access.py'):
                 result = subprocess.run(command, cwd=tmp, text=True, capture_output=True)
                 self.assertEqual(result.returncode, 1)
                 self.assertIn('同版本的 ' + module, result.stderr)
                 (Path(tmp) / module).write_bytes((ROOT / 'tools' / module).read_bytes())
             result = subprocess.run(command, cwd=tmp, text=True, capture_output=True, check=True)
             self.assertIn('未启动虚拟机', result.stderr)
-            for other in ('--replug', '--systemd', '--udev', '--hotplug'):
+            for other in ('--replug', '--systemd', '--udev', '--hotplug', '--lifecycle', '--multi'):
+                if other == f'--{mode}':
+                    continue
                 result = subprocess.run(command + [other], cwd=tmp, capture_output=True)
                 self.assertEqual(result.returncode, 2)
 
@@ -383,3 +391,62 @@ class LifecycleTests(unittest.TestCase):
                     self.log.replace('seq=2 ', 'seq=1 ')]:
             with self.assertRaises(ValueError):
                 qemu_systemd_lifecycle.verify(bad)
+
+
+class MultiDiskTests(unittest.TestCase):
+    log = (ROOT / 'tools/data/qemu-systemd-multi.txt').read_text(encoding='utf-8')
+
+    def test_dynamic_devices_pids_and_wants_order(self):
+        log = re.sub(r'pid=([1-9]\d*)', lambda m: f'pid={int(m[1]) + 30}', self.log)
+        log = re.sub(r'seq=(\d+)', lambda m: f'seq={int(m[1]) * 3}', log)
+        log = log.replace('254:', '252:').replace('virtio1', 'virtio7')
+        log = re.sub(r'^(PRIMARY \S+ wants=)(.+)$', lambda m: m[1] + ' '.join(reversed(m[2].split())),
+                     log, flags=re.M)
+        qemu_systemd_multi.verify(log)
+
+    def test_each_disk_unit_and_sample_required_once(self):
+        rows = self.log.splitlines(keepends=True)
+        for i, row in enumerate(rows):
+            if row.startswith('Starting '):
+                continue
+            for copies in (0, 2):
+                with self.subTest(i=i, copies=copies), self.assertRaises(ValueError):
+                    qemu_systemd_multi.verify(''.join(rows[:i] + [row] * copies + rows[i+1:]))
+        for bad in (self.log + 'Kernel panic', LifecycleTests.log):
+            with self.assertRaises(ValueError):
+                qemu_systemd_multi.verify(bad)
+        with self.assertRaises(ValueError):
+            qemu_systemd_lifecycle.verify(self.log)
+
+    def test_device_request_binding_and_actual_read_must_agree(self):
+        for old, new in [
+            ('dev=254:16', 'dev=254:0'),
+            ('serial=LAB-C', 'serial=LAB-A'),
+            ('reader@vdb.service path@.service', 'reader@vda.service path@.service'),
+            ('wants=path@sys-', 'wants=path@dev-'),
+            ('/virtio1/block/vdb', '/virtio0/block/vdb'),
+            ('ordered=1', 'ordered=0'),
+            ('binds=dev-vdb.device', 'binds=dev-vda.device'),
+            ('allow=/dev/vdb r', 'allow=/dev/vda r'),
+            ('inactive pid=0', 'inactive pid=19'),
+            ('uid=1100', 'uid=0'),
+            ('disk=vdb seq=2', 'disk=vda seq=1'),
+            ('byte=B', 'byte=A'),
+            ('byte=C', 'byte=A'),
+        ]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                self.assertIn(old, self.log)
+                qemu_systemd_multi.verify(self.log.replace(old, new, 1))
+
+    def test_healthy_state_cannot_replace_fresh_sample_or_continuity(self):
+        missing = re.sub(r'^APP B reader@vdb .*$', '', self.log, flags=re.M)
+        with self.assertRaisesRegex(ValueError, 'APP B reader@vdb'):
+            qemu_systemd_multi.verify(missing)
+        b = re.search(r'APP B reader@vdb pid=(\d+)', self.log)[1]
+        a, c = re.findall(r'APP (?:A|CB) reader@vda pid=(\d+)', self.log)
+        before, marker, after = self.log.partition('READY remove')
+        for bad in (before + marker + after.replace(f'pid={b} ', 'pid=9999 '),
+                    self.log.replace(f'pid={c} ', f'pid={a} '),
+                    self.log.replace('seq=3 ', 'seq=1 ')):
+            with self.assertRaises(ValueError):
+                qemu_systemd_multi.verify(bad)
