@@ -28,6 +28,7 @@
 | 设备拔出再接回，原服务读不到数据 | [比较旧描述符、旧路径和别名的读回](../problems/linux-driver-no-dev-node.md#设备重插后服务读不到数据)，确认是新一次接入后再查服务策略。 |
 | 拔掉设备后服务还在运行，重新接入却没有新样本 | [查设备就绪、服务依赖和第二次读回](../problems/linux-driver-no-dev-node.md#拔掉设备后服务还在运行重插后服务没有重新启动)，先确认服务是否应随设备停止。 |
 | 两块盘共用一个服务，拔掉第一块后第二块也读不了 | [比较请求的完整服务名](../problems/linux-driver-no-dev-node.md#插入第二个设备只启动一个服务)，再核对绑定对象和剩余设备的新样本。 |
+| 换了插入顺序，读数正常却用错了校准参数 | [从盘名追到配置与逐台输出](../problems/linux-driver-no-dev-node.md#交换接入顺序后读错配置)，再对比序列号、别名和独立标记。 |
 | 内核警告 `deferred probe pending` | [对比模块未加载、匹配失败和等待资源](../problems/linux-driver-no-dev-node.md#deferred-probe-pending-与设备树匹配)，再核对同一设备当前是否绑定。 |
 | 模块按名称能加载，启动时却报找不到 | [对比实际设备别名和模块索引](../problems/linux-driver-no-dev-node.md#gpio-keys-手动加载成功但自动加载失败)。 |
 | 按键驱动已绑定，应用仍无响应 | [找对应的输入事件节点](../problems/linux-driver-no-dev-node.md#gpio-keys-已绑定却没有-devinputevent0)，再对照[按下和松开的键码](../problems/linux-driver-no-dev-node.md#有事件节点为什么收不到电源键)。 |

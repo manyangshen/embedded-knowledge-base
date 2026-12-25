@@ -18,6 +18,8 @@ versions:
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-disk-identity.txt"
+    note: "QEMU 八次启动，对照接入顺序、序列号、udev 属性与别名、配置选择和应用输出"
   - location: "tools/data/qemu-systemd-multi.txt"
     note: "QEMU 双盘同时在位时的固定服务、按设备命名的实例和 sysfs 实例，含移除与换盘后的读回"
   - location: "tools/data/qemu-systemd-lifecycle.txt"
@@ -47,7 +49,7 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例与非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
 updated: "2026-12-25"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -739,7 +741,59 @@ systemctl show shared.service reader@vda.service reader@vdb.service \
 - `reader@vdb.service` 绑定 `dev-vdb.device`，仍为 PID 224。控制程序在确认 A 已移除后才请求新读回，`APP B reader@vdb` 显示 `seq=2 byte=B`。若进程还在但读不到 B，检查打开路径和[设备允许列表](#devicepolicyauto-时-deviceallow-怎么影响设备读取)。缺少这次读回，只能确认服务状态。
 - 换入 C 后，盘名 `vda`、设备号 `254:0` 和 `reader@vda.service` 都被复用。新 PID 340 读到 `seq=3 byte=C`，序列号从 `LAB-A` 变为 `LAB-C`。B 的原进程再次读到 B。现场要按用途核验设备身份，[diskseq](#重插后-vda-变成-vdb怎么用-diskseq-核对) 只区分本次启动中的磁盘实例。
 
-可用 [QEMU 双盘实验](../routes/buildroot-qemu-linux.md#qemu-双盘实验)重跑四个阶段。这里验证了各次采样，不能推断采样之间一直没有中断。
+可用 [QEMU 双盘实验](../routes/buildroot-qemu-linux.md#qemu-双盘实验)重跑四个阶段。这里验证了各次采样，不能推断采样之间一直没有中断。若进程都在却用错了参数，继续查[设备身份与配置选择](#交换接入顺序后读错配置)。
+
+## 交换接入顺序后读错配置
+
+两块盘都能读，两个服务也都在运行，为什么换个顺序，校准值就用反了？先确认配置是跟随**设备**还是跟随**安装位置**。本例的增益属于设备。若项目要求按工位选择参数，要另核对端口拓扑和工位表。
+
+为单独检查配置选择，[八组串口记录](../../tools/data/qemu-disk-identity.txt)来自一个同时核对两块盘的非 root 程序。这次未运行上一节的模板服务。只读盘 A 存着 `A3`，B 存着 `B3`。首字母是独立写入的教学标记，第二个字符是原始值 3。A 的增益为 2，B 的增益为 5。只交换接入顺序，比较同一次采样的两种计算。
+
+| 接入顺序 | `vda`、`vdb` 分别读到 | 按盘名套用增益 `CONTROL` | 按核验后的身份选配置 `APPLY` |
+| --- | --- | --- | --- |
+| `ab` | A3、B3 | A 得 6，B 得 15 | A 得 6，B 得 15 |
+| `ba` | B3、A3 | **B 得 6，A 得 15** | B 得 15，A 得 6 |
+
+两种顺序下，两种算法的输出总和都是 21。只验总和或进程状态会漏掉错配。回归时逐台记录设备身份、原始输入、实际选中的配置和输出。先把输入固定，再交换顺序，核对 A 始终得到 6、B 始终得到 15。
+
+### 盘符变了配置跟着错了，先查什么
+
+盘符变化后，先把两次观察按设备身份对齐。这两次启动的 `vda` 都是 `254:0`、`diskseq=1`，却分别对应 A 和 B。Linux 6.12.107 的 VirtIO 块驱动[分配索引](https://github.com/gregkh/linux/blob/v6.12.107/drivers/block/virtio_blk.c#L1447-L1451)后[生成盘名](https://github.com/gregkh/linux/blob/v6.12.107/drivers/block/virtio_blk.c#L1510)，[磁盘序号](#重插后-vda-变成-vdb怎么用-diskseq-核对)也不能跨启动认盘。按盘名启动的[模板服务](#systemd-多设备如何使用模板服务)能分开两个进程，应用仍需选择正确的配置。
+
+在有权查看的系统上，用实际节点替换示例盘名。下面只查属性和链接，不读磁盘内容。`serial=<>` 表示成功读到空值，属性文件不存在或读取报错要单独记录。对外分享前用一致的代号替换序列号及含标识的路径。
+
+```sh
+for disk in vda vdb; do
+  sys=/sys/class/block/$disk
+  printf '%s\n' "$disk"
+  for key in dev diskseq serial; do
+    value=$(cat "$sys/$key") || continue
+    printf '%s=<%s>\n' "$key" "$value"
+  done
+  udevadm info -q property "$sys" | sed -n '/^ID_SERIAL=/p; /^DEVLINKS=/p'
+done
+for link in /dev/disk/by-id/virtio-*; do
+  [ -L "$link" ] || continue
+  printf '%s -> %s\n' "$link" "$(readlink -f "$link")"
+done
+```
+
+### 磁盘序列号重复，为什么 /dev/disk/by-id 仍有链接
+
+看到 `REJECT reason=duplicate applied=0`，先逐盘列出声明了这个名字的设备。`duplicate` 组两块盘的 `serial` 和 `ID_SERIAL` 都是 `LAB-A`。两个节点均可读，`/dev/disk/by-id/virtio-LAB-A` 却只能指向一块盘。这次记录中两次查询都指向 `/dev/vdb`。按 [udev 的 SYMLINK 规则](https://www.freedesktop.org/software/systemd/man/257/udev.html#SYMLINK1)，未指定链接优先级时归属未定义。不要据此推断最后插入的盘一定获胜。
+
+本实验只取 [systemd v257.13 的 VirtIO 规则](https://github.com/systemd/systemd/blob/v257.13/rules.d/60-persistent-storage.rules.in#L57-L58)中适用于整盘的部分。`ID_SERIAL` 取自 `serial`，别名又取自 `ID_SERIAL`。三者一致仍可能是同一个错误的延续。`swapped` 组两块盘的序列号互换，属性和别名都自洽，对照独立写入的 A、B 标记才发现问题，程序报告 `REJECT reason=marker applied=0`。
+
+### 设备序列号为空，还是 ID_SERIAL 被规则改写了
+
+| 观察 B 盘 | 应用给出的拒用原因 | 先查哪一层 |
+| --- | --- | --- |
+| `missing` 组出现 `serial=none id=none link=none` | `REJECT reason=missing` | 本例未给 B 设置序列号。[驱动读取标识](https://github.com/gregkh/linux/blob/v6.12.107/drivers/block/virtio_blk.c#L890-L910)也可能返回空值。保留读取结果，先核对设备是否提供标识。 |
+| `unknown` 的原始值和属性都是 `LAB-X` | `REJECT reason=unknown` | 链接存在，但配置表没有这台设备。核对登记记录，不给它套默认增益。 |
+| `property` 的原始值是 `LAB-B`，却有 `ID_SERIAL=LAB-X` | `REJECT reason=property` | 后续规则改写属性时，`DEVLINKS` 仍列出 `virtio-LAB-B`，用新属性却查不到 `virtio-LAB-X`。核对赋值和链接创建的先后顺序。 |
+| `noalias` 的原始值和属性都是 `LAB-B`，却有 `link=none` | `REJECT reason=link` | 本例后续规则移除了别名。检查别名生成条件和进程的设备视图。 |
+
+`devlinks` 记录 udev 为该设备登记的别名，`id` 是 `ID_SERIAL` 属性，`link` 只表示按该属性查到的别名目标。`link=none` 不能证明没有其他链接。[QEMU 设备身份实验](../routes/buildroot-qemu-linux.md#qemu-设备身份实验)约定两台设备都通过核对才应用增益。现场要按业务要求处理冲突，不能把可改写的序列号或教学标记当成身份认证。若核对期间发生热插拔，丢弃本次观察，重新确认设备实例和实际读回。
 
 ## 修复后验证
 

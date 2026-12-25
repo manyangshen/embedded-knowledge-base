@@ -12,6 +12,7 @@
 | [设备重插后原服务读不到数据](#qemu-重插实验) | 沿用 x86-64 系统服务实验的工具与文件 | 对照拔盘后关闭或保留旧描述符，核对设备号、进程和读回 |
 | [让服务随虚拟盘启停](#qemu-服务自动启停实验) | 沿用系统服务实验，另需 udevadm | 比较设备就绪前后、移除以及再次接入时的服务状态与应用数据 |
 | [拔掉一块盘后检查另一块](#qemu-双盘实验) | 同一套系统服务和 udev 工具 | 对照共用服务与每盘一个实例，换盘前后按进程检查新读回 |
+| [换个接入顺序后核对设备配置](#qemu-设备身份实验) | 沿用 udev 权限实验的工具 | 两种顺序、六种异常，逐盘核对应用输出和拒用原因 |
 | [观察设备树匹配和延迟探测](#arm64-设备树与-gpio-按键实验) | QEMU ARM64、设备树工具、预编译客体文件 | 五组实测，比较相同模块在不同设备名、compatible 与控制器状态下的绑定 |
 | [观察驱动绑定后的按键事件](#冷插拔与按键读回) | 沿用 ARM64 客体文件，另需 Python 3 | 四组实测，区分模块别名和打包路径，比较两种键码的按下与松开 |
 | [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 默认配置通过依赖检查。[外部工具链路径](#用外部工具链构建-buildroot-镜像)已构建镜像，在 QEMU 登录、读回并关机 |
@@ -334,6 +335,50 @@ python3 tools/qemu_virtio_lab.py --multi --replay "$copy"
 `REQUEST` 取自 udev 数据库，`PRIMARY` 取自主设备单元，`PATH` 由只查询 sysfs 的短任务写出，可以[比较三个实例参数](../problems/linux-driver-no-dev-node.md#模板里的-i-和-i-能直接当路径吗)。`UNIT` 中 `ordered=1` 表示 `After` 列表包含绑定的设备单元。每个阶段按控制程序请求顺序输出，不据此判断并发调度顺序。失败时保留完整串口日志，核对最后一项完成的操作。
 
 回放只检查记录。仓库摘录保留启动标记、内核版本和 `MANAGER` 至 `END systemd` 的串口输出。实际运行仅在无网卡的客体内插拔虚拟盘，未验证实板、挂载文件系统、并发写入或同时到达的插入事件。不要拔出业务盘做实验。
+
+## QEMU 设备身份实验
+
+先预测交换两块盘的接入顺序后，哪块盘应该得到 6，哪块应该得到 15。对照[身份实验记录](../../tools/data/qemu-disk-identity.txt)中的 `ab` 和 `ba`，看[为什么只验总和会漏掉错配](../problems/linux-driver-no-dev-node.md#交换接入顺序后读错配置)。
+
+在仓库根目录用 Python 回放，无需启动 QEMU。单独下载时将[主程序](../../tools/qemu_virtio_lab.py)、[udev 模块](../../tools/qemu_udev_access.py)和[身份实验模块](../../tools/qemu_disk_identity.py)放在一起，调整记录路径。
+
+```sh
+python3 tools/qemu_virtio_lab.py --identity --replay tools/data/qemu-disk-identity.txt
+```
+
+只删除反序接入时第一块盘的配置记录，保留应用成功退出和所有原始读数。预期回放以 1 退出，指出 `ba` 组缺少 `APPLY vda`。
+
+```sh
+copy=$(mktemp)
+sed '/^APPLY vda profile=LAB-B /d' tools/data/qemu-disk-identity.txt > "$copy"
+python3 tools/qemu_virtio_lab.py --identity --replay "$copy"
+```
+
+### 交换两块盘的接入顺序，验证配置选择
+
+准备[两次启动实验](#qemu-两次启动实验)的客体文件和 [udev 权限实验](#实际运行权限实验)的主机工具。2026-12-25 实测 QEMU 10.0.13、Debian Linux `6.12.107+deb13-cloud-amd64`、udev 257、util-linux setpriv 2.41.5。输入第一次实验的 `lab=` 目录。
+
+```sh
+(
+  set -eu
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  ver=6.12.107+deb13-cloud-amd64
+  out=$(mktemp -d)
+  echo "out=$out"
+  python3 tools/qemu_virtio_lab.py --identity \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$out/identity.txt"
+  cat "$out/identity.txt"
+)
+```
+
+1. 主机生成两份 1 MiB 只读镜像，前两个字节分别为 `A3` 和 `B3`。前两组只改变接入顺序。每组单独启动，客体加载驱动并启动 udev。主机用 QMP 接入第一块盘，客体用 [udevadm wait](https://www.freedesktop.org/software/systemd/man/257/udevadm.html#--initialized=BOOL) 等待其初始化后才请求接入第二块。
+2. 对照 `DISK`、`CONTROL` 和 `APPLY`。客体以 UID 1100 读两个节点，同一份输入先按节点顺序算一遍，再核对整组身份后选配置。正序和反序都应得到 A 为 6、B 为 15，应用退出码为 0。
+3. 在 `duplicate`、`missing`、`unknown` 和 `swapped` 组，主机只改序列号。`property` 和 `noalias` 组改用正确序列号，分别在客体内追加一条改写属性或移除别名的规则。六组均须有[对应拒用原因](../problems/linux-driver-no-dev-node.md#设备序列号为空还是-id_serial-被规则改写了)、应用退出码 2，且不能出现 `APPLY`。脚本核对完八组才以 0 退出。
+
+仓库摘录保留启动标记、内核及工具版本、就绪信号、应用观察和退出结果。实际实验在无网卡的临时客体中运行精简规则，未测实板、同时到达的事件或检查与读取之间换盘。不要在主机安装实验规则或对业务盘重放事件。
 
 ## ARM64 设备树与 GPIO 按键实验
 
