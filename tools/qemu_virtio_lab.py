@@ -172,14 +172,15 @@ def verify(log):
 
 def access_lab(args):
     """Keep the original boot and hotplug labs usable as a standalone script."""
-    if not (args.udev or args.systemd):
+    if not (args.udev or args.systemd or args.replug):
         return None
-    mode = 'systemd' if args.systemd else 'udev'
+    mode = 'systemd' if args.systemd or args.replug else 'udev'
+    flag = 'replug' if args.replug else mode
     module = f'qemu_{mode}_access'
     if not Path(__file__).with_name(module + '.py').is_file():
-        raise ValueError(f'使用 --{mode} 时，请将同版本的 {module}.py 放在本脚本旁')
+        raise ValueError(f'使用 --{flag} 时，请将同版本的 {module}.py 放在本脚本旁')
     lab = importlib.import_module(f'{__package__}.{module}' if __package__ else module)
-    if not hasattr(lab, 'HOST_FILES'):
+    if not hasattr(lab, 'HOST_FILES') or (args.replug and not hasattr(lab, 'REPLUG_INIT')):
         raise ValueError(f'请同步更新 {module}.py 与主脚本')
     return lab
 
@@ -291,6 +292,9 @@ def verify_hotplug(log):
         raise ValueError('存在重复或多余的热插拔记录')
 
 
+REPLUG_MODES = ('release', 'hold')
+
+
 def hotplug_run(base, root, mode):
     """Wait for guest milestones before sending QMP commands over private pipes."""
     serial = root / f'{mode}.log'
@@ -299,10 +303,17 @@ def hotplug_run(base, root, mode):
                   '-append', f'console=ttyS0 panic=1 loglevel=4 lab={mode}',
                   '-blockdev', 'driver=raw,node-name=labdisk,file.driver=file,'
                                'file.filename=disk.img,read-only=on']
-    steps = [('READY add helper=', 'device_add', dict(driver='virtio-blk-pci', drive='labdisk', id='first'))]
-    if mode == 'load':
+    device = dict(driver='virtio-blk-pci', drive='labdisk')
+    if mode in REPLUG_MODES:
+        # Same read-only backend and synthetic serial on both attachments.
+        cmd += ['-device', 'virtio-blk-pci,drive=labdisk,id=first,serial=LAB-Q']
+        device['serial'] = 'LAB-Q'
+        steps = []
+    else:
+        steps = [('READY add helper=', 'device_add', dict(device, id='first'))]
+    if mode == 'load' or mode in REPLUG_MODES:
         steps.extend([('READY remove', 'device_del', dict(id='first')),
-                      ('READY reinsert', 'device_add', dict(driver='virtio-blk-pci', drive='labdisk', id='second'))])
+                      ('READY reinsert', 'device_add', dict(device, id='second'))])
     replies = []
     with qmp.open('wb') as output, subprocess.Popen(cmd, cwd=root, stdin=subprocess.PIPE, stdout=output) as proc:
         def send(command, params):
@@ -349,7 +360,7 @@ def boot(args, access):
         root = Path(directory)
         init = HOTPLUG_INIT if args.hotplug else INIT
         if access:
-            init = INIT_COMMON + access.INIT
+            init = INIT_COMMON + (access.REPLUG_INIT if args.replug else access.INIT)
         build_initramfs(root, args.busybox, args.module, init,
                         host_files=access.HOST_FILES if access else ())
         with (root / 'disk.img').open('wb') as disk:
@@ -359,9 +370,10 @@ def boot(args, access):
         base = [args.qemu, '-machine', 'pc', '-accel', 'tcg', '-m', '384M', '-nodefaults',
                 '-display', 'none', '-nic', 'none', '-no-reboot',
                 '-kernel', str(args.kernel.resolve()), '-initrd', 'root.cpio']
-        if args.hotplug:
-            for mode in HOTPLUG_MODES:
-                marker = f'RUN hotplug={mode}\n'
+        if args.hotplug or args.replug:
+            name, modes = ('replug', REPLUG_MODES) if args.replug else ('hotplug', HOTPLUG_MODES)
+            for mode in modes:
+                marker = f'RUN {name}={mode}\n'
                 print(marker, end='', flush=True)
                 logs.append(marker + hotplug_run(base, root, mode))
             return '\n'.join(logs)
@@ -395,6 +407,7 @@ def main():
     lab.add_argument('--udev', action='store_true', help='运行或核对 udev 规则和进程权限实验')
     lab.add_argument('--hotplug', action='store_true', help='运行或核对四组 BusyBox mdev 热插拔实验')
     lab.add_argument('--systemd', action='store_true', help='运行或核对 systemd 服务的设备访问实验')
+    lab.add_argument('--replug', action='store_true', help='对照设备重插后旧文件描述符和服务的实际读取')
     args = parser.parse_args()
     if args.kernel and not (args.module and args.busybox):
         parser.error('--kernel 需要同时指定 --module 和 --busybox')
@@ -409,6 +422,10 @@ def main():
             log = boot(args, access)
             label = ('QEMU 权限实验通过' if access else
                      '四次 QEMU 启动通过' if args.hotplug else '两次 QEMU 启动通过')
+        if args.replug:
+            access.verify_replug(log)
+            print(f'{label}。已核对重插前后的设备实例、旧描述符、服务身份和实际字节数。', file=sys.stderr)
+            return 0
         if access:
             access.verify(log)
             print(f'{label}。{access.SUMMARY}', file=sys.stderr)

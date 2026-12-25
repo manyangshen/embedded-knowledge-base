@@ -246,3 +246,62 @@ class SystemdAccessTests(unittest.TestCase):
             with self.subTest(old=old), self.assertRaises(ValueError):
                 self.assertIn(old, self.log)
                 qemu_systemd_access.verify(self.log.replace(old, new, 1))
+
+
+class ReplugTests(unittest.TestCase):
+    trace = ROOT / 'tools/data/qemu-systemd-replug.txt'
+    log = trace.read_text(encoding='utf-8')
+
+    def test_replay_requires_both_boots_and_no_qemu(self):
+        command = [sys.executable, 'tools/qemu_virtio_lab.py', '--replug', '--replay',
+                   str(self.trace), '--qemu', 'no-such-qemu']
+        result = subprocess.run(command, cwd=ROOT, check=True, text=True, capture_output=True)
+        self.assertIn('未启动虚拟机', result.stderr)
+        for other in ['--systemd', '--hotplug', '--udev']:
+            result = subprocess.run(command + [other], cwd=ROOT, capture_output=True)
+            self.assertEqual(result.returncode, 2)
+        with self.assertRaises(ValueError):
+            qemu_systemd_access.verify_replug(SystemdAccessTests.log)
+        with self.assertRaises(ValueError):
+            qemu_systemd_access.verify(self.log)
+
+    def test_numbers_can_change_between_boots(self):
+        release, hold = self.log.split('RUN replug=hold')
+        hold = hold.replace('254:', '252:').replace('seq=1 ', 'seq=9 ').replace('seq=2 ', 'seq=17 ')
+        hold = re.sub(r'pid=(\d+)', lambda m: f'pid={int(m[1]) + 10}', hold)
+        qemu_systemd_access.verify_replug(release + 'RUN replug=hold' + hold)
+
+    def test_no_missing_duplicate_or_spliced_observations(self):
+        rows = self.log.splitlines(keepends=True)
+        for i, row in enumerate(rows):
+            for copies in (0, 2):
+                with self.subTest(i=i, copies=copies), self.assertRaises(ValueError):
+                    qemu_systemd_access.verify_replug(''.join(rows[:i] + [row] * copies + rows[i+1:]))
+        release, marker, hold = self.log.partition('RUN replug=hold')
+        for bad in [marker + hold + release, release + release, release + marker + hold.replace(
+                'kernel=6.12', 'kernel=6.13'), self.log + 'Kernel panic']:
+            with self.assertRaises(ValueError):
+                qemu_systemd_access.verify_replug(bad)
+
+    def test_old_descriptor_is_not_the_new_disk_or_a_valid_sample(self):
+        for old, new in [
+            ('seq=2 ', 'seq=1 '),
+            ('vdb dev=254:16', 'vdb dev=254:0'),
+            ('serial=LAB-Q', 'serial=unknown'),
+            ('link=vdb', 'link=vda'),
+            ('fd=/dev/vda (deleted)', 'fd=closed'),
+            ('OFFSET fd=3 pos=0', 'OFFSET fd=3 pos=1'),
+            ('path=fd3 rc=0 bytes=0 hex=', 'path=fd3 rc=0 bytes=1 hex=51'),
+            ('rc=0 bytes=1 hex=51', 'rc=0 bytes=0 hex='),
+            ('Operation not permitted', 'Permission denied'),
+            ('allow=/dev/lab-disk r', 'allow=/dev/vda r'),
+            ('groups=1100 1900', 'groups=1100'),
+        ]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                self.assertIn(old, self.log)
+                qemu_systemd_access.verify_replug(self.log.replace(old, new, 1))
+        # A coherent but unchanged PID cannot prove a restart.
+        before, same, after = re.findall(r'UNIT scoped pid=(\d+)', self.log)[-3:]
+        self.assertEqual(before, same)
+        with self.assertRaises(ValueError):
+            qemu_systemd_access.verify_replug(self.log.replace(f'pid={after} ', f'pid={same} '))
