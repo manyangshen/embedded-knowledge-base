@@ -21,7 +21,9 @@ echo 'root:x:0:' >/etc/group
 echo 'labapp:x:1100:' >>/etc/group
 echo 'labread:x:1900:labapp' >>/etc/group
 $bb insmod /virtio_blk.ko
-observe loaded
+'''
+
+_BOOT_DISK = r'''observe loaded
 $bb chown 0:1900 /dev/vda
 $bb chmod 0640 /dev/vda
 
@@ -112,16 +114,21 @@ exec /usr/lib/systemd/systemd --log-level=warning --show-status=no --log-target=
 '''
 
 
-INIT = _SETUP + _STATIC_UNITS + _MANAGER + _STATIC_RUN + _SHUTDOWN
+def systemd_init(units, controller, *, boot_disk=True):
+    """Prepare synthetic accounts and run a controller inside a systemd guest."""
+    return _SETUP + (_BOOT_DISK if boot_disk else '') + units + _MANAGER + controller + _SHUTDOWN
 
 
-def _observations(log):
+INIT = systemd_init(_STATIC_UNITS, _STATIC_RUN)
+
+
+def observations(log, extra_tags=()):
     if 'Kernel panic' in log:
         raise ValueError('客体内核 panic，服务实验记录不完整')
     tags = ('RUN ', 'GUEST ', 'OBS ', 'MANAGER ', 'UNIT ', 'Result=', 'ActiveState=', 'MainPID=', 'ExecMainStatus=',
             'DevicePolicy=', 'DeviceAllow=', 'PrivateDevices=', 'APP ', 'MOUNT ',
             'NODE ', 'dd:', 'READ ', 'END ', 'DISK ', 'READY ', 'OPEN ', 'REMOVED ',
-            'GAP ', 'OFFSET ', 'TIMEOUT ')
+            'GAP ', 'OFFSET ', 'TIMEOUT ') + extra_tags
     rows = iter(row for row in log.splitlines() if row.startswith(tags))
 
     def expect(pattern):
@@ -136,7 +143,7 @@ def _observations(log):
 
 def verify(log):
     """Check each unit's actual manager properties, mount view and read in order."""
-    rows, expect = _observations(log)
+    rows, expect = observations(log)
     expect('RUN disk=on')
     expect(r'GUEST kernel=\S+')
     number, = expect(r'OBS loaded bus=virtio\d+ module=1 driver=virtio_blk sys=(\d+:\d+) fs=devtmpfs node=\1')
@@ -319,12 +326,12 @@ properties scoped
 $bb cat /run/sync/scoped.restart
 '''
 
-REPLUG_INIT = _SETUP + _REPLUG_UNITS + _MANAGER + _REPLUG_RUN + _SHUTDOWN
+REPLUG_INIT = systemd_init(_REPLUG_UNITS, _REPLUG_RUN)
 
 
 def verify_replug(log):
     """Keep identities within a boot. Check every read, including a zero-byte success."""
-    rows, expect = _observations(log)
+    rows, expect = observations(log)
 
     def disk(name):
         return expect(rf'DISK {name} dev=(\d+:\d+) seq=(\d+) serial=LAB-Q link={name} gid=1900 mode=640')

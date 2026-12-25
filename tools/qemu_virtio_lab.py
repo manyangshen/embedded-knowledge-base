@@ -172,14 +172,22 @@ def verify(log):
 
 def access_lab(args):
     """Keep the original boot and hotplug labs usable as a standalone script."""
-    if not (args.udev or args.systemd or args.replug):
+    modules = {'udev': 'qemu_udev_access', 'systemd': 'qemu_systemd_access',
+               'replug': 'qemu_systemd_access', 'lifecycle': 'qemu_systemd_lifecycle'}
+    flag = next((name for name in modules if getattr(args, name)), None)
+    if not flag:
         return None
-    mode = 'systemd' if args.systemd or args.replug else 'udev'
-    flag = 'replug' if args.replug else mode
-    module = f'qemu_{mode}_access'
-    if not Path(__file__).with_name(module + '.py').is_file():
-        raise ValueError(f'使用 --{flag} 时，请将同版本的 {module}.py 放在本脚本旁')
-    lab = importlib.import_module(f'{__package__}.{module}' if __package__ else module)
+    module = modules[flag]
+    required = [module]
+    if args.lifecycle:
+        required.append('qemu_systemd_access')
+    for name in required:
+        if not Path(__file__).with_name(name + '.py').is_file():
+            raise ValueError(f'使用 --{flag} 时，请将同版本的 {name}.py 放在本脚本旁')
+    try:
+        lab = importlib.import_module(f'{__package__}.{module}' if __package__ else module)
+    except ImportError as exc:
+        raise ValueError(f'请同步更新 {"、".join(required)} 与主脚本：{exc}') from exc
     if not hasattr(lab, 'HOST_FILES') or (args.replug and not hasattr(lab, 'REPLUG_INIT')):
         raise ValueError(f'请同步更新 {module}.py 与主脚本')
     return lab
@@ -311,7 +319,7 @@ def hotplug_run(base, root, mode):
         steps = []
     else:
         steps = [('READY add helper=', 'device_add', dict(device, id='first'))]
-    if mode == 'load' or mode in REPLUG_MODES:
+    if mode in ('load', 'lifecycle') or mode in REPLUG_MODES:
         steps.extend([('READY remove', 'device_del', dict(id='first')),
                       ('READY reinsert', 'device_add', dict(device, id='second'))])
     replies = []
@@ -370,6 +378,10 @@ def boot(args, access):
         base = [args.qemu, '-machine', 'pc', '-accel', 'tcg', '-m', '384M', '-nodefaults',
                 '-display', 'none', '-nic', 'none', '-no-reboot',
                 '-kernel', str(args.kernel.resolve()), '-initrd', 'root.cpio']
+        if args.lifecycle:
+            marker = 'RUN lifecycle\n'
+            print(marker, end='', flush=True)
+            return marker + hotplug_run(base, root, 'lifecycle')
         if args.hotplug or args.replug:
             name, modes = ('replug', REPLUG_MODES) if args.replug else ('hotplug', HOTPLUG_MODES)
             for mode in modes:
@@ -408,6 +420,7 @@ def main():
     lab.add_argument('--hotplug', action='store_true', help='运行或核对四组 BusyBox mdev 热插拔实验')
     lab.add_argument('--systemd', action='store_true', help='运行或核对 systemd 服务的设备访问实验')
     lab.add_argument('--replug', action='store_true', help='对照设备重插后旧文件描述符和服务的实际读取')
+    lab.add_argument('--lifecycle', action='store_true', help='用 udev 设备事件验证 systemd 服务自动启停和读回')
     args = parser.parse_args()
     if args.kernel and not (args.module and args.busybox):
         parser.error('--kernel 需要同时指定 --module 和 --busybox')
@@ -420,7 +433,8 @@ def main():
             label = '记录核对通过（未启动虚拟机）'
         else:
             log = boot(args, access)
-            label = ('QEMU 权限实验通过' if access else
+            label = ('QEMU 自动启停实验通过' if args.lifecycle else
+                     'QEMU 权限实验通过' if access else
                      '四次 QEMU 启动通过' if args.hotplug else '两次 QEMU 启动通过')
         if args.replug:
             access.verify_replug(log)

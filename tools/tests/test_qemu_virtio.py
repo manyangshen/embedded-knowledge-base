@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from tools import qemu_systemd_access, qemu_udev_access
+from tools import qemu_systemd_access, qemu_systemd_lifecycle, qemu_udev_access
 from tools.qemu_virtio_lab import verify, verify_hotplug
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -305,3 +305,72 @@ class ReplugTests(unittest.TestCase):
         self.assertEqual(before, same)
         with self.assertRaises(ValueError):
             qemu_systemd_access.verify_replug(self.log.replace(f'pid={after} ', f'pid={same} '))
+
+
+class LifecycleTests(unittest.TestCase):
+    trace = ROOT / 'tools/data/qemu-systemd-lifecycle.txt'
+    log = trace.read_text(encoding='utf-8')
+
+    def test_replay_from_three_downloaded_scripts_without_qemu(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / 'qemu_virtio_lab.py'
+            script.write_bytes((ROOT / 'tools' / script.name).read_bytes())
+            command = [sys.executable, str(script), '--lifecycle', '--replay', str(self.trace),
+                       '--qemu', 'no-such-qemu']
+            for module in ('qemu_systemd_lifecycle.py', 'qemu_systemd_access.py'):
+                result = subprocess.run(command, cwd=tmp, text=True, capture_output=True)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn('同版本的 ' + module, result.stderr)
+                (Path(tmp) / module).write_bytes((ROOT / 'tools' / module).read_bytes())
+            result = subprocess.run(command, cwd=tmp, text=True, capture_output=True, check=True)
+            self.assertIn('未启动虚拟机', result.stderr)
+            for other in ('--replug', '--systemd', '--udev', '--hotplug'):
+                result = subprocess.run(command + [other], cwd=tmp, capture_output=True)
+                self.assertEqual(result.returncode, 2)
+
+    def test_dynamic_identifiers_and_unordered_dependencies(self):
+        log = re.sub(r'pid=([1-9]\d*)', lambda m: f'pid={int(m[1]) + 100}', self.log)
+        log = log.replace('seq=1 ', 'seq=8 ').replace('seq=2 ', 'seq=15 ')
+        log = log.replace('254:0', '252:0').replace('virtio0', 'virtio3')
+        log = re.sub(r'^(PRIMARY \S+ wants=)(.+)$', lambda m: m[1] + ' '.join(reversed(m[2].split())),
+                     log, flags=re.M)
+        qemu_systemd_lifecycle.verify(log)
+
+    def test_each_event_snapshot_and_sample_is_required_once(self):
+        rows = self.log.splitlines(keepends=True)
+        for i, row in enumerate(rows):
+            if row.startswith('Starting '):  # Unstructured daemon message.
+                continue
+            for copies in (0, 2):
+                with self.subTest(i=i, copies=copies), self.assertRaises(ValueError):
+                    qemu_systemd_lifecycle.verify(''.join(rows[:i] + [row] * copies + rows[i+1:]))
+        with self.assertRaises(ValueError):
+            qemu_systemd_lifecycle.verify(self.log + 'Kernel panic')
+
+    def test_ready_dependency_stop_and_sample_are_independent(self):
+        for old, new in [
+            ('action=add ready=0', 'action=add ready=1'),
+            ('live1 action=change', 'live1 action=add'),
+            ('ready=1 dev=254:0', 'ready=1 dev=254:16'),
+            ('following=sys-devices', 'following=sys-other'),
+            ('.device wants=sticky.service', '.device wants=bound.service'),
+            ('bound.service late.service', 'bound.service'),
+            ('after=1', 'after=0'),
+            ('binds=none', 'binds=dev-vda.device'),
+            ('removed device=inactive', 'removed device=active'),
+            ('pid=0 runs=1', 'pid=1 runs=1'),
+            ('runs=2', 'runs=1'),
+            ('seq=2 uid=', 'seq=1 uid='),
+            ('groups=1100 1900', 'groups=1100'),
+            ('byte=Q', 'byte='),
+        ]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                self.assertIn(old, self.log)
+                qemu_systemd_lifecycle.verify(self.log.replace(old, new, 1))
+        first, second = re.findall(r'APP bound pid=(\d+)', self.log)
+        sticky = re.search(r'APP sticky pid=(\d+)', self.log)[1]
+        for bad in [self.log.replace(f'pid={second} ', f'pid={first} '),
+                    self.log.replace(f'pid={sticky} ', 'pid=9999 ', 1),
+                    self.log.replace('seq=2 ', 'seq=1 ')]:
+            with self.assertRaises(ValueError):
+                qemu_systemd_lifecycle.verify(bad)
