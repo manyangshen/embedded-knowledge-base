@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from tools import qemu_systemd_access, qemu_systemd_lifecycle, qemu_systemd_multi, qemu_udev_access
+from tools import qemu_disk_identity, qemu_systemd_access, qemu_systemd_lifecycle, qemu_systemd_multi, qemu_udev_access
 from tools.qemu_virtio_lab import verify, verify_hotplug
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -307,12 +307,9 @@ class ReplugTests(unittest.TestCase):
             qemu_systemd_access.verify_replug(self.log.replace(f'pid={after} ', f'pid={same} '))
 
 
-class LifecycleTests(unittest.TestCase):
-    trace = ROOT / 'tools/data/qemu-systemd-lifecycle.txt'
-    log = trace.read_text(encoding='utf-8')
-
+class DownloadTests(unittest.TestCase):
     def test_replay_from_three_downloaded_scripts_without_qemu(self):
-        for mode in ('lifecycle', 'multi'):
+        for mode in ('lifecycle', 'multi', 'identity'):
             with self.subTest(mode=mode):
                 self.check_download(mode)
 
@@ -320,21 +317,28 @@ class LifecycleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             script = Path(tmp) / 'qemu_virtio_lab.py'
             script.write_bytes((ROOT / 'tools' / script.name).read_bytes())
-            trace = ROOT / f'tools/data/qemu-systemd-{mode}.txt'
+            stem = 'disk_identity' if mode == 'identity' else f'systemd_{mode}'
+            base = 'udev' if mode == 'identity' else 'systemd'
+            trace = ROOT / 'tools/data' / ('qemu-' + stem.replace('_', '-') + '.txt')
             command = [sys.executable, str(script), f'--{mode}', '--replay', str(trace),
                        '--qemu', 'no-such-qemu']
-            for module in (f'qemu_systemd_{mode}.py', 'qemu_systemd_access.py'):
+            for module in (f'qemu_{stem}.py', f'qemu_{base}_access.py'):
                 result = subprocess.run(command, cwd=tmp, text=True, capture_output=True)
                 self.assertEqual(result.returncode, 1)
                 self.assertIn('同版本的 ' + module, result.stderr)
                 (Path(tmp) / module).write_bytes((ROOT / 'tools' / module).read_bytes())
             result = subprocess.run(command, cwd=tmp, text=True, capture_output=True, check=True)
             self.assertIn('未启动虚拟机', result.stderr)
-            for other in ('--replug', '--systemd', '--udev', '--hotplug', '--lifecycle', '--multi'):
+            for other in ('--replug', '--systemd', '--udev', '--hotplug', '--lifecycle', '--multi', '--identity'):
                 if other == f'--{mode}':
                     continue
                 result = subprocess.run(command + [other], cwd=tmp, capture_output=True)
                 self.assertEqual(result.returncode, 2)
+
+
+class LifecycleTests(unittest.TestCase):
+    trace = ROOT / 'tools/data/qemu-systemd-lifecycle.txt'
+    log = trace.read_text(encoding='utf-8')
 
     def test_dynamic_identifiers_and_unordered_dependencies(self):
         log = re.sub(r'pid=([1-9]\d*)', lambda m: f'pid={int(m[1]) + 100}', self.log)
@@ -452,3 +456,56 @@ class MultiDiskTests(unittest.TestCase):
                     self.log.replace('seq=3 ', 'seq=1 ')):
             with self.assertRaises(ValueError):
                 qemu_systemd_multi.verify(bad)
+
+
+class DiskIdentityTests(unittest.TestCase):
+    log = (ROOT / 'tools/data/qemu-disk-identity.txt').read_text(encoding='utf-8')
+
+    def test_numbers_are_per_boot_and_either_duplicate_claimant_may_win(self):
+        before, duplicate = self.log.split('RUN identity=duplicate')
+        middle, after = duplicate.split('RUN identity=missing')
+        for winner in ('vda', 'vdb'):
+            changed = re.sub(r'link=/dev/vd[ab]', f'link=/dev/{winner}', middle)
+            changed = changed.replace('254:', '252:').replace('seq=1 ', 'seq=17 ').replace('seq=2 ', 'seq=19 ')
+            qemu_disk_identity.verify(before + 'RUN identity=duplicate' + changed + 'RUN identity=missing' + after)
+
+    def test_every_observation_is_required_once(self):
+        rows = self.log.splitlines(keepends=True)
+        for i, row in enumerate(rows):
+            for copies in (0, 2):
+                with self.subTest(i=i, copies=copies), self.assertRaises(ValueError):
+                    qemu_disk_identity.verify(''.join(rows[:i] + [row] * copies + rows[i+1:]))
+        for bad in (self.log + 'Kernel panic', self.log + self.log, MultiDiskTests.log):
+            with self.assertRaises(ValueError):
+                qemu_disk_identity.verify(bad)
+
+    def test_serial_alias_application_and_rejection_must_agree(self):
+        for old, new in [
+            ('groups=1100 1900', 'groups=1100'),
+            ('dev=254:16', 'dev=254:0'),
+            ('seq=2 ', 'seq=1 '),
+            ('action=add', 'action=change'),
+            ('link=/dev/vda', 'link=/dev/vdb'),
+            ('data=B3 slot=LAB-A', 'data=A3 slot=LAB-A'),
+            ('slot=LAB-A gain=2 result=6', 'slot=LAB-A gain=5 result=15'),
+            ('serial=none id=none', 'serial=LAB-B id=none'),
+            ('serial=LAB-B id=LAB-X', 'serial=LAB-X id=LAB-X'),
+            ('id=LAB-B link=none', 'id=LAB-B link=/dev/vdb'),
+            ('id=LAB-X link=none devlinks=/dev/disk/by-id/virtio-LAB-B', 'id=LAB-X link=none devlinks=none'),
+            ('reason=marker', 'reason=duplicate'),
+            ('reason=duplicate', 'reason=link'),
+            ('applied=0', 'applied=1'),
+            ('rc=2', 'rc=0'),
+            ('REJECT reason=missing', 'APPLY vda profile=LAB-A gain=2 result=6\nREJECT reason=missing'),
+        ]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                self.assertIn(old, self.log)
+                qemu_disk_identity.verify(self.log.replace(old, new, 1))
+
+    def test_correct_total_does_not_prove_correct_assignment(self):
+        before, marker, after = self.log.partition('RUN identity=ba')
+        correct = 'APPLY vda profile=LAB-B gain=5 result=15\nAPPLY vdb profile=LAB-A gain=2 result=6'
+        wrong = 'APPLY vda profile=LAB-A gain=2 result=6\nAPPLY vdb profile=LAB-B gain=5 result=15'
+        self.assertIn(correct, after)
+        with self.assertRaisesRegex(ValueError, 'ba 组预期 APPLY vda'):
+            qemu_disk_identity.verify(before + marker + after.replace(correct, wrong, 1))

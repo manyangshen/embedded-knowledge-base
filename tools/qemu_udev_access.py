@@ -5,7 +5,7 @@ HOST_FILES = ('/usr/bin/udevadm', '/usr/bin/setpriv')
 SUMMARY = '已核对 udev 事件、进程组列表、挂载选项、读取结果与命令执行失败。'
 
 # Appended to INIT_COMMON, running as PID 1 in the disposable guest.
-INIT = r'''export PATH=/usr/bin:/bin
+UDEV_SETUP = r'''export PATH=/usr/bin:/bin
 umask 022
 $bb mount -t devtmpfs devtmpfs /dev
 $bb mkdir -p /etc/udev/rules.d /run /tmp
@@ -17,7 +17,9 @@ echo 'labapp:x:1100:1100::/:/bin/sh' >>/etc/passwd
 echo 'root:x:0:' >/etc/group
 echo 'labapp:x:1100:' >>/etc/group
 echo 'labread:x:1900:' >>/etc/group
+'''
 
+INIT = UDEV_SETUP + r'''
 # Even the allowed process cannot traverse this alternate path to the tool.
 $bb mkdir -m 0700 /restricted
 $bb ln -s /bin/busybox /restricted/busybox
