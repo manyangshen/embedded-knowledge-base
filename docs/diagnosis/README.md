@@ -26,6 +26,7 @@
 | 设备节点存在，应用却报 `Permission denied` | [先辨认失败路径](../problems/linux-driver-no-dev-node.md#设备节点存在却打不开为什么-devvda-报-permission-denied)，再核对规则处理过的事件与应用的实际附加组。 |
 | 终端能看到节点，系统服务却报 `Operation not permitted` 或找不到路径 | [从服务进程区分设备策略和私有挂载](../problems/linux-driver-no-dev-node.md#systemd-服务找不到设备终端却能看到)，不要仅凭 `active` 推断读回成功。 |
 | 设备拔出再接回，原服务读不到数据 | [比较旧描述符、旧路径和别名的读回](../problems/linux-driver-no-dev-node.md#设备重插后服务读不到数据)，确认是新一次接入后再查服务策略。 |
+| 拔掉设备后服务还在运行，重新接入却没有新样本 | [查设备就绪、服务依赖和第二次读回](../problems/linux-driver-no-dev-node.md#拔掉设备后服务还在运行重插后服务没有重新启动)，先确认服务是否应随设备停止。 |
 | 内核警告 `deferred probe pending` | [对比模块未加载、匹配失败和等待资源](../problems/linux-driver-no-dev-node.md#deferred-probe-pending-与设备树匹配)，再核对同一设备当前是否绑定。 |
 | 模块按名称能加载，启动时却报找不到 | [对比实际设备别名和模块索引](../problems/linux-driver-no-dev-node.md#gpio-keys-手动加载成功但自动加载失败)。 |
 | 按键驱动已绑定，应用仍无响应 | [找对应的输入事件节点](../problems/linux-driver-no-dev-node.md#gpio-keys-已绑定却没有-devinputevent0)，再对照[按下和松开的键码](../problems/linux-driver-no-dev-node.md#有事件节点为什么收不到电源键)。 |

@@ -18,6 +18,8 @@ versions:
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-systemd-lifecycle.txt"
+    note: "QEMU 内 systemd 257.13 与 udev 257 按虚拟盘就绪事件启动服务，比较移除时的状态和重插后的读回"
   - location: "tools/data/qemu-systemd-replug.txt"
     note: "两组 QEMU 实际移除及重插，对照旧描述符、磁盘实例和原服务与重启后的读回"
   - location: "tools/data/qemu-systemd-access.txt"
@@ -43,7 +45,7 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问与非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停与非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
 updated: "2026-12-25"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -80,6 +82,7 @@ relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "�
 | 整盘已出现，却没有预期的分区节点 | 读 `/proc/partitions`，核对镜像中是否真的有分区表。例如 [Buildroot 的整盘 ext2](../routes/buildroot-qemu-linux.md#根盘与分区为什么有设备号却挂载失败)只出现 `vda`，不应手动补建 `vda1`。 |
 | `driver` 链接存在且 probe 成功，但应有的 `/dev` 节点缺失 | 先确认驱动是否注册对应字符/块设备及设备号，查看对应 `/sys/class` 的 `dev`；检查 `mount` 中 devtmpfs、内核配置与挂载位置，再查 udev 是否运行及事件和规则。节点存在却报 [Permission denied](#设备节点存在却打不开为什么-devvda-报-permission-denied) 时，另查实际失败路径、进程组列表与节点权限。 |
 | 终端看得到节点，只有系统服务报打开失败或路径不存在 | 对照[服务的设备策略和私有视图](#systemd-服务找不到设备终端却能看到)，核对访问进程的有效身份、挂载点、设备号和实际读取结果。 |
+| 拔盘后服务仍在，接回后没有新数据 | 对照[设备状态、服务依赖与两次读回](#拔掉设备后服务还在运行重插后服务没有重新启动)，分清进程常驻和随设备启停。 |
 
 例如现场可保存 `dmesg`、`ls -l /sys/bus/<总线>/devices/<设备>/driver`、运行时 compatible 和实际模块状态。命令的权限及日志文字因系统而异；不存在 `driver` 链接是未绑定的状态观察，不足以独立判断是哪种原因。
 
@@ -619,7 +622,59 @@ dd: can't open '/dev/lab-disk': Operation not permitted
 
 `scoped` 的 [DevicePolicy](#devicepolicyauto-时-deviceallow-怎么影响设备读取) 为 `closed`，`DeviceAllow=/dev/lab-disk r`。systemd v257.13 [应用设备策略](https://github.com/systemd/systemd/blob/v257.13/src/core/cgroup.c#L1945-L1955)时，对这种路径[调用 stat 并取设备类型和主次设备号](https://github.com/systemd/systemd/blob/v257.13/src/core/bpf-devices.c#L367-L392)。别名从 `vda` 改指 `vdb` 后，管理器仍显示同一行配置，原进程对新设备号的读取没有自动获准。重启该实验服务后，新 PID 281 按相同配置读到了 `Q`。release 组设备号复用，重启前已能读，不能把重启当作通用修复。
 
-现场先停用失效的句柄，核实新设备的身份和用途，再按授权策略重新打开并校验长度和内容。若同一节点仅受限服务打不开，保留失败时的 PID、[生效属性](#服务显示-active为什么-mainpid0)和设备号，确认服务的设备生命周期管理方式。不要仅靠旧路径重试或扩大允许范围。可用 [QEMU 重插实验](../routes/buildroot-qemu-linux.md#qemu-重插实验)复现两种结果。
+现场先停用失效的句柄，核实新设备的身份和用途，再按授权策略重新打开并校验长度和内容。若同一节点仅受限服务打不开，保留失败时的 PID、[生效属性](#服务显示-active为什么-mainpid0)和设备号，确认[服务如何随设备启停](#拔掉设备后服务还在运行重插后服务没有重新启动)。不要仅靠旧路径重试或扩大允许范围。可用 [QEMU 重插实验](../routes/buildroot-qemu-linux.md#qemu-重插实验)复现两种结果。
+
+## 拔掉设备后服务还在运行，重插后服务没有重新启动
+
+重插后，看到服务仍然是 `active`，先核对这项服务的设计。常驻程序可以自己处理断开和重连。若约定每次接入都启动一个新进程，就要同时核对**谁启动它、谁停止它、新进程读到了哪次接入的数据**。如果新进程已经启动却打不开设备，转查[进程权限与设备视图](#systemd-服务找不到设备终端却能看到)。
+
+[QEMU 串口记录](../../tools/data/qemu-systemd-lifecycle.txt)里，两个非 root 服务都只在启动时读一次 `/dev/vda`，随后保持运行。两次接入的设备号都是 `254:0`，这次启动内的 [diskseq](#重插后-vda-变成-vdb怎么用-diskseq-核对) 从 1 变成 2。对照 `UNIT` 的 PID 和 `APP` 的读回，试着只看最后一行状态，再看整段过程。
+
+| 阶段 | sticky.service | bound.service |
+| --- | --- | --- |
+| 首次就绪 `live1` | PID 204 读到 `seq=1 byte=Q` | PID 203 读到 `seq=1 byte=Q` |
+| 节点与 sysfs 路径都消失 `removed` | 仍为 PID 204 | 已停止，主进程号为 0 |
+| 重插但未就绪 `gate2` | 仍为 PID 204 | 仍未运行 |
+| 再次就绪 `live2` | active，仍只有第一次读回 | active，新 PID 316 读到 `seq=2 byte=Q` |
+
+### BindsTo 和 After 为什么要一起看
+
+两项服务都有 [`After=dev-vda.device`](https://www.freedesktop.org/software/systemd/man/257/systemd.unit.html#Before=)。它约束启动顺序，单靠它不会拉起服务，也不会在拔盘时让服务停止。`bound.service` 的 `[Unit]` 还配置了 [`BindsTo=dev-vda.device`](https://www.freedesktop.org/software/systemd/man/257/systemd.unit.html#BindsTo=)。两项配合，使服务只有在所绑定的设备单元活动时才能保持活动。设备消失时它随之停止。再次就绪时，设备对它的新启动请求才会产生第二次读回。
+
+现场先在设备在位时记下实际的单元名，分别在拔出前、移除后、再次就绪后查询。下面用实验里的名字，只读取状态。
+
+```sh
+systemctl show dev-vda.device -p ActiveState
+systemctl show sticky.service bound.service -p Id -p ActiveState -p MainPID -p After -p BindsTo
+```
+
+缺少移除时的快照，就从同一次启动的服务日志补查停止和启动记录。PID 可复用，长时间运行的系统还应核对调用标识、时间及应用对新设备的读回。若设计为常驻，检查断开时是否释放[旧描述符](#旧文件描述符为什么读到-0-字节)，以及重连后的第一条有效样本。
+
+### SYSTEMD_READY=0 时节点已经出现，服务为什么没启动
+
+先看 udev 数据库里的 `systemd` 标签以及就绪和启动属性。在设备存在时查询，例如本实验的虚拟盘。
+
+```sh
+udevadm info -q property /sys/class/block/vda
+```
+
+`gate1` 已有块节点，udev 数据库也已列出服务名，但 [`SYSTEMD_READY=0`](https://www.freedesktop.org/software/systemd/man/257/systemd.device.html#SYSTEMD_READY=) 让 systemd 仍把设备视为未接入，设备单元为 `inactive`。此时先查预期的就绪条件和后续事件。实验在客体内用标志文件模拟就绪，发出 `change` 后规则才把属性改为 1。`udevadm trigger --settle` 等待对应的 udev 事件处理完成，服务是否已读到数据还要看应用记录。
+
+### SYSTEMD_WANTS 已设置，为什么设备单元的 Wants 为空
+
+[`SYSTEMD_WANTS`](https://www.freedesktop.org/software/systemd/man/257/systemd.device.html#SYSTEMD_WANTS=) 由带 `systemd` 标签的设备向指定服务发起启动请求。先查设备路径对应的单元，再沿 `Following` 找到主单元。以下命令可在设备就绪后执行。
+
+```sh
+systemctl show dev-vda.device -p ActiveState -p Wants -p Following
+primary=$(systemctl show dev-vda.device --value -p Following)
+if [ -n "$primary" ]; then
+  systemctl show "$primary" -p ActiveState -p Wants
+fi
+```
+
+在 `live1`，`dev-vda.device` 的 `Wants` 为空，`Following` 指向以 `sys-` 开头的设备单元。它的 `Wants` 里能找到两个服务。systemd v257.13 [按 sysfs 路径确定主单元](https://github.com/systemd/systemd/blob/v257.13/src/core/device.c#L943-L962)，[在主单元处理 udev 依赖](https://github.com/systemd/systemd/blob/v257.13/src/core/device.c#L706-L716)。若主单元也缺少请求，先核对规则命中、标签以及设备首次变为活动时的属性。已有依赖却没启动，再查服务状态、失败原因和日志。
+
+**设备已经活动后才追加服务会怎样？** 按手册描述，只有设备首次变为活动时才会处理这些启动依赖。实验又发了一次 `change`，仅追加 `late.service`。它确实启动了，前两项服务的 PID 和读回次数均未变化。这与 [v257.13 的补偿逻辑](https://github.com/systemd/systemd/blob/v257.13/src/core/device.c#L583-L611) 一致。不要依赖其他版本也会补启动，更不能用重复的 `change` 保证重启。可在 [QEMU 服务自动启停实验](../routes/buildroot-qemu-linux.md#qemu-服务自动启停实验)里复核这次追加和下一次接入的区别。
 
 ## 修复后验证
 

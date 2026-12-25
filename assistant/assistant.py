@@ -283,7 +283,8 @@ def excerpt(text, terms, bigrams, forbidden):
     candidates = []
     for block in re.split(r'\n\s*\n', text):
         for line in (block.splitlines() if re.match(r'\s*(?:\||[-+]\s|\d+\.\s)', block) else [block]):
-            line = re.sub(r'!?\[([^]]+)\]\([^)]+\)', r'\1', line)
+            # 去掉页内链接留下的空括号，保留代码里的 Markdown 示例。
+            line = re.sub(r'(`+)(.+?)\1|!?\[([^]]+)\]\([^)]*\)', lambda m: m[3] or m[0], line)
             # 保留 /sys/class/<类>/<设备>/dev 等占位符，避免删掉路径分量。
             line = re.sub(r'</?(?:details|summary|br|strong|em|code|kbd|sup|sub)\s*/?>', '', line, flags=re.I)
             # 清理强调标记，但保留行内代码里的文件通配符、别名模式和指针。
@@ -373,6 +374,8 @@ def search(query, top, documents):
     fault_sentence = (fault_query and not (paths or forbidden or suffixes)
                       and any(re.fullmatch(r'[\u3400-\u9fff]{4,}', t) for t in original))
     names = set(COMPOUND_ID.findall(literal)) if fault_sentence else set()
+    clause = query.strip().rstrip('？?')
+    chinese_fault = fault_sentence and re.fullmatch(r'[\u3400-\u9fff]+', clause)
     # 症状与判据的主题须同时匹配，避免把无关的热门标题普遍抬高。
     symptom_topics = [
         (r'关中断|临界区|迟到|抖动|唤醒推迟', r'关中断|临界区'),
@@ -446,6 +449,10 @@ def search(query, top, documents):
                 elif learning_query and re.search(r'零基础|正向路径|学习地图|入门', heading):
                     score += 24
                 if message and message.search(text):
+                    specific_headings.add(heading)
+                # 纯中文故障句要覆盖完整标题分句，正文也须有连续证据。
+                if (chinese_fault and heading != title and clause in re.split(r'[，。！？：]', heading)
+                        and any(gram in text for gram in trigrams)):
                     specific_headings.add(heading)
                 # 组件名同时出现于标题和正文，且完整问法命中时，优先于页内通用判据。
                 if (fault_sentence and identifiers and not names and heading != title

@@ -243,3 +243,24 @@ test('重插时区分实例、空读和服务设备策略', () => {
     sections: [{heading: '相似字段', text: 'rc=01 bytes=0'}]}]);
   assert.equal(search(other, 'rc=0 bytes=0').length, 0);
 });
+
+test('设备就绪、设备单元和服务启停分别定位到对应观测', () => {
+  const log = fs.readFileSync(path.join(site, 'tools/data/qemu-systemd-lifecycle.txt'), 'utf8');
+  assert.match(log, /^EVENT gate1 action=add ready=0 /m);
+  assert.match(log, /^APP bound pid=\d+ seq=2 .* byte=Q$/m);
+  for (const [query, section] of [
+    ['拔掉设备后服务还在运行', '拔掉设备后服务还在运行，重插后服务没有重新启动'],
+    ['重插后服务没有重新启动', '拔掉设备后服务还在运行，重插后服务没有重新启动'],
+    ['SYSTEMD_WANTS', 'SYSTEMD_WANTS 已设置，为什么设备单元的 Wants 为空'],
+    ['Wants 为空', 'SYSTEMD_WANTS 已设置，为什么设备单元的 Wants 为空'],
+    ['Following', 'SYSTEMD_WANTS 已设置，为什么设备单元的 Wants 为空'],
+    ['SYSTEMD_READY=0', 'SYSTEMD_READY=0 时节点已经出现，服务为什么没启动'],
+    ['BindsTo', 'BindsTo 和 After 为什么要一起看'],
+    ['BindsTo=dev-vda.device', 'BindsTo 和 After 为什么要一起看'],
+    ['QEMU 服务自动启停', 'QEMU 服务自动启停实验'],
+  ]) {
+    const [first] = search(pages, query);
+    assert.equal(first?.heading, section, query);
+    assert.ok(first.snippet.length, query);
+  }
+});

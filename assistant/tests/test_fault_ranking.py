@@ -20,6 +20,29 @@ class FaultRankingTests(unittest.TestCase):
         sample = '`[示例](guide.md#标题)`\n```text\n[示例](guide.md#标题)\n```'
         self.assertEqual(sections(sample)[0][1], sample)
 
+    def test_complete_chinese_fault_clause_overrides_partial_branch_match(self):
+        question = '拔出后没有停止采集'
+        heading = '节点已消失，' + question
+        for candidate, body, expected in [
+            (heading, '拔出后检查服务进程和设备的最后一次采集记录。', heading),
+            (heading + '的原因还没查清', '拔出后检查服务进程和设备的最后一次采集记录。', '分支判据'),
+            (heading, '此处仅提供其他常见问题的导航。', '分支判据'),
+        ]:
+            docs = [(Path('docs/problems/device.md'), {}, '设备检查', [
+                ('分支判据', '先核对设备拔出后是否还在工作，查看采集记录。'),
+                (candidate, body)])]
+            output = io.StringIO()
+            with self.subTest(candidate=candidate, body=body), contextlib.redirect_stdout(output):
+                search(question, 1, docs)
+                self.assertIn(f' / {expected} / ', output.getvalue())
+
+    def test_fragment_only_link_keeps_readable_text_in_excerpt(self):
+        source = '## 简介\n查阅[当前设备的观察步骤](#观察步骤)，记录事件的开始和结束时间。'
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            search('当前设备', 1, [(Path('a.md'), {}, '演示', sections(source))])
+        self.assertIn('查阅当前设备的观察步骤，', output.getvalue())
+
     def test_branch_requires_two_independent_clues(self):
         query = '总线空闲时SCL拉低不释放，复位从机后恢复'
         _, terms, expanded, _ = query_terms(query, [])

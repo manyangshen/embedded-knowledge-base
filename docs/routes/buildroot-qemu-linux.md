@@ -10,6 +10,7 @@
 | [节点存在却无法读取](#qemu-udev-权限实验) | 沿用 x86-64 客体文件，另需主机 udev、setpriv 与 ldd | 核对规则重载、加组前后的进程凭据和不同挂载选项下的读回 |
 | [终端看得到设备，服务读不了](#qemu-systemd-服务实验) | 同一套 x86-64 客体文件及主机 systemd 工具和库 | 对照六组服务的设备允许列表、私有视图和实际读回 |
 | [设备重插后原服务读不到数据](#qemu-重插实验) | 沿用 x86-64 系统服务实验的工具与文件 | 对照拔盘后关闭或保留旧描述符，核对设备号、进程和读回 |
+| [让服务随虚拟盘启停](#qemu-服务自动启停实验) | 沿用系统服务实验，另需 udevadm | 比较设备就绪前后、移除以及再次接入时的服务状态与应用数据 |
 | [观察设备树匹配和延迟探测](#arm64-设备树与-gpio-按键实验) | QEMU ARM64、设备树工具、预编译客体文件 | 五组实测，比较相同模块在不同设备名、compatible 与控制器状态下的绑定 |
 | [观察驱动绑定后的按键事件](#冷插拔与按键读回) | 沿用 ARM64 客体文件，另需 Python 3 | 四组实测，区分模块别名和打包路径，比较两种键码的按下与松开 |
 | [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 默认配置通过依赖检查。[外部工具链路径](#用外部工具链构建-buildroot-镜像)已构建镜像，在 QEMU 登录、读回并关机 |
@@ -238,6 +239,51 @@ python3 tools/qemu_virtio_lab.py --replug --replay "$copy"
 仓库记录保留两次启动标记、初始设备观察和 `MANAGER` 至 `END systemd` 的串口输出，省略控制台初始化、自动挂载模块提示与关机行。服务在各阶段分别记录结果，控制进程按固定次序打印，不能据此推断两项服务的调度先后。核对失败时保存完整串口输出，按同一内核和工具版本复查。
 
 该实验只在无网卡、从内存启动的客体内改设备权限、重建别名和重启服务，未运行发行版 udev 规则。不要用真实系统盘或业务盘复现拔盘。离线回放不启动虚拟机，以上观测不覆盖实板、写入或带挂载文件系统的设备。
+
+## QEMU 服务自动启停实验
+
+设备已经出现，服务何时启动？设备移除后，哪个服务还在？本次让 udev 和 systemd 根据设备事件管理服务。全程不手工启动或重启这三项服务。先看[自动启停记录](../../tools/data/qemu-systemd-lifecycle.txt)，用 [PID 和两次读回](../problems/linux-driver-no-dev-node.md#拔掉设备后服务还在运行重插后服务没有重新启动)检验判断。
+
+在仓库根目录只用 Python 核对。单独下载时，把[主程序](../../tools/qemu_virtio_lab.py)、[服务模块](../../tools/qemu_systemd_access.py)和[启停模块](../../tools/qemu_systemd_lifecycle.py)放在同一目录，并调整记录路径。
+
+```sh
+python3 tools/qemu_virtio_lab.py --lifecycle --replay tools/data/qemu-systemd-lifecycle.txt
+```
+
+反例只删掉第二次启动的应用读回，保留 `active`、新 PID 和计数。预期退出码为 1，提示缺少对应的 `APP bound` 记录。
+
+```sh
+copy=$(mktemp)
+sed '/^APP bound .* seq=2 /d' tools/data/qemu-systemd-lifecycle.txt > "$copy"
+python3 tools/qemu_virtio_lab.py --lifecycle --replay "$copy"
+```
+
+### 用设备事件启动服务并验证第二次读回
+
+沿用[六组系统服务](#实际启动六组系统服务)的主机工具和[两次启动实验](#qemu-两次启动实验)的客体文件，另需主机的 `/usr/bin/udevadm`。2026-12-25 实测 QEMU 10.0.13、Debian Linux `6.12.107+deb13-cloud-amd64`、systemd `257.13-1~deb13u1` 和 udev 257。输入第一次实验的 `lab=` 目录。
+
+```sh
+(
+  set -eu
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  ver=6.12.107+deb13-cloud-amd64
+  out=$(mktemp -d)
+  echo "out=$out"
+  python3 tools/qemu_virtio_lab.py --lifecycle \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$out/lifecycle.txt"
+  cat "$out/lifecycle.txt"
+)
+```
+
+1. 客体从内存启动，先加载模块并确认 udev 守护进程响应，再由主机通过 QMP 接入只读虚拟盘。看 `EVENT gate1` 和 `STATE gate1`。已有设备号，规则也列出了服务名，为什么还没有服务进程？
+2. 客体用标志文件模拟就绪并触发 `change`。看 `live1` 的 `PRIMARY` 和各项 `UNIT`。再看 `late` 阶段追加的服务。原来两项服务的 PID 应保持不变。
+3. 主机发出移除请求，等 QMP 确认设备删除，客体确认节点和 sysfs 路径消失、两项绑定服务都已停止后才接回。比较 `removed`、`gate2` 和 `live2`。第二次未请求 late，只有 bound 启动了新进程。
+4. 用最后四条 `APP` 对照进程号、磁盘序号和字节 `Q`。`runs` 是服务已写下的读回记录行数。三个服务都只在启动时读一次，控制程序按服务汇总输出，行序不代表调度先后。缺少读回时保留完整串口日志，先查最后一个完成的阶段。
+
+回放不启动虚拟机。仓库记录摘取启动标记、内核版本和 `MANAGER` 至 `END systemd` 的串口原文。实际启动仅在无网卡的客体内应用教学规则，未测实板就绪信号、常驻程序自动重连或多盘并发。不要在主机或业务设备上重放事件或拔盘。
 
 ## ARM64 设备树与 GPIO 按键实验
 
