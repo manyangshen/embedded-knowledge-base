@@ -13,6 +13,7 @@
 | [让服务随虚拟盘启停](#qemu-服务自动启停实验) | 沿用系统服务实验，另需 udevadm | 比较设备就绪前后、移除以及再次接入时的服务状态与应用数据 |
 | [拔掉一块盘后检查另一块](#qemu-双盘实验) | 同一套系统服务和 udev 工具 | 对照共用服务与每盘一个实例，换盘前后按进程检查新读回 |
 | [换个接入顺序后核对设备配置](#qemu-设备身份实验) | 沿用 udev 权限实验的工具 | 两种顺序、六种异常，逐盘核对应用输出和拒用原因 |
+| [打开节点前后分别换盘](#qemu-换盘实验) | x86-64 客体文件、GCC 和静态 C 库 | 检查设备号复用、旧描述符短读和重新选配置后的读回 |
 | [观察设备树匹配和延迟探测](#arm64-设备树与-gpio-按键实验) | QEMU ARM64、设备树工具、预编译客体文件 | 五组实测，比较相同模块在不同设备名、compatible 与控制器状态下的绑定 |
 | [观察驱动绑定后的按键事件](#冷插拔与按键读回) | 沿用 ARM64 客体文件，另需 Python 3 | 四组实测，区分模块别名和打包路径，比较两种键码的按下与松开 |
 | [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 默认配置通过依赖检查。[外部工具链路径](#用外部工具链构建-buildroot-镜像)已构建镜像，在 QEMU 登录、读回并关机 |
@@ -379,6 +380,50 @@ python3 tools/qemu_virtio_lab.py --identity --replay "$copy"
 3. 在 `duplicate`、`missing`、`unknown` 和 `swapped` 组，主机只改序列号。`property` 和 `noalias` 组改用正确序列号，分别在客体内追加一条改写属性或移除别名的规则。六组均须有[对应拒用原因](../problems/linux-driver-no-dev-node.md#设备序列号为空还是-id_serial-被规则改写了)、应用退出码 2，且不能出现 `APPLY`。脚本核对完八组才以 0 退出。
 
 仓库摘录保留启动标记、内核及工具版本、就绪信号、应用观察和退出结果。实际实验在无网卡的临时客体中运行精简规则，未测实板、同时到达的事件或检查与读取之间换盘。不要在主机安装实验规则或对业务盘重放事件。
+
+## QEMU 换盘实验
+
+延续上面的增益例子，把 A 换成 B。先遮住[换盘串口记录](../../tools/data/qemu-fdseq.txt)的最后几行，猜猜哪一组的设备号和序号都没变，却读不到两个字节。对照[两种拒用原因](../problems/linux-driver-no-dev-node.md#核对身份后换盘设备号没变却读错盘)检查答案。
+
+从仓库根目录回放只需 Python 3。单独下载时，把[主程序](../../tools/qemu_virtio_lab.py)和[换盘模块](../../tools/qemu_fdseq.py)放在一起，调整记录路径。
+
+```sh
+python3 tools/qemu_virtio_lab.py --fdseq --replay tools/data/qemu-fdseq.txt
+```
+
+只从副本删去旧描述符返回零字节的记录，保留拒用原因和 B 的正确结果。回放应以 1 退出，指出 `after-open` 组缺少 `READ offset=0 bytes=0`。
+
+```sh
+copy=$(mktemp)
+sed '/^READ offset=0 bytes=0$/d' tools/data/qemu-fdseq.txt > "$copy"
+python3 tools/qemu_virtio_lab.py --fdseq --replay "$copy"
+```
+
+### 在打开节点前后分别换盘
+
+准备[两次启动实验](#qemu-两次启动实验)的 x86-64 主机工具和客体文件。另需主机 GCC、支持 `BLKGETDISKSEQ` 的 Linux 用户态头文件和静态 libc，单独下载时把 [C 源码](../../tools/qemu_fdseq.c)也放在主程序旁。实测 GCC 14.2.0、QEMU 10.0.13 和 Debian Linux `6.12.107+deb13-cloud-amd64`。输入首次实验打印的 `lab=` 目录。
+
+```sh
+(
+  set -eu
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  ver=6.12.107+deb13-cloud-amd64
+  out=$(mktemp -d)
+  echo "out=$out"
+  python3 tools/qemu_virtio_lab.py --fdseq \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$out/fdseq.txt"
+  cat "$out/fdseq.txt"
+)
+```
+
+主机在临时目录静态编译程序，准备两份只读虚拟盘。客体以 root 挂载 devtmpfs，PID 1 将只读描述符 3 复制到程序的标准输入，程序不按路径重开。每组都先读 A3 得到 6。主机收到移除请求后用 QMP 拔掉 A，等客体确认节点和 sysfs 设备消失、QEMU 报告删除完成，再接入 B。
+
+- `before-open` 先关闭原描述符，换盘后按原路径打开。故意忽略序号和标记的 `CONTROL` 算出 6。对同一个打开对象再执行检查，应在读取之前拒用旧配置。
+- `after-open` 保留原描述符。检查序号通过，随后读到 0 字节。若只核对序号，会漏掉这次失败。
+- 两组都应有 `RESULT rc=2`，随后打开 B 并得到 15。主机核对两组后才以 0 退出。实测范围限于上述内核下的受控换盘，未覆盖实板、并发写入或服务权限。
 
 ## ARM64 设备树与 GPIO 按键实验
 

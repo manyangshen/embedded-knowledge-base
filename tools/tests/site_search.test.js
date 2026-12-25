@@ -328,3 +328,28 @@ test('交换盘序后能从原始拒用记录和别名定位到配置核对步�
     sections: [{heading: '设备', text: 'ID_SERIAL=LAB-X1 ID_SERIAL=LAB-X-2 ID_SERIAL=LAB-X.old'}]}]);
   assert.equal(search(other, 'ID_SERIAL=LAB-X').length, 0);
 });
+
+test('换盘时从现象、实际返回长度和拒用记录分别定位到两种失败', () => {
+  for (const name of ['qemu_fdseq.py', 'qemu_fdseq.c', 'qemu_virtio_lab.py', 'data/qemu-fdseq.txt']) {
+    assert.deepEqual(fs.readFileSync(path.join(site, 'tools', name)),
+      fs.readFileSync(path.join(site, '..', 'tools', name)), name);
+  }
+  const log = fs.readFileSync(path.join(site, 'tools/data/qemu-fdseq.txt'), 'utf8');
+  const [changed, short] = log.split('\n').filter(line => line.startsWith('REJECT '));
+  const guard = '打开设备后如何确认是同一块盘，用 BLKGETDISKSEQ 核对';
+  for (const [query, section] of [
+    ['核对身份后换盘', '核对身份后换盘，设备号没变却读错盘'],
+    ['设备号没变却读错盘', '核对身份后换盘，设备号没变却读错盘'],
+    ['打开设备后如何确认是同一块盘', guard],
+    ['BLKGETDISKSEQ', guard],
+    [changed, guard],
+    [short, '换盘后读到零字节'],
+    ['READ offset=0 bytes=0', '换盘后读到零字节'],
+    ['换盘后读到零字节', '换盘后读到零字节'],
+    ['QEMU 换盘', 'QEMU 换盘实验'],
+  ]) {
+    const [first] = search(pages, query);
+    assert.equal(first?.heading, section, query);
+    assert.ok(first.snippet.length, query);
+  }
+});

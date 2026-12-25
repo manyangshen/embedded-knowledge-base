@@ -18,6 +18,8 @@ versions:
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-fdseq.txt"
+    note: "QEMU 在打开节点前后分别换盘，客体从同一描述符查询磁盘序号并按指定偏移读取"
   - location: "tools/data/qemu-disk-identity.txt"
     note: "QEMU 八次启动，对照接入顺序、序列号、udev 属性与别名、配置选择和应用输出"
   - location: "tools/data/qemu-systemd-multi.txt"
@@ -49,7 +51,7 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、换盘时的描述符核对、非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
 updated: "2026-12-25"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -614,7 +616,7 @@ OFFSET fd=3 pos=0
 READ reader old pid=172 path=fd3 rc=0 bytes=0 hex=
 ```
 
-[已打开的描述符](https://man7.org/linux/man-pages/man2/open.2.html)不会随路径重建而转到新设备。这里 `rc=0` 是 BusyBox `dd` 的退出状态，`bytes=0` 才是实际输出长度。实验先把输出保存到客体内存文件，再用 `wc -c` 和 `od` 核对，避免把单个换行或零字节值误当成空输出。预期值是 `bytes=1 hex=51`。若缺少偏移记录，普通的[文件末尾](https://man7.org/linux/man-pages/man2/read.2.html)也能解释零字节。其他驱动还可能报 I/O 错误或阻塞。
+[已打开的描述符](https://man7.org/linux/man-pages/man2/open.2.html)不会随路径重建而转到新设备。这里 `rc=0` 是 BusyBox `dd` 的退出状态，`bytes=0` 才是实际输出长度。实验先把输出保存到客体内存文件，再用 `wc -c` 和 `od` 核对，避免把单个换行或零字节值误当成空输出。预期值是 `bytes=1 hex=51`。若缺少偏移记录，普通的[文件末尾](https://man7.org/linux/man-pages/man2/read.2.html)也能解释零字节。其他驱动还可能报 I/O 错误或阻塞。若要直接从描述符查磁盘实例，见 [BLKGETDISKSEQ](#打开设备后如何确认是同一块盘用-blkgetdiskseq-核对)。
 
 ### 设备别名没变，为什么 DeviceAllow 仍然拒绝
 
@@ -794,6 +796,33 @@ done
 | `noalias` 的原始值和属性都是 `LAB-B`，却有 `link=none` | `REJECT reason=link` | 本例后续规则移除了别名。检查别名生成条件和进程的设备视图。 |
 
 `devlinks` 记录 udev 为该设备登记的别名，`id` 是 `ID_SERIAL` 属性，`link` 只表示按该属性查到的别名目标。`link=none` 不能证明没有其他链接。[QEMU 设备身份实验](../routes/buildroot-qemu-linux.md#qemu-设备身份实验)约定两台设备都通过核对才应用增益。现场要按业务要求处理冲突，不能把可改写的序列号或教学标记当成身份认证。若核对期间发生热插拔，丢弃本次观察，重新确认设备实例和实际读回。
+
+## 核对身份后换盘，设备号没变却读错盘
+
+应用给 A 选了增益 2，下一次采样结果仍是 6。能据此确认采到了 A 吗？看[换盘记录](../../tools/data/qemu-fdseq.txt)里的 `CONTROL data=B3 gain=2 result=6`。应用重新打开了旧路径，设备号没变，拿到的却是 B 的原始值 3。沿用 A 的增益便会算出 6，用 B 的增益 5 才会得到 15。
+
+[QEMU 换盘实验](../routes/buildroot-qemu-linux.md#qemu-换盘实验)在 A 的首次正确读回与下次采样之间换入 B。先看 `ARM`，判断换盘时应用是否还持有原描述符，再看 `RETRY` 之后的记录。
+
+| 下次采样用什么 | 打开对象的设备号和磁盘序号 | 为什么拒用旧配置 |
+| --- | --- | --- |
+| `before-open` 重新打开 `/dev/vda` | 仍是 `254:0`，期望 1，实际 2 | [核对打开对象的序号](#打开设备后如何确认是同一块盘用-blkgetdiskseq-核对)，在读取前发现已换盘。 |
+| `after-open` 保留 A 的描述符 | 仍是 `254:0`，期望和实际都是 1。B 在 `vdb 254:16` | 旧描述符仍指向 A，[从偏移 0 读到零字节](#换盘后读到零字节)。 |
+
+### 打开设备后如何确认是同一块盘，用 BLKGETDISKSEQ 核对
+
+打开设备后再按路径查 sysfs，查到的是此刻路径对应的实例。要判断手中的描述符是否仍对应同一块盘，查询对象也得换成描述符。[客体 C 程序](../../tools/qemu_fdseq.c)用 `ioctl(fd, BLKGETDISKSEQ, &seq)` 查询实际打开的对象。Linux 6.12.107 的[接口参数](https://github.com/gregkh/linux/blob/v6.12.107/include/uapi/linux/fs.h#L205)是 `__u64` 的地址，[内核从该块设备所属的磁盘取序号](https://github.com/gregkh/linux/blob/v6.12.107/block/ioctl.c#L579-L580)。
+
+1. 确定配置时保存本次启动内的[磁盘序号](#重插后-vda-变成-vdb怎么用-diskseq-核对)。实验在读取 `serial` 和设备号前后各查一次 `diskseq`，有变化就放弃。现场还要验证[身份是否唯一可信](#磁盘序列号重复为什么-devdiskby-id-仍有链接)。
+2. 打开后用 `fstat` 确认是块设备并记录 `st_rdev`，再比较序号。若出现 `REJECT reason=changed applied=0`，关闭描述符并重新识别。不能只把期望值更新为 2，继续用 A 的参数。
+3. 在**同一描述符**上读取完整样本，复查序号和内容标记，最后才计算。若内核不支持查询、调用出错或证据不一致，停止本次计算。按路径另开一次读取会重新引入换盘的机会。
+
+### 换盘后读到零字节
+
+先区分 `bytes=0` 和读到一个值为零的字节。`after-open` 用 [pread](https://man7.org/linux/man-pages/man2/pread.2.html) 显式从偏移 0 请求两个字节，排除了上次读取推进偏移的影响。原对象的序号仍为 1，但 `READ offset=0 bytes=0`，没有可供计算的样本。保留旧数据或把缺失值填成 0 都会掩盖此次失败。
+
+Linux 6.12.107 [删除磁盘](https://github.com/gregkh/linux/blob/v6.12.107/block/genhd.c#L643-L676)时会[把容量设为 0](https://github.com/gregkh/linux/blob/v6.12.107/block/genhd.c#L588-L603)。[块设备读取路径](https://github.com/gregkh/linux/blob/v6.12.107/block/fops.c#L740-L756)在起点已达到设备大小时返回 0。这解释了本次 `REJECT reason=short applied=0`。其他时序也可能遇到错误，需记录返回值，失败时保留 `errno`。
+
+两组都要看到重新识别 B、打开新描述符、完整读回并得到 `APPLY data=B3 gain=5 result=15`。这些检查只覆盖此次采样。序号不能跨启动认盘，也不能区分同盘的不同分区，前后核对不保证后续写入期间设备仍在。
 
 ## 修复后验证
 
