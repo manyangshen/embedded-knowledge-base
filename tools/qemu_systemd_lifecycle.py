@@ -213,7 +213,8 @@ def verify(log):
     snapshot('live2', ('second', 'sticky', None), active=True)
     for name, invocation, seq in [('bound', 'first', first[1]), ('bound', 'second', second[1]),
                                   ('sticky', 'sticky', first[1]), ('late', 'late', first[1])]:
-        expect(f'APP {name} pid={pids[invocation]} seq={seq} uid=1100 groups=1100 1900 byte=Q')
+        sample = f'APP {name} pid={pids[invocation]} seq={seq}'
+        expect(f'{sample} uid=1100 groups=1100 1900 byte=Q', label=sample)
     expect('END systemd')
     if next(rows, None) is not None:
         raise ValueError('存在重复或多余的启停记录')

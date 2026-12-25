@@ -347,6 +347,11 @@ class LifecycleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             qemu_systemd_lifecycle.verify(self.log + 'Kernel panic')
 
+    def test_missing_second_read_identifies_the_expected_invocation(self):
+        missing = re.sub(r'^APP bound .* seq=2 .*$', '', self.log, flags=re.M)
+        with self.assertRaisesRegex(ValueError, r'预期 APP bound pid=\d+ seq=2'):
+            qemu_systemd_lifecycle.verify(missing)
+
     def test_ready_dependency_stop_and_sample_are_independent(self):
         for old, new in [
             ('action=add ready=0', 'action=add ready=1'),

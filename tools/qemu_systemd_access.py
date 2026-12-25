@@ -131,11 +131,11 @@ def observations(log, extra_tags=()):
             'GAP ', 'OFFSET ', 'TIMEOUT ') + extra_tags
     rows = iter(row for row in log.splitlines() if row.startswith(tags))
 
-    def expect(pattern):
+    def expect(pattern, *, label=None):
         row = next(rows, '')
         match = re.fullmatch(pattern, row)
         if not match:
-            raise ValueError(f'服务记录不符，预期 {pattern.split()[0]}，实际 {row or "记录结束"}')
+            raise ValueError(f'服务记录不符，预期 {label or pattern.split()[0]}，实际 {row or "记录结束"}')
         return match.groups()
 
     return rows, expect
