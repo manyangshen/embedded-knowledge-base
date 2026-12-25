@@ -33,8 +33,8 @@ done
 READER
 $bb cat >/identify <<'IDENTIFY'
 set -eu
-seq=$(/bin/busybox cat "$2/diskseq")
-echo "PATH seq=$seq instance=$1 sys=$2" >"/run/log/path.$seq"
+seq=$(/bin/busybox cat "$3/diskseq")
+echo "PATH seq=$seq instance=$1 unescaped=$2 sys=$3" >"/run/log/path.$seq"
 IDENTIFY
 cd /etc/systemd/system
 for name in shared reader@; do
@@ -62,7 +62,7 @@ After=%i.device
 Type=oneshot
 User=1100
 Group=1100
-ExecStart=/bin/sh /identify %i %f
+ExecStart=/bin/sh /identify %i %I %f
 UNIT
 '''
 
@@ -157,10 +157,11 @@ def verify(log):
                                  label=f'{name} 的主设备依赖')
         if sorted(wants.split()) != sorted(['shared.service', reader, f'path@{instance}.service']):
             raise ValueError(f'{name} 的服务名或模板展开不符')
-        sysfs, = expect(rf'PATH seq={seq} instance={re.escape(instance)} sys=(/sys/devices/\S+/block/{name})',
-                        label=f'{name} 的 PATH seq={seq}')
+        unescaped, sysfs = expect(rf'PATH seq={seq} instance={re.escape(instance)} '
+                                  rf'unescaped=(\S+) sys=(/sys/devices/\S+/block/{name})',
+                                  label=f'{name} 的 PATH seq={seq}')
         # In this PCI lab all path components use ASCII letters, digits, ":" or ".".
-        if sysfs[1:].replace('/', '-') != instance:
+        if '/' + unescaped != sysfs or unescaped.replace('/', '-') != instance:
             raise ValueError(f'{name} 的实例名与 sysfs 路径不一致')
 
     def unit(service, name, active=True):
