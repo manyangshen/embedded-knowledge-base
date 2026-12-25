@@ -3,10 +3,23 @@ import io
 from pathlib import Path
 import unittest
 
-from assistant.assistant import branch_matches, index, query_terms, search
+from assistant.assistant import branch_matches, index, query_terms, search, sections
 
 
 class FaultRankingTests(unittest.TestCase):
+    def test_link_anchor_does_not_compete_with_its_target(self):
+        question = '外设拔出后收不到新数据'
+        source = f'## 使用方法\n请先进入[下一节](guide.md#{question})查看具体的操作方法。'
+        docs = [(Path('a.md'), {}, '演示', sections(source)),
+                (Path('b.md'), {}, '诊断', sections(f'## {question}\n核对驱动的当前状态及事件记录。'))]
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            search(question, 1, docs)
+        self.assertIn(f' / {question} / b.md', output.getvalue())
+        self.assertIn('[下一节](guide.md)', docs[0][3][0][1])
+        sample = '`[示例](guide.md#标题)`\n```text\n[示例](guide.md#标题)\n```'
+        self.assertEqual(sections(sample)[0][1], sample)
+
     def test_branch_requires_two_independent_clues(self):
         query = '总线空闲时SCL拉低不释放，复位从机后恢复'
         _, terms, expanded, _ = query_terms(query, [])

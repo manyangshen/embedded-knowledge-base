@@ -220,3 +220,26 @@ test('从服务报错、设备策略和主进程状态分别找到排查步骤',
     sections: [{heading: '相似字段', text: 'MainPID=01 NonMainPID=0 MainPID=0.5'}]}]);
   assert.equal(search(other, 'MainPID=0').length, 0);
 });
+
+test('重插时区分实例、空读和服务设备策略', () => {
+  const log = fs.readFileSync(path.join(site, 'tools/data/qemu-systemd-replug.txt'), 'utf8');
+  const refused = log.split('\n').find(line => line.endsWith('Operation not permitted'));
+  assert.ok(refused);
+  for (const [query, section] of [
+    ['QEMU 重插', 'QEMU 重插实验'],
+    ['设备重插后服务读不到数据', '设备重插后服务读不到数据'],
+    ['设备重插后重新打开', '设备重插后服务读不到数据'],
+    ['重插后 vda 变成 vdb', '重插后 vda 变成 vdb，怎么用 diskseq 核对'],
+    ['diskseq', '重插后 vda 变成 vdb，怎么用 diskseq 核对'],
+    ['旧文件描述符', '旧文件描述符为什么读到 0 字节'],
+    ['rc=0 bytes=0', '旧文件描述符为什么读到 0 字节'],
+    [refused, '设备别名没变，为什么 DeviceAllow 仍然拒绝'],
+  ]) {
+    const [first] = search(pages, query);
+    assert.equal(first?.heading, section, query);
+    assert.ok(first.snippet.length, query);
+  }
+  const other = prepare([{title: '结果', url: 'test', aliases: [], keywords: [],
+    sections: [{heading: '相似字段', text: 'rc=01 bytes=0'}]}]);
+  assert.equal(search(other, 'rc=0 bytes=0').length, 0);
+});

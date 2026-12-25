@@ -9,6 +9,7 @@
 | [在运行中插拔虚拟盘](#qemu-热插拔与-mdev-实验) | 沿用 x86-64 客体文件 | 四组实测，区分扫描、收到事件、执行加载和驱动重新绑定 |
 | [节点存在却无法读取](#qemu-udev-权限实验) | 沿用 x86-64 客体文件，另需主机 udev、setpriv 与 ldd | 核对规则重载、加组前后的进程凭据和不同挂载选项下的读回 |
 | [终端看得到设备，服务读不了](#qemu-systemd-服务实验) | 同一套 x86-64 客体文件及主机 systemd 工具和库 | 对照六组服务的设备允许列表、私有视图和实际读回 |
+| [设备重插后原服务读不到数据](#qemu-重插实验) | 沿用 x86-64 系统服务实验的工具与文件 | 对照拔盘后关闭或保留旧描述符，核对设备号、进程和读回 |
 | [观察设备树匹配和延迟探测](#arm64-设备树与-gpio-按键实验) | QEMU ARM64、设备树工具、预编译客体文件 | 五组实测，比较相同模块在不同设备名、compatible 与控制器状态下的绑定 |
 | [观察驱动绑定后的按键事件](#冷插拔与按键读回) | 沿用 ARM64 客体文件，另需 Python 3 | 四组实测，区分模块别名和打包路径，比较两种键码的按下与松开 |
 | [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 默认配置通过依赖检查。[外部工具链路径](#用外部工具链构建-buildroot-镜像)已构建镜像，在 QEMU 登录、读回并关机 |
@@ -191,6 +192,52 @@ python3 tools/qemu_virtio_lab.py --systemd --replay "$copy"
 - 看 `OBS loaded` 和 `MANAGER`。核对设备号一致、PID 1 为 systemd、挂载了 cgroup2。此处由客体启动脚本固定属组和模式，未运行上一节的 udev 规则。精简客体启动时出现过 `Failed to find module 'autofs4'`，后续六组均执行完成。仓库记录摘取启动标记、设备观察及 `MANAGER` 到 `END systemd` 的串口原文，去除了回车和控制台初始化序列。
 - 每个 `UNIT` 下先看 `systemctl show` 的结果，再看非 root 服务内部的 `APP`、`MOUNT`、`NODE` 和 `READ`。plain、allow 和 again 读到 `Q`，filtered 与 closed 打开被拒，private 找不到路径。若限制组也能读盘，核对客体的设备过滤支持、服务属性及实际设备号，保留失败记录。
 - 离线核对只验证记录，实际启动才运行 systemd 和内核设备过滤。这里未验证完整发行版的服务依赖、实板外设、热插拔后的策略更新或磁盘写入。
+
+## QEMU 重插实验
+
+用同一块只读虚拟盘做两次独立启动。两组都让服务打开设备，随后拔盘。release 组在重插前关闭旧描述符，hold 组保留它。先猜哪一组可以沿用旧路径，再看[重插后的排查步骤](../problems/linux-driver-no-dev-node.md#设备重插后服务读不到数据)。
+
+在仓库根目录只用 Python 核对[两组重插记录](../../tools/data/qemu-systemd-replug.txt)。若单独下载，将[主程序](../../tools/qemu_virtio_lab.py)与[服务模块](../../tools/qemu_systemd_access.py)放在同一目录，按实际位置调整记录路径。
+
+```sh
+python3 tools/qemu_virtio_lab.py --replug --replay tools/data/qemu-systemd-replug.txt
+```
+
+反例只删除旧描述符的偏移记录，保留读取命令退出码和字节数。此时不能排除之前已读到末尾，核对应提示缺少 `OFFSET` 并以 1 退出。
+
+```sh
+copy=$(mktemp)
+sed '/^OFFSET /d' tools/data/qemu-systemd-replug.txt > "$copy"
+python3 tools/qemu_virtio_lab.py --replug --replay "$copy"
+```
+
+### 实际拔盘并重新接入
+
+沿用[六组系统服务](#实际启动六组系统服务)的主机工具和[两次启动实验](#qemu-两次启动实验)的客体文件。2026-12-25 实测 QEMU 10.0.13、Debian Linux `6.12.107+deb13-cloud-amd64`、静态 BusyBox 1.37.0 和 systemd `257.13-1~deb13u1`。输入第一次实验的 `lab=` 目录。
+
+```sh
+(
+  set -eu
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  ver=6.12.107+deb13-cloud-amd64
+  out=$(mktemp -d)
+  echo "out=$out"
+  python3 tools/qemu_virtio_lab.py --replug \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$out/replug.txt"
+  cat "$out/replug.txt"
+)
+```
+
+1. 每组开机时已接入临时生成的 1 MiB 只读盘。客体核对教学序列号、块节点和 sysfs 设备号，再设置组权限与别名。`reader` 和 `scoped` 两个非 root 服务都应先读到一个字节 `51`（十六进制，即 `Q`）。
+2. 主机收到 `READY remove` 才通知 QEMU 移除设备。等 QMP 报告原设备删除、客体确认节点和 sysfs 路径都已消失且两个服务报告 `GAP` 后，才用同一后端与序列号接回虚拟盘。卡在这里时先看最后一个标记，不能用固定延时替代移除证据。
+3. 比较 `DISK`、`UNIT` 和 `READ`。release 组原服务可读。hold 组旧描述符读出 0 字节，旧路径消失，别名只在普通组读回成功。两组都按原配置重启客体内的 `scoped` 做对照，要求新 PID 实际读出 `51`。两组都出现 `END systemd` 且校验通过才算完成。
+
+仓库记录保留两次启动标记、初始设备观察和 `MANAGER` 至 `END systemd` 的串口输出，省略控制台初始化、自动挂载模块提示与关机行。服务在各阶段分别记录结果，控制进程按固定次序打印，不能据此推断两项服务的调度先后。核对失败时保存完整串口输出，按同一内核和工具版本复查。
+
+该实验只在无网卡、从内存启动的客体内改设备权限、重建别名和重启服务，未运行发行版 udev 规则。不要用真实系统盘或业务盘复现拔盘。离线回放不启动虚拟机，以上观测不覆盖实板、写入或带挂载文件系统的设备。
 
 ## ARM64 设备树与 GPIO 按键实验
 

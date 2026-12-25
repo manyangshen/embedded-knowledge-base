@@ -18,6 +18,8 @@ versions:
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-systemd-replug.txt"
+    note: "两组 QEMU 实际移除及重插，对照旧描述符、磁盘实例和原服务与重启后的读回"
   - location: "tools/data/qemu-systemd-access.txt"
     note: "QEMU 内由 systemd 257 担任 PID 1，六组服务的管理器属性、挂载视图和实际读回"
   - location: "tools/data/qemu-udev-access.txt"
@@ -401,6 +403,8 @@ mods=/lib/modules/$("$bb" uname -r)
 
 ### 拔掉设备后模块还在，重插成功说明什么
 
+如果驱动已经重新绑定，但原服务仍读不到数据，先查[旧描述符和重插后的设备号](#设备重插后服务读不到数据)。
+
 load 组拔盘后，`OBS removed` 显示总线设备、块设备号和节点都消失了，`module=1`。重插时规则明确跳过了加载，仍有 `driver=virtio_blk`，sysfs 与节点的设备号仍相符。已经注册的驱动可以匹配新设备。**重插成功无法证明首次自动加载有效**。要测试首次加载，应从确认模块未加载的干净客体重新开始。不要在运行中的系统卸载根盘驱动来制造初始状态。
 
 这次重插复用了 `virtio0` 和 `254:0`。名称和编号相同也不能证明设备实例一直存在。核对时先找移除记录，再在新一次添加内比较总线实例和设备号。见[复现实验与删行反例](../routes/buildroot-qemu-linux.md#qemu-热插拔与-mdev-实验)。
@@ -552,6 +556,70 @@ dd: can't open '/dev/vda': No such file or directory
 在本例中，第二条命令查询空列表时不输出内容。实验脚本在查询成功后用 `DeviceAllow=none` 标记空列表，不能把这个标记写回单元文件。先排除单元不存在、属性不可用或查询失败。
 
 六组均为 `Type=oneshot`，设置了 [RemainAfterExit=yes](https://www.freedesktop.org/software/systemd/man/257/systemd.service.html#RemainAfterExit=)。外层脚本记录 `dd` 的退出码后正常结束，所以即使 `READ rc=1`，仍有 `Result=success`、`ExecMainStatus=0`、`ActiveState=active` 和 `MainPID=0`。此时没有可以回查的主进程。要在下一次正常执行时从进程内部记录身份、挂载视图、节点和实际读回。常驻服务也要先确认执行 I/O 的是否是主进程，再[按实际 PID 比较挂载](#组和权限都对为什么-nodev-挂载仍报-permission-denied)。
+
+## 设备重插后服务读不到数据
+
+设备重插后重新打开旧路径也可能失败，即使原服务仍在运行。先追踪**这次读取用的是什么**。沿用旧文件描述符、按旧设备名重新打开、通过别名打开，可能有三个不同的结果。
+
+[两组串口记录](../../tools/data/qemu-systemd-replug.txt)来自两次独立的 QEMU 启动。每组都拔下再接回同一块只读虚拟盘。两个服务都以 UID 1100、主 GID 1100 和附加组 1900 运行。控制脚本核对设备身份后重建 `/dev/lab-disk` 别名。拔盘前两个服务都能从别名读到首字节 `Q`。区分两组的操作只有一个，`reader` 在拔盘和重插之间是否关闭额外打开的文件描述符 3。
+
+| 观察 | release 组，先关闭 | hold 组，保留到重插后 |
+| --- | --- | --- |
+| 重插前后名称和设备号 | `vda 254:0` → `vda 254:0` | `vda 254:0` → `vdb 254:16` |
+| 同一次启动里的 `diskseq` | 1 → 2 | 1 → 2 |
+| 原 `reader` 读旧描述符 | 已关，不读 | 偏移 0，读到 0 字节 |
+| 两个原服务重新打开 `/dev/vda` | 都读到 `Q` | 都找不到路径 |
+| 两个原服务通过别名重新打开 | 都读到 `Q` | `reader` 读到 `Q`，`scoped` 打开被拒 |
+| 按相同配置重启 `scoped` 后读别名 | 读到 `Q` | 读到 `Q` |
+
+### 重插后 vda 变成 vdb，怎么用 diskseq 核对
+
+先找记录中的 `REMOVED`，确认原 sysfs 路径和节点都消失过。再比较接回后的 `DISK`。release 组名称和设备号都复用了，但 `diskseq` 仍从 1 变成 2。这个[磁盘序号](https://github.com/gregkh/linux/blob/v6.12.107/Documentation/ABI/stable/sysfs-block#L78-L87)由内核分配，某些设备更换后端也会更新它。只在同一次启动内比较，不要当成硬件序列号。这里的 `serial=LAB-Q` 是虚拟盘固定的教学标识。
+
+在 Linux 6.12.107 中，VirtIO 块驱动[分配索引](https://github.com/gregkh/linux/blob/v6.12.107/drivers/block/virtio_blk.c#L1447-L1452)来[生成盘名和起始次设备号](https://github.com/gregkh/linux/blob/v6.12.107/drivers/block/virtio_blk.c#L1510-L1517)。[移除设备](https://github.com/gregkh/linux/blob/v6.12.107/drivers/block/virtio_blk.c#L1558-L1582)时注销磁盘并放下引用，等[最后的引用释放](https://github.com/gregkh/linux/blob/v6.12.107/block/genhd.c#L1443-L1459)才会走到[归还索引](https://github.com/gregkh/linux/blob/v6.12.107/drivers/block/virtio_blk.c#L864-L869)。hold 组的旧描述符仍引用原盘，新盘用了另一个索引。这个对照解释了本次差异，不能据此预测其他驱动的命名。
+
+现场可在正常移除前和接回后分别执行下面的只读检查，输入实际整盘名，如 `vda`。先确认服务使用的别名指向哪个节点，再按该节点查。若内核没有 `diskseq`，保留设备事件和可核实的标识，不能仅凭同名推断设备连续存在。
+
+```sh
+(
+  set -eu
+  printf '整盘名：'
+  IFS= read -r name
+  case "$name" in ''|*[!a-zA-Z0-9_-]*) exit 2 ;; esac
+  sys=/sys/class/block/$name
+  test -d "$sys" && test ! -e "$sys/partition" || exit 1
+  dev=$(cat "$sys/dev")
+  printf 'dev=%s\n' "$dev"
+  if test -r "$sys/diskseq"; then
+    seq=$(cat "$sys/diskseq")
+    printf 'diskseq=%s\n' "$seq"
+  fi
+)
+```
+
+### 旧文件描述符为什么读到 0 字节
+
+`reader` 先单独打开描述符 3，首字节基线用另一次打开读取。下列三行摘自 hold 组，进程 PID 相同。旧路径已删除，描述符的[当前位置](https://man7.org/linux/man-pages/man5/proc_pid_fdinfo.5.html)仍为 0。
+
+```text
+GAP reader pid=172 fd=/dev/vda (deleted)
+OFFSET fd=3 pos=0
+READ reader old pid=172 path=fd3 rc=0 bytes=0 hex=
+```
+
+[已打开的描述符](https://man7.org/linux/man-pages/man2/open.2.html)不会随路径重建而转到新设备。这里 `rc=0` 是 BusyBox `dd` 的退出状态，`bytes=0` 才是实际输出长度。实验先把输出保存到客体内存文件，再用 `wc -c` 和 `od` 核对，避免把单个换行或零字节值误当成空输出。预期值是 `bytes=1 hex=51`。若缺少偏移记录，普通的[文件末尾](https://man7.org/linux/man-pages/man2/read.2.html)也能解释零字节。其他驱动还可能报 I/O 错误或阻塞。
+
+### 设备别名没变，为什么 DeviceAllow 仍然拒绝
+
+hold 组中两个服务使用同一个别名，节点属组 1900、模式 0640。原 `reader` 通过别名读到了 `Q`，原 `scoped` 却报告下面的错误。
+
+```text
+dd: can't open '/dev/lab-disk': Operation not permitted
+```
+
+`scoped` 的 [DevicePolicy](#devicepolicyauto-时-deviceallow-怎么影响设备读取) 为 `closed`，`DeviceAllow=/dev/lab-disk r`。systemd v257.13 [应用设备策略](https://github.com/systemd/systemd/blob/v257.13/src/core/cgroup.c#L1945-L1955)时，对这种路径[调用 stat 并取设备类型和主次设备号](https://github.com/systemd/systemd/blob/v257.13/src/core/bpf-devices.c#L367-L392)。别名从 `vda` 改指 `vdb` 后，管理器仍显示同一行配置，原进程对新设备号的读取没有自动获准。重启该实验服务后，新 PID 281 按相同配置读到了 `Q`。release 组设备号复用，重启前已能读，不能把重启当作通用修复。
+
+现场先停用失效的句柄，核实新设备的身份和用途，再按授权策略重新打开并校验长度和内容。若同一节点仅受限服务打不开，保留失败时的 PID、[生效属性](#服务显示-active为什么-mainpid0)和设备号，确认服务的设备生命周期管理方式。不要仅靠旧路径重试或扩大允许范围。可用 [QEMU 重插实验](../routes/buildroot-qemu-linux.md#qemu-重插实验)复现两种结果。
 
 ## 修复后验证
 

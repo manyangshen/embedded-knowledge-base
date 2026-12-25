@@ -167,6 +167,14 @@ class LinuxSearchTests(unittest.TestCase):
             ('nodev Permission denied', '组和权限都对，为什么 nodev 挂载仍报 Permission denied'),
             ('QEMU udev', 'QEMU udev 权限实验'),
             ('QEMU systemd', 'QEMU systemd 服务实验'),
+            ('QEMU 重插', 'QEMU 重插实验'),
+            ('设备重插后服务读不到数据', '设备重插后服务读不到数据'),
+            ('设备重插后重新打开', '设备重插后服务读不到数据'),
+            ('重插后 vda 变成 vdb', '重插后 vda 变成 vdb，怎么用 diskseq 核对'),
+            ('diskseq', '重插后 vda 变成 vdb，怎么用 diskseq 核对'),
+            ('旧文件描述符', '旧文件描述符为什么读到 0 字节'),
+            ('rc=0 bytes=0', '旧文件描述符为什么读到 0 字节'),
+            ("dd: can't open '/dev/lab-disk': Operation not permitted", '设备别名没变，为什么 DeviceAllow 仍然拒绝'),
             ('systemd 服务找不到设备', 'systemd 服务找不到设备，终端却能看到'),
             ('systemd 服务读不了设备', 'systemd 服务找不到设备，终端却能看到'),
             ('/dev/vda Operation not permitted', 'systemd 服务找不到设备，终端却能看到'),
@@ -223,6 +231,10 @@ class LinuxSearchTests(unittest.TestCase):
         self.assertRegex('MainPID=0', pattern)
         for text in ['NonMainPID=0', 'MainPID=01', 'MainPID=0.5', 'MainPID=0x10']:
             self.assertNotRegex(text, pattern)
+        pair = evidence_pattern('rc=0 bytes=0', set())
+        self.assertRegex('fd=3 rc=0 bytes=0 hex=', pair)
+        for text in ['rc=0 bytes=01', 'src=0 bytes=0', 'rc=0 error=1 bytes=0', 'rc=1 bytes=0']:
+            self.assertNotRegex(text, pair)
         query = '/dev/vda operation not permitted'
         pattern = evidence_pattern(query, log_phrases(query))
         msg = "dd: can't open '/dev/vda': Operation not permitted"

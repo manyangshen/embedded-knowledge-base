@@ -75,6 +75,10 @@ def sections(body):
                 fence = (char, size)
             elif char == fence[0] and size >= fence[1]:
                 fence = None
+        # 锚点会重复目标小节标题，不属于当前正文。保留链接文字、文件名和代码示例。
+        if fence is None and not marker and '](' in line and '#' in line:
+            line = re.sub(r'(`+)(.+?)\1|(\]\([^#)\s]*)#[^)\s]+(?=\))',
+                          lambda m: m[3] or m[0], line)
         heading = HEADING.match(line) if fence is None and not marker else None
         if heading:
             if any(line.strip() for line in lines):
@@ -324,7 +328,8 @@ def log_phrases(value):
 
 def evidence_pattern(literal, phrases):
     """整项赋值或带路径的日志优先于零散词命中，不能只凭数字或路径前缀。"""
-    assignment = re.fullmatch(r'[a-z][a-z0-9_]{2,}=[a-z0-9_]+', literal)
+    field = r'[a-z][a-z0-9_]+=[a-z0-9_]+'
+    assignment = re.fullmatch(rf'{field}(?: {field})*', literal)
     if not assignment:
         literal = re.sub(r'\.\.\.$', '', literal)
         if not phrases or not ABS_PATH.search(literal):
