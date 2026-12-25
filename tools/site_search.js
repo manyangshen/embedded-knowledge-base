@@ -31,7 +31,7 @@ function termsFor(query) {
       return new RegExp('(?<![A-Za-z0-9_.@-])' + escaped + '(?![A-Za-z0-9_.@-])');
     }
     // 整项赋值须保留值的右边界，MainPID=0 不应命中 MainPID=01。
-    if (/^[a-z][a-z0-9_]+=[a-z0-9_]+$/.test(word)) {
+    if (/^[a-z][a-z0-9_]+=[a-z0-9_]+(?:-[a-z0-9_]+)*$/.test(word)) {
       return new RegExp('(?<![a-z0-9_])' + escaped + '(?![a-z0-9_/+-]|\\.[a-z0-9_])');
     }
     const start = /^[a-z0-9_]/.test(word) ? '(?<![a-z0-9_])' : '';

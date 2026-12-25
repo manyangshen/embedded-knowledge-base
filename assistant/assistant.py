@@ -336,8 +336,8 @@ def log_phrases(value):
 
 def evidence_pattern(literal, phrases):
     """整项赋值或带路径的日志优先于零散词命中，不能只凭数字或路径前缀。"""
-    field = r'[a-z][a-z0-9_]+=[a-z0-9_]+'
-    assignment = re.fullmatch(rf'{field}(?: {field})*', literal)
+    field = r'[a-z][a-z0-9_]+=[a-z0-9_]+(?:-[a-z0-9_]+)*'
+    assignment = re.fullmatch(rf'(?:[a-z][a-z0-9_]* )?{field}(?: {field})*', literal)
     if not assignment:
         literal = re.sub(r'\.\.\.$', '', literal)
         if not phrases or not ABS_PATH.search(literal):
@@ -382,7 +382,7 @@ def search(query, top, documents):
                       and any(re.fullmatch(r'[\u3400-\u9fff]{4,}', t) for t in original))
     names = set(COMPOUND_ID.findall(literal)) if fault_sentence else set()
     clause = query.strip().rstrip('？?')
-    chinese_fault = fault_sentence and re.fullmatch(r'[\u3400-\u9fff]+', clause)
+    chinese_clause = not forbidden and re.fullmatch(r'[\u3400-\u9fff]{4,}', clause)
     # 只比较说明符时，要求同一小节有全部参数。
     compare_specs = len(original) > 1 and all(t.startswith('%') for t in original)
     # 症状与判据的主题须同时匹配，避免把无关的热门标题普遍抬高。
@@ -392,7 +392,7 @@ def search(query, top, documents):
         (r'优先级继承|优先级反转|持锁|中优先级|中间.{0,8}任务.{0,6}(?:在跑|运行)', r'三任务时序|分支判据'),
     ]
     results = []
-    exact_logs = set()
+    exact_matches = set()
     for path, meta, title, parts in documents:
         # 明确排除与用户所述条件矛盾的专门案例；缺少条件不等于否定。
         if any(negated_requirement(query, term) for term in meta.get('requires', [])):
@@ -461,8 +461,8 @@ def search(query, top, documents):
                     score += 24
                 if message and message.search(text):
                     specific_headings.add(heading)
-                # 纯中文故障句要覆盖完整标题分句，正文也须有连续证据。
-                if (chinese_fault and heading != title and clause in re.split(r'[，。！？：]', heading)
+                # 完整中文分句须有正文印证。保留此命中用于跨页排序，避免被局部同义词压过。
+                if (chinese_clause and heading != title and clause in re.split(r'[，。！？：]', heading)
                         and any(gram in text for gram in trigrams)):
                     specific_headings.add(heading)
                 # 组件名同时出现于标题和正文，且完整问法命中时，优先于页内通用判据。
@@ -566,11 +566,12 @@ def search(query, top, documents):
         if broad and not (len(title) >= 2 and contains(query.lower(), title.lower())):
             score *= 0.7
 
-        if message and ranked_sections and message.search(best_text):
-            exact_logs.add(path.as_posix())
+        if ranked_sections and ((message and message.search(best_text))
+                                or (chinese_clause and (title == clause or best_heading in specific_headings))):
+            exact_matches.add(path.as_posix())
         results.append((score, path.as_posix(), meta, title, title_hits, alias_hits,
                         keyword_hits, body_hits, all_grams, ranked_sections))
-    results.sort(key=lambda row: (row[1] not in exact_logs, -row[0], row[1]))
+    results.sort(key=lambda row: (row[1] not in exact_matches, -row[0], row[1]))
     if not results:
         print('没有找到匹配结果。建议换关键词、缩写或报错原文，或查看覆盖矩阵 docs/coverage-matrix.md 中的缺口。')
         return

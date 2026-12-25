@@ -294,3 +294,37 @@ test('双盘服务保留实例名、说明符大小写和模板边界', () => {
     assert.equal(search(other, query).length, 0, query);
   }
 });
+
+test('交换盘序后能从原始拒用记录和别名定位到配置核对步骤', () => {
+  const log = fs.readFileSync(path.join(site, 'tools/data/qemu-disk-identity.txt'), 'utf8');
+  const rejected = log.split('\n').find(line => line.startsWith('REJECT reason=duplicate '));
+  assert.ok(rejected);
+  for (const [query, section] of [
+    ['交换接入顺序后读错配置', '交换接入顺序后读错配置'],
+    ['盘符变了配置跟着错了', '盘符变了配置跟着错了，先查什么'],
+    ['磁盘序列号重复', '磁盘序列号重复，为什么 /dev/disk/by-id 仍有链接'],
+    ['设备序列号为空', '设备序列号为空，还是 ID_SERIAL 被规则改写了'],
+    ['/dev/disk/by-id', '磁盘序列号重复，为什么 /dev/disk/by-id 仍有链接'],
+    ['/dev/disk/by-id/virtio-LAB-A', '磁盘序列号重复，为什么 /dev/disk/by-id 仍有链接'],
+    ['ID_SERIAL=LAB-X', '设备序列号为空，还是 ID_SERIAL 被规则改写了'],
+    [rejected, '磁盘序列号重复，为什么 /dev/disk/by-id 仍有链接'],
+    ['DEVLINKS', '盘符变了配置跟着错了，先查什么'],
+    ['QEMU 设备身份', 'QEMU 设备身份实验'],
+    ['交换两块盘的接入顺序', '交换两块盘的接入顺序，验证配置选择'],
+  ]) {
+    const [first] = search(pages, query);
+    assert.equal(first?.heading, section, query);
+    assert.ok(first.snippet.length, query);
+  }
+  const reasons = [...log.matchAll(/^REJECT reason=(\w+) applied=0$/gm)].map(m => m[1]);
+  assert.equal(new Set(reasons).size, 6);
+  for (const reason of reasons) {
+    const [first] = search(pages, 'REJECT reason=' + reason);
+    assert.equal(first?.heading, ['duplicate', 'marker'].includes(reason)
+      ? '磁盘序列号重复，为什么 /dev/disk/by-id 仍有链接'
+      : '设备序列号为空，还是 ID_SERIAL 被规则改写了', reason);
+  }
+  const other = prepare([{title: '标识', url: 'test', aliases: [], keywords: [],
+    sections: [{heading: '设备', text: 'ID_SERIAL=LAB-X1 ID_SERIAL=LAB-X-2 ID_SERIAL=LAB-X.old'}]}]);
+  assert.equal(search(other, 'ID_SERIAL=LAB-X').length, 0);
+});

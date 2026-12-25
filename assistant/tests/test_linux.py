@@ -191,6 +191,17 @@ class LinuxSearchTests(unittest.TestCase):
             ('%k 和 %i', '%k 和 %i 在哪一步替换'),
             ('%i 和 %I', '模板里的 %i 和 %I 能直接当路径吗'),
             ('QEMU 双盘', 'QEMU 双盘实验'),
+            ('交换接入顺序后读错配置', '交换接入顺序后读错配置'),
+            ('盘符变了配置跟着错了', '盘符变了配置跟着错了，先查什么'),
+            ('磁盘序列号重复', '磁盘序列号重复，为什么 /dev/disk/by-id 仍有链接'),
+            ('设备序列号为空', '设备序列号为空，还是 ID_SERIAL 被规则改写了'),
+            ('/dev/disk/by-id', '磁盘序列号重复，为什么 /dev/disk/by-id 仍有链接'),
+            ('/dev/disk/by-id/virtio-LAB-A', '磁盘序列号重复，为什么 /dev/disk/by-id 仍有链接'),
+            ('ID_SERIAL=LAB-X', '设备序列号为空，还是 ID_SERIAL 被规则改写了'),
+            ('REJECT reason=duplicate applied=0', '磁盘序列号重复，为什么 /dev/disk/by-id 仍有链接'),
+            ('DEVLINKS', '盘符变了配置跟着错了，先查什么'),
+            ('QEMU 设备身份', 'QEMU 设备身份实验'),
+            ('交换两块盘的接入顺序', '交换两块盘的接入顺序，验证配置选择'),
             ('设备重插后服务读不到数据', '设备重插后服务读不到数据'),
             ('设备重插后重新打开', '设备重插后服务读不到数据'),
             ('重插后 vda 变成 vdb', '重插后 vda 变成 vdb，怎么用 diskseq 核对'),
@@ -248,6 +259,15 @@ class LinuxSearchTests(unittest.TestCase):
                 with redirect_stdout(output):
                     search(query, 1, docs)
                 self.assertIn('没有找到匹配结果', output.getvalue())
+
+    def test_tagged_records_and_hyphenated_values_are_not_prefixes(self):
+        for query in ('id_serial=lab-x', 'reject reason=duplicate applied=0'):
+            with self.subTest(query=query):
+                pattern = evidence_pattern(query, set())
+                self.assertIsNotNone(pattern)
+                self.assertRegex(query.upper(), pattern)
+                for bad in ('pre' + query, query + '-backup', query + '1', query + '.old'):
+                    self.assertNotRegex(bad, pattern)
 
     def test_log_path_is_not_a_prefix(self):
         docs = [(Path('a.md'), {'keywords': ['mmcblk0']}, '存储设备',

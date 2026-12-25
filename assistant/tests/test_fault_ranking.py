@@ -36,6 +36,20 @@ class FaultRankingTests(unittest.TestCase):
                 search(question, 1, docs)
                 self.assertIn(f' / {expected} / ', output.getvalue())
 
+    def test_exact_clause_beats_cross_page_synonyms_only_with_body_evidence(self):
+        question = '交换通道后读错配置'
+        other = (Path('docs/problems/bus.md'), {'keywords': ['读错', '读回错误', '数据错误']},
+                 '总线读错', [('分支判据', '读错和数据错误都要检查总线波形与应答。')])
+        for body, expected in [
+            ('交换通道前后分别记录通道、设备身份和所选增益。', 'channel.md'),
+            ('这里只有一个导航入口，详情请看其他章节。', 'bus.md'),
+        ]:
+            docs = [other, (Path('channel.md'), {}, '通道编号', [(question + '，先看哪项', body)])]
+            output = io.StringIO()
+            with self.subTest(body=body), contextlib.redirect_stdout(output):
+                search(question, 1, docs)
+                self.assertIn(expected, output.getvalue())
+
     def test_fragment_only_link_keeps_readable_text_in_excerpt(self):
         source = '## 简介\n查阅[当前设备的观察步骤](#观察步骤)，记录事件的开始和结束时间。'
         output = io.StringIO()
