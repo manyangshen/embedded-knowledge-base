@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 import unittest
 
-from assistant.assistant import excerpt, index, search
+from assistant.assistant import evidence_pattern, excerpt, index, log_phrases, search
 from docs.problems.linux_boot_log_diag import findings
 from docs.problems.linux_device_check import compare, inspect
 
@@ -91,6 +91,36 @@ class AccessLogTests(unittest.TestCase):
         self.assertIn('设备访问层', observation)
 
 
+class ServiceLogTests(unittest.TestCase):
+    def test_policy_is_a_clue_not_a_cause(self):
+        trace = ROOT / 'tools/data/qemu-systemd-access.txt'
+        log = trace.read_text(encoding='utf-8')
+        clues = list(findings(log))
+        self.assertEqual([n for n, _, _ in clues], [
+            n for n, row in enumerate(log.splitlines(), 1)
+            if row == 'PrivateDevices=yes' or row.endswith('Operation not permitted')])
+        self.assertEqual(len(clues), 3)
+        for _, observation, check in clues[:2]:
+            self.assertIn('不能据此认定', observation)
+            self.assertIn('DeviceAllow', check)
+        self.assertIn('配置线索', clues[-1][1])
+        result = subprocess.run([sys.executable, 'assistant/assistant.py', 'analyze',
+                                 '--format', 'linux', '--input', str(trace)],
+                                cwd=ROOT, capture_output=True, text=True, check=True)
+        self.assertIn('systemd 服务找不到设备', result.stdout)
+        self.assertEqual(result.stdout.count('DevicePolicy'), 1)
+        self.assertNotIn('分支判据', result.stdout)
+        self.assertNotIn('节点缺失提示', result.stdout)
+
+    def test_generic_errors_and_disabled_setting_do_not_diagnose_service(self):
+        for msg in ['PrivateDevices=no', '#PrivateDevices=yes', 'not PrivateDevices=yes',
+                    'Result=success', 'Operation not permitted', 'READ rc=1 byte=',
+                    "dd: can't open '/tmp/data': Operation not permitted",
+                    "dd: can't open '/dev/vda': Operation not permitted (example)"]:
+            with self.subTest(msg=msg):
+                self.assertEqual(list(findings(msg)), [])
+
+
 class DeviceNumberTests(unittest.TestCase):
     def test_number_and_type_must_both_match(self):
         node = SimpleNamespace(st_mode=stat.S_IFCHR, st_rdev=os.makedev(1, 3))
@@ -136,6 +166,14 @@ class LinuxSearchTests(unittest.TestCase):
             ('nodev 挂载', '组和权限都对，为什么 nodev 挂载仍报 Permission denied'),
             ('nodev Permission denied', '组和权限都对，为什么 nodev 挂载仍报 Permission denied'),
             ('QEMU udev', 'QEMU udev 权限实验'),
+            ('QEMU systemd', 'QEMU systemd 服务实验'),
+            ('systemd 服务找不到设备', 'systemd 服务找不到设备，终端却能看到'),
+            ('systemd 服务读不了设备', 'systemd 服务找不到设备，终端却能看到'),
+            ('/dev/vda Operation not permitted', 'systemd 服务找不到设备，终端却能看到'),
+            ("dd: can't open '/dev/vda': No such file or directory", 'systemd 服务找不到设备，终端却能看到'),
+            ('DevicePolicy=closed', 'DevicePolicy=auto 时 DeviceAllow 怎么影响设备读取'),
+            ('PrivateDevices', 'PrivateDevices=yes 时设备节点去了哪里'),
+            ('MainPID=0', '服务显示 active，为什么 MainPID=0'),
             ('mdev 热插拔后没有 /dev/vda', 'mdev 热插拔后没有 /dev/vda'),
             ('mdev -s 热插拔', 'mdev -s 和 mdev -d 如何处理热插拔'),
             ('/proc/sys/kernel/hotplug 不存在', 'mdev -s 和 mdev -d 如何处理热插拔'),
@@ -179,6 +217,18 @@ class LinuxSearchTests(unittest.TestCase):
         with redirect_stdout(output):
             search('Waiting for root device /dev/mmcblk0...', 1, docs)
         self.assertIn(' / 整盘 / ', output.getvalue())
+
+    def test_exact_property_and_path_errors_keep_their_boundaries(self):
+        pattern = evidence_pattern('mainpid=0', set())
+        self.assertRegex('MainPID=0', pattern)
+        for text in ['NonMainPID=0', 'MainPID=01', 'MainPID=0.5', 'MainPID=0x10']:
+            self.assertNotRegex(text, pattern)
+        query = '/dev/vda operation not permitted'
+        pattern = evidence_pattern(query, log_phrases(query))
+        msg = "dd: can't open '/dev/vda': Operation not permitted"
+        self.assertRegex(msg, pattern)
+        for path in ['/dev/vda1', '/dev/vda-part', '/run/dev/vda', '/dev/vda/data']:
+            self.assertNotRegex(msg.replace('/dev/vda', path), pattern)
 
     def test_device_names_keep_their_boundaries(self):
         doc = (Path('docs/problems/sample.md'), {}, '驱动测试', [

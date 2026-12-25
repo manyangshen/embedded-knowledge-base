@@ -195,3 +195,28 @@ test('设备路径约束落点，数字后缀、目录层级和内核省略号�
     assert.deepEqual(search(sample, q), [], q);
   }
 });
+
+test('从服务报错、设备策略和主进程状态分别找到排查步骤', () => {
+  const trace = fs.readFileSync(path.join(site, 'tools/data/qemu-systemd-access.txt'), 'utf8');
+  const errors = [...new Set(trace.split('\n').filter(line => line.startsWith('dd:')))];
+  assert.equal(errors.length, 2);
+  const service = 'systemd 服务找不到设备，终端却能看到';
+  for (const [query, section] of [
+    ...errors.map(line => [line, service]),
+    ['systemd 服务找不到设备', service],
+    ['systemd 服务读不了设备', service],
+    ['/dev/vda Operation not permitted', service],
+    ['DevicePolicy=closed', 'DevicePolicy=auto 时 DeviceAllow 怎么影响设备读取'],
+    ['DeviceAllow', 'DevicePolicy=auto 时 DeviceAllow 怎么影响设备读取'],
+    ['PrivateDevices=yes', 'PrivateDevices=yes 时设备节点去了哪里'],
+    ['MainPID=0', '服务显示 active，为什么 MainPID=0'],
+    ['QEMU systemd', 'QEMU systemd 服务实验'],
+  ]) {
+    const [first] = search(pages, query);
+    assert.equal(first?.heading, section, query);
+    assert.ok(first.snippet.length, query);
+  }
+  const other = prepare([{title: '服务状态', url: 'test', aliases: [], keywords: [],
+    sections: [{heading: '相似字段', text: 'MainPID=01 NonMainPID=0 MainPID=0.5'}]}]);
+  assert.equal(search(other, 'MainPID=0').length, 0);
+});

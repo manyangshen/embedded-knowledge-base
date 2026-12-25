@@ -19,6 +19,10 @@ function termsFor(query) {
       return exact;
     }
     const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // 整项赋值须保留值的右边界，MainPID=0 不应命中 MainPID=01。
+    if (/^[a-z][a-z0-9_]{2,}=[a-z0-9_]+$/.test(word)) {
+      return new RegExp('(?<![a-z0-9_])' + escaped + '(?![a-z0-9_/+-]|\\.[a-z0-9_])');
+    }
     const start = /^[a-z0-9_]/.test(word) ? '(?<![a-z0-9_])' : '';
     const end = /[a-z_]$/.test(word) ? '(?![a-z0-9_])' : '';
     return new RegExp(start + escaped + end);
@@ -45,6 +49,11 @@ function search(pages, query) {
   const {terms, paths} = termsFor(query);
   if (!terms.length) return [];
   const phrase = normalize(query);
+  // A path and the following error often have a closing quote and colon
+  // between them. Prefer that evidence over hits in different index rows.
+  const pathError = paths.length === 1 && terms[0] === paths[0] && terms.length > 1
+    ? new RegExp(paths[0].source + "['\"]?:?\\s+" + terms.slice(1).map(t => t.source).join('\\s+'))
+    : null;
   const results = [];
   for (const page of pages) {
     let score = 0;
@@ -72,7 +81,8 @@ function search(pages, query) {
         if (section.name !== page.name && term.test(section.name)) weight += 6;
         if (term.test(section.body)) weight += 4;
       }
-      if (section.body.includes(phrase) || (section.name !== page.name && section.name.includes(phrase))) weight += 3;
+      if (section.body.includes(phrase) || pathError?.test(section.body)
+          || (section.name !== page.name && section.name.includes(phrase))) weight += 3;
       if (weight > max) {
         best = section;
         max = weight;

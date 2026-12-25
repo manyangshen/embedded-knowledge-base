@@ -18,6 +18,8 @@ versions:
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-systemd-access.txt"
+    note: "QEMU 内由 systemd 257 担任 PID 1，六组服务的管理器属性、挂载视图和实际读回"
   - location: "tools/data/qemu-udev-access.txt"
     note: "QEMU 内运行 systemd-udevd 257，记录事件、节点权限、进程身份及一个字节的读取结果"
   - location: "tools/data/qemu-virtio-hotplug.txt"
@@ -39,8 +41,8 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则与非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
-updated: "2026-12-24"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问与非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
+updated: "2026-12-25"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
 
@@ -75,6 +77,7 @@ relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "�
 | probe 报其他错误 | 记录首个失败资源及错误码，追查供电、时钟、复位、中断、地址、依赖和驱动自身失败路径。 |
 | 整盘已出现，却没有预期的分区节点 | 读 `/proc/partitions`，核对镜像中是否真的有分区表。例如 [Buildroot 的整盘 ext2](../routes/buildroot-qemu-linux.md#根盘与分区为什么有设备号却挂载失败)只出现 `vda`，不应手动补建 `vda1`。 |
 | `driver` 链接存在且 probe 成功，但应有的 `/dev` 节点缺失 | 先确认驱动是否注册对应字符/块设备及设备号，查看对应 `/sys/class` 的 `dev`；检查 `mount` 中 devtmpfs、内核配置与挂载位置，再查 udev 是否运行及事件和规则。节点存在却报 [Permission denied](#设备节点存在却打不开为什么-devvda-报-permission-denied) 时，另查实际失败路径、进程组列表与节点权限。 |
+| 终端看得到节点，只有系统服务报打开失败或路径不存在 | 对照[服务的设备策略和私有视图](#systemd-服务找不到设备终端却能看到)，核对访问进程的有效身份、挂载点、设备号和实际读取结果。 |
 
 例如现场可保存 `dmesg`、`ls -l /sys/bus/<总线>/devices/<设备>/driver`、运行时 compatible 和实际模块状态。命令的权限及日志文字因系统而异；不存在 `driver` 链接是未绑定的状态观察，不足以独立判断是哪种原因。
 
@@ -494,6 +497,61 @@ ACTION=="add", SUBSYSTEM=="block", KERNEL=="vda", GROUP="1900", MODE="0640", SYM
 ```
 
 按 [mountinfo 字段说明](https://man7.org/linux/man-pages/man5/proc_pid_mountinfo.5.html)，第 5 列是挂载点，**第 6 列**才是该挂载点的选项。行尾的超级块选项可能仍显示 `rw`。若访问的是符号链接、单独挂载的设备文件或叠加挂载，先在目标视图定位实际生效的挂载点。没读到记录或两个命名空间编号不同，都不能单独断定有 `nodev`。若没有这项限制，再核对服务的设备访问策略和安全审计日志，保留原隔离设置。
+
+## systemd 服务找不到设备，终端却能看到
+
+如果 systemd 服务读不了设备，先分清两件事。**访问进程能解析到这个路径吗？能看到节点时，它获准打开设备吗？** 在同一次 [QEMU 启动记录](../../tools/data/qemu-systemd-access.txt)里，相同身份的服务对同一块虚拟盘报过两种错。
+
+```text
+dd: can't open '/dev/vda': Operation not permitted
+dd: can't open '/dev/vda': No such file or directory
+```
+
+- 第一行来自看得到块节点的进程。先核对设备类型、设备号和[进程凭据](#用户已加组旧进程为什么还是没权限)，再对照服务的设备访问策略。`Operation not permitted` 单独出现无法证明由 systemd 拒绝。
+- 第二行来自使用私有 `/dev` 的进程。先在服务自己的视图确认路径、挂载及链接目标，也要排除拼写错误和设备已经移除。不能从这行推出驱动加载失败。
+- 遇到 [Permission denied](#设备节点存在却打不开为什么-devvda-报-permission-denied) 还要检查拒绝的是工具路径还是设备路径。三种报错在本例中都可能伴随非零退出码。
+
+### DevicePolicy=auto 时 DeviceAllow 怎么影响设备读取
+
+[六组服务](../routes/buildroot-qemu-linux.md#qemu-systemd-服务实验)顺序运行，均用 UID 1100、主 GID 1100 和附加组 1900。前后两组是重复基线。除 private 外，进程都看见同一个 devtmpfs 挂载和 `254:0`、`root:1900`、`0640` 的块节点。每组都重新打开设备，只读虚拟盘首字节。
+
+| 组别 | DevicePolicy | DeviceAllow | PrivateDevices | 读回或打开错误 |
+| --- | --- | --- | --- | --- |
+| plain | auto | 空 | no | `Q` |
+| filtered | auto | `/dev/null r` | no | Operation not permitted |
+| closed | closed | 空 | no | Operation not permitted |
+| allow | closed | `/dev/vda r` | no | `Q` |
+| private | closed | `/dev/vda r` | yes | No such file or directory |
+| again | auto | 空 | no | `Q` |
+
+**plain 与 filtered** 只改变允许列表。按 [systemd 257 的 DevicePolicy 定义](https://www.freedesktop.org/software/systemd/man/257/systemd.resource-control.html#DevicePolicy=auto%7Cclosed%7Cstrict)，`auto` 在没有显式允许项时才默认允许所有设备。只列 `/dev/null r` 后，该组就读不到虚拟盘了。排查时不要只摘录 `auto`。
+
+**closed 与 allow** 都使用 `DevicePolicy=closed`，只改变对虚拟盘的授权。该策略还允许一组标准伪设备，虚拟盘不在其中。[DeviceAllow](https://www.freedesktop.org/software/systemd/man/257/systemd.resource-control.html#DeviceAllow=) 中的 `r` 指读取。本例基于 cgroup v2，systemd 使用 eBPF 实施设备过滤。允许列表不能代替路径和文件权限检查，实际系统还需核对上级控制组与其他安全策略。
+
+### PrivateDevices=yes 时设备节点去了哪里
+
+对比 **allow 与 private**。两边都能查到 `DeviceAllow=/dev/vda r`，私有组的挂载命名空间编号却变了，`/dev` 从 devtmpfs 变为 tmpfs，里面没有 `vda`。[PrivateDevices](https://www.freedesktop.org/software/systemd/man/257/systemd.exec.html#PrivateDevices=) 为服务建立精简的 `/dev`，保留 `/dev/null` 等伪设备，并附带其他限制。允许读取某个设备不会把它的节点放进这个视图。末尾 again 仍能读到 `Q`。
+
+这与 [nodev 挂载](#组和权限都对为什么-nodev-挂载仍报-permission-denied)有可测的区别。上一个实验里应用仍能 `stat` 到正确的设备号。在这里连块节点都看不到。仅凭挂载命名空间不同也不能断定路径缺失，要在访问进程内核实。保留隔离设置，先确认该服务是否确实需要直接操作设备。
+
+### 服务显示 active，为什么 MainPID=0
+
+在有权查看的系统上，输入实际系统服务名，例如 `sensor.service`。以下命令只查询[管理器属性](https://www.freedesktop.org/software/systemd/man/257/systemctl.html)。记录时保留单元名和采集时间。
+
+```sh
+(
+  set -eu
+  printf '系统服务名：'
+  IFS= read -r unit
+  case "$unit" in -*) exit 2 ;; *.service) ;; *) exit 2 ;; esac
+  systemctl show "$unit" -p DevicePolicy -p PrivateDevices -p Result -p ActiveState -p MainPID -p ExecMainStatus
+  systemctl show "$unit" --value -p DeviceAllow
+)
+```
+
+在本例中，第二条命令查询空列表时不输出内容。实验脚本在查询成功后用 `DeviceAllow=none` 标记空列表，不能把这个标记写回单元文件。先排除单元不存在、属性不可用或查询失败。
+
+六组均为 `Type=oneshot`，设置了 [RemainAfterExit=yes](https://www.freedesktop.org/software/systemd/man/257/systemd.service.html#RemainAfterExit=)。外层脚本记录 `dd` 的退出码后正常结束，所以即使 `READ rc=1`，仍有 `Result=success`、`ExecMainStatus=0`、`ActiveState=active` 和 `MainPID=0`。此时没有可以回查的主进程。要在下一次正常执行时从进程内部记录身份、挂载视图、节点和实际读回。常驻服务也要先确认执行 I/O 的是否是主进程，再[按实际 PID 比较挂载](#组和权限都对为什么-nodev-挂载仍报-permission-denied)。
 
 ## 修复后验证
 

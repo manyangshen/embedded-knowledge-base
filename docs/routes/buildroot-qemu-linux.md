@@ -2,12 +2,13 @@
 
 想观察设备节点，选 x86-64 虚拟盘。想查设备树匹配和延迟探测，选 ARM64 按键。两个实验都使用预编译的客体内核。想从源码制作系统，再按 Buildroot 步骤准备工具链和镜像。
 
-| 想做什么 | 需要什么 | 2026-12-24 验证进度 |
+| 想做什么 | 需要什么 | 2026-12-25 验证进度 |
 | --- | --- | --- |
 | [核对串口记录](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda) | Python 3 | 读现成记录，含错误设备号反例，不启动虚拟机 |
 | [观察模块加载与设备节点出现](#qemu-两次启动实验) | QEMU、GNU cpio、预编译客体内核和静态 BusyBox | 实际启动无盘和有盘两组，自动检查 6 个观测点后关机 |
 | [在运行中插拔虚拟盘](#qemu-热插拔与-mdev-实验) | 沿用 x86-64 客体文件 | 四组实测，区分扫描、收到事件、执行加载和驱动重新绑定 |
 | [节点存在却无法读取](#qemu-udev-权限实验) | 沿用 x86-64 客体文件，另需主机 udev、setpriv 与 ldd | 核对规则重载、加组前后的进程凭据和不同挂载选项下的读回 |
+| [终端看得到设备，服务读不了](#qemu-systemd-服务实验) | 同一套 x86-64 客体文件及主机 systemd 工具和库 | 对照六组服务的设备允许列表、私有视图和实际读回 |
 | [观察设备树匹配和延迟探测](#arm64-设备树与-gpio-按键实验) | QEMU ARM64、设备树工具、预编译客体文件 | 五组实测，比较相同模块在不同设备名、compatible 与控制器状态下的绑定 |
 | [观察驱动绑定后的按键事件](#冷插拔与按键读回) | 沿用 ARM64 客体文件，另需 Python 3 | 四组实测，区分模块别名和打包路径，比较两种键码的按下与松开 |
 | [用 Buildroot 生成自己的系统](#buildroot-配置与依赖检查) | 构建工具、网络、较多磁盘和时间 | 默认配置通过依赖检查。[外部工具链路径](#用外部工具链构建-buildroot-镜像)已构建镜像，在 QEMU 登录、读回并关机 |
@@ -148,6 +149,48 @@ python3 tools/qemu_virtio_lab.py --udev --replay "$copy"
 - `VIEW` 记录访问进程看到的 `/dev` 挂载选项和设备属性。预期 `ro` 和 `parent` 都读出 `Q`，只有 `nodev` 被拒。对照[挂载选项与实际读回](../problems/linux-driver-no-dev-node.md#组和权限都对为什么-nodev-挂载仍报-permission-denied)，不要按固定的 PID 或命名空间编号判断。若没有 `VIEW`，检查客体内核是否启用挂载命名空间、静态 BusyBox 是否带 `unshare` 和 `mount`。
 
 只有整组记录核对通过才算完成。这里在客体内用私有挂载命名空间隔离改动，未测实板、磁盘写入、systemd 服务沙箱或完整发行版的规则优先级。
+
+## QEMU systemd 服务实验
+
+一个服务显示 `active`，另一个明确允许读取虚拟盘。能由此判定它们读到了数据吗？先用 Python 核对[六组服务记录](../../tools/data/qemu-systemd-access.txt)，再看[属性与读回对照](../problems/linux-driver-no-dev-node.md#systemd-服务找不到设备终端却能看到)。下列命令都在知识库根目录执行。单独下载时把[主程序](../../tools/qemu_virtio_lab.py)和[服务实验模块](../../tools/qemu_systemd_access.py)放在一起，并按实际位置指定记录路径。
+
+```sh
+python3 tools/qemu_virtio_lab.py --systemd --replay tools/data/qemu-systemd-access.txt
+```
+
+反例保留 `ActiveState=active` 和 `Result=success`，只删掉 private 组的节点观察。预期退出码为 1，提示缺少 `NODE`。服务状态不能补齐路径证据。
+
+```sh
+copy=$(mktemp)
+sed '/^NODE no-block-node$/d' tools/data/qemu-systemd-access.txt > "$copy"
+python3 tools/qemu_virtio_lab.py --systemd --replay "$copy"
+```
+
+### 实际启动六组系统服务
+
+2026-12-25 在 Debian 13 amd64 主机上实测。沿用[两次启动实验](#qemu-两次启动实验)的 QEMU 10.0.13、Linux `6.12.107+deb13-cloud-amd64`、静态 BusyBox 1.37.0 与虚拟盘模块。另用主机的 systemd `257.13-1~deb13u1`、libbpf1 `1:1.5.0-3` 和 libkmod2 `34.2-2`。脚本只对固定的可信系统文件运行 `ldd`，将其和依赖复制到临时 initramfs。缺少对应工具时可先用上面的离线核对。
+
+输入第一次实验 `lab=` 后面的目录。脚本只在无网卡的客体中创建教学账号、装载模块、设置设备权限、运行服务和关机。主机不需要以 root 运行。虚拟盘是临时生成的 1 MiB 只读文件。不要把服务配置、节点授权或读盘命令套用到真实设备。
+
+```sh
+(
+  set -eu
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  ver=6.12.107+deb13-cloud-amd64
+  out=$(mktemp -d)
+  echo "out=$out"
+  python3 tools/qemu_virtio_lab.py --systemd \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$out/service.txt"
+  cat "$out/service.txt"
+)
+```
+
+- 看 `OBS loaded` 和 `MANAGER`。核对设备号一致、PID 1 为 systemd、挂载了 cgroup2。此处由客体启动脚本固定属组和模式，未运行上一节的 udev 规则。精简客体启动时出现过 `Failed to find module 'autofs4'`，后续六组均执行完成。仓库记录摘取启动标记、设备观察及 `MANAGER` 到 `END systemd` 的串口原文，去除了回车和控制台初始化序列。
+- 每个 `UNIT` 下先看 `systemctl show` 的结果，再看非 root 服务内部的 `APP`、`MOUNT`、`NODE` 和 `READ`。plain、allow 和 again 读到 `Q`，filtered 与 closed 打开被拒，private 找不到路径。若限制组也能读盘，核对客体的设备过滤支持、服务属性及实际设备号，保留失败记录。
+- 离线核对只验证记录，实际启动才运行 systemd 和内核设备过滤。这里未验证完整发行版的服务依赖、实板外设、热插拔后的策略更新或磁盘写入。
 
 ## ARM64 设备树与 GPIO 按键实验
 

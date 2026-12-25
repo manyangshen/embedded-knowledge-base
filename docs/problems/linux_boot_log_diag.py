@@ -39,7 +39,16 @@ ACCESS_RULES = (
      '查看报错行要执行的命令、重定向和退出码，检查工具路径及其父目录的搜索权限。'),
 )
 ACCESS_OBSERVATIONS = {obs for _, obs, _ in ACCESS_RULES}
-RULES = BOOT_RULES + ACCESS_RULES + (
+SERVICE_RULES = (
+    (r"^\s*dd: (?:can't|failed to) open '/dev/[^']+': Operation not permitted\s*$",
+     '设备访问层：dd 报告打开操作不被允许，不能据此认定由 systemd 拒绝。',
+     '先核对访问路径、设备号和进程凭据。如果是系统服务，再比较 DevicePolicy、DeviceAllow 和上级控制组限制。'),
+    (r'^\s*PrivateDevices=yes\s*$',
+     '服务配置线索：记录中出现 PrivateDevices=yes，不能仅凭配置确定哪个路径缺失。',
+     '核对生效的单元属性和访问进程实际看到的 /dev 挂载及节点。允许读取设备不会自动创建节点。'),
+)
+SERVICE_OBSERVATIONS = {obs for _, obs, _ in SERVICE_RULES}
+RULES = BOOT_RULES + ACCESS_RULES + SERVICE_RULES + (
     (KERNEL_PREFIX + r"modprobe: can't open 'modules\.dep': No such file or directory\s*$",
      INDEX_OPEN_ERROR,
      '先核对 uname -r、实际根文件系统和对应 /lib/modules 目录中的 modules.dep，再查模块打包和索引生成步骤。'),

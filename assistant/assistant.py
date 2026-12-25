@@ -322,6 +322,21 @@ def log_phrases(value):
     return set(re.findall(r'(?=\b([a-z]\w* [a-z]\w* [a-z]\w*)\b)', value.lower(), re.ASCII))
 
 
+def evidence_pattern(literal, phrases):
+    """整项赋值或带路径的日志优先于零散词命中，不能只凭数字或路径前缀。"""
+    assignment = re.fullmatch(r'[a-z][a-z0-9_]{2,}=[a-z0-9_]+', literal)
+    if not assignment:
+        literal = re.sub(r'\.\.\.$', '', literal)
+        if not phrases or not ABS_PATH.search(literal):
+            return None
+        path, _, error = literal.partition(' ')
+        if ABS_PATH.fullmatch(path) and error:
+            # 允许从 dd 原文中只摘出路径和连续错误文本，省略中间的引号和冒号。
+            return re.compile(r'(?<![a-z0-9_./+-])' + re.escape(path) + r"""['"]?:?\s+"""
+                              + re.escape(error) + r'(?![a-z0-9_])', re.I)
+    return re.compile(r'(?<![a-z0-9_])' + re.escape(literal) + r'(?![a-z0-9_/+-]|\.[a-z0-9_])', re.I)
+
+
 def search(query, top, documents):
     query = re.sub(r'^\s*\[\s*\d+\.\d+\]\s+(?=\S)', '', query)
     forbidden = constraints(query)
@@ -347,17 +362,12 @@ def search(query, top, documents):
     # 保留多级绝对路径的边界，避免把 /dev/vda1 或 /dev 整体指向 /dev/vda。
     paths = set(ABS_PATH.findall(positive_query)) if fault_query and not forbidden and not suffixes else set()
     phrases = log_phrases(positive_query) if len(identifiers) >= 3 and not (paths or forbidden or suffixes) else set()
-    # 带设备路径的完整日志比页面内零散出现的路径分量更有指向性。
-    message = None
-    if phrases:
-        literal = re.sub(r'\.\.\.$', '', positive_query.strip())
-        if ABS_PATH.search(literal):
-            message = re.compile(r'(?<![a-z0-9_])' + re.escape(literal) + r'(?![a-z0-9_/+-]|\.[a-z0-9_])', re.I)
+    literal = positive_query.strip().lower()
+    message = None if forbidden or suffixes else evidence_pattern(literal, phrases)
     # 带连字符的设备名和完整症状同时出现在标题中时，保留设备名的边界。
-    names = set()
-    if (fault_query and not (paths or forbidden or suffixes)
-            and any(re.fullmatch(r'[\u3400-\u9fff]{4,}', t) for t in original)):
-        names.update(COMPOUND_ID.findall(positive_query.lower()))
+    fault_sentence = (fault_query and not (paths or forbidden or suffixes)
+                      and any(re.fullmatch(r'[\u3400-\u9fff]{4,}', t) for t in original))
+    names = set(COMPOUND_ID.findall(literal)) if fault_sentence else set()
     # 症状与判据的主题须同时匹配，避免把无关的热门标题普遍抬高。
     symptom_topics = [
         (r'关中断|临界区|迟到|抖动|唤醒推迟', r'关中断|临界区'),
@@ -431,6 +441,11 @@ def search(query, top, documents):
                 elif learning_query and re.search(r'零基础|正向路径|学习地图|入门', heading):
                     score += 24
                 if message and message.search(text):
+                    specific_headings.add(heading)
+                # 组件名同时出现于标题和正文，且完整问法命中时，优先于页内通用判据。
+                if (fault_sentence and identifiers and not names and heading != title
+                        and (literal in heading.lower() or literal in text.lower())
+                        and all(contains(heading.lower(), t) and contains(text.lower(), t) for t in identifiers)):
                     specific_headings.add(heading)
                 # 只有标题和正文都写明完整路径时，才优先于通用排查小节。
                 if (paths and heading != title and paths.issubset(ABS_PATH.findall(heading))
@@ -636,7 +651,7 @@ def analyze_i2c(text):
 
 def analyze_linux(text):
     from docs.problems.linux_boot_log_diag import (
-        ACCESS_OBSERVATIONS, BOOT_OBSERVATIONS, INDEX_OPEN_ERROR, findings,
+        ACCESS_OBSERVATIONS, BOOT_OBSERVATIONS, INDEX_OPEN_ERROR, SERVICE_OBSERVATIONS, findings,
     )
 
     clues = list(findings(text))
@@ -647,7 +662,9 @@ def analyze_linux(text):
         print('引用位置：docs/problems/linux-driver-no-dev-node.md / modules.dep 不存在和查不到模块有什么区别')
     if observations & ACCESS_OBSERVATIONS:
         print('引用位置：docs/problems/linux-driver-no-dev-node.md / 设备节点存在却打不开，为什么 /dev/vda 报 Permission denied')
-    if not clues or observations - BOOT_OBSERVATIONS - ACCESS_OBSERVATIONS - {INDEX_OPEN_ERROR}:
+    if observations & SERVICE_OBSERVATIONS:
+        print('引用位置：docs/problems/linux-driver-no-dev-node.md / systemd 服务找不到设备，终端却能看到')
+    if not clues or observations - BOOT_OBSERVATIONS - ACCESS_OBSERVATIONS - SERVICE_OBSERVATIONS - {INDEX_OPEN_ERROR}:
         print('引用位置：docs/problems/linux-driver-no-dev-node.md / 分支判据 / deferred probe pending 与设备树匹配 / gpio-keys 手动加载成功但自动加载失败 / 合成日志与主机模拟')
     print('适用条件：Linux 启动日志或人工状态摘要，仅识别有限短语。')
     checks = {}
