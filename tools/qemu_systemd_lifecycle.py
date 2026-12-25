@@ -161,8 +161,8 @@ def verify(log):
 
     def event(stage, ready):
         action = 'change' if ready else 'add'
-        dev, seq, wants = expect(rf'EVENT {stage} action={action} ready={int(ready)} '
-                                 r'dev=(\d+:\d+) seq=([1-9]\d*) wants=(.+)')
+        prefix = f'EVENT {stage} action={action} ready={int(ready)}'
+        dev, seq, wants = expect(prefix + r' dev=(\d+:\d+) seq=([1-9]\d*) wants=(.+)', label=prefix)
         check_wants(stage, wants)
         return dev, int(seq)
 
@@ -170,17 +170,21 @@ def verify(log):
         # Each non-empty slot names an invocation, not just a service.
         main = None
         if active:
-            main, = expect(rf'STATE {stage} device=active wants=none following=(sys-\S+-block-vda\.device)')
-            wants, = expect(rf'PRIMARY {re.escape(main)} wants=(.+)')
+            prefix = f'STATE {stage} device=active wants=none'
+            main, = expect(prefix + r' following=(sys-\S+-block-vda\.device)', label=prefix + ' following=sys-…')
+            wants, = expect(rf'PRIMARY {re.escape(main)} wants=(.+)', label=f'{stage} 的 PRIMARY {main}')
             check_wants(stage, wants)
         else:
-            expect(f'STATE {stage} device=inactive wants=none following=none')
+            idle = f'STATE {stage} device=inactive wants=none following=none'
+            expect(idle, label=idle)
         for name, invocation in zip(names, workers):
             state = 'active' if invocation else 'inactive'
-            binding = 'none' if name == 'sticky' else r'dev-vda\.device'
+            binding = 'none' if name == 'sticky' else 'dev-vda.device'
             if invocation and invocation not in pids:
                 runs[name] += 1
-            pid, = expect(rf'UNIT {name} state={state} pid=(\d+) runs={runs[name]} after=1 binds={binding}')
+            unit = f'UNIT {name} state={state}'
+            props = f'runs={runs[name]} after=1 binds={binding}'
+            pid, = expect(rf'{unit} pid=(\d+) {re.escape(props)}', label=f'{stage} 的 {unit} {props}')
             if not invocation:
                 if pid != '0':
                     raise ValueError(f'{stage} 的 {name} 停止后仍有主进程')
@@ -213,8 +217,8 @@ def verify(log):
     snapshot('live2', ('second', 'sticky', None), active=True)
     for name, invocation, seq in [('bound', 'first', first[1]), ('bound', 'second', second[1]),
                                   ('sticky', 'sticky', first[1]), ('late', 'late', first[1])]:
-        sample = f'APP {name} pid={pids[invocation]} seq={seq}'
-        expect(f'{sample} uid=1100 groups=1100 1900 byte=Q', label=sample)
+        sample = f'APP {name} pid={pids[invocation]} seq={seq} uid=1100 groups=1100 1900 byte=Q'
+        expect(sample, label=sample)
     expect('END systemd')
     if next(rows, None) is not None:
         raise ValueError('存在重复或多余的启停记录')

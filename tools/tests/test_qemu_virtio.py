@@ -347,14 +347,20 @@ class LifecycleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             qemu_systemd_lifecycle.verify(self.log + 'Kernel panic')
 
-    def test_missing_second_read_identifies_the_expected_invocation(self):
+    def test_failure_names_the_stage_or_missing_sample(self):
+        for old, new, expected in [
+            ('ready=0', 'ready=1', 'EVENT gate1 action=add ready=0'),
+            ('removed device=inactive', 'removed device=active', 'STATE removed device=inactive'),
+            ('runs=2', 'runs=1', 'live2 的 UNIT bound state=active runs=2'),
+        ]:
+            with self.subTest(old=old), self.assertRaisesRegex(ValueError, expected):
+                qemu_systemd_lifecycle.verify(self.log.replace(old, new, 1))
         missing = re.sub(r'^APP bound .* seq=2 .*$', '', self.log, flags=re.M)
         with self.assertRaisesRegex(ValueError, r'预期 APP bound pid=\d+ seq=2'):
             qemu_systemd_lifecycle.verify(missing)
 
     def test_ready_dependency_stop_and_sample_are_independent(self):
         for old, new in [
-            ('action=add ready=0', 'action=add ready=1'),
             ('live1 action=change', 'live1 action=add'),
             ('ready=1 dev=254:0', 'ready=1 dev=254:16'),
             ('following=sys-devices', 'following=sys-other'),
@@ -362,9 +368,7 @@ class LifecycleTests(unittest.TestCase):
             ('bound.service late.service', 'bound.service'),
             ('after=1', 'after=0'),
             ('binds=none', 'binds=dev-vda.device'),
-            ('removed device=inactive', 'removed device=active'),
             ('pid=0 runs=1', 'pid=1 runs=1'),
-            ('runs=2', 'runs=1'),
             ('seq=2 uid=', 'seq=1 uid='),
             ('groups=1100 1900', 'groups=1100'),
             ('byte=Q', 'byte='),
