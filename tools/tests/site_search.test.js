@@ -400,3 +400,26 @@ test('双盘服务能从设备作业和程序自身的超时警告找到两种�
     assert.ok(first.snippet.length, query);
   }
 });
+
+test('采样中断时区分半条结果、完整旧值和替换前打开的描述符', () => {
+  const log = fs.readFileSync(path.join(site, 'tools/data/qemu-systemd-sample.txt'), 'utf8');
+  const stopped = log.split('\n').filter(row => /^VIEW stopped (direct|current) /.test(row));
+  const held = log.split('\n').find(row => row.startsWith('VIEW completed held-fd '));
+  assert.equal(stopped.length, 2);
+  assert.ok(held);
+  const interrupted = '采样途中拔盘，服务停止后还留下半条数据';
+  const discard = '两块盘采样只读到一半，怎样丢弃不完整样本';
+  const previous = '文件已替换，为什么仍读到旧样本';
+  for (const [query, section] of [
+    ['采样途中拔盘', interrupted], ['服务停止后还留下半条数据', interrupted],
+    ...['两块盘采样只读到一半', '怎样丢弃不完整样本', 'ExecStopPost', ...stopped].map(q => [q, discard]),
+    ['设备重插后如何恢复采样', '设备重插后如何恢复采样'],
+    ['sampler.service', '设备重插后如何恢复采样'],
+    ['为什么仍读到旧样本', previous], [held, previous],
+    ['QEMU 采样', 'QEMU 采样实验'],
+  ]) {
+    const [first] = search(pages, query);
+    assert.equal(first?.heading, section, query);
+    assert.ok(first.snippet.length, query);
+  }
+});

@@ -18,6 +18,8 @@ versions:
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-systemd-sample.txt"
+    note: "QEMU 双盘两次读取之间拔盘，核对直接写入与同目录替换、停服清理和换盘后新旧描述符的读回"
   - location: "tools/data/qemu-systemd-wait.txt"
     note: "QEMU 三次启动，对照设备按时接入、设备作业超时与应用启动超时，记录逐次执行、重试及非 root 读回"
   - location: "tools/data/qemu-udev-parallel.txt"
@@ -55,8 +57,8 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、换盘时的描述符核对、重叠事件下的非 root 读取、双设备依赖的等待与恢复及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
-updated: "2026-12-25"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、换盘时的描述符核对、重叠事件下的非 root 读取、双设备依赖的等待与恢复、采样中断时的文件内容及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
+updated: "2027-01-01"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
 
@@ -844,7 +846,7 @@ After=dev-vda.device dev-vdb.device
 
 对照 `MANUAL` 前后。`late` 组显式启动 `only-a` 后，PID 348 首次读到两块盘。`slow-app` 组解除延迟再启动，PID 从 223 换成 271 才读到 A3 和 B3。两组的 `either` 都没有多执行一次。两个服务都设了 `RemainAfterExit=yes`，成功退出后仍显示 `active`。现场重试前先确认操作能否安全重复，再核对新执行记录和逐台数据。
 
-[QEMU 等待设备实验](../routes/buildroot-qemu-linux.md#qemu-等待设备实验)只验证固定顺序接入和一次性读取。要在移除时停止服务，另查 [BindsTo 与 After](#bindsto-和-after-为什么要一起看)。盘序可能变化时还要[核对设备身份](#交换接入顺序后读错配置)。
+[QEMU 等待设备实验](../routes/buildroot-qemu-linux.md#qemu-等待设备实验)只验证固定顺序接入和一次性读取。若已开始读取才掉盘，检查[停服后留下的样本](#采样途中拔盘服务停止后还留下半条数据)和 [BindsTo 与 After](#bindsto-和-after-为什么要一起看)。盘序可能变化时还要[核对设备身份](#交换接入顺序后读错配置)。
 
 ## 交换接入顺序后读错配置
 
@@ -924,6 +926,79 @@ done
 Linux 6.12.107 [删除磁盘](https://github.com/gregkh/linux/blob/v6.12.107/block/genhd.c#L643-L676)时会[把容量设为 0](https://github.com/gregkh/linux/blob/v6.12.107/block/genhd.c#L588-L603)。[块设备读取路径](https://github.com/gregkh/linux/blob/v6.12.107/block/fops.c#L740-L756)在起点已达到设备大小时返回 0。这解释了本次 `REJECT reason=short applied=0`。其他时序也可能遇到错误，需记录返回值，失败时保留 `errno`。
 
 两组都要看到重新识别 B、打开新描述符、完整读回并得到 `APPLY data=B3 gain=5 result=15`。这些检查只覆盖此次采样。序号不能跨启动认盘，也不能区分同盘的不同分区，前后核对不保证后续写入期间设备仍在。
+
+## 采样途中拔盘，服务停止后还留下半条数据
+
+**先核对样本是否完整，再核对它属于哪一轮。** 采样途中拔盘，服务即使已经停止，文件里也可能有半条新数据，或者一条完整的旧数据。两者都不能当成本轮读数。
+
+看[客体串口记录](../../tools/data/qemu-systemd-sample.txt)。每轮先读 `vdb`，再读 `vda`，各取一个字节。`1:BA` 表示第 1 轮先读到 B，再读到 A。同一进程把相同的字节分两次写入 `direct` 和 `pending`，只有两次读取都成功且标记符合预期，才用 `pending` 替换 `current`。下表每一格都从对应路径重新打开读取。
+
+| 观察时点 | 直接写的 `direct` | 完整后替换的 `current` | 临时文件 `pending` |
+| --- | --- | --- | --- |
+| 第 1 轮完成 `baseline` | `1:BA` | `1:BA` | 无 |
+| 第 2 轮刚读完 B，尚未拔盘 `paused` | `2:B` | `1:BA` | `2:B` |
+| 拔掉 A，服务停止 `stopped` | `2:B` | `1:BA` | 无 |
+| 换入 C，第 3 轮刚读完 B `resumed` | `3:B` | `1:BA` | `3:B` |
+| 第 3 轮完成 `completed` | `3:BC` | `3:BC` | 无 |
+
+### 两块盘采样只读到一半，怎样丢弃不完整样本
+
+若两块盘采样只读到一半，先找最后一次成功读取。第 2 轮只见 `READ round=2` 读到 B。拔盘前 `direct` 已经露出 `2:B`，即使系统能立即停服，也无法收回读者可能已读到的内容。
+
+- **停服**。在[实验单元](../../tools/qemu_systemd_sample.py)里，`BindsTo` 和 `After` 都列出两台设备。[systemd 257.13 的绑定语义](https://github.com/systemd/systemd/blob/v257.13/man/systemd.unit.xml#L715-L732)解释了 A 消失后为什么服务从 `active` 变成 `inactive pid=0`。这条状态只说明服务已停。
+- **丢弃**。只让读者打开 `current`。单写者在同一目录组装一条样本，读写失败就放弃临时文件。本例在 [ExecStopPost](https://github.com/systemd/systemd/blob/v257.13/man/systemd.service.xml#L547-L560) 中检查临时文件是否存在，记录 `DISCARD pending=2:B uid=1100` 后删除它。再看 `VIEW stopped pending absent`，才知道本次清理完成。不能依靠停服钩子处理突然断电。
+- **拒用**。停服后同时检查下面两行。`partial` 表示格式不完整，`stale` 表示格式完整但轮次已旧。若消费者不知道期望轮次，即使读到完整的 `1:BA`，也无法判断有没有漏掉第 2 轮。
+
+```text
+VIEW stopped direct value=2:B verdict=partial
+VIEW stopped current value=1:BA verdict=stale
+```
+
+让采集请求和结果带相同的轮次标识，跨重启还要区分会话。若业务允许沿用上一条，显式标注来源和时间，避免把旧样本算进本轮统计。
+
+### 设备重插后如何恢复采样
+
+设备重插后先确认是否允许替换件参与采样。本例允许 C 替换 A。两块盘都用 [SYSTEMD_WANTS](#systemd_wants-已设置为什么设备单元的-wants-为空) 请求 `sampler.service`。客体清掉未完成的第 2 轮请求，换盘后给新进程下发第 3 轮请求，从 B 重新读起。不能沿用上次读到的 B 来拼接 C。
+
+在有 systemd 的现场系统上替换单元名和盘名，分别在移除前、移除后和重新接入后查询。节点消失时对应的 `diskseq` 可能已不可读，保留报错并对照同次启动的服务状态和应用记录。
+
+```sh
+systemctl show sampler.service -p ActiveState -p MainPID -p BindsTo -p After
+for d in vda vdb; do
+  printf '%s ' "$d"
+  cat "/sys/class/block/$d/diskseq"
+done
+```
+
+实验中 `vda` 的磁盘序号从 1 变成 3，`vdb` 保持 2。PID 169 停止后，PID 231 以 UID 1100 在**同一轮**读到序号 2 的 B 和序号 3 的 C。只有 `3:BC` 而缺少第 3 轮读 B 的记录，不能排除复用了旧值。现场还要在[同一个已打开的块设备描述符上核对身份](#核对身份后换盘设备号没变却读错盘)，不能仅凭路径和当前的 sysfs 快照关联两次读数。
+
+### 文件已替换，为什么仍读到旧样本
+
+文件已替换，消费者却仍读到旧样本时，先查它何时打开文件。对照 `VIEW completed current value=3:BC verdict=fresh` 和 `VIEW completed held-fd value=1:BA verdict=stale`。两次读取都发生在替换之后。后者用的是替换前打开、从未读取的 fd 3。它仍指向旧文件，回到文件开头也不会切换到新文件。要获取新样本，重新打开 `current`，一次打开读完整条，再核对轮次。
+
+只验证文件替换时，在 Linux 主机的 shell 中就能复现。预期输出 `path=3:BC held=1:BA`。这里手工写入两条示例记录，不涉及设备或服务。
+
+```sh
+(
+  set -eu
+  d=$(mktemp -d)
+  printf '%s' '1:BA' > "$d/current"
+  exec 3< "$d/current"
+  printf '%s' '3:BC' > "$d/pending"
+  mv "$d/pending" "$d/current"
+  path=$(cat "$d/current")
+  held=$(cat <&3)
+  exec 3<&-
+  printf 'path=%s held=%s\n' "$path" "$held"
+  rm "$d/current"
+  rmdir "$d"
+  test "$path" = '3:BC' && test "$held" = '1:BA'
+)
+```
+
+[BusyBox 1.37.0 源码包](https://deb.debian.org/debian/pool/main/b/busybox/busybox_1.37.0.orig.tar.bz2) 的 `coreutils/mv.c` 第 137 行先调用 [rename(2)](https://man7.org/linux/man-pages/man2/rename.2.html)。本例在同一目录中成功替换时，路径指向新文件，已经打开的描述符不变。跨挂载点复制没有这个保证。实验只观察客体 `/run` 中的文件可见性，掉电持久性还要考虑[文件和父目录的同步](https://man7.org/linux/man-pages/man2/fsync.2.html)及目标存储实测。
+
+[重跑 QEMU 采样实验](../routes/buildroot-qemu-linux.md#qemu-采样实验)。这里控制的是两次读取之间的拔盘，没有测试单次 I/O 进行中拔盘或多写者竞争。
 
 ## 修复后验证
 

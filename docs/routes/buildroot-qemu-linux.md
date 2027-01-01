@@ -2,7 +2,7 @@
 
 想观察设备节点，选 x86-64 虚拟盘。想查设备树匹配和延迟探测，选 ARM64 按键。两个实验都使用预编译的客体内核。想从源码制作系统，再按 Buildroot 步骤准备工具链和镜像。
 
-| 想做什么 | 需要什么 | 2026-12-25 验证进度 |
+| 想做什么 | 需要什么 | 验证进度 |
 | --- | --- | --- |
 | [核对串口记录](../problems/linux-driver-no-dev-node.md#qemu-没有-devvda) | Python 3 | 读现成记录，含错误设备号反例，不启动虚拟机 |
 | [观察模块加载与设备节点出现](#qemu-两次启动实验) | QEMU、GNU cpio、预编译客体内核和静态 BusyBox | 实际启动无盘和有盘两组，自动检查 6 个观测点后关机 |
@@ -13,6 +13,7 @@
 | [让服务随虚拟盘启停](#qemu-服务自动启停实验) | 沿用系统服务实验，另需 udevadm | 比较设备就绪前后、移除以及再次接入时的服务状态与应用数据 |
 | [让两块盘的接入事件重叠](#qemu-并发实验) | 沿用 udev 权限实验的工具 | 对调两个事件的完成顺序，逐盘验证何时能读 |
 | [服务依赖两块盘，第二块盘晚到](#qemu-等待设备实验) | 同一套系统服务和 udev 工具 | 区分设备作业超时与服务启动超时，验证自动触发和人工恢复 |
+| [两次读取之间拔掉一块盘](#qemu-采样实验) | 同一套系统服务和 udev 工具 | 检查半条记录、上次完整样本和换盘后新旧描述符的读数 |
 | [拔掉一块盘后检查另一块](#qemu-双盘实验) | 同一套系统服务和 udev 工具 | 对照共用服务与每盘一个实例，换盘前后按进程检查新读回 |
 | [换个接入顺序后核对设备配置](#qemu-设备身份实验) | 沿用 udev 权限实验的工具 | 两种顺序、六种异常，逐盘核对应用输出和拒用原因 |
 | [打开节点前后分别换盘](#qemu-换盘实验) | x86-64 客体文件、GCC 和静态 C 库 | 检查设备号复用、旧描述符短读和重新选配置后的读回 |
@@ -381,6 +382,50 @@ python3 tools/qemu_virtio_lab.py --wait --replay "$copy"
 后两组还要核对 `either` 的执行记录没有增加。脚本以 0 退出表示三组判据均满足，其中包括预期的超时。没有实板时延数据，不能把 8 秒当作产品推荐值。
 
 **若超时出现在别的组**，先保存 `wait.txt`，按 `RUN wait=` 分组看第一条警告。一次与其他任务并跑的实测中，`slow-app` 组在 `READY second` 之前就出现了设备作业超时，随后连 `either` 也启动超时。此时第二块盘还没收到接入请求就已错过期限，无法用这组结果说明程序延迟的影响。先在主机空闲时单独重跑，若仍失败，核查两次采样的 `uptime`、作业号和 B 的就绪记录。主机等待单次 QEMU 退出的 90 秒上限与客体的两项期限相互独立。
+
+## QEMU 采样实验
+
+让一个服务读两块盘，写出一条结果。只读完第一块就拔掉另一块，服务会停，读者还能读到什么？先在[采样串口记录](../../tools/data/qemu-systemd-sample.txt)中比较 `VIEW paused`、`VIEW stopped` 和 `VIEW completed`，再对照[按轮次判读的表格](../problems/linux-driver-no-dev-node.md#采样途中拔盘服务停止后还留下半条数据)。
+
+在仓库根目录回放。单独下载时，把[主程序](../../tools/qemu_virtio_lab.py)、[系统服务公共模块](../../tools/qemu_systemd_access.py)和[采样模块](../../tools/qemu_systemd_sample.py)放在一起，调整记录路径。
+
+```sh
+python3 tools/qemu_virtio_lab.py --sample --replay tools/data/qemu-systemd-sample.txt
+```
+
+反例保留最终的 `3:BC`，只删去恢复后重新读 B 的证据。脚本应以 1 退出，指出缺少第 3 轮对 `vdb` 的读取。换盘前后 B 的字节相同，单看最终值无法分辨是哪一次读取。
+
+```sh
+copy=$(mktemp)
+sed '/^READ round=3 .* disk=vdb /d' tools/data/qemu-systemd-sample.txt > "$copy"
+python3 tools/qemu_virtio_lab.py --sample --replay "$copy"
+```
+
+### 在两次读取之间拔盘
+
+沿用[服务自动启停实验](#qemu-服务自动启停实验)的主机工具和[两次启动实验](#qemu-两次启动实验)的客体文件。2027-01-01 实测 x86-64 QEMU 10.0.13、Debian Linux `6.12.107+deb13-cloud-amd64`、BusyBox 1.37.0、systemd `257.13-1~deb13u1` 和 udev 257。输入第一次实验的 `lab=` 目录。
+
+```sh
+(
+  set -eu
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  ver=6.12.107+deb13-cloud-amd64
+  out=$(mktemp -d)
+  echo "out=$out"
+  python3 tools/qemu_virtio_lab.py --sample \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$out/sample.txt"
+  cat "$out/sample.txt"
+)
+```
+
+脚本在一个客体内用 QMP 接入只读虚拟盘，采样结果写到客体的 `/run/log`。无需操作主机上的盘或服务。按这三步检查输出，进程号和磁盘序号以当次记录为准。
+
+1. 让 A、B 都就绪。第 1 轮先 B 后 A，直接写入和整条替换都得到 `1:BA`。
+2. 第 2 轮读完 B 后故意暂停。看到 `READY remove` 才移除 A。检查进程停止、临时文件被丢弃。此时两个公开路径分别留下半条记录和一条旧记录。
+3. 确认移除完成后才接入 C。第 3 轮新进程重新读 B 和 C。结果文件被替换后，分别从新打开的路径和[一直保留的描述符](../problems/linux-driver-no-dev-node.md#文件已替换为什么仍读到旧样本)读取。前者应为 `3:BC`，后者仍为 `1:BA`。
 
 ## QEMU 双盘实验
 
