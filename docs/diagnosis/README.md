@@ -30,6 +30,7 @@
 | 两块盘共用一个服务，拔掉第一块后第二块也读不了 | [比较请求的完整服务名](../problems/linux-driver-no-dev-node.md#插入第二个设备只启动一个服务)，再核对绑定对象和剩余设备的新样本。 |
 | 第二块盘接入后服务仍没采到数据 | [区分等待设备、等待作业已消失和程序已启动后超时](../problems/linux-driver-no-dev-node.md#服务等待两块盘第二块盘晚到服务没启动)。 |
 | 采样中断，服务停了但结果文件还在 | [按轮次区分半条记录和旧样本](../problems/linux-driver-no-dev-node.md#采样途中拔盘服务停止后还留下半条数据)，再查[消费者有没有重新打开文件](../problems/linux-driver-no-dev-node.md#文件已替换为什么仍读到旧样本)。 |
+| 服务重新启动，两次第 1 轮的值一样 | [比较请求和文件的会话与轮次](../problems/linux-driver-no-dev-node.md#采集进程重启后读到旧样本)，再查[同一会话里的旧结果](../problems/linux-driver-no-dev-node.md#同一会话里读到上一轮结果)。 |
 | 两块盘都出现了，却只有后到的那块能读 | [逐台对照内核事件、udev 完成顺序与进程读回](../problems/linux-driver-no-dev-node.md#两块盘同时插入为什么后插的设备先就绪)。 |
 | 换了插入顺序，读数正常却用错了校准参数 | [从盘名追到配置与逐台输出](../problems/linux-driver-no-dev-node.md#交换接入顺序后读错配置)，再对比序列号、别名和独立标记。 |
 | 换盘后设备号没变，读数是否还可信 | [从实际打开的描述符查到读取长度](../problems/linux-driver-no-dev-node.md#核对身份后换盘设备号没变却读错盘)，区分重开时拿错盘与原盘已移除。 |

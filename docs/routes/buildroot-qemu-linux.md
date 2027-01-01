@@ -14,6 +14,7 @@
 | [让两块盘的接入事件重叠](#qemu-并发实验) | 沿用 udev 权限实验的工具 | 对调两个事件的完成顺序，逐盘验证何时能读 |
 | [服务依赖两块盘，第二块盘晚到](#qemu-等待设备实验) | 同一套系统服务和 udev 工具 | 区分设备作业超时与服务启动超时，验证自动触发和人工恢复 |
 | [两次读取之间拔掉一块盘](#qemu-采样实验) | 同一套系统服务和 udev 工具 | 检查半条记录、上次完整样本和换盘后新旧描述符的读数 |
+| [服务重启后又从第 1 轮开始](#qemu-会话实验) | 同一套系统服务和 udev 工具 | 对照重启与重载，检查旧样本与子进程重建后的重复计数 |
 | [拔掉一块盘后检查另一块](#qemu-双盘实验) | 同一套系统服务和 udev 工具 | 对照共用服务与每盘一个实例，换盘前后按进程检查新读回 |
 | [换个接入顺序后核对设备配置](#qemu-设备身份实验) | 沿用 udev 权限实验的工具 | 两种顺序、六种异常，逐盘核对应用输出和拒用原因 |
 | [打开节点前后分别换盘](#qemu-换盘实验) | x86-64 客体文件、GCC 和静态 C 库 | 检查设备号复用、旧描述符短读和重新选配置后的读回 |
@@ -426,6 +427,55 @@ python3 tools/qemu_virtio_lab.py --sample --replay "$copy"
 1. 让 A、B 都就绪。第 1 轮先 B 后 A，直接写入和整条替换都得到 `1:BA`。
 2. 第 2 轮读完 B 后故意暂停。看到 `READY remove` 才移除 A。检查进程停止、临时文件被丢弃。此时两个公开路径分别留下半条记录和一条旧记录。
 3. 确认移除完成后才接入 C。第 3 轮新进程重新读 B 和 C。结果文件被替换后，分别从新打开的路径和[一直保留的描述符](../problems/linux-driver-no-dev-node.md#文件已替换为什么仍读到旧样本)读取。前者应为 `3:BC`，后者仍为 `1:BA`。
+
+## QEMU 会话实验
+
+[上个实验](#qemu-采样实验)换盘后继续第 3 轮。这次让两块盘一直在位，只重启服务，轮次从 1 重新计数。打开[会话串口记录](../../tools/data/qemu-systemd-session.txt)，先遮住 `DECISION` 行，比较 `CHECK restarted` 和 `CHECK renewed` 的 `want` 与 `got`。两次的轮次和数据完全相同，哪条能用？对照[判读表](../problems/linux-driver-no-dev-node.md#采集进程重启后读到旧样本)检查。
+
+在仓库根目录回放，不启动虚拟机。单独下载时，将[主程序](../../tools/qemu_virtio_lab.py)、[系统服务公共模块](../../tools/qemu_systemd_access.py)和[会话模块](../../tools/qemu_systemd_session.py)放在同一目录，调整脚本和记录路径。
+
+```sh
+python3 tools/qemu_virtio_lab.py --session --replay tools/data/qemu-systemd-session.txt
+```
+
+反例只从副本删去重载辅助进程的记录。主进程和所有采样结果都还在，但无法确认重载命令拿到了哪个调用标识。预计退出码为 1，提示缺少 `RELOAD`。
+
+```sh
+(
+  set -eu
+  copy=$(mktemp)
+  trap 'rm -f "$copy"' EXIT
+  sed '/^RELOAD pid=/d' tools/data/qemu-systemd-session.txt > "$copy"
+  python3 tools/qemu_virtio_lab.py --session --replay "$copy"
+)
+```
+
+### 固定两块盘，对照服务重启和重载
+
+沿用[两次启动实验](#qemu-两次启动实验)的客体文件和[服务自动启停实验](#qemu-服务自动启停实验)的主机工具。2027-01-01 实测 x86-64 QEMU 10.0.13、Debian Linux `6.12.107+deb13-cloud-amd64`、BusyBox 1.37.0、systemd `257.13-1~deb13u1` 和 udev 257。输入准备客体文件时的 `lab=` 目录。以下操作只在客体中控制服务。
+
+```sh
+(
+  set -eu
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  ver=6.12.107+deb13-cloud-amd64
+  out=$(mktemp -d)
+  echo "out=$out"
+  python3 tools/qemu_virtio_lab.py --session \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$out/session.txt"
+  cat "$out/session.txt"
+)
+```
+
+1. **重启前后**。两次 `DISK` 快照中的序列号、磁盘序号应逐盘相同。每次启动都核对 `UNIT` 与 `APP` 的进程号和调用标识。重启后两者都变了，服务状态仍显示 `active`。取新进程第一次读取前的旧文件，再对副本清空会话字段，依次应看到 `old-session` 和 `missing-session`。
+2. **两次重载**。先确认新进程以 UID 1100 重新读到 `A3`、`B3`。再比较 `UNIT daemon-reload` 和 `UNIT reload` 之后的标记，只有后者产生辅助进程记录。核对[两种重载的区别](../problems/linux-driver-no-dev-node.md#systemctl-reload-和-restart-有何区别)。
+3. **第 2 轮**。同一会话的第 1 轮仍应报 `old-round`。随后必须出现两行第 2 轮的 `READ` 和 `completed` 的接受记录。
+4. **更换子进程**。服务继续运行，第 3、4 轮各启动一个子进程。两行 `WORKER` 的父进程和调用标识相同，子进程号不同。第 4 轮读盘前查[为什么局部计数会误收](../problems/linux-driver-no-dev-node.md#主进程没重启子进程重启后序号重复)。用主进程的请求号应先拒用第 3 轮结果，等第 4 轮读完且子进程成功退出才接受。
+
+示例只保留串口中的实验标记，进程号、调用标识和磁盘序号以当次输出为准。
 
 ## QEMU 双盘实验
 

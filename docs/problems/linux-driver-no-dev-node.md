@@ -18,6 +18,8 @@ versions:
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-systemd-session.txt"
+    note: "QEMU 固定双盘，重启采集服务后重用第 1 轮，比较两种重载操作、同一会话的旧轮次及两个子进程的局部计数"
   - location: "tools/data/qemu-systemd-sample.txt"
     note: "QEMU 双盘两次读取之间拔盘，核对直接写入与同目录替换、停服清理和换盘后新旧描述符的读回"
   - location: "tools/data/qemu-systemd-wait.txt"
@@ -57,7 +59,7 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、换盘时的描述符核对、重叠事件下的非 root 读取、双设备依赖的等待与恢复、采样中断时的文件内容及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、换盘时的描述符核对、重叠事件下的非 root 读取、双设备依赖的等待与恢复、采样中断时的文件内容、服务及子进程重启前后的样本归属及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
 updated: "2027-01-01"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -954,7 +956,7 @@ VIEW stopped direct value=2:B verdict=partial
 VIEW stopped current value=1:BA verdict=stale
 ```
 
-让采集请求和结果带相同的轮次标识，跨重启还要区分会话。若业务允许沿用上一条，显式标注来源和时间，避免把旧样本算进本轮统计。
+让采集请求和结果带相同的轮次标识，跨重启还要[区分会话](#采集进程重启后读到旧样本)。若业务允许沿用上一条，显式标注来源和时间，避免把旧样本算进本轮统计。
 
 ### 设备重插后如何恢复采样
 
@@ -999,6 +1001,81 @@ done
 [BusyBox 1.37.0 源码包](https://deb.debian.org/debian/pool/main/b/busybox/busybox_1.37.0.orig.tar.bz2) 的 `coreutils/mv.c` 第 137 行先调用 [rename(2)](https://man7.org/linux/man-pages/man2/rename.2.html)。本例在同一目录中成功替换时，路径指向新文件，已经打开的描述符不变。跨挂载点复制没有这个保证。实验只观察客体 `/run` 中的文件可见性，掉电持久性还要考虑[文件和父目录的同步](https://man7.org/linux/man-pages/man2/fsync.2.html)及目标存储实测。
 
 [重跑 QEMU 采样实验](../routes/buildroot-qemu-linux.md#qemu-采样实验)。这里控制的是两次读取之间的拔盘，没有测试单次 I/O 进行中拔盘或多写者竞争。
+
+## 采集进程重启后读到旧样本
+
+**第 1 轮的结果是哪个进程写的？** 若轮次从 1 重新计数，即使消费者已[重新打开文件](#文件已替换为什么仍读到旧样本)，上次运行留下的完整文件也能通过轮次检查。
+
+重启后序号重复，先分清采集进程分配的轮次和内核分配的[磁盘序号](#打开设备后如何确认是同一块盘用-blkgetdiskseq-核对)。要查前者，可以在隔离环境保留旧文件，分别在新进程第一次读设备前、读完后查看文件。
+
+[会话串口记录](../../tools/data/qemu-systemd-session.txt)来自同一次 QEMU 启动。两块只读盘的序列号和 `diskseq` 都没变，读数始终是 `A3B3`。把重启前后的两次服务运行简记为 X、Y，表中只写出结果文件的前两个字段。
+
+| 检查时点 | 消费者期望 | 文件内容 | 只比轮次 | 只比会话 | 两者都核对 |
+| --- | --- | --- | --- | --- | --- |
+| 首次读完 `original` | X:1 | X:1 | 通过 | 通过 | 接受 |
+| 新进程还没采样 `restarted` | Y:1 | X:1 | 误收 | 拒绝 | 上次运行 |
+| 副本去掉会话号 `stripped` | Y:1 | `:1` | 误收 | 拒绝 | 归属未知 |
+| 新进程读完两块盘 `renewed` | Y:1 | Y:1 | 通过 | 通过 | 接受 |
+| 等待第 2 轮 `next` | Y:2 | Y:1 | 拒绝 | 误收 | 上一轮 |
+| 第 2 轮读完 `completed` | Y:2 | Y:2 | 通过 | 通过 | 接受 |
+
+### 服务重启后读到旧数据，先核对 InvocationID
+
+服务重启后读到旧数据，先从服务管理器获取这次运行的 `InvocationID`，再与采集程序启动时记录的 `$INVOCATION_ID` 核对。在使用 systemd 的系统上，替换示例单元名后只读查询。
+
+```sh
+systemctl show collector.service -p ActiveState -p MainPID -p InvocationID
+```
+
+[systemd 257.13 的环境变量说明](https://github.com/systemd/systemd/blob/v257.13/man/systemd.exec.xml#L3818-L3826)规定，单元从非活动进入启动中或活动状态时分配一个新的 128 位随机标识。同一轮服务运行中的进程共享它。记录中 `UNIT restart` 的[调用标识属性](https://github.com/systemd/systemd/blob/v257.13/man/org.freedesktop.systemd1.xml#L2130)与新 `APP` 行的 32 个十六进制字符一致。本次重启后主进程从 168 换成 197，两次查询都显示 `ActiveState=active`，但新进程读盘前 `current` 仍属于 X。PID 可能复用，不能单独充当会话号。
+
+```text
+DECISION restarted round_only=accept session_only=reject verdict=old-session
+DECISION stripped round_only=accept session_only=reject verdict=missing-session
+```
+
+1. **发请求时保存期望值**。消费者从管理器取得 Y，自己指定第 1 轮。不要从待验证的文件抄出 Y。若单元未运行、查不到标识或两端对不上，就保留为待确认。
+2. **请求和完成信号也要区分会话**。[实验程序](../../tools/qemu_systemd_session.py)故意保留 X 的请求与完成文件。新进程只等 `ask.Y.1`，读完两块盘、替换 `current` 后才创建 `done.Y.1`。单用 `done.1` 会把上次完成当成本次完成。
+3. **验收时重新核对**。一次打开读完整条，检查格式、预期会话和轮次，再对照同一进程本轮两次 `READ`。若读取期间服务可能重启，复查当前运行标识，发生变化就作废重试。两次查询之间仍可能有竞争，要求验收与重启互斥时须由控制程序串行处理。
+
+### systemctl reload 和 restart 有何区别
+
+排查旧样本时，先看服务有没有经历一次完整的停止和启动。以下操作由[QEMU 会话实验](../routes/buildroot-qemu-linux.md#qemu-会话实验)在客体内执行。
+
+- [systemctl restart](https://github.com/systemd/systemd/blob/v257.13/man/systemctl.xml#L475-L486) 停止再启动运行中的服务，本例从 X 变为 Y。
+- [systemctl daemon-reload](https://github.com/systemd/systemd/blob/v257.13/man/systemctl.xml#L1477-L1490) 让管理器重新读取单元文件并重建依赖。本例主进程和 Y 都没变，`MARK ExecReload=absent` 表示没有观察到服务的重载标记。
+- [systemctl reload](https://github.com/systemd/systemd/blob/v257.13/man/systemctl.xml#L455-L470) 请求服务重载自身配置。本例的 [ExecReload](https://github.com/systemd/systemd/blob/v257.13/man/systemd.service.xml#L476-L490) 只写标记。辅助进程 250 也拿到 Y，主进程仍为 197。该标记只能证明命令执行过，无法证明新配置生效或采样完成。
+
+### 同一会话里读到上一轮结果
+
+同一会话里读到上一轮结果，先核对请求号。即使服务重载成功，调用标识也区分不了 Y 内的两次请求。
+
+```text
+DECISION next round_only=reject session_only=accept verdict=old-round
+DECISION completed round_only=accept session_only=accept verdict=accept
+```
+
+第 2 轮开始前，文件还是 `Y:1:A3B3`。直到看到第 2 轮对两块盘的读取与 `Y:2:A3B3` 才能接受。只有同一会话内的轮次不重复，这个判据才成立。
+
+### 主进程没重启，子进程重启后序号重复
+
+采集子进程重启后序号重复，**即使会话和局部轮次都对得上，也可能读到上个子进程的结果**。看[同一份记录](../../tools/data/qemu-systemd-session.txt)末尾的两行 `WORKER`。主进程 197 依次启动两个子进程，每个只采一次就退出。它们都继承 Y，局部计数都从 1 开始。主进程给它们分配的请求号分别是 3 和 4。
+
+子进程 273 已退出、287 尚未读盘时，比较上一次采样生成的两种记录。
+
+| 文件 | 检查时用的期望值 | 实际读到 | 后果 |
+| --- | --- | --- | --- |
+| `local` 用子进程自己的计数 | Y:1 | `Y:1:A3B3` | `collision` 误收请求 3 的旧值 |
+| `current` 用主进程的请求号 | Y:4 | `Y:3:A3B3` | `protected` 拒用，继续等请求 4 |
+
+```text
+DECISION collision round_only=accept session_only=accept verdict=accept
+DECISION protected round_only=reject session_only=accept verdict=old-round
+```
+
+这里第一行的 `accept` 是故意保留的反例。再往下，必须看到 287 在第 4 轮重新读两块盘、父进程记录 `RETURN parent=197 request=4 status=0`，以及 `replaced` 读到 `Y:4:A3B3`。把请求号从发起方传给子进程，写入结果并原样返回，重试时不要复用未决的编号。
+
+实验中的子进程串行执行、正常退出。若允许旧任务晚到，还要防止它覆盖较新的结果。会话和请求号只能关联请求与结果，不能证明传感器产生了新值，也不能保证结果只消费一次。
 
 ## 修复后验证
 

@@ -423,3 +423,31 @@ test('采样中断时区分半条结果、完整旧值和替换前打开的描�
     assert.ok(first.snippet.length, query);
   }
 });
+
+test('相同读数下按服务会话、重载和子进程请求号定位旧样本', () => {
+  const log = fs.readFileSync(path.join(site, 'tools/data/qemu-systemd-session.txt'), 'utf8');
+  const decision = stage => {
+    const row = log.split('\n').find(line => line.startsWith('DECISION ' + stage + ' '));
+    assert.ok(row, stage);
+    return row;
+  };
+  const session = '采集进程重启后读到旧样本';
+  const restart = '服务重启后读到旧数据，先核对 InvocationID';
+  const reload = 'systemctl reload 和 restart 有何区别';
+  const next = '同一会话里读到上一轮结果';
+  const worker = '主进程没重启，子进程重启后序号重复';
+  for (const [section, queries] of [
+    [session, [session, '轮次从 1 重新计数']],
+    [restart, ['服务重启后读到旧数据', 'InvocationID', 'INVOCATION_ID', decision('restarted'), decision('stripped')]],
+    [reload, ['systemctl restart', 'systemctl reload', 'systemctl daemon-reload', 'ExecReload']],
+    [next, [next, decision('next')]],
+    [worker, ['子进程重启后序号重复', decision('collision'), decision('protected')]],
+    ['QEMU 会话实验', ['QEMU 会话']],
+  ]) {
+    for (const query of queries) {
+      const [first] = search(pages, query);
+      assert.equal(first?.heading, section, query);
+      assert.ok(first.snippet.length, query);
+    }
+  }
+});
