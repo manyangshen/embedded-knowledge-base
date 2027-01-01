@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from tools import (qemu_disk_identity, qemu_fdseq, qemu_systemd_access,
-                   qemu_systemd_lifecycle, qemu_systemd_multi, qemu_systemd_wait,
+                   qemu_systemd_lifecycle, qemu_systemd_multi, qemu_systemd_sample, qemu_systemd_wait,
                    qemu_udev_access, qemu_udev_parallel)
 from tools.qemu_virtio_lab import verify, verify_hotplug
 
@@ -312,7 +312,7 @@ class ReplugTests(unittest.TestCase):
 
 class DownloadTests(unittest.TestCase):
     def test_replay_from_downloaded_scripts_without_qemu(self):
-        for mode in ('lifecycle', 'multi', 'identity', 'fdseq', 'parallel', 'wait'):
+        for mode in ('lifecycle', 'multi', 'identity', 'fdseq', 'parallel', 'wait', 'sample'):
             with self.subTest(mode=mode):
                 self.check_download(mode)
 
@@ -336,7 +336,7 @@ class DownloadTests(unittest.TestCase):
             result = subprocess.run(command, cwd=tmp, text=True, capture_output=True, check=True)
             self.assertIn('未启动虚拟机', result.stderr)
             for other in ('--replug', '--systemd', '--udev', '--hotplug',
-                          '--lifecycle', '--multi', '--identity', '--fdseq', '--parallel', '--wait'):
+                          '--lifecycle', '--multi', '--identity', '--fdseq', '--parallel', '--wait', '--sample'):
                 if other == f'--{mode}':
                     continue
                 result = subprocess.run(command + [other], cwd=tmp, capture_output=True)
@@ -688,3 +688,56 @@ class WaitForDisksTests(unittest.TestCase):
         for old, new in [(fresh, failed), (healthy, '999')]:
             with self.assertRaises(ValueError):
                 qemu_systemd_wait.verify(head + sep + retry.replace(old, new))
+
+
+class SampleTests(unittest.TestCase):
+    log = (ROOT / 'tools/data/qemu-systemd-sample.txt').read_text(encoding='utf-8')
+
+    def test_dynamic_processes_sequences_and_binding_order(self):
+        log = re.sub(r'pid=([1-9]\d*)', lambda m: f'pid={int(m[1])+50}', self.log)
+        log = re.sub(r'seq=(\d+)', lambda m: f'seq={int(m[1])*3}', log)
+        log = log.replace('binds=dev-vda.device dev-vdb.device', 'binds=dev-vdb.device dev-vda.device')
+        qemu_systemd_sample.verify(log)
+
+    def test_each_observation_is_required_once(self):
+        rows = self.log.splitlines(keepends=True)
+        for i, row in enumerate(rows):
+            for copies in (0, 2):
+                with self.subTest(i=i, copies=copies), self.assertRaises(ValueError):
+                    qemu_systemd_sample.verify(''.join(rows[:i] + [row] * copies + rows[i+1:]))
+        for bad in (self.log + 'Kernel panic', self.log + self.log, MultiDiskTests.log):
+            with self.assertRaises(ValueError):
+                qemu_systemd_sample.verify(bad)
+
+    def test_stop_does_not_prove_cleanup_or_freshness(self):
+        for old, new in [
+            ('ordered=1', 'ordered=0'),
+            ('binds=dev-vda.device dev-vdb.device', 'binds=dev-vdb.device'),
+            ('state=inactive pid=0', 'state=inactive pid=77'),
+            ('DISCARD pending=2:B', 'DISCARD pending=1:BA'),
+            ('READY reinsert', "sampler.service: Failed with result 'exit-code'.\nREADY reinsert"),
+            ('stopped pending absent', 'stopped pending value=2:B verdict=partial'),
+            ('stopped current value=1:BA verdict=stale', 'stopped current value=1:BA verdict=fresh'),
+            ('paused current value=1:BA', 'paused current value=2:B'),
+            ('completed held-fd value=1:BA', 'completed held-fd value=3:BC'),
+            ('completed current value=3:BC', 'completed current value=1:BA'),
+        ]:
+            self.assertIn(old, self.log)
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                qemu_systemd_sample.verify(self.log.replace(old, new, 1))
+
+    def test_successful_last_line_cannot_hide_reused_process_or_mixed_reads(self):
+        head, sep, tail = self.log.partition('READY reinsert')
+        pid = re.search(r'UNIT sampler.service state=active pid=(\d+)', head)[1]
+        for changed in [
+            re.sub(r'pid=\d+', f'pid={pid}', tail),
+            re.sub(r'seq=\d+ serial=LAB-B', 'seq=999 serial=LAB-B', tail),
+            re.sub(r'seq=\d+ serial=LAB-C', 'seq=1 serial=LAB-C', tail),
+            re.sub(r'disk=vdb seq=\d+', 'disk=vdb seq=999', tail),
+            tail.replace('uid=1100', 'uid=0'),
+            tail.replace('byte=C', 'byte=A'),
+            tail.replace('READ round=3', 'READ round=2', 1),
+        ]:
+            self.assertNotEqual(tail, changed)
+            with self.assertRaises(ValueError):
+                qemu_systemd_sample.verify(head + sep + changed)
