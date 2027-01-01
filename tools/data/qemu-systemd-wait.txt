@@ -1,0 +1,116 @@
+RUN wait=in-time
+GUEST kernel=6.12.107+deb13-cloud-amd64
+MANAGER pid1=systemd version=257.13-1~deb13u1 cgroup=cgroup2
+UDEV version=257
+LIMIT device=8s only-a=1s either=1s
+READY add helper=udev
+DISK vda serial=LAB-A wants=either.service only-a.service
+STAGE queued uptime=6.90 vda=active vdb=inactive
+JOB dev-vdb.device 11:start:running
+JOB only-a.service 12:start:waiting
+JOB either.service 5:start:waiting
+UNIT only-a state=inactive result=success pids=none
+UNIT either state=inactive result=success pids=none
+STAGE waiting uptime=8.47 vda=active vdb=inactive
+JOB dev-vdb.device 11:start:running
+JOB only-a.service 12:start:waiting
+JOB either.service 5:start:waiting
+UNIT only-a state=inactive result=success pids=none
+UNIT either state=inactive result=success pids=none
+READY second
+DISK vdb serial=LAB-B wants=either.service
+STAGE arrived uptime=9.75 vda=active vdb=active
+JOB dev-vdb.device none
+JOB only-a.service none
+JOB either.service none
+UNIT only-a state=active result=success pids=225
+APP only-a pid=225 uid=1100 vda=A3 vdb=B3
+UNIT either state=active result=success pids=224
+APP either pid=224 uid=1100 vda=A3 vdb=B3
+END systemd
+RUN wait=late
+GUEST kernel=6.12.107+deb13-cloud-amd64
+MANAGER pid1=systemd version=257.13-1~deb13u1 cgroup=cgroup2
+UDEV version=257
+LIMIT device=8s only-a=1s either=1s
+READY add helper=udev
+DISK vda serial=LAB-A wants=only-a.service either.service
+STAGE queued uptime=6.42 vda=active vdb=inactive
+JOB dev-vdb.device 8:start:running
+JOB only-a.service 5:start:waiting
+JOB either.service 12:start:waiting
+UNIT only-a state=inactive result=success pids=none
+UNIT either state=inactive result=success pids=none
+STAGE waiting uptime=8.07 vda=active vdb=inactive
+JOB dev-vdb.device 8:start:running
+JOB only-a.service 5:start:waiting
+JOB either.service 12:start:waiting
+UNIT only-a state=inactive result=success pids=none
+UNIT either state=inactive result=success pids=none
+dev-vdb.device: Job dev-vdb.device/start timed out.
+STAGE expired uptime=13.94 vda=active vdb=inactive
+JOB dev-vdb.device none
+JOB only-a.service none
+JOB either.service none
+UNIT only-a state=inactive result=success pids=none
+UNIT either state=inactive result=success pids=none
+READY second
+DISK vdb serial=LAB-B wants=either.service
+STAGE arrived uptime=15.48 vda=active vdb=active
+JOB dev-vdb.device none
+JOB only-a.service none
+JOB either.service none
+UNIT only-a state=inactive result=success pids=none
+UNIT either state=active result=success pids=310
+APP either pid=310 uid=1100 vda=A3 vdb=B3
+MANUAL only-a rc=0
+STAGE recovered uptime=16.14 vda=active vdb=active
+JOB dev-vdb.device none
+JOB only-a.service none
+JOB either.service none
+UNIT only-a state=active result=success pids=348
+APP only-a pid=348 uid=1100 vda=A3 vdb=B3
+UNIT either state=active result=success pids=310
+APP either pid=310 uid=1100 vda=A3 vdb=B3
+END systemd
+RUN wait=slow-app
+GUEST kernel=6.12.107+deb13-cloud-amd64
+MANAGER pid1=systemd version=257.13-1~deb13u1 cgroup=cgroup2
+UDEV version=257
+LIMIT device=8s only-a=1s either=1s
+READY add helper=udev
+DISK vda serial=LAB-A wants=either.service only-a.service
+STAGE queued uptime=6.49 vda=active vdb=inactive
+JOB dev-vdb.device 6:start:running
+JOB only-a.service 12:start:waiting
+JOB either.service 5:start:waiting
+UNIT only-a state=inactive result=success pids=none
+UNIT either state=inactive result=success pids=none
+STAGE waiting uptime=8.08 vda=active vdb=inactive
+JOB dev-vdb.device 6:start:running
+JOB only-a.service 12:start:waiting
+JOB either.service 5:start:waiting
+UNIT only-a state=inactive result=success pids=none
+UNIT either state=inactive result=success pids=none
+READY second
+only-a.service: start operation timed out. Terminating.
+only-a.service: Main process exited, code=killed, status=15/TERM
+only-a.service: Failed with result 'timeout'.
+DISK vdb serial=LAB-B wants=either.service
+STAGE arrived uptime=10.06 vda=active vdb=active
+JOB dev-vdb.device none
+JOB only-a.service none
+JOB either.service none
+UNIT only-a state=failed result=timeout pids=223
+UNIT either state=active result=success pids=222
+APP either pid=222 uid=1100 vda=A3 vdb=B3
+MANUAL only-a rc=0
+STAGE recovered uptime=10.97 vda=active vdb=active
+JOB dev-vdb.device none
+JOB only-a.service none
+JOB either.service none
+UNIT only-a state=active result=success pids=223 271
+APP only-a pid=271 uid=1100 vda=A3 vdb=B3
+UNIT either state=active result=success pids=222
+APP either pid=222 uid=1100 vda=A3 vdb=B3
+END systemd

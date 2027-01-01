@@ -8,7 +8,8 @@ import tempfile
 import unittest
 
 from tools import (qemu_disk_identity, qemu_fdseq, qemu_systemd_access,
-                   qemu_systemd_lifecycle, qemu_systemd_multi, qemu_udev_access, qemu_udev_parallel)
+                   qemu_systemd_lifecycle, qemu_systemd_multi, qemu_systemd_wait,
+                   qemu_udev_access, qemu_udev_parallel)
 from tools.qemu_virtio_lab import verify, verify_hotplug
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -311,7 +312,7 @@ class ReplugTests(unittest.TestCase):
 
 class DownloadTests(unittest.TestCase):
     def test_replay_from_downloaded_scripts_without_qemu(self):
-        for mode in ('lifecycle', 'multi', 'identity', 'fdseq', 'parallel'):
+        for mode in ('lifecycle', 'multi', 'identity', 'fdseq', 'parallel', 'wait'):
             with self.subTest(mode=mode):
                 self.check_download(mode)
 
@@ -335,7 +336,7 @@ class DownloadTests(unittest.TestCase):
             result = subprocess.run(command, cwd=tmp, text=True, capture_output=True, check=True)
             self.assertIn('未启动虚拟机', result.stderr)
             for other in ('--replug', '--systemd', '--udev', '--hotplug',
-                          '--lifecycle', '--multi', '--identity', '--fdseq', '--parallel'):
+                          '--lifecycle', '--multi', '--identity', '--fdseq', '--parallel', '--wait'):
                 if other == f'--{mode}':
                     continue
                 result = subprocess.run(command + [other], cwd=tmp, capture_output=True)
@@ -621,3 +622,69 @@ class ParallelUdevTests(unittest.TestCase):
         first, sep, _ = self.log.partition('RUN parallel=later')
         with self.assertRaisesRegex(ValueError, 'later 组预期 DONE'):
             qemu_udev_parallel.verify(first + sep + first.split('RUN parallel=earlier')[1])
+
+
+class WaitForDisksTests(unittest.TestCase):
+    log = (ROOT / 'tools/data/qemu-systemd-wait.txt').read_text(encoding='utf-8')
+
+    def test_numbers_are_not_constants_and_wants_is_unordered(self):
+        changed = re.sub(r'(\d+):start:', lambda m: f'{int(m[1])+70}:start:', self.log)
+        changed = re.sub(r'uptime=(\d+\.\d+)', lambda m: f'uptime={float(m[1])+2:.2f}', changed)
+        changed = changed.replace('wants=only-a.service either.service',
+                                  'wants=either.service only-a.service')
+        qemu_systemd_wait.verify(changed)
+
+    def test_each_observation_is_required_once(self):
+        rows = self.log.splitlines(keepends=True)
+        for i, row in enumerate(rows):
+            for copies in (0, 2):
+                with self.subTest(i=i, copies=copies), self.assertRaises(ValueError):
+                    qemu_systemd_wait.verify(''.join(rows[:i] + [row] * copies + rows[i+1:]))
+        for bad in (self.log + 'Kernel panic', self.log + self.log, MultiDiskTests.log):
+            with self.assertRaises(ValueError):
+                qemu_systemd_wait.verify(bad)
+
+    def test_job_timeout_and_application_timeout_are_not_interchangeable(self):
+        for old, new in [
+            ('device=8s', 'device=1s'),
+            ('serial=LAB-B wants=either.service', 'serial=LAB-B wants=only-a.service either.service'),
+            ('start:running', 'start:waiting'),
+            ('state=inactive result=success pids=none', 'state=inactive result=success pids=79'),
+            ('state=failed result=timeout', 'state=failed result=exit-code'),
+            ('MANUAL only-a rc=0', 'MANUAL only-a rc=1'),
+            ('vda=A3 vdb=B3', 'vda=A3 vdb=A3'),
+            ('uid=1100', 'uid=0'),
+            ('Job dev-vdb.device/start timed out.', 'Job only-a.service/start timed out.'),
+        ]:
+            self.assertIn(old, self.log)
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                qemu_systemd_wait.verify(self.log.replace(old, new, 1))
+        with self.assertRaises(ValueError):
+            qemu_systemd_wait.verify(re.sub(r'\d+:start:waiting', '999:start:waiting', self.log, count=1))
+
+    def test_samples_must_span_strictly_more_than_one_second(self):
+        # Binary floats can make 8.05 - 7.05 slightly greater than one.
+        for end in ('7.55', '8.05', '8.06'):
+            log = re.sub(r'STAGE queued uptime=\S+', 'STAGE queued uptime=7.05', self.log, count=1)
+            log = re.sub(r'STAGE waiting uptime=\S+', f'STAGE waiting uptime={end}', log, count=1)
+            if end == '8.06':
+                qemu_systemd_wait.verify(log)
+            else:
+                with self.subTest(end=end), self.assertRaisesRegex(ValueError, '1 秒'):
+                    qemu_systemd_wait.verify(log)
+
+    def test_unplanned_timeout_identifies_group_even_during_snapshot(self):
+        head, sep, slow = self.log.partition('RUN wait=slow-app')
+        for warning in ('dev-vdb.device: Job dev-vdb.device/start timed out.',
+                        'either.service: start operation timed out. Terminating.'):
+            bad = slow.replace('JOB either.service', warning + '\nJOB either.service', 1)
+            with self.subTest(warning=warning), self.assertRaisesRegex(ValueError, 'slow-app 组.*单独重跑'):
+                qemu_systemd_wait.verify(head + sep + bad)
+
+    def test_manual_recovery_needs_a_new_pid_and_must_not_restart_healthy_reader(self):
+        head, sep, retry = self.log.rpartition('STAGE recovered')
+        failed, fresh = re.search(r'pids=(\d+) (\d+)', retry).groups()
+        healthy = re.search(r'APP either pid=(\d+)', retry)[1]
+        for old, new in [(fresh, failed), (healthy, '999')]:
+            with self.assertRaises(ValueError):
+                qemu_systemd_wait.verify(head + sep + retry.replace(old, new))

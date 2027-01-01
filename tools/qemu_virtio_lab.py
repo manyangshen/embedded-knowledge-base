@@ -175,13 +175,14 @@ def access_lab(args):
     modules = {'udev': 'qemu_udev_access', 'systemd': 'qemu_systemd_access',
                'replug': 'qemu_systemd_access', 'lifecycle': 'qemu_systemd_lifecycle',
                'multi': 'qemu_systemd_multi', 'identity': 'qemu_disk_identity',
-               'fdseq': 'qemu_fdseq', 'parallel': 'qemu_udev_parallel'}
+               'fdseq': 'qemu_fdseq', 'parallel': 'qemu_udev_parallel',
+               'wait': 'qemu_systemd_wait'}
     flag = next((name for name in modules if getattr(args, name)), None)
     if not flag:
         return None
     module = modules[flag]
     required = [module]
-    if args.lifecycle or args.multi:
+    if args.lifecycle or args.multi or args.wait:
         required.append('qemu_systemd_access')
     if args.identity or args.parallel:
         required.append('qemu_udev_access')
@@ -415,7 +416,7 @@ def boot(args, access):
         images = [('disk', b'Q' if access else b'')]
         if args.multi:
             images = [('disk', b'A'), ('second', b'B'), ('third', b'C')]
-        if args.identity or args.fdseq or args.parallel:
+        if args.identity or args.fdseq or args.parallel or args.wait:
             images = [('disk', b'A3'), ('second', b'B3')]
         for name, content in images:
             with (root / f'{name}.img').open('wb') as disk:
@@ -424,9 +425,10 @@ def boot(args, access):
         base = [args.qemu, '-machine', 'pc', '-accel', 'tcg', '-m', '384M', '-nodefaults',
                 '-display', 'none', '-nic', 'none', '-no-reboot',
                 '-kernel', str(args.kernel.resolve()), '-initrd', 'root.cpio']
-        if args.identity:
+        if args.identity or args.wait:
+            name = 'wait' if args.wait else 'identity'
             for mode, pair in access.CASES.items():
-                marker = f'RUN identity={mode}\n'
+                marker = f'RUN {name}={mode}\n'
                 print(marker, end='', flush=True)
                 logs.append(marker + hotplug_run(base, root, mode, pair=pair))
             return '\n'.join(logs)
@@ -480,6 +482,7 @@ def main():
     lab.add_argument('--identity', action='store_true', help='交换两块虚拟盘的接入顺序，对照盘名、序列号和应用配置')
     lab.add_argument('--fdseq', action='store_true', help='对照打开节点前后换盘，验证描述符序列号和完整读回')
     lab.add_argument('--parallel', action='store_true', help='比较两盘 add 事件序号、udev 初始化顺序和非 root 读回')
+    lab.add_argument('--wait', action='store_true', help='对照第二块盘在设备作业超时前后接入，核对两种服务的恢复')
     args = parser.parse_args()
     if args.kernel and not (args.module and args.busybox):
         parser.error('--kernel 需要同时指定 --module 和 --busybox')
@@ -492,7 +495,8 @@ def main():
             label = '记录核对通过（未启动虚拟机）'
         else:
             log = boot(args, access)
-            label = ('QEMU 并发实验通过' if args.parallel else
+            label = ('QEMU 等待设备实验通过' if args.wait else
+                     'QEMU 并发实验通过' if args.parallel else
                      'QEMU 换盘实验通过' if args.fdseq else
                      'QEMU 设备身份实验通过' if args.identity else
                      'QEMU 双盘实验通过' if args.multi else
