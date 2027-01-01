@@ -1,0 +1,37 @@
+RUN reference
+GUEST kernel=6.12.107+deb13-arm64 name=kb-keys compatible=gpio-keys pl061_status=absent
+OBS before module=no driver=none deferred=no
+OBS after module=yes driver=gpio-keys deferred=no
+END gpio
+[    4.033676] reboot: Power down
+RUN mismatch
+GUEST kernel=6.12.107+deb13-arm64 name=kb-keys compatible=kb,wrong-key pl061_status=absent
+OBS before module=no driver=none deferred=no
+OBS after module=yes driver=none deferred=no
+END gpio
+[    3.629318] reboot: Power down
+RUN fallback
+GUEST kernel=6.12.107+deb13-arm64 name=gpio-keys compatible=kb,wrong-key pl061_status=absent
+OBS before module=no driver=none deferred=no
+OBS after module=yes driver=gpio-keys deferred=no
+END gpio
+[    4.022433] reboot: Power down
+RUN defer
+GUEST kernel=6.12.107+deb13-arm64 name=kb-keys compatible=gpio-keys pl061_status=disabled
+OBS before module=no driver=none deferred=no
+OBS after module=yes driver=none deferred=yes
+kb-keys	gpio-keys: failed to get gpio
+[    5.406544] platform kb-keys: deferred probe pending: gpio-keys: failed to get gpio
+END gpio
+[    6.448970] reboot: Power down
+RUN retry
+GUEST kernel=6.12.107+deb13-arm64 name=kb-keys compatible=gpio-keys pl061_status=absent
+STEP pl061 unbound
+OBS before module=no driver=none deferred=no
+OBS after module=yes driver=none deferred=yes
+kb-keys	gpio-keys: failed to get gpio
+[    5.639220] platform kb-keys: deferred probe pending: gpio-keys: failed to get gpio
+STEP pl061 rebound
+OBS restored module=yes driver=gpio-keys deferred=no
+END gpio
+[    6.791936] reboot: Power down

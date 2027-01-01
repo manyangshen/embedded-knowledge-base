@@ -1,0 +1,43 @@
+RUN multi
+GUEST kernel=6.12.107+deb13-cloud-amd64
+MANAGER pid1=systemd version=257.13-1~deb13u1 cgroup=cgroup2
+Starting systemd-udevd version 257.13-1~deb13u1
+UDEV version=257
+READY add helper=udev
+DISK vda dev=254:0 seq=1 serial=LAB-A
+REQUEST vda shared.service reader@vda.service path@.service
+PRIMARY sys-devices-pci0000:00-0000:00:02.0-virtio0-block-vda.device wants=shared.service reader@vda.service path@sys-devices-pci0000:00-0000:00:02.0-virtio0-block-vda.service
+PATH seq=1 instance=sys-devices-pci0000:00-0000:00:02.0-virtio0-block-vda unescaped=sys/devices/pci0000:00/0000:00:02.0/virtio0/block/vda sys=/sys/devices/pci0000:00/0000:00:02.0/virtio0/block/vda
+UNIT shared.service state=active pid=168 binds=dev-vda.device ordered=1 allow=/dev/vda r
+APP A shared pid=168 uid=1100 disk=vda seq=1 byte=A
+UNIT reader@vda.service state=active pid=167 binds=dev-vda.device ordered=1 allow=/dev/vda r
+APP A reader@vda pid=167 uid=1100 disk=vda seq=1 byte=A
+READY second
+DISK vdb dev=254:16 seq=2 serial=LAB-B
+REQUEST vdb shared.service reader@vdb.service path@.service
+PRIMARY sys-devices-pci0000:00-0000:00:03.0-virtio1-block-vdb.device wants=shared.service path@sys-devices-pci0000:00-0000:00:03.0-virtio1-block-vdb.service reader@vdb.service
+PATH seq=2 instance=sys-devices-pci0000:00-0000:00:03.0-virtio1-block-vdb unescaped=sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vdb sys=/sys/devices/pci0000:00/0000:00:03.0/virtio1/block/vdb
+UNIT shared.service state=active pid=168 binds=dev-vda.device ordered=1 allow=/dev/vda r
+APP AB shared pid=168 uid=1100 disk=vda seq=1 byte=A
+UNIT reader@vda.service state=active pid=167 binds=dev-vda.device ordered=1 allow=/dev/vda r
+APP AB reader@vda pid=167 uid=1100 disk=vda seq=1 byte=A
+UNIT reader@vdb.service state=active pid=224 binds=dev-vdb.device ordered=1 allow=/dev/vdb r
+APP AB reader@vdb pid=224 uid=1100 disk=vdb seq=2 byte=B
+READY remove
+REMOVED vda sys=none node=none
+UNIT shared.service state=inactive pid=0 binds=dev-vda.device ordered=1 allow=/dev/vda r
+UNIT reader@vda.service state=inactive pid=0 binds=dev-vda.device ordered=1 allow=/dev/vda r
+UNIT reader@vdb.service state=active pid=224 binds=dev-vdb.device ordered=1 allow=/dev/vdb r
+APP B reader@vdb pid=224 uid=1100 disk=vdb seq=2 byte=B
+READY reinsert
+DISK vda dev=254:0 seq=3 serial=LAB-C
+REQUEST vda shared.service reader@vda.service path@.service
+PRIMARY sys-devices-pci0000:00-0000:00:02.0-virtio0-block-vda.device wants=reader@vda.service path@sys-devices-pci0000:00-0000:00:02.0-virtio0-block-vda.service shared.service
+PATH seq=3 instance=sys-devices-pci0000:00-0000:00:02.0-virtio0-block-vda unescaped=sys/devices/pci0000:00/0000:00:02.0/virtio0/block/vda sys=/sys/devices/pci0000:00/0000:00:02.0/virtio0/block/vda
+UNIT shared.service state=active pid=344 binds=dev-vda.device ordered=1 allow=/dev/vda r
+APP CB shared pid=344 uid=1100 disk=vda seq=3 byte=C
+UNIT reader@vda.service state=active pid=340 binds=dev-vda.device ordered=1 allow=/dev/vda r
+APP CB reader@vda pid=340 uid=1100 disk=vda seq=3 byte=C
+UNIT reader@vdb.service state=active pid=224 binds=dev-vdb.device ordered=1 allow=/dev/vdb r
+APP CB reader@vdb pid=224 uid=1100 disk=vdb seq=2 byte=B
+END systemd

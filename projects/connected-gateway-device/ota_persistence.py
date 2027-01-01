@@ -13,6 +13,10 @@ DEFAULT = 1000
 CALIBRATION = 1375  # milliscale, deliberately not the factory default
 
 
+class InvalidRecord(RuntimeError):
+    """Invalid serialized configuration bytes."""
+
+
 def record(version, value):
     body = struct.pack('<4sBi', b'CAL!', version, value)
     return body + struct.pack('<I', zlib.crc32(body))
@@ -27,7 +31,9 @@ def read_record(path, version):
         if magic != b'CAL!' or actual != version:
             raise ValueError('invalid schema')
         return value
-    except (OSError, ValueError, struct.error) as exc:
+    except (ValueError, struct.error) as exc:
+        raise InvalidRecord(f'cannot read {path.name}: {exc}') from exc
+    except OSError as exc:
         raise RuntimeError(f'cannot read {path.name}: {exc}') from exc
 
 
@@ -48,7 +54,10 @@ def step(root, action, buggy=False):
         migrated = record(2, value)
         durable_write(new, migrated[:5] if action == 'partial' else migrated)
     elif action == 'confirm':
-        read_record(new, 2)  # refuse to confirm incomplete data
+        # This migration preserves the unit and scale. A valid record can still
+        # contain the wrong value, e.g. a freshly generated factory default.
+        if read_record(new, 2) != read_record(old, 1):
+            raise RuntimeError('calibration changed during migration')
         durable_write(meta, b'\x01')
     elif action == 'boot':
         state = meta.read_bytes()
@@ -79,13 +88,47 @@ def scenario(root, checkpoint, buggy=False):
     return invoke(root, 'boot', buggy)
 
 
+def sweep():
+    """Keep every possible prefix of the new record. Boot in fresh processes."""
+    length = len(record(2, CALIBRATION))
+    for kept in range(length + 1):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            invoke(root, 'init')
+            invoke(root, 'migrate')
+            new = root / 'config-v2.bin'
+            durable_write(new, new.read_bytes()[:kept])
+            before = invoke(root, 'boot')
+            # A separate check of whether this persisted state could be confirmed.
+            try:
+                step(root, 'confirm')
+            except InvalidRecord:
+                accepted = False
+            else:
+                accepted = True
+            after = invoke(root, 'boot')
+            old_boot = f'image=old calibration={CALIBRATION} source=config-v1.bin'
+            new_boot = f'image=new calibration={CALIBRATION} source=config-v2.bin'
+            if (before != old_boot or accepted != (kept == length)
+                    or after != (new_boot if accepted else old_boot)
+                    or (root / 'config-v1.bin').read_bytes() != record(1, CALIBRATION)):
+                raise RuntimeError(f'unexpected persistence result at {kept} bytes: {before}, {accepted}, {after}')
+            print(f'bytes={kept:2}/{length} before=old confirm={"yes" if accepted else "no"} after={after}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--step', choices=('init', 'partial', 'migrate', 'confirm', 'boot'))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--sweep', action='store_true', help='test all persisted prefix lengths of v2')
+    mode.add_argument('--step', choices=('init', 'partial', 'migrate', 'confirm', 'boot'))
     parser.add_argument('--dir', type=Path)
     parser.add_argument('--buggy', action='store_true', help='inject silent-default fault')
     args = parser.parse_args()
-    if args.step:
+    if args.sweep:
+        if args.dir or args.buggy:
+            parser.error('--sweep uses independent temporary directories without --buggy')
+        sweep()
+    elif args.step:
         if args.dir is None:
             parser.error('--step requires --dir')
         step(args.dir, args.step, args.buggy)

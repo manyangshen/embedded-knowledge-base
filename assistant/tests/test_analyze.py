@@ -41,6 +41,15 @@ class AnalyzeTest(unittest.TestCase):
             self.assert_contract(result.stdout)
             self.assertIn('固件=new 总体: 37/100 (37.0%)', result.stdout)
             self.assertIn('固件=new 硬件=A: 1/10 (10.0%)', result.stdout)
+            self.assertIn('标准化返修比例为 new=25.0%、old=25.0%', result.stdout)
+
+    def test_csv_missing_cohort_keeps_observed_counts(self):
+        lines = (ROOT / 'tools/data/repair-simpson.csv').read_text().splitlines()
+        result = self.run_cli('--format', 'csv', text='\n'.join(lines[:-1]))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('固件=old 总体: 13/100', result.stdout)
+        self.assertIn('缺少固件=new 硬件=B', result.stdout)
+        self.assertNotIn('标准化返修比例为', result.stdout)
 
     def test_csv_invalid_and_unknown_schema(self):
         result = self.run_cli('--format', 'csv', text='firmware,hardware,observed,returns,window_start,window_end\nx,A,1,2,2026-01-01,2026-01-02\n')

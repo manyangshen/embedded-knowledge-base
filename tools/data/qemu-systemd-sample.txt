@@ -1,0 +1,41 @@
+RUN sample
+GUEST kernel=6.12.107+deb13-cloud-amd64
+MANAGER pid1=systemd version=257.13-1~deb13u1 cgroup=cgroup2
+UDEV version=257
+READY add helper=udev
+DISK vda seq=1 serial=LAB-A
+READY second
+DISK vdb seq=2 serial=LAB-B
+UNIT sampler.service state=active pid=169 ordered=1 binds=dev-vda.device dev-vdb.device
+READ round=1 pid=169 uid=1100 disk=vdb seq=2 byte=B
+READ round=1 pid=169 uid=1100 disk=vda seq=1 byte=A
+VIEW baseline direct value=1:BA verdict=fresh
+VIEW baseline current value=1:BA verdict=fresh
+VIEW baseline pending absent
+UNIT sampler.service state=active pid=169 ordered=1 binds=dev-vda.device dev-vdb.device
+READ round=2 pid=169 uid=1100 disk=vdb seq=2 byte=B
+VIEW paused direct value=2:B verdict=partial
+VIEW paused current value=1:BA verdict=stale
+VIEW paused pending value=2:B verdict=partial
+READY remove
+REMOVED vda sys=none node=none
+UNIT sampler.service state=inactive pid=0 ordered=1 binds=dev-vda.device dev-vdb.device
+DISCARD pending=2:B uid=1100
+VIEW stopped direct value=2:B verdict=partial
+VIEW stopped current value=1:BA verdict=stale
+VIEW stopped pending absent
+READY reinsert
+DISK vda seq=3 serial=LAB-C
+DISK vdb seq=2 serial=LAB-B
+UNIT sampler.service state=active pid=231 ordered=1 binds=dev-vda.device dev-vdb.device
+READ round=3 pid=231 uid=1100 disk=vdb seq=2 byte=B
+VIEW resumed direct value=3:B verdict=partial
+VIEW resumed current value=1:BA verdict=stale
+VIEW resumed pending value=3:B verdict=partial
+OPEN current fd=3
+READ round=3 pid=231 uid=1100 disk=vda seq=3 byte=C
+VIEW completed direct value=3:BC verdict=fresh
+VIEW completed current value=3:BC verdict=fresh
+VIEW completed pending absent
+VIEW completed held-fd value=1:BA verdict=stale
+END systemd

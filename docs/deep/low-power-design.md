@@ -22,7 +22,7 @@ verification_level: host-compiled
 verification:
   status: 待复核
   basis: "主机 GCC 14.2.0 示例编译运行记录见 docs/deep/low-power-design.md 的验证实验及 eval/results-2026-12-02.md；仅覆盖主机固定示例，目标硬件、目标工具链和独立评审仍待验证"
-updated: "2026-12-02"
+updated: "2026-12-24"
 relations: []
 ---
 
@@ -258,6 +258,8 @@ ideal_1000mAh=8575.1 h (losses excluded)
 此记录只证明给定输入的主机程序行为，不能证明硬件、实时性、安全性或目标平台工具链。
 
 ## 仓库内延伸阅读
+
+[唤醒脉冲和平均电流](../problems/battery-standby-current.md#唤醒脉冲和平均电流)给出 20 个采样区间，比较按时长积分与直接抽取的结果。
 
 [功耗测量与长稳测试设计](../../03-企业级项目全流程/功耗测量与长稳测试设计.md)：补充测量与长期测试设计。
 

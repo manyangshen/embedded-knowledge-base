@@ -1,0 +1,77 @@
+RUN cold-fallback
+GUEST kernel=6.12.107+deb13-arm64 name=gpio-keys compatible=kb,wrong-key pl061_status=absent
+evdev.ko:
+gpio_keys.ko:
+alias input:b*v*p*e*-e*k*r*a*m*l*s*f*w* evdev
+alias of:N*T*Cgpio-keys gpio_keys
+alias of:N*T*Cgpio-keysC* gpio_keys
+alias platform:gpio-keys gpio_keys
+OBS before module=no driver=none deferred=no
+ALIAS platform=of:Ngpio-keysT(null)Ckb,wrong-key
+modprobe: module of:Ngpio-keysT(null)Ckb,wrong-key not found in modules.dep
+STEP platform rc=1
+OBS alias module=no driver=none deferred=no
+STEP by-name rc=0
+OBS by-name module=yes driver=gpio-keys deferred=no
+END gpio
+[    3.038353] reboot: Power down
+RUN cold-missing
+GUEST kernel=6.12.107+deb13-arm64 name=kb-keys compatible=gpio-keys pl061_status=absent
+evdev.ko:
+alias input:b*v*p*e*-e*k*r*a*m*l*s*f*w* evdev
+OBS before module=no driver=none deferred=no
+ALIAS platform=of:Nkb-keysT(null)Cgpio-keys
+modprobe: module of:Nkb-keysT(null)Cgpio-keys not found in modules.dep
+STEP platform rc=1
+OBS alias module=no driver=none deferred=no
+modprobe: module gpio_keys not found in modules.dep
+STEP by-name rc=1
+OBS by-name module=no driver=none deferred=no
+END gpio
+[    3.254418] reboot: Power down
+RUN power
+GUEST kernel=6.12.107+deb13-arm64 name=kb-keys compatible=gpio-keys pl061_status=absent
+evdev.ko:
+gpio_keys.ko:
+alias input:b*v*p*e*-e*k*r*a*m*l*s*f*w* evdev
+alias of:N*T*Cgpio-keys gpio_keys
+alias of:N*T*Cgpio-keysC* gpio_keys
+alias platform:gpio-keys gpio_keys
+OBS before module=no driver=none deferred=no
+ALIAS platform=of:Nkb-keysT(null)Cgpio-keys
+STEP platform rc=0
+OBS alias module=yes driver=gpio-keys deferred=no
+OBS linux,code=116
+ALIAS input0=input:b0019v0001p0001e0100-e0,1,k74,ramlsfw
+OBS input evdev=no event=none node=none
+OBS input evdev=yes event=event0 sys=13:64 node=13:64
+READY /dev/input/event0
+EVENT 1 116 1
+EVENT 0 0 0
+EVENT 1 116 0
+EVENT 0 0 0
+END gpio
+[    3.475949] reboot: Power down
+RUN volume
+GUEST kernel=6.12.107+deb13-arm64 name=kb-keys compatible=gpio-keys pl061_status=absent
+evdev.ko:
+gpio_keys.ko:
+alias input:b*v*p*e*-e*k*r*a*m*l*s*f*w* evdev
+alias of:N*T*Cgpio-keys gpio_keys
+alias of:N*T*Cgpio-keysC* gpio_keys
+alias platform:gpio-keys gpio_keys
+OBS before module=no driver=none deferred=no
+ALIAS platform=of:Nkb-keysT(null)Cgpio-keys
+STEP platform rc=0
+OBS alias module=yes driver=gpio-keys deferred=no
+OBS linux,code=115
+ALIAS input0=input:b0019v0001p0001e0100-e0,1,k73,ramlsfw
+OBS input evdev=no event=none node=none
+OBS input evdev=yes event=event0 sys=13:64 node=13:64
+READY /dev/input/event0
+EVENT 1 115 1
+EVENT 0 0 0
+EVENT 1 115 0
+EVENT 0 0 0
+END gpio
+[    3.335132] reboot: Power down

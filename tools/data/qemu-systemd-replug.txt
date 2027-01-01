@@ -1,0 +1,59 @@
+RUN replug=release
+GUEST kernel=6.12.107+deb13-cloud-amd64
+OBS loaded bus=virtio0 module=1 driver=virtio_blk sys=254:0 fs=devtmpfs node=254:0
+MANAGER pid1=systemd version=257.13-1~deb13u1 cgroup=cgroup2
+DISK vda dev=254:0 seq=1 serial=LAB-Q link=vda gid=1900 mode=640
+UNIT reader pid=171 policy=auto allow=none
+UNIT scoped pid=172 policy=closed allow=/dev/lab-disk r
+APP reader pid=171 uid=1100 gid=1100 groups=1100 1900
+OPEN reader pid=171 fd=3 target=/dev/vda
+READ reader first pid=171 path=/dev/lab-disk rc=0 bytes=1 hex=51
+APP scoped pid=172 uid=1100 gid=1100 groups=1100 1900
+READ scoped first pid=172 path=/dev/lab-disk rc=0 bytes=1 hex=51
+READY remove
+REMOVED sys=none node=none
+GAP reader pid=171 fd=closed
+GAP scoped pid=172 fd=closed
+READY reinsert
+DISK vda dev=254:0 seq=2 serial=LAB-Q link=vda gid=1900 mode=640
+READ reader retry pid=171 path=/dev/vda rc=0 bytes=1 hex=51
+READ reader alias pid=171 path=/dev/lab-disk rc=0 bytes=1 hex=51
+READ scoped retry pid=172 path=/dev/vda rc=0 bytes=1 hex=51
+READ scoped alias pid=172 path=/dev/lab-disk rc=0 bytes=1 hex=51
+UNIT scoped pid=172 policy=closed allow=/dev/lab-disk r
+UNIT scoped pid=274 policy=closed allow=/dev/lab-disk r
+APP scoped pid=274 uid=1100 gid=1100 groups=1100 1900
+READ scoped restart pid=274 path=/dev/lab-disk rc=0 bytes=1 hex=51
+END systemd
+RUN replug=hold
+GUEST kernel=6.12.107+deb13-cloud-amd64
+OBS loaded bus=virtio0 module=1 driver=virtio_blk sys=254:0 fs=devtmpfs node=254:0
+MANAGER pid1=systemd version=257.13-1~deb13u1 cgroup=cgroup2
+DISK vda dev=254:0 seq=1 serial=LAB-Q link=vda gid=1900 mode=640
+UNIT reader pid=172 policy=auto allow=none
+UNIT scoped pid=173 policy=closed allow=/dev/lab-disk r
+APP reader pid=172 uid=1100 gid=1100 groups=1100 1900
+OPEN reader pid=172 fd=3 target=/dev/vda
+READ reader first pid=172 path=/dev/lab-disk rc=0 bytes=1 hex=51
+APP scoped pid=173 uid=1100 gid=1100 groups=1100 1900
+READ scoped first pid=173 path=/dev/lab-disk rc=0 bytes=1 hex=51
+READY remove
+REMOVED sys=none node=none
+GAP reader pid=172 fd=/dev/vda (deleted)
+GAP scoped pid=173 fd=closed
+READY reinsert
+DISK vdb dev=254:16 seq=2 serial=LAB-Q link=vdb gid=1900 mode=640
+OFFSET fd=3 pos=0
+READ reader old pid=172 path=fd3 rc=0 bytes=0 hex=
+dd: can't open '/dev/vda': No such file or directory
+READ reader retry pid=172 path=/dev/vda rc=1 bytes=0 hex=
+READ reader alias pid=172 path=/dev/lab-disk rc=0 bytes=1 hex=51
+dd: can't open '/dev/vda': No such file or directory
+READ scoped retry pid=173 path=/dev/vda rc=1 bytes=0 hex=
+dd: can't open '/dev/lab-disk': Operation not permitted
+READ scoped alias pid=173 path=/dev/lab-disk rc=1 bytes=0 hex=
+UNIT scoped pid=173 policy=closed allow=/dev/lab-disk r
+UNIT scoped pid=281 policy=closed allow=/dev/lab-disk r
+APP scoped pid=281 uid=1100 gid=1100 groups=1100 1900
+READ scoped restart pid=281 path=/dev/lab-disk rc=0 bytes=1 hex=51
+END systemd

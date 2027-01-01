@@ -1,0 +1,54 @@
+RUN session=restart
+GUEST kernel=6.12.107+deb13-cloud-amd64
+MANAGER pid1=systemd version=257.13-1~deb13u1 cgroup=cgroup2
+UDEV version=257
+READY add helper=udev
+DISK vda seq=1 serial=LAB-A
+READY second
+DISK vdb seq=2 serial=LAB-B
+UNIT start collector.service MainPID=168 InvocationID=b3e22ac4298841f690894dbbe8be272f ActiveState=active
+APP pid=168 uid=1100 INVOCATION_ID=b3e22ac4298841f690894dbbe8be272f
+READ pid=168 round=1 disk=vda seq=1 bytes=A3
+READ pid=168 round=1 disk=vdb seq=2 bytes=B3
+CHECK original want=b3e22ac4298841f690894dbbe8be272f:1 got=b3e22ac4298841f690894dbbe8be272f:1:A3B3 file=current
+DECISION original round_only=accept session_only=accept verdict=accept
+UNIT restart collector.service MainPID=197 InvocationID=062e736a7c624882a79630ec65c765fa ActiveState=active
+APP pid=197 uid=1100 INVOCATION_ID=062e736a7c624882a79630ec65c765fa
+DISK vda seq=1 serial=LAB-A
+DISK vdb seq=2 serial=LAB-B
+CHECK restarted want=062e736a7c624882a79630ec65c765fa:1 got=b3e22ac4298841f690894dbbe8be272f:1:A3B3 file=current
+DECISION restarted round_only=accept session_only=reject verdict=old-session
+CHECK stripped want=062e736a7c624882a79630ec65c765fa:1 got=:1:A3B3 file=missing
+DECISION stripped round_only=accept session_only=reject verdict=missing-session
+READ pid=197 round=1 disk=vda seq=1 bytes=A3
+READ pid=197 round=1 disk=vdb seq=2 bytes=B3
+CHECK renewed want=062e736a7c624882a79630ec65c765fa:1 got=062e736a7c624882a79630ec65c765fa:1:A3B3 file=current
+DECISION renewed round_only=accept session_only=accept verdict=accept
+UNIT daemon-reload collector.service MainPID=197 InvocationID=062e736a7c624882a79630ec65c765fa ActiveState=active
+MARK ExecReload=absent
+UNIT reload collector.service MainPID=197 InvocationID=062e736a7c624882a79630ec65c765fa ActiveState=active
+RELOAD pid=250 INVOCATION_ID=062e736a7c624882a79630ec65c765fa
+CHECK next want=062e736a7c624882a79630ec65c765fa:2 got=062e736a7c624882a79630ec65c765fa:1:A3B3 file=current
+DECISION next round_only=reject session_only=accept verdict=old-round
+READ pid=197 round=2 disk=vda seq=1 bytes=A3
+READ pid=197 round=2 disk=vdb seq=2 bytes=B3
+CHECK completed want=062e736a7c624882a79630ec65c765fa:2 got=062e736a7c624882a79630ec65c765fa:2:A3B3 file=current
+DECISION completed round_only=accept session_only=accept verdict=accept
+WORKER pid=273 parent=197 INVOCATION_ID=062e736a7c624882a79630ec65c765fa request=3 local=1
+READ pid=273 round=3 disk=vda seq=1 bytes=A3
+READ pid=273 round=3 disk=vdb seq=2 bytes=B3
+RETURN parent=197 request=3 status=0
+CHECK child want=062e736a7c624882a79630ec65c765fa:3 got=062e736a7c624882a79630ec65c765fa:3:A3B3 file=current
+DECISION child round_only=accept session_only=accept verdict=accept
+WORKER pid=287 parent=197 INVOCATION_ID=062e736a7c624882a79630ec65c765fa request=4 local=1
+UNIT workers collector.service MainPID=197 InvocationID=062e736a7c624882a79630ec65c765fa ActiveState=active
+CHECK collision want=062e736a7c624882a79630ec65c765fa:1 got=062e736a7c624882a79630ec65c765fa:1:A3B3 file=local
+DECISION collision round_only=accept session_only=accept verdict=accept
+CHECK protected want=062e736a7c624882a79630ec65c765fa:4 got=062e736a7c624882a79630ec65c765fa:3:A3B3 file=current
+DECISION protected round_only=reject session_only=accept verdict=old-round
+READ pid=287 round=4 disk=vda seq=1 bytes=A3
+READ pid=287 round=4 disk=vdb seq=2 bytes=B3
+RETURN parent=197 request=4 status=0
+CHECK replaced want=062e736a7c624882a79630ec65c765fa:4 got=062e736a7c624882a79630ec65c765fa:4:A3B3 file=current
+DECISION replaced round_only=accept session_only=accept verdict=accept
+END systemd

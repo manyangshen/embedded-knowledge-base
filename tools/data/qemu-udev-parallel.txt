@@ -1,0 +1,54 @@
+RUN parallel=earlier
+GUEST kernel=6.12.107+deb13-cloud-amd64
+TOOLS udev=257 setpriv=2.41.5
+READY pair
+NODES rc=0
+PENDING vda seq=691 serial=LAB-A
+PENDING vdb seq=698 serial=LAB-B
+NODE vda gid:mode=0:600
+NODE vdb gid:mode=0:600
+APP pending uid=1100 groups=1100 1900
+READ vda rc=1 error=dd: can't open '/dev/vda': Permission denied
+READ vdb rc=1 error=dd: can't open '/dev/vdb': Permission denied
+DONE vda seq=691
+SETTLE one rc=1 Timed out while waiting for udev queue to empty.
+NODE vda gid:mode=1900:640
+NODE vdb gid:mode=0:600
+APP one uid=1100 groups=1100 1900
+READ vda rc=0 data=A3
+READ vdb rc=1 error=dd: can't open '/dev/vdb': Permission denied
+DONE vdb seq=698
+SETTLE both rc=0
+NODE vda gid:mode=1900:640
+NODE vdb gid:mode=1900:640
+APP both uid=1100 groups=1100 1900
+READ vda rc=0 data=A3
+READ vdb rc=0 data=B3
+END parallel
+RUN parallel=later
+GUEST kernel=6.12.107+deb13-cloud-amd64
+TOOLS udev=257 setpriv=2.41.5
+READY pair
+NODES rc=0
+PENDING vda seq=691 serial=LAB-A
+PENDING vdb seq=698 serial=LAB-B
+NODE vda gid:mode=0:600
+NODE vdb gid:mode=0:600
+APP pending uid=1100 groups=1100 1900
+READ vda rc=1 error=dd: can't open '/dev/vda': Permission denied
+READ vdb rc=1 error=dd: can't open '/dev/vdb': Permission denied
+DONE vdb seq=698
+SETTLE one rc=1 Timed out while waiting for udev queue to empty.
+NODE vda gid:mode=0:600
+NODE vdb gid:mode=1900:640
+APP one uid=1100 groups=1100 1900
+READ vda rc=1 error=dd: can't open '/dev/vda': Permission denied
+READ vdb rc=0 data=B3
+DONE vda seq=691
+SETTLE both rc=0
+NODE vda gid:mode=1900:640
+NODE vdb gid:mode=1900:640
+APP both uid=1100 groups=1100 1900
+READ vda rc=0 data=A3
+READ vdb rc=0 data=B3
+END parallel

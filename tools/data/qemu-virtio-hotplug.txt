@@ -1,0 +1,50 @@
+RUN hotplug=scan
+GUEST kernel=6.12.107+deb13-cloud-amd64
+INDEX ko=1 alias=1 dep=1
+OBS initial bus=none module=0 driver=none sys=none fs=devtmpfs node=none
+READY add helper=0
+ALIAS bus=virtio0 alias=virtio:d00000002v00001AF4
+SCAN again
+OBS inserted bus=virtio0 module=0 driver=none sys=none fs=devtmpfs node=none
+OBS manual bus=virtio0 module=1 driver=virtio_blk sys=254:0 fs=devtmpfs node=254:0
+END hotplug
+[    3.352787] reboot: Power down
+RUN hotplug=listen
+GUEST kernel=6.12.107+deb13-cloud-amd64
+INDEX ko=1 alias=1 dep=1
+OBS initial bus=none module=0 driver=none sys=none fs=devtmpfs node=none
+READY add helper=0
+ALIAS bus=virtio0 alias=virtio:d00000002v00001AF4
+EVENT action=add bus=virtio0 alias=virtio:d00000002v00001AF4 modprobe=skipped
+OBS inserted bus=virtio0 module=0 driver=none sys=none fs=devtmpfs node=none
+OBS manual bus=virtio0 module=1 driver=virtio_blk sys=254:0 fs=devtmpfs node=254:0
+END hotplug
+[    3.061102] reboot: Power down
+RUN hotplug=missing
+GUEST kernel=6.12.107+deb13-cloud-amd64
+INDEX ko=1 alias=1 dep=0
+OBS initial bus=none module=0 driver=none sys=none fs=devtmpfs node=none
+READY add helper=0
+ALIAS bus=virtio0 alias=virtio:d00000002v00001AF4
+EVENT action=add bus=virtio0 alias=virtio:d00000002v00001AF4 modprobe=1
+modprobe: can't open 'modules.dep': No such file or directory
+OBS inserted bus=virtio0 module=0 driver=none sys=none fs=devtmpfs node=none
+INDEX ko=1 alias=1 dep=1
+OBS manual bus=virtio0 module=1 driver=virtio_blk sys=254:0 fs=devtmpfs node=254:0
+END hotplug
+[    3.442752] reboot: Power down
+RUN hotplug=load
+GUEST kernel=6.12.107+deb13-cloud-amd64
+INDEX ko=1 alias=1 dep=1
+OBS initial bus=none module=0 driver=none sys=none fs=devtmpfs node=none
+READY add helper=0
+ALIAS bus=virtio0 alias=virtio:d00000002v00001AF4
+EVENT action=add bus=virtio0 alias=virtio:d00000002v00001AF4 modprobe=0
+OBS inserted bus=virtio0 module=1 driver=virtio_blk sys=254:0 fs=devtmpfs node=254:0
+READY remove
+OBS removed bus=none module=1 driver=none sys=none fs=devtmpfs node=none
+READY reinsert
+EVENT action=add bus=virtio0 alias=virtio:d00000002v00001AF4 modprobe=skipped
+OBS reinserted bus=virtio0 module=1 driver=virtio_blk sys=254:0 fs=devtmpfs node=254:0
+END hotplug
+[    3.084533] reboot: Power down

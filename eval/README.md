@@ -34,7 +34,7 @@
 
 ## 路线回归门槛
 
-运行 `python3 eval/run_route_acceptance.py`，普通题组默认是承诺路线：每题前五条必须有文档 ID 和全部小节关键词均匹配的结果，否则退出码非零；CLI 断言失败也会使退出码非零。探索性题组在 `route-acceptance-config.json` 中使用 `{"route": "exploratory", "accepted": [{"id": "文档ID", "section_keywords": ["小节关键词"]}]}`，与承诺路线分开报告，不计入退出码门槛。题集和配置的组名必须一致。可用 `--queries`、`--config` 和 `--output` 指定独立文件；`python3 -m unittest discover -s eval -p 'test_route_acceptance.py'` 运行退出码反例测试。
+运行 `python3 eval/run_route_acceptance.py`，普通题组默认是承诺路线：每题前五条必须有文档 ID 和全部小节关键词均匹配的结果，否则退出码非零；CLI 断言失败也会使退出码非零。另报承诺路线的首条命中数，方便区分“第一条就能看”和“需要往下找”。首条指标不改变退出码。探索性题组在 `route-acceptance-config.json` 中使用 `{"route": "exploratory", "accepted": [{"id": "文档ID", "section_keywords": ["小节关键词"]}]}`，与承诺路线分开报告，不计入退出码门槛。题集和配置的组名必须一致。可用 `--queries`、`--config` 和 `--output` 指定独立文件；`python3 -m unittest discover -s eval -p 'test_route_acceptance.py'` 运行退出码反例测试。
 
 ## 案例、工具与验收的关联
 

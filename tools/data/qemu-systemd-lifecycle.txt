@@ -1,0 +1,50 @@
+RUN lifecycle
+GUEST kernel=6.12.107+deb13-cloud-amd64
+MANAGER pid1=systemd version=257.13-1~deb13u1 cgroup=cgroup2
+Starting systemd-udevd version 257.13-1~deb13u1
+UDEV version=257
+STATE initial device=inactive wants=none following=none
+UNIT bound state=inactive pid=0 runs=0 after=1 binds=dev-vda.device
+UNIT sticky state=inactive pid=0 runs=0 after=1 binds=none
+UNIT late state=inactive pid=0 runs=0 after=1 binds=dev-vda.device
+READY add helper=udev
+EVENT gate1 action=add ready=0 dev=254:0 seq=1 wants=sticky.service bound.service
+STATE gate1 device=inactive wants=none following=none
+UNIT bound state=inactive pid=0 runs=0 after=1 binds=dev-vda.device
+UNIT sticky state=inactive pid=0 runs=0 after=1 binds=none
+UNIT late state=inactive pid=0 runs=0 after=1 binds=dev-vda.device
+EVENT live1 action=change ready=1 dev=254:0 seq=1 wants=sticky.service bound.service
+STATE live1 device=active wants=none following=sys-devices-pci0000:00-0000:00:02.0-virtio0-block-vda.device
+PRIMARY sys-devices-pci0000:00-0000:00:02.0-virtio0-block-vda.device wants=sticky.service bound.service
+UNIT bound state=active pid=203 runs=1 after=1 binds=dev-vda.device
+UNIT sticky state=active pid=204 runs=1 after=1 binds=none
+UNIT late state=inactive pid=0 runs=0 after=1 binds=dev-vda.device
+EVENT late action=change ready=1 dev=254:0 seq=1 wants=sticky.service bound.service late.service
+STATE late device=active wants=none following=sys-devices-pci0000:00-0000:00:02.0-virtio0-block-vda.device
+PRIMARY sys-devices-pci0000:00-0000:00:02.0-virtio0-block-vda.device wants=late.service sticky.service bound.service
+UNIT bound state=active pid=203 runs=1 after=1 binds=dev-vda.device
+UNIT sticky state=active pid=204 runs=1 after=1 binds=none
+UNIT late state=active pid=237 runs=1 after=1 binds=dev-vda.device
+READY remove
+REMOVED sys=none node=none
+STATE removed device=inactive wants=none following=none
+UNIT bound state=inactive pid=0 runs=1 after=1 binds=dev-vda.device
+UNIT sticky state=active pid=204 runs=1 after=1 binds=none
+UNIT late state=inactive pid=0 runs=1 after=1 binds=dev-vda.device
+READY reinsert
+EVENT gate2 action=add ready=0 dev=254:0 seq=2 wants=sticky.service bound.service
+STATE gate2 device=inactive wants=none following=none
+UNIT bound state=inactive pid=0 runs=1 after=1 binds=dev-vda.device
+UNIT sticky state=active pid=204 runs=1 after=1 binds=none
+UNIT late state=inactive pid=0 runs=1 after=1 binds=dev-vda.device
+EVENT live2 action=change ready=1 dev=254:0 seq=2 wants=sticky.service bound.service
+STATE live2 device=active wants=none following=sys-devices-pci0000:00-0000:00:02.0-virtio0-block-vda.device
+PRIMARY sys-devices-pci0000:00-0000:00:02.0-virtio0-block-vda.device wants=sticky.service bound.service
+UNIT bound state=active pid=316 runs=2 after=1 binds=dev-vda.device
+UNIT sticky state=active pid=204 runs=1 after=1 binds=none
+UNIT late state=inactive pid=0 runs=1 after=1 binds=dev-vda.device
+APP bound pid=203 seq=1 uid=1100 groups=1100 1900 byte=Q
+APP bound pid=316 seq=2 uid=1100 groups=1100 1900 byte=Q
+APP sticky pid=204 seq=1 uid=1100 groups=1100 1900 byte=Q
+APP late pid=237 seq=1 uid=1100 groups=1100 1900 byte=Q
+END systemd

@@ -16,7 +16,7 @@ sources:
   - {location: "02-进阶知识/通信协议.md", note: "总线电气及时序背景"}
 verification_level: simulated
 verification: {status: 待复核, basis: "虚构场景的 I2C 纸面走查见 eval/troubleshoot-skill-eval-2026-12-02.md；未进行实际故障或目标板修复回归，独立评审待完成"}
-updated: "2026-12-02"
+updated: "2026-12-24"
 relations: [{"type": "used_by", "target": "ekb-workflow-000001", "evidence": "workflows/new-board-bringup.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000003", "evidence": "workflows/field-intermittent-fault.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000005", "evidence": "workflows/design-review.md#条件分支：该流程或任务明确引用本实体"}, {"type": "used_by", "target": "ekb-workflow-000006", "evidence": "workflows/production-test-traceability.md#条件分支：该流程或任务明确引用本实体"}]
 ---
 # I2C 偶发 NACK/总线挂死诊断路径
@@ -24,6 +24,8 @@ relations: [{"type": "used_by", "target": "ekb-workflow-000001", "evidence": "wo
 ## 现象与影响
 
 地址或数据阶段偶发 NACK，或 SDA/SCL 长时间处于低电平、驱动无法完成事务，可能导致传感器数据中断。先区分协议允许的 NACK、设备忙、物理线被拉低与软件状态机卡住；不能只靠解码结果判断电气质量。
+
+已拿到解码记录时，先用[三笔对照事务](../problems/i2c-speedup-read-errors.md#i2c-最后一个字节的-nack-是谁发的)判断应答方。
 
 ## 缺什么信息
 

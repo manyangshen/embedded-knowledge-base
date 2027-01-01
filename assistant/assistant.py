@@ -11,7 +11,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WORD = re.compile(r'[a-z0-9_]+|[\u3400-\u9fff]+', re.I)
+if __name__ == '__main__':
+    sys.path.insert(0, str(ROOT))
+ABS_PATH = re.compile(r'(?<![a-zA-Z0-9_./:-])(?:/[a-zA-Z0-9_+-]+){2,}(?![a-zA-Z0-9_./+-])')
+COMPOUND_ID = re.compile(r'(?<![\w-])[a-z][a-z0-9_]*(?:-[a-z0-9_]+)+(?![\w-])', re.ASCII)
+# 保留服务实例整体和区分大小写的单字母说明符，避免把 %i 拆成 I/O 的 i。
+WORD = re.compile(r'(?<![a-z0-9_.@-])[a-z0-9_.-]+(?:@[a-z0-9_%.-]*\.service|\.device)(?![a-z0-9_.@-])|'
+                  r'(?<!%)%[a-z](?![a-z0-9_])|[a-z0-9_]+|[\u3400-\u9fff]+', re.I)
 HEADING = re.compile(r'^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$')
 
 
@@ -42,7 +48,7 @@ def metadata(text):
                     data[active] = [scalar(x) for x in next(csv.reader([value[1:-1]], skipinitialspace=True)) if x.strip()]
                 else:
                     data[active] = []
-            elif active in ('id', 'title', 'content_form', 'depth', 'verification_status'):
+            elif active in ('id', 'title', 'content_form', 'depth', 'verification_level', 'verification_status'):
                 data[active] = scalar(value)
             elif active == 'verification':
                 status = re.search(r'["\']?status["\']?\s*:\s*(["\']?)([^,}\"\']+)\1', value)
@@ -71,6 +77,10 @@ def sections(body):
                 fence = (char, size)
             elif char == fence[0] and size >= fence[1]:
                 fence = None
+        # 锚点会重复目标小节标题，不属于当前正文。保留链接文字、文件名和代码示例。
+        if fence is None and not marker and '](' in line and '#' in line:
+            line = re.sub(r'(`+)(.+?)\1|(\]\([^#)\s]*)#[^)\s]+(?=\))',
+                          lambda m: m[3] or m[0], line)
         heading = HEADING.match(line) if fence is None and not marker else None
         if heading:
             if any(line.strip() for line in lines):
@@ -82,41 +92,54 @@ def sections(body):
     return result
 
 
+def document_metadata(path, text):
+    """CLI 和站点共用同一份文档或 Skill 元数据。"""
+    relative = path.relative_to(ROOT)
+    meta, body = metadata(text)
+    if len(relative.parts) == 3 and relative.parts[0] == 'skills' and path.name == 'SKILL.md':
+        manifest = path.with_name('kb-manifest.json')
+        if manifest.is_file():
+            data = json.loads(manifest.read_text(encoding='utf-8'))
+            for key in ('id', 'title', 'aliases', 'keywords', 'platforms', 'content_form', 'depth', 'verification_level'):
+                if key in data:
+                    meta[key] = data[key]
+            if isinstance(data.get('verification'), dict) and data['verification'].get('status'):
+                meta['status'] = data['verification']['status']
+    return meta, body
+
+
+def searchable(relative):
+    """公开题集和维护批次日志可按链接查阅，不参与读者检索。"""
+    return relative.parts[0] != 'eval' and not (
+        relative.parts[0] == 'docs' and relative.name.startswith('batch-log-'))
+
+
 def index():
     paths = []
     for directory, dirs, files in os.walk(ROOT):
         relative_dir = Path(directory).relative_to(ROOT)
         dirs[:] = [d for d in dirs if d not in {'.git', '.venv', 'node_modules', '__pycache__'}
-                   and not (relative_dir == Path('.') and d == 'eval')]
+                   and not (relative_dir == Path('.') and d in {'eval', 'site'})]
         paths.extend(Path(directory) / name for name in files if name.endswith('.md'))
     for path in sorted(paths):
-        # 评测题、批次日志及运行记录不是知识文档，也不能作为检索答案。
-        relative = path.relative_to(ROOT)
-        if (relative.parts[0] == 'eval' or
-                (relative.parts[0] == 'docs' and path.name.startswith('batch-log-')) or
-                any(part in {'.git', '.venv', 'node_modules', '__pycache__'} for part in path.parts)):
+        if not searchable(path.relative_to(ROOT)):
             continue
         try:
             text = path.read_text(encoding='utf-8')
         except (OSError, UnicodeError) as exc:
             print(f'无法读取 {path.relative_to(ROOT)}：{exc}', file=sys.stderr)
             continue
-        meta, body = metadata(text)
-        if len(relative.parts) == 3 and relative.parts[0] == 'skills' and path.name == 'SKILL.md':
-            manifest = path.with_name('kb-manifest.json')
-            if manifest.is_file():
-                data = json.loads(manifest.read_text(encoding='utf-8'))
-                for key in ('id', 'title', 'aliases', 'keywords', 'platforms', 'content_form', 'depth'):
-                    if key in data:
-                        meta[key] = data[key]
-                if isinstance(data.get('verification'), dict) and data['verification'].get('status'):
-                    meta['status'] = data['verification']['status']
+        meta, body = document_metadata(path, text)
         parts = sections(body)
         title = meta.get('title') or next((h for h, _ in parts if h != '文首'), path.stem)
         yield path.relative_to(ROOT), meta, title, parts
 
 
 def contains(text, term):
+    if term.startswith('%') and len(term) == 2:
+        return bool(re.search(r'(?<!%)' + re.escape(term) + r'(?![a-zA-Z0-9_])', text))
+    if term.endswith('.device') or ('@' in term and term.endswith('.service')):
+        return bool(re.search(r'(?<![a-zA-Z0-9_.@-])' + re.escape(term) + r'(?![a-zA-Z0-9_.@-])', text))
     if re.fullmatch(r'[a-z0-9_]+', term):
         return bool(re.search(r'(?<![a-z0-9_])' + re.escape(term) + r'(?![a-z0-9_])', text, re.I))
     return term in text.lower()
@@ -154,7 +177,8 @@ def vocabulary(documents):
 
 
 def query_terms(query, documents):
-    original = list(dict.fromkeys(WORD.findall(query.lower())))
+    original = list(dict.fromkeys(t if '%' in t or '@' in t or t.endswith('.device') else t.lower()
+                                  for t in WORD.findall(query)))
     if len(original) > 1:
         meaningful = [t for t in original if not re.fullmatch(r'[\u3400-\u9fff]', t)]
         original = meaningful or original
@@ -266,9 +290,12 @@ def excerpt(text, terms, bigrams, forbidden):
     candidates = []
     for block in re.split(r'\n\s*\n', text):
         for line in (block.splitlines() if re.match(r'\s*(?:\||[-+]\s|\d+\.\s)', block) else [block]):
-            line = re.sub(r'!?\[([^]]+)\]\([^)]+\)', r'\1', line)
-            line = re.sub(r'<[^>]+>', '', line)
-            line = re.sub(r'[`*]', '', line)
+            # 去掉页内链接留下的空括号，保留代码里的 Markdown 示例。
+            line = re.sub(r'(`+)(.+?)\1|!?\[([^]]+)\]\([^)]*\)', lambda m: m[3] or m[0], line)
+            # 保留 /sys/class/<类>/<设备>/dev 等占位符，避免删掉路径分量。
+            line = re.sub(r'</?(?:details|summary|br|strong|em|code|kbd|sup|sub)\s*/?>', '', line, flags=re.I)
+            # 清理强调标记，但保留行内代码里的文件通配符、别名模式和指针。
+            line = re.sub(r'(`+)(.+?)\1|[`*]', lambda m: m[2] or '', line)
             line = re.sub(r'^\s*(?:[-+]|\d+\.)\s+', '', line)
             line = re.sub(r'\s*\|\s*', '；', line).strip('； \n')
             line = re.sub(r'\s+', ' ', line)
@@ -302,7 +329,29 @@ def negated_requirement(query, term):
                 or re.search(r'(?<![a-z0-9_])' + escaped + r'\s*(?:未启用|未使用|没有启用|没有使用|已关闭|关闭)', query, re.I))
 
 
+def log_phrases(value):
+    """Extract overlapping three-word phrases, preserving word boundaries."""
+    return set(re.findall(r'(?=\b([a-z]\w* [a-z]\w* [a-z]\w*)\b)', value.lower(), re.ASCII))
+
+
+def evidence_pattern(literal, phrases):
+    """整项赋值或带路径的日志优先于零散词命中，不能只凭数字或路径前缀。"""
+    field = r'[a-z][a-z0-9_]+=[a-z0-9_]+(?:-[a-z0-9_]+)*'
+    assignment = re.fullmatch(rf'(?:[a-z][a-z0-9_]* )?{field}(?: {field})*', literal)
+    if not assignment:
+        literal = re.sub(r'\.\.\.$', '', literal)
+        if not phrases or not ABS_PATH.search(literal):
+            return None
+        path, _, error = literal.partition(' ')
+        if ABS_PATH.fullmatch(path) and error:
+            # 允许从 dd 原文中只摘出路径和连续错误文本，省略中间的引号和冒号。
+            return re.compile(r'(?<![a-z0-9_./+-])' + re.escape(path) + r"""['"]?:?\s+"""
+                              + re.escape(error) + r'(?![a-z0-9_])', re.I)
+    return re.compile(r'(?<![a-z0-9_])' + re.escape(literal) + r'(?![a-z0-9_/+-]|\.[a-z0-9_])', re.I)
+
+
 def search(query, top, documents):
+    query = re.sub(r'^\s*\[\s*\d+\.\d+\]\s+(?=\S)', '', query)
     forbidden = constraints(query)
     positive_query = re.sub(r'(?:没有|无|不用|不能用|无法使用|不能使用|没(?:有)?)(?:任何|可用的?|一台|一个|使用|用)?\s*(?=' + TOOL_PATTERN + ')', '', query)
     for tool in forbidden:
@@ -321,7 +370,21 @@ def search(query, top, documents):
     bigrams = list(dict.fromkeys(t[i:i+2] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-1)))
     trigrams = {t[i:i+3] for t in original if re.fullmatch(r'[\u3400-\u9fff]+', t) for i in range(len(t)-2)}
     learning_query = bool(re.search(r'零基础|入门|怎么学|如何学|学习路径|从零开始', query))
-    fault_query = not learning_query and bool(re.search(r'错误|报错|异常|失败|不对|降不下来|没电|偶尔.{0,5}坏|不[了足起]|不出来|不工作|没有|找不到|没(?:有)?绑定|掉线|断连|发不出去|偶尔|偶发|卡住|拖住|拖慢|总被|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|先查|怎么判断|如何判断|迟到|抖动|先看哪一层|先查哪一层|从哪一层|旧数据|旧值|旧半区|上一(?:个)?半区|上一包|上一帧|前一帧|上帧|上一次.{0,6}(?:数据|序号|内容)|发热|发烫|过热|毛刺|尖峰|窄脉冲|拉低.{0,6}不释放|一直.{0,4}低|唤醒推迟|probe\s*(?:推迟|延迟|deferred)|中间.{0,8}任务.{0,6}(?:在跑|运行)|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
+    fault_query = not learning_query and bool(re.search(r'超时|错误|报错|异常|失败|不对|降不下来|没电|偶尔.{0,5}坏|不[了足起]|不出来|不工作|没有|找不到|没(?:有)?绑定|掉线|断连|发不出去|偶尔|偶发|卡住|拖住|拖慢|总被|挂死|振荡|噪声|电流.*高|变砖|丢|出错|读错|错数|缺口|无应答|定位|排查|先查|怎么判断|如何判断|迟到|抖动|先看哪一层|先查哪一层|从哪一层|旧数据|旧值|旧半区|上一(?:个)?半区|上一包|上一帧|前一帧|上帧|上一次.{0,6}(?:数据|序号|内容)|发热|发烫|过热|毛刺|尖峰|窄脉冲|拉低.{0,6}不释放|一直.{0,4}低|唤醒推迟|probe\s*(?:推迟|延迟|defer(?:red)?(?![a-z0-9_]))|中间.{0,8}任务.{0,6}(?:在跑|运行)|\b(?:0x[0-9a-f]+|[a-z]+[_-]?(?:err(?:or)?|fault|fail)\w*)\b', query, re.I))
+    identifiers = {term for term in original if re.fullmatch(r'[a-z][a-z0-9_]{2,}', term)}
+    # 保留多级绝对路径的边界，避免把 /dev/vda1 或 /dev 整体指向 /dev/vda。
+    paths = set(ABS_PATH.findall(positive_query)) if fault_query and not forbidden and not suffixes else set()
+    phrases = log_phrases(positive_query) if len(identifiers) >= 3 and not (paths or forbidden or suffixes) else set()
+    literal = positive_query.strip().lower()
+    message = None if forbidden or suffixes else evidence_pattern(literal, phrases)
+    # 带连字符的设备名和完整症状同时出现在标题中时，保留设备名的边界。
+    fault_sentence = (fault_query and not (paths or forbidden or suffixes)
+                      and any(re.fullmatch(r'[\u3400-\u9fff]{4,}', t) for t in original))
+    names = set(COMPOUND_ID.findall(literal)) if fault_sentence else set()
+    clause = query.strip().rstrip('？?')
+    chinese_clause = not forbidden and re.fullmatch(r'[\u3400-\u9fff]{4,}', clause)
+    # 只比较说明符时，要求同一小节有全部参数。
+    compare_specs = len(original) > 1 and all(t.startswith('%') for t in original)
     # 症状与判据的主题须同时匹配，避免把无关的热门标题普遍抬高。
     symptom_topics = [
         (r'关中断|临界区|迟到|抖动|唤醒推迟', r'关中断|临界区'),
@@ -329,6 +392,7 @@ def search(query, top, documents):
         (r'优先级继承|优先级反转|持锁|中优先级|中间.{0,8}任务.{0,6}(?:在跑|运行)', r'三任务时序|分支判据'),
     ]
     results = []
+    exact_matches = set()
     for path, meta, title, parts in documents:
         # 明确排除与用户所述条件矛盾的专门案例；缺少条件不等于否定。
         if any(negated_requirement(query, term) for term in meta.get('requires', [])):
@@ -344,8 +408,11 @@ def search(query, top, documents):
                         (len(k) >= 2 and contains(positive_query.lower(), k.lower()))]
         exact_keywords = [k for k in keywords if len(k) >= 2 and contains(positive_query.lower(), k.lower())]
         ranked_sections = []
+        specific_headings = set()
         for heading, text in parts:
             hits = term_hits(heading + '\n' + text, terms)
+            if compare_specs and not all(t in hits for t in original):
+                continue
             grams = [b for b in bigrams if b in (heading + '\n' + text)]
             heading_core = [p for p in core if contains(heading.lower(), p)]
             body_core = [p for p in core if contains(text.lower(), p)]
@@ -358,8 +425,10 @@ def search(query, top, documents):
             branch_evidence = (fault_query and path.as_posix().startswith('docs/problems/')
                                and '分支判据' in heading and not forbidden and not suffixes
                                and branch_matches(query, text, exact_keywords, terms, expanded))
-            score = (3 * len(hits) + min(len(grams), 8) + 3 * len(term_hits(heading, terms))
-                     + min(4 * len(heading_core), 8) + min(len(body_core), 3))
+            score = 3 * len(hits) + min(len(grams), 8) + min(len(body_core), 3)
+            # 文档名已在整页计分，长问句不能再靠同名一级标题压过正文小节。
+            if heading != title or query.strip().lower() == title.lower():
+                score += 3 * len(term_hits(heading, terms)) + min(4 * len(heading_core), 8)
             if forbidden and score:
                 if any(tool in heading for tool in forbidden) or ('仪器' in forbidden and re.search(TOOL_PATTERN, heading)):
                     score -= 35
@@ -390,8 +459,33 @@ def search(query, top, documents):
                         score -= 10
                 elif learning_query and re.search(r'零基础|正向路径|学习地图|入门', heading):
                     score += 24
+                if message and message.search(text):
+                    specific_headings.add(heading)
+                # 完整中文分句须有正文印证。保留此命中用于跨页排序，避免被局部同义词压过。
+                if (chinese_clause and heading != title and clause in re.split(r'[，。！？：]', heading)
+                        and any(gram in text for gram in trigrams)):
+                    specific_headings.add(heading)
+                # 组件名同时出现于标题和正文，且完整问法命中时，优先于页内通用判据。
+                if (fault_sentence and identifiers and not names and heading != title
+                        and (literal in heading.lower() or literal in text.lower())
+                        and all(contains(heading.lower(), t) and contains(text.lower(), t) for t in identifiers)):
+                    specific_headings.add(heading)
+                # 只有标题和正文都写明完整路径时，才优先于通用排查小节。
+                if (paths and heading != title and paths.issubset(ABS_PATH.findall(heading))
+                        and paths.issubset(ABS_PATH.findall(text))):
+                    specific_headings.add(heading)
+                # 标题直接覆盖完整问法，且正文确实在讨论同名设备。
+                elif (names and heading != title and all(contains(heading, t) for t in original)
+                      and names.issubset(COMPOUND_ID.findall(heading.lower()))
+                      and names.issubset(COMPOUND_ID.findall(text.lower()))):
+                    specific_headings.add(heading)
+                # 同一段原始警告同时出现在标题与正文时，优先于分散的通用关键词。
+                elif phrases and heading != title:
+                    matched = phrases.intersection(log_phrases(heading))
+                    if matched and not matched.isdisjoint(log_phrases(text)):
+                        specific_headings.add(heading)
                 ranked_sections.append((score, heading, hits, grams))
-        ranked_sections.sort(key=lambda item: -item[0])
+        ranked_sections.sort(key=lambda item: (item[1] not in specific_headings, -item[0]))
         body_hits = list(dict.fromkeys(hit for _, _, hits, _ in ranked_sections for hit in hits))
         all_grams = {g for _, _, _, grams in ranked_sections for g in grams}
         # 单个二元组不构成命中，降低中文偶然重合。
@@ -414,6 +508,12 @@ def search(query, top, documents):
         if ranked_sections:
             score += min(ranked_sections[0][0], 20)
             score += min(sum(min(section[0], 4) for section in ranked_sections[1:]), 4)
+            # 小节加分有上限。保留原问明确提到的标识符和同一小节的连续中文证据，
+            # 避免只凭“失败”“连接”等常用词和内容类型把不相关的故障排到前面。
+            _, best_heading, best_hits, _ = ranked_sections[0]
+            score += 12 * min(len(identifiers.intersection(best_hits)), 2)
+            best_text = next(text for heading, text in parts if heading == best_heading)
+            score += 3 * min(sum(gram in best_text for gram in trigrams), 6)
         # 标题中的连续中文片段比正文中分散的二元组更能体现主题。
         title_grams = {b for b in bigrams if b in title}
         score += 4 * min(len(title_grams), 5)
@@ -466,9 +566,12 @@ def search(query, top, documents):
         if broad and not (len(title) >= 2 and contains(query.lower(), title.lower())):
             score *= 0.7
 
+        if ranked_sections and ((message and message.search(best_text))
+                                or (chinese_clause and (title == clause or best_heading in specific_headings))):
+            exact_matches.add(path.as_posix())
         results.append((score, path.as_posix(), meta, title, title_hits, alias_hits,
                         keyword_hits, body_hits, all_grams, ranked_sections))
-    results.sort(key=lambda row: (-row[0], row[1]))
+    results.sort(key=lambda row: (row[1] not in exact_matches, -row[0], row[1]))
     if not results:
         print('没有找到匹配结果。建议换关键词、缩写或报错原文，或查看覆盖矩阵 docs/coverage-matrix.md 中的缺口。')
         return
@@ -539,10 +642,76 @@ def stack_analysis(input_path, output_path, limit):
     return 0
 
 
+def analyze_uart(text):
+    from docs.problems.uart_layer_diag import FIELDS, findings, next_probe, parse_counts
+
+    counts = parse_counts(text)
+    clues = list(findings(counts))
+    missing = [key for key in FIELDS if key not in counts]
+    print('引用位置：docs/problems/uart-layer-loss.md / UART 的 ORE 和队列满怎么区分 / 分层观测')
+    print('适用条件：同一接收链路、同一窗口内的非负整数增量。事件数不能换算成丢失字节数。')
+    print('当前判断：' + (''.join(obs for obs, _ in clues) or '现有计数未定位丢失层。'))
+    if 'sequence_gaps' in counts:
+        print(f'  序号缺口 {counts["sequence_gaps"]} 帧。')
+    if missing:
+        print('  未采集或未知（不能按零处理）：' + '、'.join(missing))
+    print('仍缺的证据：证据不足以确定根因。需核实计数器启用、回绕和复位，按时间与序号对齐首个缺口。')
+    print('成本最低的下一次验证：' + (''.join(step for _, step in clues) if clues else next_probe(counts)))
+
+
+def analyze_i2c(text):
+    from docs.problems.i2c_ack import analyze_trace
+
+    segments = analyze_trace(text)
+    print('引用位置：docs/problems/i2c-speedup-read-errors.md / I2C 最后一个字节的 NACK 是谁发的')
+    print('适用条件：单主机、普通七位地址。拍号从 S 后第一个地址位起连续计数，Sr 不清零。')
+    print('当前判断：')
+    for observation, _ in segments:
+        print('  ' + observation)
+    print('仍缺的证据：解码记录证据不足以判断电气裕量和根因，还需预期帧长、器件手册及原始 SDA/SCL 波形。')
+    checks = dict.fromkeys(check for _, check in segments)
+    print('成本最低的下一次验证：' + ''.join(checks))
+
+
+def analyze_linux(text):
+    from docs.problems.linux_boot_log_diag import (
+        ACCESS_OBSERVATIONS, BOOT_OBSERVATIONS, INDEX_OPEN_ERROR, SERVICE_OBSERVATIONS, findings,
+    )
+
+    clues = list(findings(text))
+    observations = {obs for _, obs, _ in clues}
+    if observations & BOOT_OBSERVATIONS:
+        print('引用位置：docs/routes/buildroot-qemu-linux.md / Buildroot 串口登录 / 根盘与分区为什么有设备号却挂载失败 / Buildroot 有内核日志却没有登录提示怎么排查')
+    if INDEX_OPEN_ERROR in observations:
+        print('引用位置：docs/problems/linux-driver-no-dev-node.md / modules.dep 不存在和查不到模块有什么区别')
+    if observations & ACCESS_OBSERVATIONS:
+        print('引用位置：docs/problems/linux-driver-no-dev-node.md / 设备节点存在却打不开，为什么 /dev/vda 报 Permission denied')
+    if observations & SERVICE_OBSERVATIONS:
+        print('引用位置：docs/problems/linux-driver-no-dev-node.md / systemd 服务找不到设备，终端却能看到')
+    if not clues or observations - BOOT_OBSERVATIONS - ACCESS_OBSERVATIONS - SERVICE_OBSERVATIONS - {INDEX_OPEN_ERROR}:
+        print('引用位置：docs/problems/linux-driver-no-dev-node.md / 分支判据 / deferred probe pending 与设备树匹配 / gpio-keys 手动加载成功但自动加载失败 / 合成日志与主机模拟')
+    print('适用条件：Linux 启动日志或人工状态摘要，仅识别有限短语。')
+    checks = {}
+    print('当前判断：')
+    for number, observation, check in clues:
+        print(f'  第 {number} 行 {observation}')
+        checks[check] = None
+    if not checks:
+        print('  没有识别出明确线索。')
+    print('仍缺的证据：证据不足以确定根因。请按同一次启动、同一设备和时间核实，不能把各行直接关联。')
+    print('成本最低的下一次验证：' + (''.join(checks) or '先确认接口是否应有设备节点，保存 sysfs 设备与 driver 链接。'))
+
+
 def analyze_input(text, input_format):
     """Conservative, bounded triage for supplied evidence, never a root-cause oracle."""
     if not text.strip():
-        raise ValueError('输入为空；请提供原始文本或 CSV。')
+        raise ValueError('输入为空，请按所选格式提供证据。')
+    if input_format == 'linux':
+        return analyze_linux(text)
+    if input_format == 'uart':
+        return analyze_uart(text)
+    if input_format == 'i2c':
+        return analyze_i2c(text)
     if input_format == 'csv':
         reader = csv.DictReader(io.StringIO(text, newline=''), strict=True)
         fields = reader.fieldnames
@@ -551,11 +720,16 @@ def analyze_input(text, input_format):
         rows = list(reader)
         if not rows or any(None in row or None in row.values() for row in rows):
             raise ValueError('CSV 需要至少一行且每行列数必须与表头一致。')
-        required = {'firmware', 'hardware', 'observed', 'returns', 'window_start', 'window_end'}
-        if required.issubset(fields):
-            sys.path.insert(0, str(ROOT))
-            from tools.repair_groups import analyze_rows
-            window, groups, totals = analyze_rows(rows)
+        from tools import current_trace, repair_groups
+        if set(fields) == set(current_trace.FIELDS):
+            duration, charge, _ = current_trace.analyze(rows)
+            print('引用位置：docs/problems/battery-standby-current.md / 唤醒脉冲和平均电流')
+            print('适用条件：同一测点连续记录，时间单位 µs，电流为区间均值 µA。')
+            print('当前判断：' + current_trace.summary(duration, charge))
+            print('仍缺的证据：证据不足以推算续航。请确认完整周期、供电路径、仪表带宽和量程切换。')
+            print('成本最低的下一次验证：保持负载不变，改变采样相位或提高带宽和采样率，对比每周期电荷。')
+        elif repair_groups.REQUIRED.issubset(fields):
+            window, groups, totals = repair_groups.analyze_rows(rows)
             print('引用位置：docs/decisions/repair-analysis.md / 示例记录（合成数据）；docs/problems/production-intermittent-fault.md / 分支判据')
             print('适用条件：各行是同一观察期内、固件和硬件组合唯一的设备数与返修设备数；还需核实去重及随访。')
             print(f'当前判断：输入有 {len(groups)} 组，观察期 {window[0]} 至 {window[1]}；描述性比例如下：')
@@ -563,6 +737,7 @@ def analyze_input(text, input_format):
                 print(f'  固件={fw} 硬件={hw}: {returns}/{n} ({100*returns/n:.1f}%)')
             for fw, (returns, n) in sorted(totals.items()):
                 print(f'  固件={fw} 总体: {returns}/{n} ({100*returns/n:.1f}%)')
+            print(repair_groups.mix_summary(groups))
             print('仍缺的证据：证据不足以归因；缺少随访、暴露时长、批次、失效模式和其他混杂因素。')
             print('成本最低的下一次验证：先核对各组分母、去重和观察期，并按硬件逐层比较，再补小组样本。')
         else:
@@ -605,9 +780,10 @@ def main():
     find = sub.add_parser('search', help='关键词检索')
     find.add_argument('query', help='查询文本')
     find.add_argument('--top', type=positive, default=5, help='最多返回条数，默认 5')
-    triage = sub.add_parser('analyze', help='分析日志、配置片段或 CSV（文件或标准输入）')
+    triage = sub.add_parser('analyze', help='分析文本、CSV、UART 计数、I2C 事务或 Linux 启动日志')
     triage.add_argument('--input', default='-', help='UTF-8 文件；- 或省略表示标准输入')
-    triage.add_argument('--format', choices=('text', 'csv'), default='text', help='输入格式，默认 text')
+    triage.add_argument('--format', choices=('text', 'csv', 'uart', 'i2c', 'linux'), default='text',
+                        help='默认 text。uart 为单窗口计数 JSON，i2c 为单笔解码记录，linux 为启动日志')
     sub.add_parser('demo-troubleshoot', help='串口丢字节多轮排障演示')
     tool = sub.add_parser('tool', help='执行工具')
     tool_sub = tool.add_subparsers(dest='tool', required=True)

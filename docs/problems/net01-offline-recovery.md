@@ -14,7 +14,7 @@ versions: [{"component": "业务项目", "scope": "acc501d、866810a、421a925�
 sources: [{"location": "examples/net01/evidence/stage3-tests.txt", "note": "主机 C 与 Python 接收端原始记录"}, {"location": "examples/net01/evidence/net01-before.txt", "note": "修复前主机记录"}, {"location": "examples/net01/evidence/net01-after.txt", "note": "修复后主机记录"}]
 verification_level: host-tested
 verification: {"status": "主机测试及接收端验证，未实板", "basis": "主机状态机和 Python 接收器；未验证无线链路与目标板"}
-updated: "2026-12-03"
+updated: "2026-12-24"
 relations: []
 ---
 # NET-01 离线缓存后链路恢复不补发
@@ -23,7 +23,7 @@ relations: []
 
 把队列想成一排信件：离线采样将信件依次放进去，链路恢复只是邮路可用，并不会自动让程序取信。程序还需要在恢复时被调用，并在没有新采样时主动检查和发送队首。先进先出（FIFO）是先存先取；每次只取一封，多次发送机会才能排空。可先读[缓冲与队列](../routes/time-and-dataflow.md#缓冲与队列)。
 
-最小实验从[运行命令与证据](#运行命令与证据)开始：离线存入 101、202、303、404，恢复后不触发新采样，提供五次发送机会。预测每次队列数量，再比较修复前 0/4 与修复后 4/4；第五次不应有帧。这里发送指状态机输出帧给调用者，不等于无线送达。
+要重现断网恢复后不补发，按[运行命令与证据](#运行命令与证据)做一次对照实验。离线存入 101、202、303、404，恢复后不触发新采样，提供五次发送机会。预测每次队列数量，再比较修复前 0/4 与修复后 4/4；第五次不应有帧。这里发送指状态机输出帧给调用者，不等于无线送达。
 
 ## 适用条件与根因
 
