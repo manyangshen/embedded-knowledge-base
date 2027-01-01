@@ -12,6 +12,7 @@
 | [设备重插后原服务读不到数据](#qemu-重插实验) | 沿用 x86-64 系统服务实验的工具与文件 | 对照拔盘后关闭或保留旧描述符，核对设备号、进程和读回 |
 | [让服务随虚拟盘启停](#qemu-服务自动启停实验) | 沿用系统服务实验，另需 udevadm | 比较设备就绪前后、移除以及再次接入时的服务状态与应用数据 |
 | [让两块盘的接入事件重叠](#qemu-并发实验) | 沿用 udev 权限实验的工具 | 对调两个事件的完成顺序，逐盘验证何时能读 |
+| [服务依赖两块盘，第二块盘晚到](#qemu-等待设备实验) | 同一套系统服务和 udev 工具 | 区分设备作业超时与服务启动超时，验证自动触发和人工恢复 |
 | [拔掉一块盘后检查另一块](#qemu-双盘实验) | 同一套系统服务和 udev 工具 | 对照共用服务与每盘一个实例，换盘前后按进程检查新读回 |
 | [换个接入顺序后核对设备配置](#qemu-设备身份实验) | 沿用 udev 权限实验的工具 | 两种顺序、六种异常，逐盘核对应用输出和拒用原因 |
 | [打开节点前后分别换盘](#qemu-换盘实验) | x86-64 客体文件、GCC 和静态 C 库 | 检查设备号复用、旧描述符短读和重新选配置后的读回 |
@@ -332,6 +333,54 @@ python3 tools/qemu_virtio_lab.py --parallel --replay "$copy"
 3. 放行另一个事件后，再等两个目标及队列。确认两组最终都按各自的标识读到 A3 和 B3。主机核对完整过程后才返回 0。
 
 这是临时客体内的受控延迟。不要把等待脚本装到主机或产品规则中。[udev 的 PROGRAM](https://github.com/systemd/systemd/blob/v257.13/man/udev.xml#L342-L350) 只适合很短的前台任务。实验要求两个事件确实重叠，若已见 `NODES rc=0` 却等不到两条 `PENDING`，先检查客体的规则匹配和可用工作进程。
+
+## QEMU 等待设备实验
+
+一个程序要同时读两块盘。第二块盘迟到了几秒，程序还会启动吗？先在[等待设备串口记录](../../tools/data/qemu-systemd-wait.txt)里找 `STAGE arrived`，只看 `MANUAL` 之前的结果，再对照[两种超时的判据](../problems/linux-driver-no-dev-node.md#jobtimeoutsec-和-timeoutstartsec-分别从何时计时)。
+
+在仓库根目录用 Python 回放。单独下载时把[主程序](../../tools/qemu_virtio_lab.py)、[服务公共模块](../../tools/qemu_systemd_access.py)和[等待实验模块](../../tools/qemu_systemd_wait.py)放在一起，调整记录路径。
+
+```sh
+python3 tools/qemu_virtio_lab.py --wait --replay tools/data/qemu-systemd-wait.txt
+```
+
+反例只从副本删除设备作业超时的警告。两项服务最后仍有正确读数，但无法确认原来为什么没有启动。回放应以 1 退出，提示 `late` 组缺少 `Job dev-vdb.device/start timed out.`。
+
+```sh
+copy=$(mktemp)
+sed '/^dev-vdb\.device: Job dev-vdb\.device\/start timed out\.$/d' tools/data/qemu-systemd-wait.txt > "$copy"
+python3 tools/qemu_virtio_lab.py --wait --replay "$copy"
+```
+
+### 对照设备晚到和程序启动超时
+
+沿用[服务自动启停实验](#qemu-服务自动启停实验)的主机工具和[两次启动实验](#qemu-两次启动实验)的 x86-64 客体文件。实测 QEMU 10.0.13、Linux `6.12.107+deb13-cloud-amd64`、systemd `257.13-1~deb13u1` 和 udev 257。输入第一次实验的 `lab=` 目录。
+
+```sh
+(
+  set -eu
+  printf 'x86-64 实验目录：'
+  IFS= read -r lab
+  ver=6.12.107+deb13-cloud-amd64
+  out=$(mktemp -d)
+  echo "out=$out"
+  python3 tools/qemu_virtio_lab.py --wait \
+    --kernel "$lab/guest/boot/vmlinuz-$ver" \
+    --module "$lab/guest/usr/lib/modules/$ver/kernel/drivers/block/virtio_blk.ko.xz" \
+    --busybox "$lab/guest/usr/bin/busybox" > "$out/wait.txt"
+  cat "$out/wait.txt"
+)
+```
+
+每组独立启动。A 请求 `only-a` 和 `either` 两个一次性服务，B 只请求 `either`。两个服务都以 UID 1100 读取两块只读虚拟盘。设备作业限时 8 秒，服务自身启动限时 1 秒。先核对 `queued` 与 `waiting`，隔了超过一秒，三个作业的编号应各自保持不变，应用还没执行。
+
+1. `in-time` 在设备作业结束前接入 B。两个服务都应自动读到 A3、B3。
+2. `late` 等设备作业超时并确认等待作业消失后才接入 B。此时只有 `either` 自动读到两块盘。客体控制脚本再执行 `systemctl start only-a.service`，核对首次读回。
+3. `slow-app` 按时接入 B，让 `only-a` 在记录 PID 后延迟 15 秒。确认服务启动超时，解除延迟再显式启动，要求新进程读回成功。
+
+后两组还要核对 `either` 的执行记录没有增加。脚本以 0 退出表示三组判据均满足，其中包括预期的超时。没有实板时延数据，不能把 8 秒当作产品推荐值。
+
+**若超时出现在别的组**，先保存 `wait.txt`，按 `RUN wait=` 分组看第一条警告。一次与其他任务并跑的实测中，`slow-app` 组在 `READY second` 之前就出现了设备作业超时，随后连 `either` 也启动超时。此时第二块盘还没收到接入请求就已错过期限，无法用这组结果说明程序延迟的影响。先在主机空闲时单独重跑，若仍失败，核查两次采样的 `uptime`、作业号和 B 的就绪记录。主机等待单次 QEMU 退出的 90 秒上限与客体的两项期限相互独立。
 
 ## QEMU 双盘实验
 

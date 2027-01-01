@@ -18,6 +18,8 @@ versions:
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
 sources:
+  - location: "tools/data/qemu-systemd-wait.txt"
+    note: "QEMU 三次启动，对照设备按时接入、设备作业超时与应用启动超时，记录逐次执行、重试及非 root 读回"
   - location: "tools/data/qemu-udev-parallel.txt"
     note: "两组 QEMU 客体内同时等待的 udev add 事件，按相反顺序放行，逐盘核对权限和非 root 读回"
   - location: "tools/data/qemu-fdseq.txt"
@@ -53,7 +55,7 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、换盘时的描述符核对、重叠事件下的非 root 读取及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
+  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、换盘时的描述符核对、重叠事件下的非 root 读取、双设备依赖的等待与恢复及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
 updated: "2026-12-25"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -721,7 +723,7 @@ udevadm monitor --kernel --udev --property --subsystem-match=block
 
 - 按 `DEVPATH`、`ACTION` 和 `SEQNUM` 配对 KERNEL 和 UDEV 记录。只看到前者时，先核对是否从接入前就开始记录、是否漏收消息。两条记录时间接近也不能证明属于同一事件。
 - 在应用报错时及对应 UDEV 事件后，分别核对 `ls -ln`、[实际进程的附加组](#用户已加组旧进程为什么还是没权限)及逐台读回。节点先出现、权限随后才改变，能解释为什么同一身份第一次打开被拒、稍后重试成功。
-- 若两个设备都已初始化却只有一个服务，继续查[服务实例名](#插入第二个设备只启动一个服务)。
+- 若要求每盘一个进程，继续查[服务实例名](#插入第二个设备只启动一个服务)。若同一个程序需要两台设备，查[设备作业与启动请求](#服务等待两块盘第二块盘晚到服务没启动)。
 
 [QEMU 并发实验](../routes/buildroot-qemu-linux.md#qemu-并发实验)人为控制了两次完成顺序。它演示了排查方法，不能据此估算实板上乱序的概率或需要等待的毫秒数。
 
@@ -786,7 +788,63 @@ systemctl show shared.service reader@vda.service reader@vdb.service \
 - `reader@vdb.service` 绑定 `dev-vdb.device`，仍为 PID 224。控制程序在确认 A 已移除后才请求新读回，`APP B reader@vdb` 显示 `seq=2 byte=B`。若进程还在但读不到 B，检查打开路径和[设备允许列表](#devicepolicyauto-时-deviceallow-怎么影响设备读取)。缺少这次读回，只能确认服务状态。
 - 换入 C 后，盘名 `vda`、设备号 `254:0` 和 `reader@vda.service` 都被复用。新 PID 340 读到 `seq=3 byte=C`，序列号从 `LAB-A` 变为 `LAB-C`。B 的原进程再次读到 B。现场要按用途核验设备身份，[diskseq](#重插后-vda-变成-vdb怎么用-diskseq-核对) 只区分本次启动中的磁盘实例。
 
-可用 [QEMU 双盘实验](../routes/buildroot-qemu-linux.md#qemu-双盘实验)重跑四个阶段。这里验证了各次采样，不能推断采样之间一直没有中断。若进程都在却用错了参数，继续查[设备身份与配置选择](#交换接入顺序后读错配置)。
+可用 [QEMU 双盘实验](../routes/buildroot-qemu-linux.md#qemu-双盘实验)重跑四个阶段。这里验证了各次采样，不能推断采样之间一直没有中断。若服务从未启动，且需要两块盘一起就绪，先查[设备等待作业](#服务一直等设备先看-systemctl-list-jobs)。若进程都在却用错了参数，继续查[设备身份与配置选择](#交换接入顺序后读错配置)。
+
+## 服务等待两块盘，第二块盘晚到服务没启动
+
+两个设备单元现在都是 `active`，为什么应用仍没读数？先看**第一块盘到达时发出的启动请求还在不在**。对照[三组串口记录](../../tools/data/qemu-systemd-wait.txt)，两项服务执行同一段程序，必须读到 A3 和 B3 才算完成。A 请求 `only-a.service` 和 `either.service`，B 只请求 `either.service`。
+
+| B 到达后，人工干预前 | `only-a` | `either` | 如何判断 |
+| --- | --- | --- | --- |
+| `in-time`，B 在作业超时前到达 | 读到 A3、B3 | 读到 A3、B3 | 只由 A 触发，也能等到 B 再执行 |
+| `late`，设备作业已经超时 | `inactive`，没有执行记录 | 收到 B 的请求，读到 A3、B3 | B 可读，先查是否缺少新的启动请求 |
+| `slow-app`，B 按时到达，故意让 `only-a` 卡在读取前 | `failed`，PID 223 已执行，未读回 | 读到 A3、B3 | 设备已就绪，继续查程序启动过程 |
+
+### 服务一直等设备，先看 systemctl list-jobs
+
+在第二块盘还没接入时，替换为现场单元名做只读查询。若作业已经结束，保留同次启动的日志和应用执行记录。最后一条适用于有 journal 的系统，最小实验客体直接看串口。
+
+```sh
+systemctl list-jobs --no-pager --full
+systemctl show dev-vdb.device -p ActiveState -p Job -p JobTimeoutUSec -p JobRunningTimeoutUSec
+systemctl show only-a.service -p Requires -p After -p Job -p TimeoutStartUSec -p ActiveState -p Result -p ExecMainPID
+journalctl -b -u dev-vdb.device -u only-a.service -u either.service --no-pager
+```
+
+在 `in-time` 组，客体启动后 6.90 秒与 8.47 秒两次采样，设备作业 11 都是 `start:running`，服务作业 12 和 5 都是 `start:waiting`。等了超过一秒，两个服务的 `pids=none` 仍未改变。这里 `running` 描述设备作业，不能据此判断采样程序已运行。串口中的 `pids` 由程序入口逐次记录，`APP` 来自完成两次读取后的输出。重复显示同一 PID 的同一条记录只算一次执行。
+
+### JobTimeoutSec 和 TimeoutStartSec 分别从何时计时
+
+- 看到 `dev-vdb.device: Job dev-vdb.device/start timed out.`，核查设备单元的 [JobTimeoutSec](https://github.com/systemd/systemd/blob/v257.13/man/systemd.unit.xml#L1134-L1155)。本例在 `dev-vdb.device.d/timeout.conf` 的 `[Unit]` 段设为 8 秒，从作业入队开始计时。`JobRunningTimeoutSec` 从作业开始运行计时，若两者都有限制，先到的期限生效。设备作业超时后，`late` 组两个服务的等待作业都消失了，仍显示 `state=inactive result=success pids=none`。这里的 `success` 不能证明程序执行过。
+- 看到 `only-a.service: start operation timed out. Terminating.`，核查服务的 [TimeoutStartSec](https://github.com/systemd/systemd/blob/v257.13/man/systemd.service.xml#L628-L637)。它限制服务自身的启动阶段。本例为 `Type=oneshot` 显式设了 1 秒，程序启动后故意等待 15 秒。进程被终止，留下 `only-a.service: Failed with result 'timeout'.`。把这个值调大无法延长前一组的设备作业期限。
+- 现场还可能见到 [Timed out waiting for device](https://github.com/systemd/systemd/blob/v257.13/src/core/device.c#L1282-L1287) 和 [Dependency failed for](https://github.com/systemd/systemd/blob/v257.13/src/core/job.c#L644-L650)。前者指向设备等待，后者仅说明依赖失败，需要沿单元名查前面的原因。这两句来自源码，本次客体串口实际记录的是上面的[作业警告](https://github.com/systemd/systemd/blob/v257.13/src/core/job.c#L1118-L1125)。
+
+### 服务等设备超时，为什么作业限时显示 infinity
+
+服务等设备时，作业可能先排队，再开始运行。只看设备的 `JobTimeoutUSec=infinity` 会漏掉运行阶段的期限。按 [systemd 257.13 的单元默认值](https://github.com/systemd/systemd/blob/v257.13/man/systemd.unit.xml#L1143-L1153)，设备的 `JobRunningTimeoutSec` 默认取管理器的 `DefaultDeviceTimeoutSec`。对照上面的 `systemctl show`，以下是两组示例值，和实验中显式设置的 8 秒分开看。
+
+| 设备的 `JobTimeoutUSec` | 同一设备的 `JobRunningTimeoutUSec` | 可以判断什么 |
+| --- | --- | --- |
+| `infinity` | `30s` | 从设备作业开始运行算起，等满 30 秒仍未完成就会超时。排队时间另算。 |
+| `infinity` | `infinity` | 这两项都没有设期限。沿第一条超时日志查其他单元及其作业。 |
+
+缺少第二列时，不能断定设备会无限等待。再看服务的类型，`Type=oneshot` [默认关闭启动超时](https://github.com/systemd/systemd/blob/v257.13/man/systemd.service.xml#L628-L637)，要从实际配置核实是否像实验一样另设了期限。
+
+### 设备到齐后怎样恢复服务
+
+[实验配置](../../tools/qemu_systemd_wait.py)中两个服务都有以下依赖。`Requires` 拉入两个设备单元，`After` 约束启动顺序。两者[配合使用](https://github.com/systemd/systemd/blob/v257.13/man/systemd.unit.xml#L665-L676)，让设备启动失败时依赖它的服务不会继续启动。
+
+```ini
+[Unit]
+Requires=dev-vda.device dev-vdb.device
+After=dev-vda.device dev-vdb.device
+```
+
+若第二块盘晚到服务没启动，查[主设备的 Wants](#systemd_wants-已设置为什么设备单元的-wants-为空)。实验让两个带 `systemd` 标签的设备都用 [SYSTEMD_WANTS](https://github.com/systemd/systemd/blob/v257.13/man/systemd.device.xml#L95-L109) 请求 `either.service`。B 首次就绪带来了新请求。`only-a.service` 只接收 A 的请求，超时后没有自动补跑。
+
+对照 `MANUAL` 前后。`late` 组显式启动 `only-a` 后，PID 348 首次读到两块盘。`slow-app` 组解除延迟再启动，PID 从 223 换成 271 才读到 A3 和 B3。两组的 `either` 都没有多执行一次。两个服务都设了 `RemainAfterExit=yes`，成功退出后仍显示 `active`。现场重试前先确认操作能否安全重复，再核对新执行记录和逐台数据。
+
+[QEMU 等待设备实验](../routes/buildroot-qemu-linux.md#qemu-等待设备实验)只验证固定顺序接入和一次性读取。要在移除时停止服务，另查 [BindsTo 与 After](#bindsto-和-after-为什么要一起看)。盘序可能变化时还要[核对设备身份](#交换接入顺序后读错配置)。
 
 ## 交换接入顺序后读错配置
 

@@ -376,3 +376,27 @@ test('两个事件重叠时区分节点出现、按设备等待和队列超时',
     assert.ok(first.snippet.length, query);
   }
 });
+
+test('双盘服务能从设备作业和程序自身的超时警告找到两种计时规则', () => {
+  const log = fs.readFileSync(path.join(site, 'tools/data/qemu-systemd-wait.txt'), 'utf8');
+  const messages = log.split('\n').filter(line => line.includes('timed out.'));
+  assert.equal(messages.length, 2);
+  const jobs = '服务一直等设备，先看 systemctl list-jobs';
+  const limits = 'JobTimeoutSec 和 TimeoutStartSec 分别从何时计时';
+  for (const [query, section] of [
+    ['第二块盘晚到服务没启动', '服务等待两块盘，第二块盘晚到服务没启动'],
+    ['服务等待两块盘', '服务等待两块盘，第二块盘晚到服务没启动'],
+    ...['服务一直等设备', 'systemctl list-jobs', 'JobTimeoutUSec', 'JobRunningTimeoutUSec',
+        'TimeoutStartUSec'].map(q => [q, jobs]),
+    ...['JobTimeoutSec', 'JobRunningTimeoutSec', 'TimeoutStartSec', 'Timed out waiting for device',
+        'Dependency failed for', ...messages].map(q => [q, limits]),
+    ['服务等设备超时', '服务等设备超时，为什么作业限时显示 infinity'],
+    ['DefaultDeviceTimeoutSec', '服务等设备超时，为什么作业限时显示 infinity'],
+    ['设备到齐后怎样恢复服务', '设备到齐后怎样恢复服务'],
+    ['QEMU 等待设备', 'QEMU 等待设备实验'],
+  ]) {
+    const [first] = search(pages, query);
+    assert.equal(first?.heading, section, query);
+    assert.ok(first.snippet.length, query);
+  }
+});
