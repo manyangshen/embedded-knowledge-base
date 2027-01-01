@@ -30,7 +30,7 @@
 
 读完第一块、还没读第二块就拔盘，做 [QEMU 采样实验](buildroot-qemu-linux.md#qemu-采样实验)。服务恢复了，为什么消费者还读到上一次的结果？
 
-若重启后轮次又从 1 开始，做 [QEMU 会话实验](buildroot-qemu-linux.md#qemu-会话实验)。让两次第 1 轮的读数相同，找出哪一次属于旧进程。
+若重启后轮次又从 1 开始，做 [QEMU 会话实验](buildroot-qemu-linux.md#qemu-会话实验)。让两次第 1 轮的读数相同，找出哪一次属于旧进程。服务没重启却读到更小的请求号，试试[并行发布的主机实验](../problems/linux-driver-no-dev-node.md#并行采样时旧数据覆盖新数据)。
 
 两块盘同时在位时，做 [QEMU 双盘实验](buildroot-qemu-linux.md#qemu-双盘实验)。拔掉第一块再换入另一块，怎样确认留下的那块盘仍由原进程读取？
 

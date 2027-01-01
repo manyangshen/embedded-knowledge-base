@@ -28,6 +28,7 @@
 | 量产设备现场偶发故障：按板号对齐批次、固件、日志与复现条件 | [量产追溯分支判据](../problems/production-intermittent-fault.md#分支判据) → 先补缺口，再对照批次、版本与应力。 |
 | 设备联网断连或发送失败：对齐链路、地址、ACK 和休眠时间 | [联网分支判据](../problems/network-disconnect-send-fail.md#分支判据) → 查重连、租约、队列及应用错误。 |
 | 串口偶尔丢字节：保存外设溢出标志和软件队列满计数，观测与丢失的时间关系 | 硬件溢出增加 → [串口与服务间隔](../deep/i2c-spi-uart-timing.md#原理深入) → 测最坏服务延迟及 FIFO 余量；软件满计数增加 → [队列故障](../../01-基础知识/环形缓冲与静态内存池设计.md#常见故障与排查) → 测生产、消费和突发；均未增加 → [丢字节分支](../diagnosis/serial-byte-loss.md#分支决策表) → 检查线路、帧错误及计数覆盖范围。 |
+| 并行处理后读回的请求号变小，先对齐发出、完成和发布顺序 | [双写者主机实验](../problems/linux-driver-no-dev-node.md#并行采样时旧数据覆盖新数据) → 对比一次持锁与两次加锁的读回。 |
 | 数据完整但响应迟：记录同一条数据的产生、入队、出队和完成时间 | 入队到出队占主要时间 → [端到端预算](../../03-企业级项目全流程/实时性预算与WCET估算.md#端到端预算拆分示例) → 查排队和服务间隔；出队到完成占主要时间 → [中断与 DMA](../deep/interrupt-and-dma.md#原理深入) → 查处理时间和干扰，再做同条件回归。 |
 | DMA 完成后读到旧序号，或半满与下标不一致 | [DMA 分支判据](../problems/dma-cache-stale-data.md#分支判据) → 对照事件、所有权与缓存维护方向。 |
 | 高优先级任务响应超时：记录任务状态、持锁者和就绪队列 | [RTOS 分支判据](../problems/rtos-priority-inversion.md#分支判据) → 比较继承、持锁和中断屏蔽。 |
@@ -41,6 +42,7 @@
 | --- | --- | --- | --- | --- |
 | ekb-doc-000198 | [量产设备现场偶发故障分层追溯](../problems/production-intermittent-fault.md#分支判据) | 零基础正向路径、分支判据、日志回收与复现矩阵模板 | 现场日志时间线与批次追溯 | 事件、版本、时间线 |
 | ekb-doc-000196 | [设备联网断连与发送失败分层定位](../problems/network-disconnect-send-fail.md#分支判据) | 零基础正向路径、分支判据 | 联网分层及时间对齐 | 时间线、队列 |
+| ekb-doc-000195 | [docs/problems/linux-driver-no-dev-node.md：Linux 驱动启动后没有设备节点](../problems/linux-driver-no-dev-node.md#并行采样时旧数据覆盖新数据) | 并行采样时旧数据覆盖新数据 | 验证发布顺序 | 时间线、互斥 |
 | ekb-doc-000193 | [docs/problems/dma-cache-stale-data.md：DMA 传输完成后读到旧数据](../problems/dma-cache-stale-data.md#分支判据) | 零基础正向路径、分支判据 | DMA 缓冲所有权与缓存交接 | DMA、缓冲 |
 | ekb-doc-000194 | [docs/problems/rtos-priority-inversion.md：RTOS 高优先级任务被低优先级任务拖慢](../problems/rtos-priority-inversion.md#分支判据) | 零基础正向路径、分支判据 | 任务阻塞与响应时间 | 时间线、任务 |
 | ekb-doc-000183 | [docs/deep/i2c-spi-uart-timing.md：I2C/SPI/UART 时序深度](../deep/i2c-spi-uart-timing.md#零基础概念) | 零基础概念、原理深入 | 周期、协议开销、字节时间 | 时间、比特 |
@@ -62,6 +64,8 @@
 ### 画时间线
 
 从左到右画时间轴，每个事件记实际时间戳及单位。相邻同类事件的差是该次间隔；同一数据的完成时间减产生时间是端到端延迟。截止时间是允许完成的最晚时刻，超时是停止等待的规则；它们不必等于周期。
+
+把发出顺序和完成顺序分别写一行。假设请求 9 在 0 ms 发出，30 ms 完成，请求 10 在 10 ms 发出，20 ms 完成。两者延迟分别是 30 ms 和 10 ms，先完成的是 10。若完成时直接替换同一个结果文件，30 ms 后会留下哪条？先写下预测，再跑[两个写者的对照实验](../problems/linux-driver-no-dev-node.md#并行采样时旧数据覆盖新数据)。这里的时间是算例，脚本只控制先后顺序。
 
 ### 缓冲与队列
 

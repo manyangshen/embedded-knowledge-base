@@ -17,7 +17,11 @@ versions:
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-cloud-amd64，virtio_blk 为模块"
   - component: "设备树实验"
     scope: "QEMU 10.0.13，Debian 6.12.107+deb13-arm64，gpio_keys 与 evdev 为模块"
+  - component: "并行采样主机实验"
+    scope: "Linux 6.18.64，本地 overlay 文件系统，Python 3.12.14 和 3.13"
 sources:
+  - location: "tools/sample_publish.py"
+    note: "合成固定读数，在 Linux 主机用两个独立进程对调发布顺序，实测文件替换、锁的作用范围和写者异常退出后的重试"
   - location: "tools/data/qemu-systemd-session.txt"
     note: "QEMU 固定双盘，重启采集服务后重用第 1 轮，比较两种重载操作、同一会话的旧轮次及两个子进程的局部计数"
   - location: "tools/data/qemu-systemd-sample.txt"
@@ -59,7 +63,7 @@ sources:
 verification_level: simulated
 verification:
   status: 待复核
-  basis: "含合成日志、Linux 主机设备号与节点对照、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、换盘时的描述符核对、重叠事件下的非 root 读取、双设备依赖的等待与恢复、采样中断时的文件内容、服务及子进程重启前后的样本归属及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
+  basis: "含合成日志、Linux 主机设备号与节点对照、并行写者发布顺序和文件锁实验、QEMU 虚拟块设备热插拔、udev 规则、systemd 服务的设备访问、自动启停、多盘实例、身份与配置匹配、换盘时的描述符核对、重叠事件下的非 root 读取、双设备依赖的等待与恢复、采样中断时的文件内容、服务及子进程重启前后的样本归属及 ARM64 平台设备的匹配、延迟探测、按别名加载和按键读回实测。未进行目标板回归"
 updated: "2027-01-01"
 relations: [{"type": "prerequisite", "target": "ekb-doc-000189", "evidence": "零基础正向路径：设备匹配、probe 和设备接口"}]
 ---
@@ -1075,7 +1079,85 @@ DECISION protected round_only=reject session_only=accept verdict=old-round
 
 这里第一行的 `accept` 是故意保留的反例。再往下，必须看到 287 在第 4 轮重新读两块盘、父进程记录 `RETURN parent=197 request=4 status=0`，以及 `replaced` 读到 `Y:4:A3B3`。把请求号从发起方传给子进程，写入结果并原样返回，重试时不要复用未决的编号。
 
-实验中的子进程串行执行、正常退出。若允许旧任务晚到，还要防止它覆盖较新的结果。会话和请求号只能关联请求与结果，不能证明传感器产生了新值，也不能保证结果只消费一次。
+实验中的子进程串行执行、正常退出。若允许旧任务晚到，还要[防止它覆盖较新的结果](#并行采样时旧数据覆盖新数据)。会话和请求号只能关联请求与结果，不能证明传感器产生了新值，也不能保证结果只消费一次。
+
+## 并行采样时旧数据覆盖新数据
+
+发现旧结果覆盖新结果，先对齐[请求发出和结果发布两条时间线](../routes/time-and-dataflow.md#画时间线)。假设服务一直运行，两个写者先后接下请求 9、10，读数都是 `A3B3`。若 10 已经发布，9 才来替换文件，晚完成的请求覆盖了新样本。消费者即使每次重新打开文件，也可能先读到 10，再读到 9。
+
+本例只维护一个“最新结果”文件。**同一会话内，只有通过校验且请求号更大的结果才能替换它**。请求号由发起方单调分配，不回绕。它表示发起顺序，不能用来推断传感器的实际取样时间。若每条结果都要保留，应另用队列或逐条存储。
+
+在 Linux 主机运行[双写者实验](../../tools/sample_publish.py)。从仓库根目录执行下面的命令，单独下载时去掉 `tools/`。只需 Python 3 标准库和支持 `flock` 的本地临时目录。读数是合成的，进程、锁和文件替换在主机上实际执行。无需 QEMU 或设备权限。
+
+```sh
+python3 tools/sample_publish.py
+```
+
+两个写者各自准备独立的临时文件。看到两行 `READY` 的 PID 不同、`snapshot=8` 相同后，对照两组 `ORDER`。父进程用管道逐个放行，每次等写者返回就重新打开两个文件读回。
+
+| 放行顺序 | `split` 分开加锁 | `current` 锁内重读、比较并替换 |
+| --- | --- | --- |
+| 9 先，10 后 | 8 → 9 → 10 | 8 → 9 → 10 |
+| 10 先，9 后 | 8 → 10 → 9 | 8 → 10 → 10 |
+
+### 采样序号倒退，先检查再替换为什么还会回退
+
+两个写者都先检查再替换，仍出现采样序号倒退时，先查两步之间有没有解锁。反例 `split` 的两次操作都持锁，但写者 9 依据的是第一次加锁时看到的 8。等它再次拿到锁时，10 已经发布。[os.replace](https://docs.python.org/3.12/library/os.html#os.replace) 在同一目录成功替换路径时具有原子性，**此前对 8 的比较不在这个原子操作内**。
+
+```text
+STEP request=10 split=10 seen=8 action=publish current=10
+STEP request=9 split=9 seen=10 action=stale current=10
+```
+
+第二行的 `seen=10` 是写者 9 在正确路径上拿锁后重新读出的值。它拒绝旧结果，`current` 留在 10。现场可在每次提交时记录会话、请求号、锁内读到的已发布号、替换结果和消费者读回值。只知道最后读到了 9，无法判断 10 是从未发布，还是发布后被覆盖。
+
+1. 锁外完成采集和耗时处理。每个写者在目标目录独占自己的候选文件，写完并关闭。
+2. 所有写者分别打开同一个[独立锁文件](#flock-加在结果文件上为什么失效)，取得排他锁。**持锁期间才打开 `current`**，核对当前会话、请求号、记录完整性及候选与请求的对应关系。按整数比较，按字符串排序会把 `10` 排到 `9` 前面。
+3. 只有请求号严格更大才替换，替换成功后才能报告发布成功。比较和替换之间始终持锁。基线文件缺失或损坏时本实验报错退出，不能猜成 0。服务换代还要单独核对[会话归属](#采集进程重启后读到旧样本)。
+
+### flock 加在结果文件上为什么失效
+
+把 `flock` 加在结果文件 `current` 或单独的 `publish.lock` 上，区别在哪里？在 `LOCK` 对照中，同一进程先打开被测路径并持有排他锁，分别在替换结果前、替换后、释放原锁后独立打开该路径，用 `LOCK_EX | LOCK_NB` 试锁。每次探测后都关闭第二个描述符。
+
+```text
+LOCK target=current before=blocked same_inode=0 after=acquired released=acquired
+LOCK target=publish.lock before=blocked same_inode=1 after=blocked released=acquired
+```
+
+- `before` 都被阻止。替换 `current` 后，第一行的 `same_inode=0` 表示旧描述符与该路径现在指向不同文件。旧锁仍在，另一个打开者却能拿到新文件上的锁。
+- 第二行始终锁住独立文件，替换结果后仍被阻止，到原锁释放才成功。不要在每次解锁时删除锁文件，否则同一路径又可能指向另一个文件。
+
+Linux 的 [flock(2)](https://man7.org/linux/man-pages/man2/flock.2.html) 把锁关联到内核的打开文件描述（open file description）。`dup` 复制的描述符和 `fork` 继承的描述符都引用原来的打开文件描述，共享同一把锁。做对照时要[独立打开](https://man7.org/linux/man-pages/man2/open.2.html)。[重命名](https://man7.org/linux/man-pages/man2/rename.2.html)不会让已打开的描述符改指新文件。本例依赖所有写者遵守同一锁约定，不覆盖网络文件系统、断电恢复或实板时序。
+
+### 新请求失败后还能发布旧结果吗
+
+新请求失败后，能否发布较早的结果取决于业务如何定义“最新”。实验另起一组，已发布到 8，把合成记录 `Y:10:A3B3` 的请求号删掉，只留下 `Y::A3B3`。这里用 Y 代表本次会话。这条记录无法关联请求，不能把已发布号推进到 10。
+
+```text
+CHECK request=10 seen=8 action=invalid current=8
+CHECK request=9 seen=8 action=publish current=9
+CHECK request=9 seen=9 action=duplicate current=9
+```
+
+9 虽然发得早，仍比 8 新，所以可以发布一次。若业务规定一旦发出 10 就撤销 9，则需要在同一互斥范围内维护最新发出的请求号和撤销状态。本例没有实施这种策略。
+
+### 写者异常退出，没收到确认能直接重试吗
+
+写者异常退出后，没收到确认不代表替换失败。先核对同一会话下的请求号。脚本最后两组都从 8 开始，子进程准备发布 9，在替换前或替换成功后仍持锁时调用 [os._exit(23)](https://docs.python.org/3.12/library/os.html#os._exit)，跳过 Python 清理和成功确认。23 是实验自选的退出码。
+
+```text
+EXIT point=before code=23 lock=acquired pending=1 seen=8 retry=publish current=9
+EXIT point=after code=23 lock=acquired pending=0 seen=9 retry=duplicate current=9
+```
+
+写者退出后锁还在吗？本例中锁文件由子进程独立打开，退出时最后一个引用关闭，父进程两次都能重新取得锁。若其他进程继承了同一打开文件描述并保留引用，且没有显式解锁，锁仍可能存在。先查[谁持有同一把锁](#flock-加在结果文件上为什么失效)。
+
+**拿到锁不能证明上一次发布成功。** 临时文件可能被清理，两组最终的 `current=9` 也一样。要区分两组，看重试时在锁内重新打开结果文件读出的 `seen`。
+
+- `seen=8` 时，9 尚未发布。本例重新准备相同结果，保留原请求号，再发布一次。不要直接沿用可能没写完的临时文件。
+- `seen=9` 时，9 已经发布。重复提交不再替换文件。若已推进到 10，也应拒绝迟到的 9，但仅凭 10 无法知道 9 是否曾经发布。
+
+这里能重试的前提是同一请求对应同一份不可变结果。重新读传感器可能得到不同的数据，不能沿用 9 冒充重发。该实验只中断一个进程，主机内核和文件系统仍在运行，不验证掉电持久性或外设操作恰好执行一次。
 
 ## 修复后验证
 

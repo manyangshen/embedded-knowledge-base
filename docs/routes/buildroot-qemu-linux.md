@@ -477,6 +477,8 @@ python3 tools/qemu_virtio_lab.py --session --replay tools/data/qemu-systemd-sess
 
 示例只保留串口中的实验标记，进程号、调用标识和磁盘序号以当次输出为准。
 
+这里的子进程依次退出。若同一会话内允许两个请求并行，改做 [Linux 主机的发布顺序实验](../problems/linux-driver-no-dev-node.md#并行采样时旧数据覆盖新数据)，观察请求 10 先完成时能否挡住迟到的 9。该实验使用合成读数，不启动虚拟机。
+
 ## QEMU 双盘实验
 
 两块虚拟盘向同一个服务发出启动请求，拔掉第一块后，第二块还能读吗？先用 Python 核对[双盘串口记录](../../tools/data/qemu-systemd-multi.txt)，再看[固定服务和模板实例的对照](../problems/linux-driver-no-dev-node.md#插入第二个设备只启动一个服务)。在仓库根目录执行。单独下载时把[主程序](../../tools/qemu_virtio_lab.py)、[服务模块](../../tools/qemu_systemd_access.py)和[双盘模块](../../tools/qemu_systemd_multi.py)放在一起，调整记录路径。

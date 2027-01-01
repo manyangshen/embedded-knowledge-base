@@ -451,3 +451,31 @@ test('相同读数下按服务会话、重载和子进程请求号定位旧样�
     }
   }
 });
+
+test('并行采样按完成顺序、锁对象和无效请求定位主机对照', () => {
+  const problem = '并行采样时旧数据覆盖新数据';
+  const split = '采样序号倒退，先检查再替换为什么还会回退';
+  const lock = 'flock 加在结果文件上为什么失效';
+  const invalid = '新请求失败后还能发布旧结果吗';
+  for (const [section, queries] of [
+    [problem, [problem, '旧结果覆盖新结果', '晚完成的请求覆盖了新样本']],
+    [split, ['采样序号倒退', '先检查再替换为什么还会回退', 'os.replace',
+             'STEP request=9 split=9 seen=10 action=stale current=10']],
+    [lock, ['flock', 'LOCK_NB', 'publish.lock',
+            'LOCK target=current before=blocked same_inode=0 after=acquired released=acquired']],
+    [invalid, [invalid, 'CHECK request=10 seen=8 action=invalid current=8',
+               'CHECK request=9 seen=9 action=duplicate current=9']],
+    ['写者异常退出，没收到确认能直接重试吗', [
+      '写者退出后锁还在吗', '没收到确认能直接重试吗',
+      'EXIT point=before code=23 lock=acquired pending=1 seen=8 retry=publish current=9',
+      'EXIT point=after code=23 lock=acquired pending=0 seen=9 retry=duplicate current=9',
+    ]],
+  ]) {
+    for (const query of queries) {
+      const [first] = search(pages, query);
+      assert.equal(first?.heading, section, query);
+      assert.ok(first.url.startsWith('docs/problems/linux-driver-no-dev-node.html#'), query);
+      assert.ok(first.snippet.length, query);
+    }
+  }
+});
