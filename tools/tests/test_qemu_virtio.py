@@ -8,7 +8,8 @@ import tempfile
 import unittest
 
 from tools import (qemu_disk_identity, qemu_fdseq, qemu_systemd_access,
-                   qemu_systemd_lifecycle, qemu_systemd_multi, qemu_systemd_sample, qemu_systemd_wait,
+                   qemu_systemd_lifecycle, qemu_systemd_multi, qemu_systemd_sample,
+                   qemu_systemd_session, qemu_systemd_wait,
                    qemu_udev_access, qemu_udev_parallel)
 from tools.qemu_virtio_lab import verify, verify_hotplug
 
@@ -312,7 +313,7 @@ class ReplugTests(unittest.TestCase):
 
 class DownloadTests(unittest.TestCase):
     def test_replay_from_downloaded_scripts_without_qemu(self):
-        for mode in ('lifecycle', 'multi', 'identity', 'fdseq', 'parallel', 'wait', 'sample'):
+        for mode in ('lifecycle', 'multi', 'identity', 'fdseq', 'parallel', 'wait', 'sample', 'session'):
             with self.subTest(mode=mode):
                 self.check_download(mode)
 
@@ -336,7 +337,7 @@ class DownloadTests(unittest.TestCase):
             result = subprocess.run(command, cwd=tmp, text=True, capture_output=True, check=True)
             self.assertIn('未启动虚拟机', result.stderr)
             for other in ('--replug', '--systemd', '--udev', '--hotplug',
-                          '--lifecycle', '--multi', '--identity', '--fdseq', '--parallel', '--wait', '--sample'):
+                          '--lifecycle', '--multi', '--identity', '--fdseq', '--parallel', '--wait', '--sample', '--session'):
                 if other == f'--{mode}':
                     continue
                 result = subprocess.run(command + [other], cwd=tmp, capture_output=True)
@@ -741,3 +742,80 @@ class SampleTests(unittest.TestCase):
             self.assertNotEqual(tail, changed)
             with self.assertRaises(ValueError):
                 qemu_systemd_sample.verify(head + sep + changed)
+
+
+class SessionTests(unittest.TestCase):
+    log = (ROOT / 'tools/data/qemu-systemd-session.txt').read_text(encoding='utf-8')
+    (first, x), (second, y) = re.findall(r'APP pid=(\d+) uid=1100 INVOCATION_ID=(\w+)', log)
+
+    def test_identifiers_vary_between_runs(self):
+        log = self.log.replace(self.x, 'e1' * 16).replace(self.y, '03' * 16)
+        log = re.sub(r'((?:pid|MainPID|seq|parent)=)(\d+)', lambda m: m[1] + str(int(m[2]) + 50), log)
+        qemu_systemd_session.verify(log)
+
+    def test_decisions_alone_cannot_replace_observations(self):
+        rows = self.log.splitlines(keepends=True)
+        for i, row in enumerate(rows):
+            for copies in (0, 2):
+                with self.subTest(i=i, copies=copies), self.assertRaises(ValueError):
+                    qemu_systemd_session.verify(''.join(rows[:i] + [row] * copies + rows[i+1:]))
+        for extra in ('Kernel panic', 'TIMEOUT collector', 'collector.service: Failed'):
+            with self.assertRaises(ValueError):
+                qemu_systemd_session.verify(self.log + extra)
+
+    def test_restart_must_change_the_session_without_changing_disks(self):
+        for old, new in [(self.y, self.x), (self.x, '0' * 32), (self.y, 'abcd'),
+                         ('=' + self.second + ' ', '=' + self.first + ' '),
+                         ('seq=2 ', 'seq=1 ')]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                self.assertIn(old, self.log)
+                qemu_systemd_session.verify(self.log.replace(old, new))
+        before, after = self.log.split('UNIT restart ')
+        for old, new in [('seq=1 ', 'seq=3 '), ('LAB-B', 'LAB-C')]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                self.assertIn(old, after)
+                qemu_systemd_session.verify(before + 'UNIT restart ' + after.replace(old, new))
+
+    def test_wrong_writer_reload_or_stale_record_cannot_pass(self):
+        helper = re.search(r'RELOAD pid=(\d+)', self.log)[1]
+        for old, new in [
+            ('uid=1100', 'uid=0'),
+            ('ActiveState=active', 'ActiveState=activating'),
+            ('INVOCATION_ID=' + self.x, 'INVOCATION_ID=' + self.y),
+            ('InvocationID=' + self.y, 'InvocationID=' + self.x),
+            ('READ pid=' + self.second, 'READ pid=' + self.first),
+            ('bytes=B3', 'bytes=A3'),
+            ('got=:1:', f'got={self.y}:1:'),
+            (f'want={self.y}:1 got={self.x}', f'want={self.x}:1 got={self.x}'),
+            (f'want={self.y}:2 got={self.y}:1', f'want={self.y}:2 got={self.y}:2'),
+            ('ExecReload=absent', 'ExecReload=present'),
+            (f'RELOAD pid={helper}', f'RELOAD pid={self.second}'),
+            (f'RELOAD pid={helper} INVOCATION_ID={self.y}', f'RELOAD pid={helper} INVOCATION_ID={self.x}'),
+            ('restarted round_only=accept', 'restarted round_only=reject'),
+            ('next round_only=reject session_only=accept', 'next round_only=reject session_only=reject'),
+            ('verdict=old-session', 'verdict=accept'),
+            ('verdict=missing-session', 'verdict=accept'),
+            ('verdict=old-round', 'verdict=accept'),
+        ]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                self.assertIn(old, self.log)
+                qemu_systemd_session.verify(self.log.replace(old, new, 1))
+
+    def test_child_restart_requires_distinct_requests_and_fresh_reads(self):
+        first, second = re.findall(r'WORKER pid=(\d+)', self.log)
+        for old, new in [
+            (f'pid={second} ', f'pid={first} '),
+            (f'parent={self.second} ', f'parent={self.first} '),
+            (f'parent={self.second} INVOCATION_ID={self.y}', f'parent={self.second} INVOCATION_ID={self.x}'),
+            ('request=4 local=1', 'request=3 local=1'),
+            ('request=4 local=1', 'request=4 local=2'),
+            ('request=3 status=0', 'request=3 status=1'),
+            ('file=local', 'file=current'),
+            (f'READ pid={second} round=4', f'READ pid={first} round=4'),
+            ('round=4 disk=vdb', 'round=3 disk=vdb'),
+            ('protected round_only=reject session_only=accept verdict=old-round',
+             'protected round_only=reject session_only=accept verdict=accept'),
+        ]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                self.assertIn(old, self.log)
+                qemu_systemd_session.verify(self.log.replace(old, new))
